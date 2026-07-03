@@ -1,0 +1,1167 @@
+import { useState, useEffect, useRef, useCallback } from 'react';
+import {
+  Menu,
+  X,
+  Phone,
+  MapPin,
+  Clock,
+  Star,
+  ChevronDown,
+  Check,
+} from 'lucide-react';
+
+// ─────────────────────────────────────────────
+// HOOKS
+// ─────────────────────────────────────────────
+
+function useInView(threshold = 0.15) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [inView, setInView] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const obs = new IntersectionObserver(
+      ([entry]) => { if (entry.isIntersecting) { setInView(true); obs.disconnect(); } },
+      { threshold }
+    );
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [threshold]);
+  return { ref, inView };
+}
+
+function useCounter(target: number, duration: number, active: boolean) {
+  const [count, setCount] = useState(0);
+  useEffect(() => {
+    if (!active) return;
+    let start = 0;
+    const step = Math.ceil(target / (duration / 40));
+    const timer = setInterval(() => {
+      start = Math.min(start + step, target);
+      setCount(start);
+      if (start >= target) clearInterval(timer);
+    }, 40);
+    return () => clearInterval(timer);
+  }, [active, target, duration]);
+  return count;
+}
+
+// ─────────────────────────────────────────────
+// SVG ICONS  (outline, strokeWidth 1.6, all identical weight)
+// ─────────────────────────────────────────────
+
+const IconScissors = ({ color = "#4A7C6F", size = 22 }: { color?: string; size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" />
+    <line x1="20" y1="4" x2="8.12" y2="15.88" />
+    <line x1="14.47" y1="14.48" x2="20" y2="20" />
+    <line x1="8.12" y1="8.12" x2="12" y2="12" />
+  </svg>
+);
+
+const IconGradCap = ({ color = '#4A7C6F', size = 22 }: { color?: string; size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M22 10L12 5 2 10l10 5 10-5z" />
+    <path d="M6 12v5c0 1 2.5 3 6 3s6-2 6-3v-5" />
+    <line x1="22" y1="10" x2="22" y2="15" />
+  </svg>
+);
+
+const IconStar = ({ color = '#4A7C6F', size = 22 }: { color?: string; size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
+  </svg>
+);
+
+const IconPin = ({ color = '#4A7C6F', size = 22 }: { color?: string; size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
+    <circle cx="12" cy="10" r="3" />
+  </svg>
+);
+
+// Logo (header/footer)
+const Logo = ({ size = 38 }: { size?: number }) => (
+  <img
+    src="/images/photo_2026-07-02_10-28-03-Photoroom.png"
+    alt="Alina Chianti"
+    width={size} height={size}
+    style={{ width: size, height: size, objectFit: 'contain', mixBlendMode: 'multiply' }}
+  />
+);
+
+// Service card icons (className API)
+const ScissorsIcon = ({ className }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" />
+    <line x1="20" y1="4" x2="8.12" y2="15.88" />
+    <line x1="14.47" y1="14.48" x2="20" y2="20" />
+    <line x1="8.12" y1="8.12" x2="12" y2="12" />
+  </svg>
+);
+
+const HeartIcon = ({ className }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
+  </svg>
+);
+
+const PaletteIcon = ({ className }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    <circle cx="13.5" cy="6.5" r="2.5" /><circle cx="17.5" cy="10.5" r="2.5" />
+    <circle cx="8.5" cy="7.5" r="2.5" /><circle cx="6.5" cy="12.5" r="2.5" />
+    <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.644-.946 1.338-1.823-.897-2.565.718-5.323 3.404-5.852.872-.17 1.458-1.018 1.258-1.888C16.605 7.5 14.5 5 12 2z" />
+  </svg>
+);
+
+// ─────────────────────────────────────────────
+// SPLIT HOVER TEXT  (letter-by-letter bounce)
+// ─────────────────────────────────────────────
+
+const SplitHoverText = ({ text, className = '' }: { text: string; className?: string }) => {
+  const [hovered, setHovered] = useState(false);
+  return (
+    <span
+      className={`inline-flex flex-wrap ${className}`}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      {text.split('').map((char, i) => (
+        <span
+          key={i}
+          className="inline-block"
+          style={{
+            transform: hovered ? `translateY(${i % 2 === 0 ? -4 : 4}px)` : 'translateY(0)',
+            transition: `transform 0.3s cubic-bezier(0.34,1.56,0.64,1) ${i * 0.025}s`,
+            whiteSpace: char === ' ' ? 'pre' : 'normal',
+          }}
+        >
+          {char === ' ' ? '\u00A0' : char}
+        </span>
+      ))}
+    </span>
+  );
+};
+
+// ─────────────────────────────────────────────
+// SPLIT TEXT  (entrance animation for hero)
+// ─────────────────────────────────────────────
+
+const SplitText = ({ text, className = '', delay = 0 }: { text: string; className?: string; delay?: number }) => {
+  const [visible, setVisible] = useState(false);
+  useEffect(() => {
+    const t = setTimeout(() => setVisible(true), delay);
+    return () => clearTimeout(t);
+  }, [delay]);
+  return (
+    <span className={className} aria-label={text}>
+      {text.split('').map((char, i) => (
+        <span
+          key={i}
+          style={{
+            opacity: visible ? 1 : 0,
+            transform: visible ? 'translateY(0) rotate(0deg)' : 'translateY(12px) rotate(3deg)',
+            transition: `opacity 0.4s ease ${i * 0.03}s, transform 0.45s cubic-bezier(0.16,1,0.3,1) ${i * 0.03}s`,
+            display: char === ' ' ? 'inline' : 'inline-block',
+            whiteSpace: char === ' ' ? 'pre' : 'normal',
+          }}
+        >
+          {char === ' ' ? '\u00A0' : char}
+        </span>
+      ))}
+    </span>
+  );
+};
+
+// ─────────────────────────────────────────────
+// SECTION HEADING with SplitHoverText
+// ─────────────────────────────────────────────
+
+const SectionHeading = ({ text, className = '' }: { text: string; className?: string }) => (
+  <h2 className={`font-serif font-semibold text-gray-800 cursor-default ${className}`}>
+    <SplitHoverText text={text} />
+  </h2>
+);
+
+// ─────────────────────────────────────────────
+// BORDER BEAM  (rotating glow around card border)
+// ─────────────────────────────────────────────
+
+const BorderBeam = ({ size = 80, duration = 3, colorFrom = '#4A7C6F', colorTo = '#8FC4B8' }: {
+  size?: number; duration?: number; colorFrom?: string; colorTo?: string;
+}) => (
+  <div
+    className="pointer-events-none absolute inset-0 rounded-2xl overflow-hidden"
+    aria-hidden="true"
+  >
+    <div
+      className="absolute inset-0"
+      style={{
+        borderRadius: 'inherit',
+        padding: '1.5px',
+        background: 'transparent',
+      }}
+    >
+      <div
+        className="absolute rounded-full blur-sm"
+        style={{
+          width: size,
+          height: size,
+          background: `conic-gradient(${colorFrom}, ${colorTo}, transparent)`,
+          animation: `border-beam-spin ${duration}s linear infinite`,
+          transformOrigin: 'center',
+          top: '50%',
+          left: '50%',
+          translate: '-50% -50%',
+          zIndex: 0,
+        }}
+      />
+    </div>
+    <div
+      className="absolute inset-[1.5px] rounded-2xl bg-white"
+      style={{ zIndex: 1 }}
+    />
+  </div>
+);
+
+// ─────────────────────────────────────────────
+// SERVICE CARD  (Border Beam on hover)
+// ─────────────────────────────────────────────
+
+const ServiceCard = ({
+  service, index, inView,
+}: {
+  service: { title: string; price: string; icon: React.ComponentType<{ className?: string }> };
+  index: number;
+  inView: boolean;
+}) => {
+  const [hovered, setHovered] = useState(false);
+
+  return (
+    <div
+      className="relative bg-white rounded-2xl p-7 border-2 hover:-translate-y-1 transition-all duration-300 cursor-default overflow-hidden"
+      style={{
+        borderColor: hovered ? 'transparent' : '#d4e6e1',
+        boxShadow: hovered ? '0 12px 40px rgba(74,124,111,0.13)' : '',
+        opacity: inView ? 1 : 0,
+        transform: inView ? (hovered ? 'translateY(-4px)' : 'translateY(0)') : 'translateY(24px)',
+        transition: `opacity 0.5s ease ${index * 0.08}s, transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease`,
+      }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      {/* Border Beam overlay — only visible on hover */}
+      {hovered && (
+        <div className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none" style={{ zIndex: 0 }}>
+          {/* Rotating beam that traces the border */}
+          <div
+            className="absolute"
+            style={{
+              inset: 0,
+              borderRadius: 'inherit',
+              background: `conic-gradient(from var(--beam-angle), transparent 0%, transparent 85%, ${' #4A7C6F'} 90%, ${'#8FC4B8'} 95%, transparent 100%)`,
+              WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+              WebkitMaskComposite: 'xor',
+              maskComposite: 'exclude',
+              padding: '1.5px',
+              animation: 'beam-rotate 4s linear infinite',
+            }}
+          />
+        </div>
+      )}
+      <service.icon className="w-8 h-8 mb-5 relative z-10" style={{ color: '#4A7C6F' } as React.CSSProperties} />
+      <h3 className="font-serif text-xl font-semibold text-gray-800 mb-2 relative z-10">{service.title}</h3>
+      <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-100 relative z-10">
+        <span className="font-semibold" style={{ color: '#4A7C6F' }}>{service.price}</span>
+        <a
+          href="https://t.me/ChiantiPro" target="_blank" rel="noopener noreferrer"
+          className="text-sm text-gray-400 font-medium transition-colors duration-200"
+          onMouseEnter={e => (e.currentTarget.style.color = '#4A7C6F')}
+          onMouseLeave={e => (e.currentTarget.style.color = '')}
+        >
+          Записаться →
+        </a>
+      </div>
+    </div>
+  );
+};
+
+// ─────────────────────────────────────────────
+// 3D TILT CARD
+// ─────────────────────────────────────────────
+
+const TiltCard = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [tf, setTf] = useState('perspective(1000px) rotateX(0deg) rotateY(0deg)');
+  return (
+    <div
+      ref={ref} className={className}
+      style={{ transform: tf, transition: 'transform 0.3s ease-out', transformStyle: 'preserve-3d' }}
+      onMouseMove={e => {
+        if (!ref.current) return;
+        const r = ref.current.getBoundingClientRect();
+        const rx = (e.clientY - r.top - r.height / 2) / 20;
+        const ry = (r.width / 2 - (e.clientX - r.left)) / 20;
+        setTf(`perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.02,1.02,1.02)`);
+      }}
+      onMouseLeave={() => setTf('perspective(1000px) rotateX(0deg) rotateY(0deg)')}
+    >
+      {children}
+    </div>
+  );
+};
+
+// ─────────────────────────────────────────────
+// ANIMATED COUNTER
+// ─────────────────────────────────────────────
+
+const AnimatedCounter = ({ target, label, inView, special }: { target: number; label: string; inView: boolean; special?: 'zero' | 'infinity' }) => {
+  const count = useCounter(target, 1200, inView);
+  return (
+    <div className="text-center flex flex-col items-center justify-between h-32">
+      <div className="flex items-center justify-center flex-1">
+        {special === 'zero' ? (
+          <p className="font-serif text-5xl md:text-6xl font-bold animate-pulse" style={{ color: '#4A7C6F' }}>0</p>
+        ) : special === 'infinity' ? (
+          <svg className="w-18 h-18 md:w-24 md:h-24" style={{ transform: 'translateY(8px)' }} viewBox="0 0 100 50" fill="none">
+  {/* Фоновый бледный контур */}
+  <path d="M20 25 C20 15,35 15,50 25 C65 35,80 35,80 25 C80 15,65 15,50 25 C35 35,20 35,20 25"
+    stroke="rgba(74,124,111,0.2)" strokeWidth="4" strokeLinecap="round" />
+  {/* Анимированная яркая линия */}
+  <path d="M20 25 C20 15,35 15,50 25 C65 35,80 35,80 25 C80 15,65 15,50 25 C35 35,20 35,20 25"
+    stroke="#4A7C6F" strokeWidth="4" strokeLinecap="round"
+    strokeDasharray="80 120"
+    style={{ animation: 'infinity-flow 3.5s linear infinite' }} />
+</svg>
+        ) : (
+          <p className="font-serif text-5xl md:text-6xl font-bold" style={{ color: '#4A7C6F' }}>{count}+</p>
+        )}
+      </div>
+      <p className="text-gray-400 text-sm mt-2">{label}</p>
+    </div>
+  );
+};
+
+// ─────────────────────────────────────────────
+// STACKED REVIEWS
+// ─────────────────────────────────────────────
+
+const StackedSection = ({ testimonials, inView }: { testimonials: { text: string}[]; inView: boolean }) => {
+  const [scrollProgress, setScrollProgress] = useState(0);
+  const [scrollDirection, setScrollDirection] = useState<'down' | 'up'>('down');
+  const lastScrollRef = useRef(0);
+  const containerRef = useRef<HTMLDivElement>(null);
+  
+  useEffect(() => {
+    const el = containerRef.current;
+    if (!el) return;
+    
+    const onScroll = () => {
+      const rect = el.getBoundingClientRect();
+      const progress = Math.max(0, Math.min(1, -rect.top / (rect.height - window.innerHeight)));
+      setScrollProgress(progress);
+      
+      // Определяем направление скролла
+      const currentY = window.scrollY;
+      if (currentY > lastScrollRef.current) {
+        setScrollDirection('down');
+      } else if (currentY < lastScrollRef.current) {
+        setScrollDirection('up');
+      }
+      lastScrollRef.current = currentY;
+    };
+    
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
+  
+  return (
+    <div ref={containerRef} className="relative min-h-[600px] md:min-h-[500px]">
+      {testimonials.map((t, i) => {
+        const p = Math.max(0, Math.min(1, scrollProgress - i * 0.15));
+        
+        // При скролле вниз: карточки наслаиваются сверху (z-index уменьшается)
+        // При скролле вверх: карточки наслаиваются снизу (z-index увеличивается)
+        const zIndex = scrollDirection === 'down' 
+          ? testimonials.length - i 
+          : i + 1;
+        
+        return (
+          <div 
+            key={i} 
+            className="sticky mb-3"
+            style={{ 
+              top: scrollDirection === 'down' ? '6rem' : 'auto',
+              bottom: scrollDirection === 'up' ? '6rem' : 'auto',
+              zIndex: zIndex,
+              opacity: inView ? 1 - p * 0.3 : 0, 
+              transform: inView 
+                ? `translateY(${p * -30}px) scale(${1 - p * 0.05}) rotate(${(i % 2 === 0 ? -1 : 1) * p * 2}deg)` 
+                : 'translateY(40px)', 
+              transition: `opacity 0.5s ease ${i * 0.12}s, transform 0.5s ease ${i * 0.12}s` 
+            }}
+          >
+            <div 
+              className="bg-white rounded-2xl p-5 md:p-6 border border-gray-100 shadow-lg mx-auto max-w-2xl transition-shadow duration-300"
+              onMouseEnter={e => (e.currentTarget.style.boxShadow = '0 25px 50px rgba(74,124,111,0.12)')}
+              onMouseLeave={e => (e.currentTarget.style.boxShadow = '')}
+            >
+              <div className="flex gap-1 mb-3">
+                {[...Array(5)].map((_, j) => (
+                  <Star key={j} className="w-5 h-5 fill-current" style={{ color: '#4A7C6F' }} />
+                ))}
+              </div>
+              <p className="text-gray-700 leading-relaxed mb-3 italic text-sm md:text-base font-medium whitespace-pre-line">
+                «{t.text}»
+              </p>
+            </div>
+          </div>
+        );
+      })}
+    </div>
+  );
+};
+
+// ─────────────────────────────────────────────
+// SOCIAL BUTTON
+// ─────────────────────────────────────────────
+
+const SocialBtn = ({ href, icon, label, bgColor }: { href: string; icon: React.ReactNode; label: string; bgColor: string }) => (
+  <a href={href} target="_blank" rel="noopener noreferrer"
+    className="group relative flex items-center gap-3 px-4 py-2.5 bg-gray-700 rounded-full overflow-hidden transition-all duration-300 hover:scale-105" aria-label={label}>
+    <span className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ background: bgColor }} />
+    <span className="relative z-10 w-5 h-5 flex items-center justify-center">{icon}</span>
+    <span className="relative z-10 text-sm font-medium text-white/90">{label}</span>
+  </a>
+);
+
+// ─────────────────────────────────────────────
+// IMAGE ROW  (no SplitHoverText on title)
+// ─────────────────────────────────────────────
+
+const ImageRow = ({ images, title, inView }: { images: { src: string; label: string }[]; title: string; inView: boolean }) => {
+  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  return (
+    <div className="mb-10">
+      <h3 className="font-serif text-lg font-semibold text-gray-700 mb-5 text-center">{title}</h3>
+      <div className="relative h-56 md:h-72 w-full">
+        {images.map((img, i) => {
+          const isHovered = hoveredIndex === i;
+          const offset = (i - (images.length - 1) / 2) * 115;
+          return (
+            <div key={img.src}
+              className="absolute w-44 h-56 md:w-52 md:h-72 rounded-2xl overflow-hidden shadow-xl cursor-pointer transition-all duration-500 ease-out"
+              style={{ left: '50%', top: 0, transform: `translateX(calc(-50% + ${offset}px)) translateY(${isHovered ? -14 : 0}px) scale(${isHovered ? 1.12 : 1}) rotate(${isHovered ? 0 : (i % 2 === 0 ? -4 : 4)}deg)`, zIndex: isHovered ? 20 : i + 1, opacity: inView ? 1 : 0, transitionDelay: inView ? `${i * 0.1}s` : '0s' }}
+              onMouseEnter={() => setHoveredIndex(i)} onMouseLeave={() => setHoveredIndex(null)}>
+              <img src={img.src} alt={img.label} className="w-full h-full object-cover transition-transform duration-500" style={{ transform: isHovered ? 'scale(1.08)' : 'scale(1)' }} />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent transition-opacity duration-300" style={{ opacity: isHovered ? 1 : 0 }}>
+                <div className="absolute bottom-0 left-0 right-0 p-4"><p className="text-white font-semibold text-sm">{img.label}</p></div>
+              </div>
+            </div>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+
+// ─────────────────────────────────────────────
+// RIPPLE BUTTON
+// ─────────────────────────────────────────────
+
+const RippleButton = ({ children, href, className = '', ...props }: { children: React.ReactNode; href: string; className?: string; [key: string]: unknown }) => {
+  const ref = useRef<HTMLAnchorElement>(null);
+  const [ripples, setRipples] = useState<{ x: number; y: number; id: number }[]>([]);
+  const handleClick = useCallback((e: React.MouseEvent<HTMLAnchorElement>) => {
+    if (!ref.current) return;
+    const rect = ref.current.getBoundingClientRect();
+    const id = Date.now();
+    setRipples(p => [...p, { x: e.clientX - rect.left, y: e.clientY - rect.top, id }]);
+    setTimeout(() => setRipples(p => p.filter(r => r.id !== id)), 600);
+  }, []);
+  return (
+    <a ref={ref} href={href} onClick={handleClick} className={`relative overflow-hidden ${className}`} {...props}>
+      {ripples.map(r => <span key={r.id} className="absolute rounded-full bg-white/40 pointer-events-none" style={{ left: r.x - 50, top: r.y - 50, width: 100, height: 100, transform: 'scale(0)', animation: 'ripple 0.6s ease-out forwards' }} />)}
+      {children}
+    </a>
+  );
+};
+
+// ─────────────────────────────────────────────
+// DATA
+// ─────────────────────────────────────────────
+
+const services = [
+  { title: 'Женская стрижка', price: '1500₽', icon: ScissorsIcon },
+  { title: 'Мужская стрижка', price: '1500₽', icon: ScissorsIcon },
+  { title: 'Детская стрижка', price: '1000₽', icon: HeartIcon },
+  { title: 'Окрашивание',     price: '4000₽', icon: PaletteIcon },
+];
+
+const portfolioRows = {
+  female: [
+    { src: '/images/5555.jpg', label: 'Текстурное каре' },
+    { src: '/images/6666.jpg', label: 'Кудри' },
+    { src: '/images/7777.jpg', label: 'Гладкое каре' },
+    { src: '/images/8888.jpg', label: 'Градуированный боб' },
+  ],
+  male: [
+    { src: '/images/photo_2026-07-02_23-24-36.jpg', label: 'Фейд' },
+    { src: '/images/photo_2026-07-02_23-24-40.jpg', label: 'Классика' },
+    { src: '/images/g.jpg', label: 'Андеркат' },
+    { src: '/images/h.jpg', label: 'Кроп' },
+  ],
+  kids: [
+    { src: '/images/dk.jpg', label: 'Длинное каре' },
+    { src: '/images/d.jpg', label: 'Кородкое каре' },
+    { src: '/images/hghghgh.jpg', label: 'Текстурный кроп' },
+    { src: '/images/ff.jpg', label: 'Детский фейд' },
+  ],
+  color: [
+    { src: '/б.jpg', label: 'Блонд' },
+    { src: '/5.jpg', label: 'Каштан' },
+    { src: '/images/4.jpg', label: 'Балаяж' },
+    { src: '/images/6.jpg', label: 'Креатив' },
+  ],
+};
+
+// ─────────────────────────────────────────────
+// BEZIER TIMELINE  — matches reference photo exactly:
+//   left narrow column = SVG curve + icon circles
+//   right wider column = year (green), title, description
+//   All 4 steps stacked vertically, curve weaves left–right
+// ─────────────────────────────────────────────
+
+interface TLStep {
+  year: string; title: string; description: string;
+  Icon: React.ComponentType<{ color?: string; size?: number }>;
+}
+
+const STEPS: TLStep[] = [
+  { year: '2008', title: 'Первые шаги',      description: 'Начала свой путь в индустрии красоты и влюбилась в профессию',     Icon: IconScissors },
+  { year: '2012', title: 'Обучение и рост',  description: 'Постоянно училась, посещала мастер-классы и повышала квалификацию', Icon: IconGradCap },
+  { year: '2017', title: 'Опыт и признание',  description: 'Создала свой стиль работы и обрела доверие постоянных клиентов',    Icon: IconStar },
+  { year: '2020', title: 'Своя студия',      description: 'Открыла студию, где каждая деталь про комфорт и красоту',           Icon: IconPin },
+];
+
+// ── Timeline geometry ──────────────────────────
+// SVG viewBox: 80 wide × 480 tall.
+// The curve runs through the LEFT portion (x ≈ 18–28), weaving gently.
+// Icon circles sit at x = 50 (well to the right of the curve, no overlap).
+// Text blocks sit further right (HTML layer, absolute positioning).
+
+const VB_W = 80;
+const VB_H = 480;
+
+// Curve anchor points — gentle S-wave on the left side (x 18–28)
+const ANCHORS = [
+  { cx: 16, cy: 50  },
+  { cx: 10, cy: 170 },
+  { cx: 20, cy: 290 },
+  { cx: 18, cy: 410 },
+];
+
+// Icon circle centres — fixed at x=50, same cy as anchors
+const ICON_CX = 50;
+const ICON_R  = 22; // SVG-unit radius
+
+// Smooth cubic Bezier path through all 4 anchors with generous control-point
+// offsets for a flowing, organic wave — never crosses x=35 (no overlap with circles at x=50)
+const CURVE = [
+  `M ${ANCHORS[0].cx} ${ANCHORS[0].cy}`,
+  `C ${ANCHORS[0].cx + 14} ${ANCHORS[0].cy + 55}, ${ANCHORS[1].cx + 14} ${ANCHORS[1].cy - 55}, ${ANCHORS[1].cx} ${ANCHORS[1].cy}`,
+  `C ${ANCHORS[1].cx - 10} ${ANCHORS[1].cy + 55}, ${ANCHORS[2].cx + 10} ${ANCHORS[2].cy - 55}, ${ANCHORS[2].cx} ${ANCHORS[2].cy}`,
+  `C ${ANCHORS[2].cx + 14} ${ANCHORS[2].cy + 55}, ${ANCHORS[3].cx + 10} ${ANCHORS[3].cy - 55}, ${ANCHORS[3].cx} ${ANCHORS[3].cy}`,
+].join(' ');
+
+const PATH_LEN = 560;
+
+const BezierTimeline = ({ inView }: { inView: boolean }) => {
+  const [drawn, setDrawn] = useState(0);
+
+  useEffect(() => {
+    if (!inView) return;
+    let start: number | null = null;
+    const duration = 2000;
+    const raf = (ts: number) => {
+      if (!start) start = ts;
+      const p = Math.min((ts - start) / duration, 1);
+      setDrawn(p);
+      if (p < 1) requestAnimationFrame(raf);
+    };
+    requestAnimationFrame(raf);
+  }, [inView]);
+
+  // Each step reveals when the draw progress passes its section
+  const stepVisible = ANCHORS.map((_, i) => drawn >= (i * 0.22 + 0.15));
+
+  // Pixel dimensions for the HTML overlay layer (1:1 with SVG viewBox)
+  const pxW = 80;
+  const pxH = VB_H;
+
+  return (
+    <div className="flex gap-4 md:gap-6">
+      {/* ── Left column: SVG curve + icon circles ── */}
+      <div className="relative flex-shrink-0" style={{ width: pxW, height: pxH }}>
+        <svg
+          viewBox={`0 0 ${VB_W} ${VB_H}`}
+          width={pxW}
+          height={pxH}
+          aria-hidden="true"
+          style={{ overflow: 'visible', position: 'absolute', top: 0, left: 0 }}
+        >
+          {/* Faint full-path background (always visible, very light) */}
+          <path d={CURVE} fill="none" stroke="rgba(74,124,111,0.08)" strokeWidth="1.5" strokeLinecap="round" />
+          {/* Animated draw path */}
+          <path
+            d={CURVE}
+            fill="none"
+            stroke="#4A7C6F"
+            strokeWidth="1.5"
+            strokeLinecap="round"
+            strokeDasharray={PATH_LEN}
+            strokeDashoffset={PATH_LEN * (1 - drawn)}
+          />
+          {/* Connector dots on the curve + icon circles */}
+          {ANCHORS.map((a, i) => (
+            <g key={i} style={{ opacity: stepVisible[i] ? 1 : 0, transition: 'opacity 0.5s ease' }}>
+              {/* Small dot on the curve */}
+              <circle cx={a.cx} cy={a.cy} r={3.5} fill="#4A7C6F" />
+              {/* Faint dashed connector from curve dot to icon circle */}
+              <line
+                x1={a.cx + 4} y1={a.cy}
+                x2={ICON_CX - ICON_R + 2} y2={a.cy}
+                stroke="rgba(74,124,111,0.18)"
+                strokeWidth="1"
+                strokeDasharray="2 3"
+              />
+              {/* Icon circle background */}
+              <circle
+                cx={ICON_CX} cy={a.cy} r={ICON_R}
+                fill="#f4f8f6"
+                stroke="rgba(74,124,111,0.25)"
+                strokeWidth="1.2"
+              />
+            </g>
+          ))}
+        </svg>
+
+        {/* Icon images centred on each circle (HTML overlay) */}
+        {ANCHORS.map((a, i) => {
+          const step = STEPS[i];
+          const iconSize = 22;
+          return (
+            <div
+  key={`ic-${i}`}
+  className="absolute flex items-center justify-center group/icon"
+  style={{
+    left: ICON_CX - iconSize / 2 - 4,
+    top: a.cy - iconSize / 2 - 4,
+    width: iconSize + 8,
+    height: iconSize + 8,
+    opacity: stepVisible[i] ? 1 : 0,
+    transform: stepVisible[i] ? 'scale(1)' : 'scale(0.5)',
+    transition: 'opacity 0.4s ease 0.15s, transform 0.4s cubic-bezier(0.34,1.56,0.64,1) 0.15s',
+    cursor: 'default',
+  }}
+>
+  <div
+    className="flex items-center justify-center rounded-full transition-all duration-300 group-hover/icon:scale-125"
+    style={{
+      width: iconSize,
+      height: iconSize,
+    }}
+  >
+    <step.Icon 
+      color="#4A7C6F" 
+      size={iconSize} 
+      className="w-full h-full transition-all duration-300"
+    />
+  </div>
+</div>
+          );
+        })}
+      </div>
+
+      {/* ── Right column: text entries ── */}
+      <div className="relative flex-1" style={{ height: pxH }}>
+        {STEPS.map((step, i) => (
+          <div
+            key={i}
+            className="absolute"
+            style={{
+              top: `${(ANCHORS[i].cy - 24) / pxH * 100}%`,
+              left: 0,
+              right: 0,
+              opacity: stepVisible[i] ? 1 : 0,
+              transform: stepVisible[i] ? 'translateY(0)' : 'translateY(10px)',
+              transition: 'opacity 0.5s ease, transform 0.5s ease',
+            }}
+          >
+            <div className="text-sm font-bold tracking-wider mb-0.5" style={{ color: '#4A7C6F' }}>
+              {step.year}
+            </div>
+            <div className="font-serif text-lg font-bold text-gray-800 leading-tight mb-1">
+              {step.title}
+            </div>
+            <div className="text-gray-600 text-sm leading-relaxed">
+              {step.description}
+            </div>
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+};
+
+// ─────────────────────────────────────────────
+// HEADER
+// ─────────────────────────────────────────────
+
+const Header = () => {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+  useEffect(() => {
+    const fn = () => setIsScrolled(window.scrollY > 30);
+    window.addEventListener('scroll', fn);
+    return () => window.removeEventListener('scroll', fn);
+  }, []);
+  const items = [
+    { label: 'Обо мне', href: '#about' },
+    { label: 'Мои услуги', href: '#services' },
+    { label: 'Портфолио', href: '#portfolio' },
+    { label: 'Отзывы', href: '#testimonials' },
+    { label: 'Как добраться?', href: '#contact' },
+  ];
+  return (
+    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-400 ${isScrolled ? 'bg-white/96 backdrop-blur-md shadow-sm border-b border-gray-100' : 'bg-transparent'}`}>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex items-center h-16 md:h-20">
+          <a href="#" className="flex items-center gap-2 shrink-0">
+            <Logo size={36} />
+            <SplitHoverText text="Alina Chianti" className="font-serif text-2xl md:text-3xl font-semibold text-gray-800" />
+          </a>
+          <nav className="hidden lg:flex flex-1 items-center justify-center gap-12 mt-1 ml-10">
+            {items.map(item => (
+              <a key={item.label} href={item.href}
+                className="relative text-gray-600 text-base font-medium tracking-wide group transition-colors duration-300"
+                onMouseEnter={e => (e.currentTarget.style.color = '#4A7C6F')}
+                onMouseLeave={e => (e.currentTarget.style.color = '')}>
+                {item.label}
+                <span className="absolute left-0 -bottom-1 w-0 h-0.5 transition-all duration-300 group-hover:w-full" style={{ backgroundColor: '#4A7C6F' }} />
+              </a>
+            ))}
+          </nav>
+          <div className="hidden lg:block w-44" />
+          <button className="lg:hidden p-2 ml-auto" onClick={() => setMenuOpen(!menuOpen)} aria-label="Меню">
+            {menuOpen ? <X className="w-6 h-6 text-gray-700" /> : <Menu className="w-6 h-6 text-gray-700" />}
+          </button>
+        </div>
+        {menuOpen && (
+          <div className="lg:hidden bg-white border-t border-gray-100 rounded-b-2xl shadow-xl">
+            <nav className="py-4 px-2">
+              {items.map(item => (
+                <a key={item.label} href={item.href}
+                  className="block py-3 px-4 text-gray-700 hover:bg-gray-50 rounded-xl transition-colors duration-200 font-medium"
+                  onMouseEnter={e => (e.currentTarget.style.color = '#4A7C6F')}
+                  onMouseLeave={e => (e.currentTarget.style.color = '')}
+                  onClick={() => setMenuOpen(false)}>{item.label}</a>
+              ))}
+            </nav>
+          </div>
+        )}
+      </div>
+    </header>
+  );
+};
+
+// ─────────────────────────────────────────────
+// HERO
+// ─────────────────────────────────────────────
+
+const Hero = () => {
+  const [scrollY, setScrollY] = useState(0);
+  useEffect(() => {
+    const fn = () => setScrollY(window.scrollY);
+    window.addEventListener('scroll', fn, { passive: true });
+    return () => window.removeEventListener('scroll', fn);
+  }, []);
+  return (
+    <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
+      <div className="absolute inset-0 z-0 will-change-transform"
+        style={{ backgroundImage: `url('/images/photo_2026-06-30_16-02-24.jpg')`, backgroundSize: 'cover', backgroundPosition: 'center', transform: `translateY(${scrollY * 0.3}px)` }}>
+        <div className="absolute inset-0 bg-gradient-to-r from-gray-50/98 via-gray-50/92 to-gray-50/50" />
+      </div>
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+        <div className="max-w-3xl">
+          <h1 className="font-serif text-[30px] sm:text-[50px] md:text-[70px] lg:text-[90px] font-semibold text-gray-800 leading-tight">
+            Слышу, что{' '}<span className="whitespace-nowrap" style={{ color: '#4A7C6F' }}><SplitText text="вы хотите" delay={200} /></span>
+            <br />
+            Делаю, как{' '}<span className="whitespace-nowrap" style={{ color: '#4A7C6F' }}><SplitText text="вы мечтаете" delay={700} /></span>
+          </h1>
+          <div className="mt-10">
+            <div className="relative inline-block">
+            {/* Pulsating glow ring */}
+            <span
+              className="absolute inset-0 rounded-full pointer-events-none"
+              style={{ backgroundColor: '#4A7C6F', animation: 'pulse-ring 2.7s cubic-bezier(0.4,0,0.6,1) infinite' }}
+              aria-hidden="true"
+            />
+            <RippleButton 
+  href="https://t.me/ChiantiPro"
+  target="_blank"
+  rel="noopener noreferrer"
+  className="group inline-flex items-center text-white font-bold px-7 py-4 rounded-full transition-all duration-200 active:scale-95 hover:shadow-xl text-base cursor-pointer"
+  style={{ backgroundColor: '#4A7C6F' }}
+  onMouseEnter={(e: React.MouseEvent<HTMLAnchorElement>) => (e.currentTarget.style.backgroundColor = '#3A6A5F')}
+  onMouseLeave={(e: React.MouseEvent<HTMLAnchorElement>) => (e.currentTarget.style.backgroundColor = '#4A7C6F')}>
+  Записаться в Telegram
+  <svg className="w-9 ml-3 transition-transform duration-300 group-hover:translate-x-1.5" viewBox="0 0 46 16" fill="none">
+    <path d="M0 8H42M35 1.5L43.5 8L35 14.5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+  </svg>
+</RippleButton>
+          </div>
+          </div>
+        </div>
+      </div>
+      <a href="#about" className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-gray-400 transition-colors"
+        onMouseEnter={e => (e.currentTarget.style.color = '#4A7C6F')} onMouseLeave={e => (e.currentTarget.style.color = '')}>
+        <ChevronDown className="w-7 h-7" />
+      </a>
+    </section>
+  );
+};
+
+// ─────────────────────────────────────────────
+// ABOUT
+// ─────────────────────────────────────────────
+
+const About = () => {
+  const { ref, inView } = useInView(0.08);
+  return (
+    <section id="about" className="py-24 md:py-36 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div ref={ref} className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-start">
+
+          {/* Photo */}
+          <TiltCard className={`relative transition-all duration-700 ${inView ? 'opacity-100' : 'opacity-0'}`}>
+            <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl group/photo">
+              <img src="/images/1.jpg" alt="Алина Кьянти — парикмахер-стилист" className="w-full h-full object-cover transition-transform duration-500 group-hover/photo:scale-105" />
+            </div>
+            <div className="absolute -bottom-6 -right-6 text-white px-6 py-5 rounded-2xl shadow-xl transition-all duration-300 hover:scale-110 cursor-default" style={{ backgroundColor: '#4A7C6F' }}>
+              <p className="font-serif text-3xl font-bold leading-none">15+</p>
+              <p className="text-sm mt-1" style={{ color: 'rgba(255,255,255,0.8)' }}>лет опыта</p>
+            </div>
+          </TiltCard>
+
+          {/* Right: text + timeline */}
+          <div className="lg:pt-4" style={{ opacity: inView ? 1 : 0, transform: inView ? 'translateY(0)' : 'translateY(24px)', transition: 'opacity 0.7s ease 0.2s, transform 0.7s ease 0.2s' }}>
+            <SectionHeading text="Обо мне" className="text-4xl md:text-5xl mb-8" />
+            <div className="space-y-4 text-gray-500 leading-relaxed text-base md:text-lg mb-10">
+              <p>Меня зовут Алина, для меня волосы — это не просто стрижка или окрашивание. Это часть образа, уверенности и отношения к себе.</p>
+              <p>Я стремлюсь сделать так, чтобы образ подходил именно вам, а волосы оставались здоровыми.</p>
+              <p>Моя задача — чтобы результат радовал не только сегодня, но и спустя месяцы.</p>
+            </div>
+
+            {/* Timeline */}
+            <div className="relative" style={{ height: VB_H }}>
+              <BezierTimeline inView={inView} />
+            </div>
+
+            <div className="mt-4 text-right pr-2" style={{ opacity: inView ? 1 : 0, transform: inView ? 'translateY(0)' : 'translateY(12px)', transition: 'opacity 0.7s ease 1.9s, transform 0.7s ease 1.9s' }}>
+              <span style={{ color: '#4A7C6F', fontFamily: "'Playfair Display',Georgia,serif", fontStyle: 'italic', fontSize: '1rem', opacity: 0.75 }}>
+                И это только начало &#x2661;
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// ─────────────────────────────────────────────
+// SERVICES
+// ─────────────────────────────────────────────
+
+const Services = () => {
+  const { ref, inView } = useInView(0.1);
+  return (
+    <section id="services" className="py-24 md:py-36 bg-gray-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-16">
+          <SectionHeading text="Мои услуги" className="text-4xl md:text-5xl" />
+        </div>
+        <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
+          {services.map((s, i) => <ServiceCard key={i} service={s} index={i} inView={inView} />)}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// ─────────────────────────────────────────────
+// WHY ME
+// ─────────────────────────────────────────────
+
+const WhyMe = () => {
+  const { ref, inView } = useInView(0.1);
+  const reasons = ['Профессиональный подход к делу', 'Уютная атмосфера в студии', 'Собственная линия косметики', 'Честные рекомендации без навязанных услуг'];
+  return (
+    <section className="py-24 md:py-36 bg-white">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-16">
+          <SectionHeading text="Почему выбирают меня?" className="text-4xl md:text-5xl" />
+        </div>
+        <div className="mb-16 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
+          {inView && (
+            <>
+              <AnimatedCounter target={15} label="лет опыта" inView={inView} />
+              <AnimatedCounter target={0} label="вреда для волос" inView={inView} special="zero" />
+              <AnimatedCounter target={0} label="заботы" inView={inView} special="infinity" />
+              <AnimatedCounter target={1000} label="счастливых клиентов" inView={inView} />
+            </>
+          )}
+        </div>
+        <div ref={ref} className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+          {reasons.map((text, i) => {
+            const [hovered, setHovered] = useState(false);
+            return (
+              <div key={i}
+                className="relative bg-white rounded-2xl p-7 border-2 hover:-translate-y-1 transition-all duration-300 cursor-default overflow-hidden"
+                style={{
+                  borderColor: hovered ? 'transparent' : '#c8ddd9',
+                  boxShadow: hovered ? '0 12px 40px rgba(74,124,111,0.13)' : '',
+                  opacity: inView ? 1 : 0,
+                  transform: inView ? (hovered ? 'translateY(-4px)' : 'translateY(0)') : 'translateY(20px)',
+                  transition: `opacity 0.5s ease ${i * 0.1}s, transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease`,
+                }}
+                onMouseEnter={() => setHovered(true)}
+                onMouseLeave={() => setHovered(false)}>
+                {/* Border Beam overlay — only visible on hover */}
+                {hovered && (
+                  <div className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none" style={{ zIndex: 0 }}>
+                    <div
+                      className="absolute"
+                      style={{
+                        inset: 0,
+                        borderRadius: 'inherit',
+                        background: `conic-gradient(from var(--beam-angle), transparent 0%, transparent 85%, #4A7C6F 90%, #8FC4B8 95%, transparent 100%)`,
+                        WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+                        WebkitMaskComposite: 'xor',
+                        maskComposite: 'exclude',
+                        padding: '1.5px',
+                        animation: 'beam-rotate 4s linear infinite',
+                      }}
+                    />
+                  </div>
+                )}
+                <div className="w-10 h-10 rounded-full flex items-center justify-center mb-5 relative z-10" style={{ backgroundColor: 'rgba(74,124,111,0.08)' }}>
+                  <Check className="w-5 h-5" style={{ color: '#4A7C6F' }} />
+                </div>
+                <p className="text-gray-600 leading-relaxed relative z-10">{text}</p>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// ─────────────────────────────────────────────
+// PORTFOLIO
+// ─────────────────────────────────────────────
+
+const Portfolio = () => {
+  const [filter, setFilter] = useState('Все');
+  const { ref, inView } = useInView(0.1);
+  const filters = ['Все', 'Стрижки', 'Окрашивания'];
+  return (
+    <section id="portfolio" className="py-24 md:py-36 bg-gray-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-12">
+          <SectionHeading text="Портфолио" className="text-4xl md:text-5xl" />
+        </div>
+        <div className="flex flex-wrap justify-center gap-2 mb-10">
+          {filters.map(f => (
+            <button key={f} onClick={() => setFilter(f)}
+              className="px-5 py-2 rounded-full text-sm font-medium transition-all duration-300"
+              style={filter === f ? { backgroundColor: '#4A7C6F', color: '#fff', boxShadow: '0 4px 14px rgba(74,124,111,0.3)' } : { backgroundColor: '#fff', color: '#6b7280', border: '1px solid #e5e7eb' }}
+              onMouseEnter={e => { if (filter !== f) { (e.currentTarget as HTMLButtonElement).style.borderColor = '#4A7C6F'; (e.currentTarget as HTMLButtonElement).style.color = '#4A7C6F'; } }}
+              onMouseLeave={e => { if (filter !== f) { (e.currentTarget as HTMLButtonElement).style.borderColor = '#e5e7eb'; (e.currentTarget as HTMLButtonElement).style.color = '#6b7280'; } }}>
+              {f}
+            </button>
+          ))}
+        </div>
+        <div ref={ref} className="space-y-12">
+          {(filter === 'Все' || filter === 'Стрижки') && <ImageRow images={portfolioRows.female} title="Женские стрижки" inView={inView} />}
+          {(filter === 'Все' || filter === 'Стрижки') && <ImageRow images={portfolioRows.male} title="Мужские стрижки" inView={inView} />}
+          {(filter === 'Все' || filter === 'Стрижки') && <ImageRow images={portfolioRows.kids} title="Детские стрижки" inView={inView} />}
+          {(filter === 'Все' || filter === 'Окрашивания') && <ImageRow images={portfolioRows.color} title="Окрашивания" inView={inView} />}
+        </div>
+        <p className="text-center mt-10 text-gray-400 text-sm">
+          Больше работ в Instagram{' '}
+          <a href="https://instagram.com/alina_chianti" target="_blank" rel="noopener noreferrer"
+            className="font-medium transition-colors duration-200" style={{ color: '#4A7C6F' }}
+            onMouseEnter={e => (e.currentTarget.style.color = '#3A6A5F')} onMouseLeave={e => (e.currentTarget.style.color = '#4A7C6F')}>
+            @alina_chianti
+          </a>
+        </p>
+      </div>
+    </section>
+  );
+};
+
+// ─────────────────────────────────────────────
+// TESTIMONIALS
+// ─────────────────────────────────────────────
+
+const Testimonials = () => {
+  const { ref, inView } = useInView(0.1);
+  const testimonials = [
+    { text: 'Алина, стрижка последняя прям бомба! Мне очень нравится, и в уходе просто и выглядит отлично. Прям то, что я долго хотела. Так что спасибо и теперь это мой стиль на ближайшее время!'},
+    { text: 'Кстати! Цвет волос просто супер! Мне делают комплименты — всем очень нравится 😍\nНекоторые спрашивают где крашусь, что за мастер и т.д 😉'},
+    { text: 'Словно по взмаху волшебной палочки мои волосы стали как шёлк'},
+    { text: 'Сегодня помыл волосы! Укладываются очень легко, лежат отлично!\nСпасибо 👍😁'},
+  ];
+  return (
+    <section id="testimonials" className="py-24 md:py-36 bg-gray-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-16">
+          <SectionHeading text="Отзывы" className="text-4xl md:text-5xl" />
+        </div>
+        <div ref={ref}><StackedSection testimonials={testimonials} inView={inView} /></div>
+      </div>
+    </section>
+  );
+};
+
+// ─────────────────────────────────────────────
+// CONTACT
+// ─────────────────────────────────────────────
+
+const Contact = () => {
+  const { ref, inView } = useInView(0.1);
+  const items = [
+    { icon: MapPin, label: 'Адрес', content: 'мкр. Сходня, ул. Овражная, вл. 22, 2-ой этаж' },
+    { icon: Phone,  label: 'Телефон', content: '+7 (926) 436-77-79', href: 'tel:+79264367779' },
+    { icon: Clock,  label: 'Часы работы', content: 'Понедельник — Суббота с 10:00 до 21:00, по записи' },
+  ];
+  return (
+    <section id="contact" className="py-24 md:py-36 bg-white">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-14">
+          <SectionHeading text="Как добраться?" className="text-4xl md:text-5xl" />
+        </div>
+        <div className="grid lg:grid-cols-2 gap-8 items-center">
+          <div ref={ref} className="flex flex-col gap-4">
+            {items.map(({ icon: Icon, label, content, href }, i) => (
+              <div key={label}
+                className="flex items-center gap-5 bg-gray-50 rounded-2xl px-7 py-6 border border-gray-100 hover:-translate-y-1 transition-all duration-300 cursor-default"
+                style={{ opacity: inView ? 1 : 0, transform: inView ? undefined : 'translateY(20px)', transitionDelay: `${i * 0.1}s` }}
+                onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.borderColor = '#c8ddd9'; (e.currentTarget as HTMLDivElement).style.boxShadow = '0 8px 24px rgba(74,124,111,0.08)'; }}
+                onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.borderColor = ''; (e.currentTarget as HTMLDivElement).style.boxShadow = ''; }}>
+                <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: 'rgba(74,124,111,0.08)' }}>
+                  <Icon className="w-5 h-5" style={{ color: '#4A7C6F' }} />
+                </div>
+                <div>
+                  <p className="text-xs text-gray-400 uppercase tracking-widest mb-0.5">{label}</p>
+                  {href ? (
+                    <a href={href} className="text-gray-800 font-medium transition-colors duration-200"
+                      onMouseEnter={e => (e.currentTarget.style.color = '#4A7C6F')} onMouseLeave={e => (e.currentTarget.style.color = '')}>{content}</a>
+                  ) : (
+                    <p className="text-gray-800 font-medium">{content}</p>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+          <div className="rounded-3xl overflow-hidden shadow-xl h-80 lg:h-96"
+            style={{ opacity: inView ? 1 : 0, transform: inView ? 'translateX(0)' : 'translateX(30px)', transition: 'opacity 0.6s ease 0.3s, transform 0.6s ease 0.3s' }}>
+            <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3Acc67cf6bb0e5dfd1aeeffa09bb255d3e69df89a21065443cc86c7816a8a925f5&source=constructor"
+              width="100%" height="100%" style={{ border: 0 }} title="Студия на карте" allowFullScreen />
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+// ─────────────────────────────────────────────
+// FOOTER
+// ─────────────────────────────────────────────
+
+const Footer = () => (
+  <footer className="bg-gray-900 text-white py-12">
+    <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div className="flex flex-col items-center gap-6">
+        <a href="#" className="flex items-center gap-2">
+          <Logo size={32} />
+          <span className="font-serif text-2xl font-semibold">Alina Chianti</span>
+        </a>
+        <div className="flex flex-wrap justify-center gap-3">
+          <SocialBtn href="https://t.me/ChiantiPro" label="Telegram" bgColor="#24a1de"
+            icon={<svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 text-white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.015-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.009-1.252-.242-1.865-.442-.751-.244-1.349-.374-1.297-.789.027-.216.322-.437.886-.663 3.468-1.51 5.783-2.506 6.945-2.987 3.307-1.376 4-1.613 4.453-1.622.099-.002.321.023.465.141.121.1.155.231.172.34.017.108.039.352.022.543z"/></svg>} />
+          <SocialBtn href="https://wa.me/79264367779" label="WhatsApp" bgColor="#075e54"
+            icon={<svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 text-white"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.89c-.001 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>} />
+          <SocialBtn href="https://instagram.com/alina_chianti" label="Instagram" bgColor="linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%)"
+            icon={<svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 text-white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>} />
+        </div>
+        <p className="text-gray-400 text-sm">© 2024 Алина Кьянти. Все права защищены.</p>
+      </div>
+    </div>
+  </footer>
+);
+
+// ─────────────────────────────────────────────
+// APP
+// ─────────────────────────────────────────────
+const PulsatingButton = ({ 
+  text, 
+  href, 
+  pulseColor = '#4A7C6F',
+  backgroundColor = '#4A7C6F',
+  children 
+}: {
+  text?: string;
+  href: string;
+  pulseColor?: string;
+  backgroundColor?: string;
+  children?: React.ReactNode;
+}) => {
+  return (
+    <a
+      href={href}
+      target="_blank"
+      rel="noopener noreferrer"
+      className="relative flex items-center justify-center gap-3 px-8 py-4 text-white font-bold rounded-full cursor-pointer transition-all duration-200 hover:scale-105 active:scale-95"
+      style={{ 
+        backgroundColor,
+        boxShadow: `0 0 0 0 ${pulseColor}`,
+        animation: 'pulse-ring 2s cubic-bezier(0.455, 0.03, 0.51, 0.955) infinite'
+      }}
+    >
+      {children || text}
+    </a>
+  );
+};
+function App() {
+  return (
+    <div className="bg-white min-h-screen font-sans">
+      <Header />
+      <main>
+        <Hero />
+        <About />
+        <Services />
+        <WhyMe />
+        <Portfolio />
+        <Testimonials />
+        <Contact />
+      </main>
+      <Footer />
+    </div>
+  );
+}
+
+export default App;

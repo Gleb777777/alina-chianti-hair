@@ -638,8 +638,8 @@ const BezierTimeline = ({ inView }: { inView: boolean }) => {
               {/* Icon circle background */}
               <circle
                 cx={ICON_CX} cy={a.cy} r={ICON_R}
-                fill="#f4f8f6"
-                stroke="rgba(74,124,111,0.25)"
+                fill="#f4f6f8"
+stroke="rgba(74,95,106,0.25)"
                 strokeWidth="1.2"
               />
             </g>

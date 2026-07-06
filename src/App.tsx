@@ -748,7 +748,7 @@ const Header = () => {
                 onMouseEnter={e => (e.currentTarget.style.color = '#4A7C6F')}
                 onMouseLeave={e => (e.currentTarget.style.color = '')}>
                 {item.label}
-                <span className="absolute left-0 -bottom-1 w-0 h-0.5 transition-all duration-300 group-hover:w-full" style={{ backgroundColor: '#4A7C6F' }} />
+                <span className="absolute left-0 -bottom-1 w-0 h-0.5 transition-all duration-300 group-hover:w-full" style={{ backgroundColor: '#4A5F6A' }} />
               </a>
             ))}
           </nav>

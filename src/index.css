@@ -168,3 +168,23 @@ svg.w-18 {
     font-size: 1.75rem !important;
   }
 }
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-8px) scale(1.01);
+  }
+}
+
+/* Пульсация для бейджа */
+@keyframes pulse-badge {
+  0%, 100% {
+    transform: scale(1);
+    box-shadow: 0 4px 15px rgba(74, 95, 106, 0.3);
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(74, 95, 106, 0.5);
+  }
+}

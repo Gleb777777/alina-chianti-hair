@@ -880,7 +880,7 @@ const Hero = () => {
                   <path d="M0 8H42M35 1.5L43.5 8L35 14.5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </RippleButton>
-            </div>
+              </div>
           </div>
         </div>
       </div>
@@ -890,7 +890,7 @@ const Hero = () => {
       </a>
     </section>
   );
-}; 
+};
   href="https://t.me/ChiantiPro"
   target="_blank"
   rel="noopener noreferrer"

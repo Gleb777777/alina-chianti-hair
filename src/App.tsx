@@ -1003,8 +1003,8 @@ const Portfolio = () => {
         <p className="text-center mt-10 text-gray-400 text-sm">
           Больше работ в Instagram{' '}
           <a href="https://instagram.com/alina_chianti" target="_blank" rel="noopener noreferrer"
-            className="font-medium transition-colors duration-200" style={{ color: '#4A7C6F' }}
-            onMouseEnter={e => (e.currentTarget.style.color = '#3A6A5F')} onMouseLeave={e => (e.currentTarget.style.color = '#4A7C6F')}>
+            className="font-medium transition-colors duration-200" style={{ color: '#4A5F6A' }}
+onMouseEnter={e => (e.currentTarget.style.color = '#3A4F5A')} onMouseLeave={e => (e.currentTarget.style.color = '#4A5F6A')}>
             @alina_chianti
           </a>
         </p>

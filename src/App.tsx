@@ -926,17 +926,67 @@ const About = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div ref={ref} className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-start">
 
-          {/* Photo */}
-<TiltCard className={`relative transition-all duration-700 ${inView ? 'opacity-100' : 'opacity-0'} lg:hidden`}>
-  {/* Мобильная версия - просто фото без tilt */}
-  <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-xl">
-    <img src="/images/1.jpg" alt="Алина Кьянти — парикмахер-стилист" className="w-full h-full object-cover" />
-  </div>
-  <div className="absolute bottom-4 right-4 text-white px-4 py-3 rounded-xl shadow-lg" style={{ backgroundColor: '#4A5F6A' }}>
-    <p className="font-serif text-2xl font-bold leading-none">15+</p>
-    <p className="text-xs mt-0.5" style={{ color: 'rgba(255,255,255,0.9)' }}>лет опыта</p>
-  </div>
-</TiltCard>
+          {/* Мобильная версия фото */}
+          <div className="lg:hidden relative transition-all duration-700">
+            <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-xl">
+              <img 
+                src="/images/1.jpg" 
+                alt="Алина Кьянти — парикмахер-стилист" 
+                className="w-full h-full object-cover" 
+              />
+            </div>
+            <div 
+              className="absolute bottom-4 right-4 text-white px-4 py-3 rounded-xl shadow-lg" 
+              style={{ backgroundColor: '#4A5F6A' }}
+            >
+              <p className="font-serif text-2xl font-bold leading-none">15+</p>
+              <p className="text-xs mt-0.5" style={{ color: 'rgba(255,255,255,0.9)' }}>лет опыта</p>
+            </div>
+          </div>
+
+          {/* Десктопная версия фото */}
+          <TiltCard className={`relative hidden lg:block transition-all duration-700 ${inView ? 'opacity-100' : 'opacity-0'}`}>
+            <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl group/photo">
+              <img 
+                src="/images/1.jpg" 
+                alt="Алина Кьянти — парикмахер-стилист" 
+                className="w-full h-full object-cover transition-transform duration-500 group-hover/photo:scale-105" 
+              />
+            </div>
+            <div 
+              className="absolute -bottom-6 -right-6 text-white px-6 py-5 rounded-2xl shadow-xl transition-all duration-300 hover:scale-110 cursor-default" 
+              style={{ backgroundColor: '#4A5F6A' }}
+            >
+              <p className="font-serif text-3xl font-bold leading-none">15+</p>
+              <p className="text-sm mt-1" style={{ color: 'rgba(255,255,255,0.8)' }}>лет опыта</p>
+            </div>
+          </TiltCard>
+
+          {/* Правая колонка с текстом */}
+          <div className="lg:pt-4" style={{ opacity: inView ? 1 : 0, transform: inView ? 'translateY(0)' : 'translateY(24px)', transition: 'opacity 0.7s ease 0.2s, transform 0.7s ease 0.2s' }}>
+            <SectionHeading text="Обо мне" className="text-4xl md:text-5xl mb-8" />
+            <div className="space-y-4 text-gray-500 leading-relaxed text-base md:text-lg mb-10">
+              <p>Меня зовут Алина, для меня волосы — это не просто стрижка или окрашивание. Это часть образа, уверенности и отношения к себе.</p>
+              <p>Я стремлюсь сделать так, чтобы образ подходил именно вам, а волосы оставались здоровыми.</p>
+              <p>Моя задача — чтобы результат радовал не только сегодня, но и спустя месяцы.</p>
+            </div>
+
+            {/* Timeline */}
+            <div className="relative" style={{ height: VB_H }}>
+              <BezierTimeline inView={inView} />
+            </div>
+
+            <div className="mt-4 text-right pr-2" style={{ opacity: inView ? 1 : 0, transform: inView ? 'translateY(0)' : 'translateY(12px)', transition: 'opacity 0.7s ease 1.9s, transform 0.7s ease 1.9s' }}>
+              <span style={{ color: '#4A5F6A', fontFamily: "'Playfair Display',Georgia,serif", fontStyle: 'italic', fontSize: '1rem', opacity: 0.75 }}>
+                И это только начало &#x2661;
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+};
 
 <TiltCard className={`relative hidden lg:block transition-all duration-700 ${inView ? 'opacity-100' : 'opacity-0'}`}>
   {/* Десктопная версия - с tilt эффектом */}

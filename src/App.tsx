@@ -269,10 +269,10 @@ const ServiceCard = ({
           />
         </div>
       )}
-      <service.icon className="w-8 h-8 mb-5 relative z-10" style={{ color: '#4A7C6F' } as React.CSSProperties} />
+      <service.icon className="w-8 h-8 mb-5 relative z-10" style={{ color: '#4A5F6A' } as React.CSSProperties} />
       <h3 className="font-serif text-xl font-semibold text-gray-800 mb-2 relative z-10">{service.title}</h3>
       <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-100 relative z-10">
-        <span className="font-semibold" style={{ color: '#4A7C6F' }}>{service.price}</span>
+        <span className="font-semibold" style={{ color: '#4A5F6A' }}>{service.price}</span>
         <a
           href="https://t.me/ChiantiPro" target="_blank" rel="noopener noreferrer"
           className="text-sm text-gray-400 font-medium transition-colors duration-200"

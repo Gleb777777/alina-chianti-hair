@@ -259,7 +259,7 @@ const ServiceCard = ({
             style={{
               inset: 0,
               borderRadius: 'inherit',
-              background: `conic-gradient(from var(--beam-angle), transparent 0%, transparent 85%, ${' #4A7C6F'} 90%, ${'#8FC4B8'} 95%, transparent 100%)`,
+              background: `conic-gradient(from var(--beam-angle), transparent 0%, transparent 85%, ${' #4A5F6A'} 90%, ${'#7E9BAF'} 95%, transparent 100%)`,
               WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
               WebkitMaskComposite: 'xor',
               maskComposite: 'exclude',

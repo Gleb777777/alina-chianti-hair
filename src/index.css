@@ -101,3 +101,27 @@ h1, h2, h3, h4, h5, h6 {
     height: 12rem !important;
   }
 }
+@media (max-width: 640px) {
+  /* Отключаем карусель на мобильном — показываем сеткой */
+  .relative.h-56 {
+    height: auto !important;
+  }
+  
+  .absolute.w-44 {
+    position: relative !important;
+    left: auto !important;
+    top: auto !important;
+    transform: none !important;
+    width: calc(50% - 0.75rem) !important;
+    height: auto !important;
+    aspect-ratio: 4/5;
+    display: inline-block !important;
+    margin: 0 0.375rem 0.75rem !important;
+  }
+}
+
+/* Фикс для бесконечности */
+svg.w-18 {
+  min-width: 60px;
+  min-height: 60px;
+}

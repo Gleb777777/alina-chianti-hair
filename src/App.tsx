@@ -326,7 +326,7 @@ const AnimatedCounter = ({ target, label, inView, special }: { target: number; l
           <svg className="w-18 h-18 md:w-24 md:h-24" style={{ transform: 'translateY(8px)' }} viewBox="0 0 100 50" fill="none">
   {/* Фоновый бледный контур */}
   <path d="M20 25 C20 15,35 15,50 25 C65 35,80 35,80 25 C80 15,65 15,50 25 C35 35,20 35,20 25"
-    stroke="rgba(74,124,111,0.2)" strokeWidth="4" strokeLinecap="round" />
+    stroke="rgba(74,95,106,0.2)" strokeWidth="4" strokeLinecap="round" />
   {/* Анимированная яркая линия */}
   <path d="M20 25 C20 15,35 15,50 25 C65 35,80 35,80 25 C80 15,65 15,50 25 C35 35,20 35,20 25"
     stroke="#4A5F6A" strokeWidth="4" strokeLinecap="round"

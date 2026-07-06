@@ -616,7 +616,7 @@ const BezierTimeline = ({ inView }: { inView: boolean }) => {
           <path
             d={CURVE}
             fill="none"
-            stroke="#4A7C6F"
+            stroke="#4A5F6A"
             strokeWidth="1.5"
             strokeLinecap="round"
             strokeDasharray={PATH_LEN}

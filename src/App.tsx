@@ -274,6 +274,7 @@ const ServiceCard = ({
       <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-100 relative z-10">
         <span className="font-semibold" style={{ color: '#4A5F6A' }}>{service.price}</span>
         <a
+};
 // ─────────────────────────────────────────────
 // 3D TILT CARD
 // ─────────────────────────────────────────────

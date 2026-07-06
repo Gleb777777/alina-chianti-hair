@@ -50,7 +50,7 @@ function useCounter(target: number, duration: number, active: boolean) {
 // SVG ICONS  (outline, strokeWidth 1.6, all identical weight)
 // ─────────────────────────────────────────────
 
-const IconScissors = ({ color = "#4A7C6F", size = 22 }: { color?: string; size?: number }) => (
+const IconScissors = ({ color = "#4A5F6A", size = 22 }: { color?: string; size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
     <circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" />
     <line x1="20" y1="4" x2="8.12" y2="15.88" />

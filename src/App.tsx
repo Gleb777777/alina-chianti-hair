@@ -274,6 +274,16 @@ const ServiceCard = ({
       <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-100 relative z-10">
         <span className="font-semibold" style={{ color: '#4A5F6A' }}>{service.price}</span>
         <a
+          href="https://t.me/ChiantiPro" target="_blank" rel="noopener noreferrer"
+          className="text-sm text-gray-400 font-medium transition-colors duration-200"
+          onMouseEnter={e => (e.currentTarget.style.color = '#4A5F6A')}
+          onMouseLeave={e => (e.currentTarget.style.color = '')}
+        >
+          Записаться →
+        </a>
+      </div>
+    </div>
+  );
 };
 // ─────────────────────────────────────────────
 // 3D TILT CARD

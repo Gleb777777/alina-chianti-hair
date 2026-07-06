@@ -844,20 +844,7 @@ const Hero = () => {
       </div>
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
         <div className="max-w-3xl">
-          <h1 className="font-serif text-[32px] sm:text-[40px] md:text-[50px] lg:text-[70px] xl:text-[90px] font-semibold text-gray-800 leading-[1.15] md:leading-tight">
-  Слышу, что{' '}
-  <span className="whitespace-nowrap" style={{ color: '#4A5F6A' }}>
-    <SplitText text="вы хотите" delay={200} />
-  </span>
-  <br />
-  Делаю, как{' '}
-  <span className="whitespace-nowrap" style={{ color: '#4A5F6A' }}>
-    <SplitText text="вы мечтаете" delay={200} />
-  </span>
-</h1>
-
-// Стало:
-<h1 className="font-serif text-[28px] sm:text-[36px] md:text-[45px] lg:text-[65px] xl:text-[85px] font-semibold text-gray-800 leading-[1.1] sm:leading-[1.15] md:leading-tight">
+          <h1 className="font-serif text-[28px] sm:text-[36px] md:text-[45px] lg:text-[65px] xl:text-[85px] font-semibold text-gray-800 leading-[1.1] sm:leading-[1.15] md:leading-tight">
   <span className="block">Слышу, что{' '}
     <span className="inline sm:whitespace-nowrap" style={{ color: '#4A5F6A' }}>
       <SplitText text="вы хотите" delay={200} />
@@ -869,16 +856,6 @@ const Hero = () => {
     </span>
   </span>
 </h1>
-            Слышу, что{' '}
-            <span className="whitespace-nowrap" style={{ color: '#4A5F6A' }}>
-              <SplitText text="вы хотите" delay={200} />
-            </span>
-            <br />
-            Делаю, как{' '}
-            <span className="whitespace-nowrap" style={{ color: '#4A5F6A' }}>
-              <SplitText text="вы мечтаете" delay={200} />
-            </span>
-          </h1>
           <div className="mt-6 md:mt-10">
             <div className="relative inline-block">
               {/* Pulsating glow ring */}

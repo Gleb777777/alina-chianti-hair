@@ -137,3 +137,34 @@ svg.w-18 {
 .snap-start {
   scroll-snap-align: start;
 }
+@media (max-width: 640px) {
+  /* Hero секция */
+  section.relative.min-h-screen {
+    min-height: 100vh !important;
+    padding-top: 5rem !important;
+  }
+  
+  /* Заголовок Hero */
+  .font-serif.text-\[32px\] {
+    font-size: 2rem !important;
+    line-height: 1.2 !important;
+  }
+  
+  /* Кнопка */
+  .group.inline-flex {
+    padding: 0.75rem 1.5rem !important;
+    font-size: 0.9rem !important;
+  }
+  
+  /* Фото в About */
+  .aspect-\[3\/4\] {
+    aspect-ratio: 3/4 !important;
+  }
+}
+
+/* Для очень маленьких экранов */
+@media (max-width: 375px) {
+  .font-serif.text-\[32px\] {
+    font-size: 1.75rem !important;
+  }
+}

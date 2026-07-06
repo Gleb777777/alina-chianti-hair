@@ -408,7 +408,7 @@ const StackedSection = ({ testimonials, inView }: { testimonials: { text: string
             >
               <div className="flex gap-1 mb-3">
                 {[...Array(5)].map((_, j) => (
-                  <Star key={j} className="w-5 h-5 fill-current" style={{ color: '#4A7C6F' }} />
+                  <Star key={j} className="w-5 h-5 fill-current" style={{ color: '#4A5F6A' }} />
                 ))}
               </div>
               <p className="text-gray-700 leading-relaxed mb-3 italic text-sm md:text-base font-medium whitespace-pre-line">

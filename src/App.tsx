@@ -936,22 +936,7 @@ const About = () => {
 </div>
 
           {/* Десктопная версия фото */}
-          <TiltCard className={`relative hidden md:block transition-all duration-700 ${inView ? 'opacity-100' : 'opacity-0'}`}>
-            <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl group/photo">
-              <img 
-                src="/images/1.jpg" 
-                alt="Алина Кьянти — парикмахер-стилист" 
-                className="w-full h-full object-cover transition-transform duration-500 group-hover/photo:scale-105" 
-              />
-            </div>
-            <div 
-              className="absolute -bottom-6 -right-6 text-white px-6 py-5 rounded-2xl shadow-xl transition-all duration-300 hover:scale-110 cursor-default" 
-              style={{ backgroundColor: '#4A5F6A' }}
-            >
-              <p className="font-serif text-3xl font-bold leading-none">15+</p>
-              <p className="text-sm mt-1" style={{ color: 'rgba(255,255,255,0.8)' }}>лет опыта</p>
-            </div>
-          </TiltCard>
+          
 
           {/* Правая колонка с текстом */}
           <div className="lg:pt-4" style={{ opacity: inView ? 1 : 0, transform: inView ? 'translateY(0)' : 'translateY(24px)', transition: 'opacity 0.7s ease 0.2s, transform 0.7s ease 0.2s' }}>

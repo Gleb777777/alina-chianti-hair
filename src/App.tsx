@@ -403,7 +403,7 @@ const StackedSection = ({ testimonials, inView }: { testimonials: { text: string
           >
             <div 
               className="bg-white rounded-2xl p-5 md:p-6 border border-gray-100 shadow-lg mx-auto max-w-2xl transition-shadow duration-300"
-              onMouseEnter={e => (e.currentTarget.style.boxShadow = '0 25px 50px rgba(74,124,111,0.12)')}
+              onMouseEnter={e => (e.currentTarget.style.boxShadow = '0 25px 50px rgba(74,95,106,0.12)')}
               onMouseLeave={e => (e.currentTarget.style.boxShadow = '')}
             >
               <div className="flex gap-1 mb-3">
@@ -611,7 +611,7 @@ const BezierTimeline = ({ inView }: { inView: boolean }) => {
           style={{ overflow: 'visible', position: 'absolute', top: 0, left: 0 }}
         >
           {/* Faint full-path background (always visible, very light) */}
-          <path d={CURVE} fill="none" stroke="rgba(74,124,111,0.08)" strokeWidth="1.5" strokeLinecap="round" />
+          <path d={CURVE} fill="none" stroke="rgba(74,95,106,0.08)" strokeWidth="1.5" strokeLinecap="round" />
           {/* Animated draw path */}
           <path
             d={CURVE}

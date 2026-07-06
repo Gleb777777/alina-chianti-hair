@@ -698,7 +698,7 @@ const BezierTimeline = ({ inView }: { inView: boolean }) => {
               transition: 'opacity 0.5s ease, transform 0.5s ease',
             }}
           >
-            <div className="text-sm font-bold tracking-wider mb-0.5" style={{ color: '#4A7C6F' }}>
+            <div className="text-sm font-bold tracking-wider mb-0.5" style={{ color: '#4A5F6A' }}>
               {step.year}
             </div>
             <div className="font-serif text-lg font-bold text-gray-800 leading-tight mb-1">

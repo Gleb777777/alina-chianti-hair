@@ -834,25 +834,63 @@ const Hero = () => {
   return (
     <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
       <div className="absolute inset-0 z-0 will-change-transform"
-        style={{ backgroundImage: `url('/images/photo_2026-06-30_16-02-24.jpg')`, backgroundSize: 'cover', backgroundPosition: 'center', transform: `translateY(${scrollY * 0.3}px)` }}>
-        <div className="absolute inset-0 bg-gradient-to-r from-gray-50/98 via-gray-50/92 to-gray-50/50" />
+        style={{ 
+          backgroundImage: `url('/images/photo_2026-06-30_16-02-24.jpg')`, 
+          backgroundSize: 'cover', 
+          backgroundPosition: 'center', 
+          transform: `translateY(${scrollY * 0.3}px)` 
+        }}>
+        {/* Уменьшаем затемнение на мобильном */}
+        <div className="absolute inset-0 bg-gradient-to-r from-gray-50/95 via-gray-50/85 to-gray-50/40 md:from-gray-50/98 md:via-gray-50/92 md:to-gray-50/50" />
       </div>
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 md:py-20">
         <div className="max-w-3xl">
-          <h1 className="font-serif text-[30px] sm:text-[50px] md:text-[70px] lg:text-[90px] font-semibold text-gray-800 leading-tight">
-            Слышу, что{' '}<span className="whitespace-nowrap" style={{ color: '#4A5F6A' }}><SplitText text="вы хотите" delay={200} /></span>
+          <h1 className="font-serif text-[32px] sm:text-[40px] md:text-[50px] lg:text-[70px] xl:text-[90px] font-semibold text-gray-800 leading-[1.15] md:leading-tight">
+            Слышу, что{' '}
+            <span className="whitespace-nowrap" style={{ color: '#4A5F6A' }}>
+              <SplitText text="вы хотите" delay={200} />
+            </span>
             <br />
-            Делаю, как{' '}<span className="whitespace-nowrap" style={{ color: '#4A5F6A' }}><SplitText text="вы мечтаете" delay={200} /></span>
+            Делаю, как{' '}
+            <span className="whitespace-nowrap" style={{ color: '#4A5F6A' }}>
+              <SplitText text="вы мечтаете" delay={200} />
+            </span>
           </h1>
-          <div className="mt-10">
+          <div className="mt-6 md:mt-10">
             <div className="relative inline-block">
-            {/* Pulsating glow ring */}
-            <span
-              className="absolute inset-0 rounded-full pointer-events-none"
-              style={{ backgroundColor: '#4A5F6A', animation: 'pulse-ring 2.7s cubic-bezier(0.4,0,0.6,1) infinite' }}
-              aria-hidden="true"
-            />
-            <RippleButton 
+              {/* Pulsating glow ring */}
+              <span
+                className="absolute inset-0 rounded-full pointer-events-none"
+                style={{ 
+                  backgroundColor: '#4A5F6A', 
+                  animation: 'pulse-ring 2.7s cubic-bezier(0.4,0,0.6,1) infinite' 
+                }}
+                aria-hidden="true"
+              />
+              <RippleButton 
+                href="https://t.me/ChiantiPro"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group inline-flex items-center text-white font-bold px-6 py-3 sm:px-7 sm:py-4 rounded-full transition-all duration-200 active:scale-95 hover:shadow-xl text-sm sm:text-base cursor-pointer"
+                style={{ backgroundColor: '#4A5F6A' }}
+                onMouseEnter={(e: React.MouseEvent<HTMLAnchorElement>) => (e.currentTarget.style.backgroundColor = '#3A4F5A')}
+                onMouseLeave={(e: React.MouseEvent<HTMLAnchorElement>) => (e.currentTarget.style.backgroundColor = '#4A5F6A')}>
+                Записаться в Telegram
+                <svg className="w-7 h-7 sm:w-9 sm:h-9 ml-2 sm:ml-3 transition-transform duration-300 group-hover:translate-x-1.5" viewBox="0 0 46 16" fill="none">
+                  <path d="M0 8H42M35 1.5L43.5 8L35 14.5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </RippleButton>
+            </div>
+          </div>
+        </div>
+      </div>
+      <a href="#about" className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-gray-400 transition-colors"
+        onMouseEnter={e => (e.currentTarget.style.color = '#4A5F6A')} onMouseLeave={e => (e.currentTarget.style.color = '')}>
+        <ChevronDown className="w-7 h-7" />
+      </a>
+    </section>
+  );
+}; 
   href="https://t.me/ChiantiPro"
   target="_blank"
   rel="noopener noreferrer"

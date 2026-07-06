@@ -911,7 +911,7 @@ const WhyMe = () => {
     <section className="py-24 md:py-36 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
-          <SectionHeading text="Почему выбирают меня?" className="text-4xl md:text-5xl" />
+          <SectionHeading text="Почему выбирают меня?" className="text-3xl sm:text-4xl md:text-5xl" />
         </div>
         <div className="mb-16 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
           {inView && (

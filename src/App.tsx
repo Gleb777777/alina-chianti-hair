@@ -908,22 +908,32 @@ const About = () => {
         <div ref={ref} className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-start">
 
           {/* Мобильная версия фото */}
-          <div className="lg:hidden relative transition-all duration-700">
-            <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-xl">
-              <img 
-                src="/images/1.jpg" 
-                alt="Алина Кьянти — парикмахер-стилист" 
-                className="w-full h-full object-cover" 
-              />
-            </div>
-            <div 
-              className="absolute bottom-4 right-4 text-white px-4 py-3 rounded-xl shadow-lg" 
-              style={{ backgroundColor: '#4A5F6A' }}
-            >
-              <p className="font-serif text-2xl font-bold leading-none">15+</p>
-              <p className="text-xs mt-0.5" style={{ color: 'rgba(255,255,255,0.9)' }}>лет опыта</p>
-            </div>
-          </div>
+          <div 
+  className="lg:hidden relative transition-all duration-1000"
+  style={{ 
+    opacity: inView ? 1 : 0, 
+    transform: inView ? 'translateY(0) scale(1)' : 'translateY(30px) scale(0.95)',
+    animation: inView ? 'float 6s ease-in-out infinite' : 'none'
+  }}
+>
+  <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl">
+    <img 
+      src="/images/1.jpg" 
+      alt="Алина Кьянти — парикмахер-стилист" 
+      className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" 
+    />
+  </div>
+  <div 
+    className="absolute bottom-4 right-4 text-white px-4 py-3 rounded-xl shadow-lg transition-all duration-500 hover:scale-110" 
+    style={{ 
+      backgroundColor: '#4A5F6A',
+      animation: inView ? 'pulse-badge 2s ease-in-out infinite' : 'none'
+    }}
+  >
+    <p className="font-serif text-2xl font-bold leading-none">15+</p>
+    <p className="text-xs mt-0.5" style={{ color: 'rgba(255,255,255,0.9)' }}>лет опыта</p>
+  </div>
+</div>
 
           {/* Десктопная версия фото */}
           <TiltCard className={`relative hidden md:block transition-all duration-700 ${inView ? 'opacity-100' : 'opacity-0'}`}>

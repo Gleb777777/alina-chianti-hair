@@ -1063,7 +1063,7 @@ const Contact = () => {
                 onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.borderColor = '#c8ddd9'; (e.currentTarget as HTMLDivElement).style.boxShadow = '0 8px 24px rgba(74,124,111,0.08)'; }}
                 onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.borderColor = ''; (e.currentTarget as HTMLDivElement).style.boxShadow = ''; }}>
                 <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: 'rgba(74,124,111,0.08)' }}>
-                  <Icon className="w-5 h-5" style={{ color: '#4A7C6F' }} />
+                  <Icon className="w-5 h-5" style={{ color: '#4A5F6A' }} />
                 </div>
                 <div>
                   <p className="text-xs text-gray-400 uppercase tracking-widest mb-0.5">{label}</p>

@@ -763,7 +763,7 @@ const Header = () => {
               {items.map(item => (
                 <a key={item.label} href={item.href}
                   className="block py-3 px-4 text-gray-700 hover:bg-gray-50 rounded-xl transition-colors duration-200 font-medium"
-                  onMouseEnter={e => (e.currentTarget.style.color = '#4A7C6F')}
+                  onMouseEnter={e => (e.currentTarget.style.color = '#4A5F6A')}
                   onMouseLeave={e => (e.currentTarget.style.color = '')}
                   onClick={() => setMenuOpen(false)}>{item.label}</a>
               ))}

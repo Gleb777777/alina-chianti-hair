@@ -825,7 +825,7 @@ const Hero = () => {
         </div>
       </div>
       <a href="#about" className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-gray-400 transition-colors"
-        onMouseEnter={e => (e.currentTarget.style.color = '#4A7C6F')} onMouseLeave={e => (e.currentTarget.style.color = '')}>
+        onMouseEnter={e => (e.currentTarget.style.color = '#4A5F6A')} onMouseLeave={e => (e.currentTarget.style.color = '')}>
         <ChevronDown className="w-7 h-7" />
       </a>
     </section>

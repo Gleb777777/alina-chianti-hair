@@ -626,7 +626,7 @@ const BezierTimeline = ({ inView }: { inView: boolean }) => {
           {ANCHORS.map((a, i) => (
             <g key={i} style={{ opacity: stepVisible[i] ? 1 : 0, transition: 'opacity 0.5s ease' }}>
               {/* Small dot on the curve */}
-              <circle cx={a.cx} cy={a.cy} r={3.5} fill="#4A7C6F" />
+              <circle cx={a.cx} cy={a.cy} r={3.5} fill="#4A5F6A" />
               {/* Faint dashed connector from curve dot to icon circle */}
               <line
                 x1={a.cx + 4} y1={a.cy}

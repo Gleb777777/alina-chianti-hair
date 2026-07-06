@@ -187,7 +187,7 @@ const SectionHeading = ({ text, className = '' }: { text: string; className?: st
 // BORDER BEAM  (rotating glow around card border)
 // ─────────────────────────────────────────────
 
-const BorderBeam = ({ size = 80, duration = 3, colorFrom = '#4A7C6F', colorTo = '#8FC4B8' }: {
+const BorderBeam = ({ size = 80, duration = 3, colorFrom = '#4A5F6A', colorTo = '#7E9BAF' }: {
   size?: number; duration?: number; colorFrom?: string; colorTo?: string;
 }) => (
   <div

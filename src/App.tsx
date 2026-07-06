@@ -804,7 +804,7 @@ const Hero = () => {
             {/* Pulsating glow ring */}
             <span
               className="absolute inset-0 rounded-full pointer-events-none"
-              style={{ backgroundColor: '#6B4E5D', animation: 'pulse-ring 2.7s cubic-bezier(0.4,0,0.6,1) infinite' }}
+              style={{ backgroundColor: '#4A5F6A', animation: 'pulse-ring 2.7s cubic-bezier(0.4,0,0.6,1) infinite' }}
               aria-hidden="true"
             />
             <RippleButton 

@@ -908,7 +908,7 @@ const About = () => {
         <div ref={ref} className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-start">
 
           {/* Мобильная версия фото */}
-          <div className="lg:hidden relative transition-all duration-700">
+          <div className="md:hidden relative transition-all duration-700">
             <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-xl">
               <img 
                 src="/images/1.jpg" 
@@ -926,7 +926,7 @@ const About = () => {
           </div>
 
           {/* Десктопная версия фото */}
-          <TiltCard className={`relative hidden lg:block transition-all duration-700 ${inView ? 'opacity-100' : 'opacity-0'}`}>
+          <TiltCard className={`relative hidden md:block transition-all duration-700 ${inView ? 'opacity-100' : 'opacity-0'}`}>
             <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl group/photo">
               <img 
                 src="/images/1.jpg" 

@@ -797,14 +797,14 @@ const Hero = () => {
           <h1 className="font-serif text-[30px] sm:text-[50px] md:text-[70px] lg:text-[90px] font-semibold text-gray-800 leading-tight">
             Слышу, что{' '}<span className="whitespace-nowrap" style={{ color: '#4A5F6A' }}><SplitText text="вы хотите" delay={200} /></span>
             <br />
-            Делаю, как{' '}<span className="whitespace-nowrap" style={{ color: '#607456' }}><SplitText text="вы мечтаете" delay={200} /></span>
+            Делаю, как{' '}<span className="whitespace-nowrap" style={{ color: '#4A5F6A' }}><SplitText text="вы мечтаете" delay={200} /></span>
           </h1>
           <div className="mt-10">
             <div className="relative inline-block">
             {/* Pulsating glow ring */}
             <span
               className="absolute inset-0 rounded-full pointer-events-none"
-              style={{ backgroundColor: '#607456', animation: 'pulse-ring 2.7s cubic-bezier(0.4,0,0.6,1) infinite' }}
+              style={{ backgroundColor: '#4A5F6A', animation: 'pulse-ring 2.7s cubic-bezier(0.4,0,0.6,1) infinite' }}
               aria-hidden="true"
             />
             <RippleButton 
@@ -812,9 +812,9 @@ const Hero = () => {
   target="_blank"
   rel="noopener noreferrer"
   className="group inline-flex items-center text-white font-bold px-7 py-4 rounded-full transition-all duration-200 active:scale-95 hover:shadow-xl text-base cursor-pointer"
-  style={{ backgroundColor: '#607456' }}
-  onMouseEnter={(e: React.MouseEvent<HTMLAnchorElement>) => (e.currentTarget.style.backgroundColor = '#607456')}
-  onMouseLeave={(e: React.MouseEvent<HTMLAnchorElement>) => (e.currentTarget.style.backgroundColor = '#607456')}>
+  style={{ backgroundColor: '#4A5F6A' }}
+  onMouseEnter={(e: React.MouseEvent<HTMLAnchorElement>) => (e.currentTarget.style.backgroundColor = '#3A4F5A')}
+  onMouseLeave={(e: React.MouseEvent<HTMLAnchorElement>) => (e.currentTarget.style.backgroundColor = '#4A5F6A')}>
   Записаться в Telegram
   <svg className="w-9 ml-3 transition-transform duration-300 group-hover:translate-x-1.5" viewBox="0 0 46 16" fill="none">
     <path d="M0 8H42M35 1.5L43.5 8L35 14.5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />

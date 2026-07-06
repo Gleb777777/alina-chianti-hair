@@ -1062,7 +1062,7 @@ const Contact = () => {
                 style={{ opacity: inView ? 1 : 0, transform: inView ? undefined : 'translateY(20px)', transitionDelay: `${i * 0.1}s` }}
                 onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.borderColor = '#c8ddd9'; (e.currentTarget as HTMLDivElement).style.boxShadow = '0 8px 24px rgba(74,124,111,0.08)'; }}
                 onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.borderColor = ''; (e.currentTarget as HTMLDivElement).style.boxShadow = ''; }}>
-                <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: 'rgba(74,124,111,0.08)' }}>
+                <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: 'rgba(74,95,106,0.08)' }}>
                   <Icon className="w-5 h-5" style={{ color: '#4A5F6A' }} />
                 </div>
                 <div>

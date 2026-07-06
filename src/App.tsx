@@ -890,29 +890,6 @@ const Hero = () => {
     </section>
   );
 };
-  href="https://t.me/ChiantiPro"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="group inline-flex items-center text-white font-bold px-7 py-4 rounded-full transition-all duration-200 active:scale-95 hover:shadow-xl text-base cursor-pointer"
-  style={{ backgroundColor: '#4A5F6A' }}
-  onMouseEnter={(e: React.MouseEvent<HTMLAnchorElement>) => (e.currentTarget.style.backgroundColor = '#3A4F5A')}
-  onMouseLeave={(e: React.MouseEvent<HTMLAnchorElement>) => (e.currentTarget.style.backgroundColor = '#4A5F6A')}>
-  Записаться в Telegram
-  <svg className="w-9 ml-3 transition-transform duration-300 group-hover:translate-x-1.5" viewBox="0 0 46 16" fill="none">
-    <path d="M0 8H42M35 1.5L43.5 8L35 14.5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-</RippleButton>
-          </div>
-          </div>
-        </div>
-      </div>
-      <a href="#about" className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-gray-400 transition-colors"
-        onMouseEnter={e => (e.currentTarget.style.color = '#4A5F6A')} onMouseLeave={e => (e.currentTarget.style.color = '')}>
-        <ChevronDown className="w-7 h-7" />
-      </a>
-    </section>
-  );
-};
 
 // ─────────────────────────────────────────────
 // ABOUT
@@ -944,43 +921,6 @@ const About = () => {
           </div>
 
           {/* Десктопная версия фото */}
-};
-
-<TiltCard className={`relative hidden lg:block transition-all duration-700 ${inView ? 'opacity-100' : 'opacity-0'}`}>
-  {/* Десктопная версия - с tilt эффектом */}
-  <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl group/photo">
-    <img src="/images/1.jpg" alt="Алина Кьянти — парикмахер-стилист" className="w-full h-full object-cover transition-transform duration-500 group-hover/photo:scale-105" />
-  </div>
-  <div className="absolute -bottom-6 -right-6 text-white px-6 py-5 rounded-2xl shadow-xl transition-all duration-300 hover:scale-110 cursor-default" style={{ backgroundColor: '#4A5F6A' }}>
-    <p className="font-serif text-3xl font-bold leading-none">15+</p>
-    <p className="text-sm mt-1" style={{ color: 'rgba(255,255,255,0.8)' }}>лет опыта</p>
-  </div>
-</TiltCard>
-
-          {/* Right: text + timeline */}
-          <div className="lg:pt-4" style={{ opacity: inView ? 1 : 0, transform: inView ? 'translateY(0)' : 'translateY(24px)', transition: 'opacity 0.7s ease 0.2s, transform 0.7s ease 0.2s' }}>
-            <SectionHeading text="Обо мне" className="text-4xl md:text-5xl mb-8" />
-            <div className="space-y-4 text-gray-500 leading-relaxed text-base md:text-lg mb-10">
-              <p>Меня зовут Алина, для меня волосы — это не просто стрижка или окрашивание. Это часть образа, уверенности и отношения к себе.</p>
-              <p>Я стремлюсь сделать так, чтобы образ подходил именно вам, а волосы оставались здоровыми.</p>
-              <p>Моя задача — чтобы результат радовал не только сегодня, но и спустя месяцы.</p>
-            </div>
-
-            {/* Timeline */}
-            <div className="relative" style={{ height: VB_H }}>
-              <BezierTimeline inView={inView} />
-            </div>
-
-            <div className="mt-4 text-right pr-2" style={{ opacity: inView ? 1 : 0, transform: inView ? 'translateY(0)' : 'translateY(12px)', transition: 'opacity 0.7s ease 1.9s, transform 0.7s ease 1.9s' }}>
-              <span style={{ color: '#4A5F6A', fontFamily: "'Playfair Display',Georgia,serif", fontStyle: 'italic', fontSize: '1rem', opacity: 0.75 }}>
-                И это только начало &#x2661;
-              </span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
 };
 
 // ─────────────────────────────────────────────

@@ -444,18 +444,63 @@ const ImageRow = ({ images, title, inView }: { images: { src: string; label: str
   return (
     <div className="mb-10">
       <h3 className="font-serif text-lg font-semibold text-gray-700 mb-5 text-center">{title}</h3>
-      <div className="relative h-56 md:h-72 w-full">
+      
+      {/* Мобильная версия — горизонтальный скролл */}
+      <div className="md:hidden">
+        <div className="flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+          {images.map((img, i) => (
+            <div 
+              key={img.src}
+              className="flex-shrink-0 w-64 h-80 rounded-2xl overflow-hidden shadow-lg snap-start"
+              style={{ 
+                opacity: inView ? 1 : 0, 
+                transform: inView ? 'translateY(0)' : 'translateY(20px)', 
+                transition: `opacity 0.5s ease ${i * 0.1}s, transform 0.5s ease ${i * 0.1}s` 
+              }}
+            >
+              <img 
+                src={img.src} 
+                alt={img.label} 
+                className="w-full h-full object-cover" 
+              />
+              <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
+                <p className="text-white font-semibold text-sm">{img.label}</p>
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      {/* Десктопная версия — карусель (старая) */}
+      <div className="hidden md:block relative h-72 w-full">
         {images.map((img, i) => {
           const isHovered = hoveredIndex === i;
           const offset = (i - (images.length - 1) / 2) * 115;
           return (
-            <div key={img.src}
-              className="absolute w-44 h-56 md:w-52 md:h-72 rounded-2xl overflow-hidden shadow-xl cursor-pointer transition-all duration-500 ease-out"
-              style={{ left: '50%', top: 0, transform: `translateX(calc(-50% + ${offset}px)) translateY(${isHovered ? -14 : 0}px) scale(${isHovered ? 1.12 : 1}) rotate(${isHovered ? 0 : (i % 2 === 0 ? -4 : 4)}deg)`, zIndex: isHovered ? 20 : i + 1, opacity: inView ? 1 : 0, transitionDelay: inView ? `${i * 0.1}s` : '0s' }}
-              onMouseEnter={() => setHoveredIndex(i)} onMouseLeave={() => setHoveredIndex(null)}>
-              <img src={img.src} alt={img.label} className="w-full h-full object-cover transition-transform duration-500" style={{ transform: isHovered ? 'scale(1.08)' : 'scale(1)' }} />
+            <div 
+              key={img.src}
+              className="absolute w-52 h-72 rounded-2xl overflow-hidden shadow-xl cursor-pointer transition-all duration-500 ease-out"
+              style={{ 
+                left: '50%', 
+                top: 0, 
+                transform: `translateX(calc(-50% + ${offset}px)) translateY(${isHovered ? -14 : 0}px) scale(${isHovered ? 1.12 : 1}) rotate(${isHovered ? 0 : (i % 2 === 0 ? -4 : 4)}deg)`, 
+                zIndex: isHovered ? 20 : i + 1, 
+                opacity: inView ? 1 : 0, 
+                transitionDelay: inView ? `${i * 0.1}s` : '0s' 
+              }}
+              onMouseEnter={() => setHoveredIndex(i)} 
+              onMouseLeave={() => setHoveredIndex(null)}
+            >
+              <img 
+                src={img.src} 
+                alt={img.label} 
+                className="w-full h-full object-cover transition-transform duration-500" 
+                style={{ transform: isHovered ? 'scale(1.08)' : 'scale(1)' }} 
+              />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent transition-opacity duration-300" style={{ opacity: isHovered ? 1 : 0 }}>
-                <div className="absolute bottom-0 left-0 right-0 p-4"><p className="text-white font-semibold text-sm">{img.label}</p></div>
+                <div className="absolute bottom-0 left-0 right-0 p-4">
+                  <p className="text-white font-semibold text-sm">{img.label}</p>
+                </div>
               </div>
             </div>
           );

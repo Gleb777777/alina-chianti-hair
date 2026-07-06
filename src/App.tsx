@@ -812,8 +812,8 @@ const Hero = () => {
   target="_blank"
   rel="noopener noreferrer"
   className="group inline-flex items-center text-white font-bold px-7 py-4 rounded-full transition-all duration-200 active:scale-95 hover:shadow-xl text-base cursor-pointer"
-  style={{ backgroundColor: '#6B4E5D' }}
-  onMouseEnter={(e: React.MouseEvent<HTMLAnchorElement>) => (e.currentTarget.style.backgroundColor = '#5A3E4D')}
+  style={{ backgroundColor: '#4A5F6A' }}
+  onMouseEnter={(e: React.MouseEvent<HTMLAnchorElement>) => (e.currentTarget.style.backgroundColor = '#3A4F5A')}
   onMouseLeave={(e: React.MouseEvent<HTMLAnchorElement>) => (e.currentTarget.style.backgroundColor = '#4A5F6A')}>
   Записаться в Telegram
   <svg className="w-9 ml-3 transition-transform duration-300 group-hover:translate-x-1.5" viewBox="0 0 46 16" fill="none">

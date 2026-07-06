@@ -1069,7 +1069,7 @@ const Contact = () => {
                   <p className="text-xs text-gray-400 uppercase tracking-widest mb-0.5">{label}</p>
                   {href ? (
                     <a href={href} className="text-gray-800 font-medium transition-colors duration-200"
-                      onMouseEnter={e => (e.currentTarget.style.color = '#4A7C6F')} onMouseLeave={e => (e.currentTarget.style.color = '')}>{content}</a>
+                      onMouseEnter={e => (e.currentTarget.style.color = '#4A5F6A')} onMouseLeave={e => (e.currentTarget.style.color = '')}>{content}</a>
                   ) : (
                     <p className="text-gray-800 font-medium">{content}</p>
                   )}

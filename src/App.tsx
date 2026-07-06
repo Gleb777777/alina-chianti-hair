@@ -329,7 +329,7 @@ const AnimatedCounter = ({ target, label, inView, special }: { target: number; l
     stroke="rgba(74,124,111,0.2)" strokeWidth="4" strokeLinecap="round" />
   {/* Анимированная яркая линия */}
   <path d="M20 25 C20 15,35 15,50 25 C65 35,80 35,80 25 C80 15,65 15,50 25 C35 35,20 35,20 25"
-    stroke="#4A7C6F" strokeWidth="4" strokeLinecap="round"
+    stroke="#4A5F6A" strokeWidth="4" strokeLinecap="round"
     strokeDasharray="80 120"
     style={{ animation: 'infinity-flow 3.5s linear infinite' }} />
 </svg>

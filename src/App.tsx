@@ -631,7 +631,7 @@ const BezierTimeline = ({ inView }: { inView: boolean }) => {
               <line
                 x1={a.cx + 4} y1={a.cy}
                 x2={ICON_CX - ICON_R + 2} y2={a.cy}
-                stroke="rgba(74,124,111,0.18)"
+                stroke="rgba(74,95,106,0.18)"
                 strokeWidth="1"
                 strokeDasharray="2 3"
               />

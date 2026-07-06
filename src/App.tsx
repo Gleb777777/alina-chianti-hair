@@ -334,7 +334,7 @@ const AnimatedCounter = ({ target, label, inView, special }: { target: number; l
     style={{ animation: 'infinity-flow 3.5s linear infinite' }} />
 </svg>
         ) : (
-          <p className="font-serif text-5xl md:text-6xl font-bold" style={{ color: '#4A7C6F' }}>{count}+</p>
+          <p className="font-serif text-5xl md:text-6xl font-bold" style={{ color: '#4A5F6A' }}>{count}+</p>
         )}
       </div>
       <p className="text-gray-400 text-sm mt-2">{label}</p>

@@ -1120,8 +1120,8 @@ const Footer = () => (
 const PulsatingButton = ({ 
   text, 
   href, 
-  pulseColor = '#4A7C6F',
-  backgroundColor = '#4A7C6F',
+  pulseColor = '#4A5F6A',
+backgroundColor = '#4A5F6A',
   children 
 }: {
   text?: string;

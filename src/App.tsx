@@ -276,7 +276,7 @@ const ServiceCard = ({
         <a
           href="https://t.me/ChiantiPro" target="_blank" rel="noopener noreferrer"
           className="text-sm text-gray-400 font-medium transition-colors duration-200"
-          onMouseEnter={e => (e.currentTarget.style.color = '#4A7C6F')}
+          onMouseEnter={e => (e.currentTarget.style.color = '#4A5F6A')}
           onMouseLeave={e => (e.currentTarget.style.color = '')}
         >
           Записаться →

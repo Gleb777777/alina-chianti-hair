@@ -745,7 +745,7 @@ const Header = () => {
             {items.map(item => (
               <a key={item.label} href={item.href}
                 className="relative text-gray-600 text-base font-medium tracking-wide group transition-colors duration-300"
-                onMouseEnter={e => (e.currentTarget.style.color = '#4A7C6F')}
+                onMouseEnter={e => (e.currentTarget.style.color = '#4A5F6A')}
                 onMouseLeave={e => (e.currentTarget.style.color = '')}>
                 {item.label}
                 <span className="absolute left-0 -bottom-1 w-0 h-0.5 transition-all duration-300 group-hover:w-full" style={{ backgroundColor: '#4A5F6A' }} />

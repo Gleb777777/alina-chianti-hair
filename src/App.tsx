@@ -674,7 +674,8 @@ const BezierTimeline = ({ inView }: { inView: boolean }) => {
   >
     <step.Icon 
   color="#4A5F6A" 
-  size={iconSize}
+  size={iconSize} 
+      className="w-full h-full transition-all duration-300"
     />
   </div>
 </div>

@@ -987,7 +987,7 @@ const Portfolio = () => {
           {filters.map(f => (
             <button key={f} onClick={() => setFilter(f)}
               className="px-5 py-2 rounded-full text-sm font-medium transition-all duration-300"
-              style={filter === f ? { backgroundColor: '#4A7C6F', color: '#fff', boxShadow: '0 4px 14px rgba(74,124,111,0.3)' } : { backgroundColor: '#fff', color: '#6b7280', border: '1px solid #e5e7eb' }}
+              style={filter === f ? { backgroundColor: '#4A5F6A', color: '#fff', boxShadow: '0 4px 14px rgba(74,95,106,0.3)' } : { backgroundColor: '#fff', color: '#6b7280', border: '1px solid #e5e7eb' }}
              onMouseEnter={e => { if (filter !== f) { (e.currentTarget as HTMLButtonElement).style.borderColor = '#4A5F6A'; (e.currentTarget as HTMLButtonElement).style.color = '#4A5F6A'; } }}
 onMouseLeave={e => { if (filter !== f) { (e.currentTarget as HTMLButtonElement).style.borderColor = '#e5e7eb'; (e.currentTarget as HTMLButtonElement).style.color = '#6b7280'; } }}>
               {f}

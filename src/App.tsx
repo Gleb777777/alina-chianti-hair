@@ -73,7 +73,7 @@ const IconStar = ({ color = '#4A7C6F', size = 22 }: { color?: string; size?: num
   </svg>
 );
 
-const IconPin = ({ color = '#4A7C6F', size = 22 }: { color?: string; size?: number }) => (
+const IconPin = ({ color = '#4A5F6A', size = 22 }: { color?: string; size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
     <circle cx="12" cy="10" r="3" />

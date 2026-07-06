@@ -908,7 +908,7 @@ const About = () => {
         <div ref={ref} className="grid lg:grid-cols-2 gap-12 lg:gap-24 items-start">
 
           {/* Мобильная версия фото */}
-          <div className="md:hidden relative transition-all duration-700">
+          <div className="lg:hidden relative transition-all duration-700">
             <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-xl">
               <img 
                 src="/images/1.jpg" 

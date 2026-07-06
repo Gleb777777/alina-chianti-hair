@@ -59,7 +59,7 @@ const IconScissors = ({ color = "#4A7C6F", size = 22 }: { color?: string; size?:
   </svg>
 );
 
-const IconGradCap = ({ color = '#4A7C6F', size = 22 }: { color?: string; size?: number }) => (
+const IconGradCap = ({ color = '#4A5F6A', size = 22 }: { color?: string; size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
     <path d="M22 10L12 5 2 10l10 5 10-5z" />
     <path d="M6 12v5c0 1 2.5 3 6 3s6-2 6-3v-5" />

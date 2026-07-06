@@ -869,7 +869,7 @@ const About = () => {
             </div>
 
             <div className="mt-4 text-right pr-2" style={{ opacity: inView ? 1 : 0, transform: inView ? 'translateY(0)' : 'translateY(12px)', transition: 'opacity 0.7s ease 1.9s, transform 0.7s ease 1.9s' }}>
-              <span style={{ color: '#4A7C6F', fontFamily: "'Playfair Display',Georgia,serif", fontStyle: 'italic', fontSize: '1rem', opacity: 0.75 }}>
+              <span style={{ color: '#4A5F6A', fontFamily: "'Playfair Display',Georgia,serif", fontStyle: 'italic', fontSize: '1rem', opacity: 0.75 }}>
                 И это только начало &#x2661;
               </span>
             </div>

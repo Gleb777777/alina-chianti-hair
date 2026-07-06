@@ -956,7 +956,7 @@ const WhyMe = () => {
                     />
                   </div>
                 )}
-                <div className="w-10 h-10 rounded-full flex items-center justify-center mb-5 relative z-10" style={{ backgroundColor: 'rgba(74,124,111,0.08)' }}>
+                <div className="w-10 h-10 rounded-full flex items-center justify-center mb-5 relative z-10" style={{ backgroundColor: 'rgba(74,95,106,0.08)' }}>
                   <Check className="w-5 h-5" style={{ color: '#4A5F6A' }} />
                 </div>
                 <p className="text-gray-600 leading-relaxed relative z-10">{text}</p>

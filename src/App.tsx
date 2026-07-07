@@ -847,7 +847,7 @@ const Hero = () => {
           <h1 className="font-serif text-[26px] sm:text-[44px] md:text-[62px] lg:text-[82px] font-semibold text-gray-800 leading-tight">
   Слышу, что{' '}<span className="whitespace-nowrap" style={{ color: '#4A5F6A' }}><SplitText text="вы хотите" delay={300} /></span>
   <br />
-  Делаю, как{' '}<span className="whitespace-nowrap" style={{ color: '#4A5F6A' }}><SplitText text="вы мечтаете" delay={1400} /></span>
+  Делаю, как{' '}<span className="whitespace-nowrap" style={{ color: '#4A5F6A' }}><SplitText text="вы мечтаете" delay={1100} /></span>
 </h1>
           <div className="mt-10">
             <div className="relative inline-block">

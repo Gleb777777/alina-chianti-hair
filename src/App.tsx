@@ -485,7 +485,7 @@ const ImageRow = ({ images, title, inView }: { images: { src: string; label: str
                 transform: `translateX(calc(-50% + ${offset}px)) translateY(${isHovered ? -14 : 0}px) scale(${isHovered ? 1.12 : 1}) rotate(${isHovered ? 0 : (i % 2 === 0 ? -4 : 4)}deg)`, 
                 zIndex: isHovered ? 20 : i + 1, 
                 opacity: inView ? 1 : 0, 
-                transitionDelay: inView ? `${i * 0.1}s` : '0s' 
+transitionDelay: inView ? `${i * 0.3}s` : '0s' 
               }}
               onMouseEnter={() => setHoveredIndex(i)} 
               onMouseLeave={() => setHoveredIndex(null)}

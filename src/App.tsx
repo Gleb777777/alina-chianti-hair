@@ -846,12 +846,12 @@ const Hero = () => {
           <h1 className="font-serif text-[28px] sm:text-[42px] md:text-[60px] lg:text-[80px] font-semibold text-gray-800 leading-tight">
   <span className="block">Слышу, что{' '}
     <span className="whitespace-nowrap" style={{ color: '#4A5F6A' }}>
-      <SplitText text="вы хотите" delay={300} />
+      <SplitText text="вы хотите" delay={500} />
     </span>
   </span>
   <span className="block mt-1">Делаю, как{' '}
     <span className="whitespace-nowrap" style={{ color: '#4A5F6A' }}>
-      <SplitText text="вы мечтаете" delay={800} />
+      <SplitText text="вы мечтаете" delay={1500} />
     </span>
   </span>
 </h1>

@@ -452,10 +452,10 @@ const ImageRow = ({ images, title, inView }: { images: { src: string; label: str
               key={img.src}
               className="flex-shrink-0 w-64 h-80 rounded-2xl overflow-hidden shadow-lg snap-start"
               style={{ 
-                opacity: inView ? 1 : 0, 
-                transform: inView ? 'translateY(0)' : 'translateY(20px)', 
-                transition: `opacity 0.5s ease ${i * 0.1}s, transform 0.5s ease ${i * 0.1}s` 
-              }}
+  opacity: inView ? 1 : 0, 
+  transform: inView ? 'translateY(0)' : 'translateY(20px)', 
+  transition: `opacity 0.6s ease ${i * 0.3}s, transform 0.6s ease ${i * 0.3}s` 
+}}
             >
               <img 
                 src={img.src} 

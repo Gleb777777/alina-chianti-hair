@@ -13,7 +13,7 @@ const openTelegram = (message: string) => {
   window.open(`https://t.me/ChiantiPro?text=${encodeURIComponent(message)}`, '_blank');
 };
 
-const MSG_GENERAL = 'Здравствуйте! \nХочу записаться на процедуру.\nПодскажите, пожалуйста, свободное время.';
+const MSG_GENERAL = 'Алина, здравствуйте!👋 \nХочу записаться к вам на процедуру\nПодскажите, пожалуйста, свободное время';
 
 // ─────────────────────────────────────────────
 // HOOKS

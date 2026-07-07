@@ -849,8 +849,8 @@ const Hero = () => {
   <br />
   Делаю, как{' '}<span className="whitespace-nowrap" style={{ color: '#4A5F6A' }}><SplitText text="вы мечтаете" delay={1000} /></span>
 </h1>
-          <div className="mt-10">
-            <div className="relative inline-block">
+          <div className="mt-10 flex justify-center sm:justify-start">
+  <div className="relative inline-block">
             <span
               className="absolute inset-0 rounded-full pointer-events-none"
               style={{ backgroundColor: '#4A5F6A', animation: 'pulse-ring 2.7s cubic-bezier(0.4,0,0.6,1) infinite' }}

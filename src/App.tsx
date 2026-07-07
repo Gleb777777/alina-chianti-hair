@@ -9,6 +9,11 @@ import {
   ChevronDown,
   Check,
 } from 'lucide-react';
+const openTelegram = (message: string) => {
+  window.open(`https://t.me/ChiantiPro?text=${encodeURIComponent(message)}`, '_blank');
+};
+
+const MSG_GENERAL = 'Здравствуйте! \nХочу записаться на процедуру.\nПодскажите, пожалуйста, свободное время.';
 
 // ─────────────────────────────────────────────
 // HOOKS
@@ -273,14 +278,12 @@ const ServiceCard = ({
       <h3 className="font-serif text-xl font-semibold text-gray-800 mb-2 relative z-10">{service.title}</h3>
       <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-100 relative z-10">
         <span className="font-semibold" style={{ color: '#4A5F6A' }}>{service.price}</span>
-        <a
-          href="https://t.me/ChiantiPro" target="_blank" rel="noopener noreferrer"
-          className="text-sm text-gray-400 font-medium transition-colors duration-200"
-          onMouseEnter={e => (e.currentTarget.style.color = '#4A5F6A')}
-          onMouseLeave={e => (e.currentTarget.style.color = '')}
-        >
-          Записаться →
-        </a>
+        <button
+  onClick={() => openTelegram(`Здравствуйте!👋\nХочу записаться на услугу:\n${service.title} (${service.price})\nПодскажите, пожалуйста, свободное время.`)}
+  className="text-sm text-gray-400 font-medium transition-colors duration-200 hover:text-[#4A5F6A]"
+>
+  Записаться →
+</button>
       </div>
     </div>
   );
@@ -856,19 +859,17 @@ const Hero = () => {
               style={{ backgroundColor: '#4A5F6A', animation: 'pulse-ring 2.7s cubic-bezier(0.4,0,0.6,1) infinite' }}
               aria-hidden="true"
             />
-            <RippleButton 
-  href="https://t.me/ChiantiPro"
-  target="_blank"
-  rel="noopener noreferrer"
-  className="group inline-flex items-center text-white font-bold px-5 py-3 sm:px-7 sm:py-4 rounded-full transition-all duration-200 active:scale-95 hover:shadow-xl text-sm sm:text-base cursor-pointer"
+            <button
+  onClick={() => openTelegram(MSG_GENERAL)}
+  className="group inline-flex items-center text-white font-bold px-7 py-4 rounded-full transition-all duration-200 active:scale-95 hover:shadow-xl text-base cursor-pointer"
   style={{ backgroundColor: '#4A5F6A' }}
-  onMouseEnter={(e: React.MouseEvent<HTMLAnchorElement>) => (e.currentTarget.style.backgroundColor = '#3A4F5A')}
-  onMouseLeave={(e: React.MouseEvent<HTMLAnchorElement>) => (e.currentTarget.style.backgroundColor = '#4A5F6A')}>
+  onMouseEnter={(e: React.MouseEvent<HTMLButtonElement>) => (e.currentTarget.style.backgroundColor = '#3A4F5A')}
+  onMouseLeave={(e: React.MouseEvent<HTMLButtonElement>) => (e.currentTarget.style.backgroundColor = '#4A5F6A')}>
   Записаться в Telegram
-  <svg className="w-6 h-6 sm:w-9 sm:h-9 ml-2 sm:ml-3 transition-transform duration-300 group-hover:translate-x-1.5" viewBox="0 0 46 16" fill="none">
+  <svg className="w-9 ml-3 transition-transform duration-300 group-hover:translate-x-1.5" viewBox="0 0 46 16" fill="none">
     <path d="M0 8H42M35 1.5L43.5 8L35 14.5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
   </svg>
-</RippleButton>
+</button>
           </div>
           </div>
         </div>

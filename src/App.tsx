@@ -831,7 +831,7 @@ const Hero = () => {
     return () => window.removeEventListener('scroll', fn);
   }, []);
   return (
-    <section className="relative min-h-screen flex items-start md:items-center pt-28 md:pt-20 overflow-hidden">
+    <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
       <div className="absolute inset-0 z-0 will-change-transform"
         style={{ 
           backgroundImage: `url('/images/photo_2026-06-30_16-02-24.jpg')`, 

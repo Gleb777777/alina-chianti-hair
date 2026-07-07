@@ -480,13 +480,14 @@ const ImageRow = ({ images, title, inView }: { images: { src: string; label: str
               key={img.src}
               className="absolute w-52 h-72 rounded-2xl overflow-hidden shadow-xl cursor-pointer transition-all duration-500 ease-out"
               style={{ 
-                left: '50%', 
-                top: 0, 
-                transform: `translateX(calc(-50% + ${offset}px)) translateY(${isHovered ? -14 : 0}px) scale(${isHovered ? 1.12 : 1}) rotate(${isHovered ? 0 : (i % 2 === 0 ? -4 : 4)}deg)`, 
-                zIndex: isHovered ? 20 : i + 1, 
-                opacity: inView ? 1 : 0, 
-transitionDelay: inView ? `${i * 0.3}s` : '0s' 
-              }}
+  left: '50%', 
+  top: 0, 
+  transform: `translateX(calc(-50% + ${offset}px)) translateY(${isHovered ? -14 : 0}px) scale(${isHovered ? 1.12 : 1}) rotate(${isHovered ? 0 : (i % 2 === 0 ? -4 : 4)}deg)`, 
+  zIndex: isHovered ? 20 : i + 1, 
+  opacity: inView ? 1 : 0, 
+  transition: `opacity 0.6s ease ${i * 0.3}s`,
+  transitionDelay: inView ? `${i * 0.3}s` : '0s' 
+}}
               onMouseEnter={() => setHoveredIndex(i)} 
               onMouseLeave={() => setHoveredIndex(null)}
             >

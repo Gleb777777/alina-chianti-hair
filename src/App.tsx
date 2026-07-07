@@ -13,7 +13,7 @@ const openTelegram = (message: string) => {
   window.open(`https://t.me/ChiantiPro?text=${encodeURIComponent(message)}`, '_blank');
 };
 
-const MSG_GENERAL = 'Алина, здравствуйте!👋 \nХочу записаться к вам на процедуру\nПодскажите, пожалуйста, свободное время';
+const MSG_GENERAL = 'Алина, приветствую! 👋 \nХочу записаться к вам на процедуру\nПодскажите, пожалуйста, свободное время';
 
 // ─────────────────────────────────────────────
 // HOOKS
@@ -279,7 +279,7 @@ const ServiceCard = ({
       <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-100 relative z-10">
         <span className="font-semibold" style={{ color: '#4A5F6A' }}>{service.price}</span>
         <button
-  onClick={() => openTelegram(`Здравствуйте!👋\nХочу записаться к вам на услугу:\n${service.title} (${service.price})\nПодскажите, пожалуйста, свободное время`)}
+  onClick={() => openTelegram(`Приветствую! 👋\nХочу записаться к вам на услугу:\n${service.title} (${service.price})\nПодскажите, пожалуйста, свободное время`)}
   className="text-sm text-gray-400 font-medium transition-colors duration-200 hover:text-[#4A5F6A]"
 >
   Записаться →

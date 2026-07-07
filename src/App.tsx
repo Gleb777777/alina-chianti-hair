@@ -844,24 +844,11 @@ const Hero = () => {
       </div>
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="max-w-3xl">
-          <h1 className="font-serif text-[28px] sm:text-[42px] md:text-[60px] lg:text-[80px] font-semibold text-gray-800 leading-tight">
-  <span className="block">
-    Слышу, что{' '}
-    <span className="inline-block overflow-hidden">
-      <span className="inline-block animate-slide-in" style={{ animationDelay: '0.5s' }}>
-        вы хотите
-      </span>
-    </span>
-  </span>
-  <span className="block mt-1">
-    Делаю, как{' '}
-    <span className="inline-block overflow-hidden">
-      <span className="inline-block animate-slide-in" style={{ animationDelay: '1.5s' }}>
-        вы мечтаете
-      </span>
-    </span>
-  </span>
-</h1>
+          <h1 className="font-serif text-[30px] sm:text-[50px] md:text-[70px] lg:text-[90px] font-semibold text-gray-800 leading-tight">
+            Слышу, что{' '}<span className="whitespace-nowrap" style={{ color: '#4A5F6A' }}><SplitText text="вы хотите" delay={200} /></span>
+            <br />
+            Делаю, как{' '}<span className="whitespace-nowrap" style={{ color: '#4A5F6A' }}><SplitText text="вы мечтаете" delay={200} /></span>
+          </h1>
           <div className="mt-10">
             <div className="relative inline-block">
             <span
@@ -888,7 +875,7 @@ const Hero = () => {
       </div>
       <a href="#about" className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-gray-400 transition-colors"
         onMouseEnter={e => (e.currentTarget.style.color = '#4A5F6A')} onMouseLeave={e => (e.currentTarget.style.color = '')}>
-        {/* Уменьшаем затемнение на мобильном */}
+        <ChevronDown className="w-7 h-7" />
       </a>
     </section>
   );

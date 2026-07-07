@@ -161,7 +161,7 @@ const SplitText = ({ text, className = '', delay = 0 }: { text: string; classNam
           style={{
             opacity: visible ? 1 : 0,
             transform: visible ? 'translateY(0) rotate(0deg)' : 'translateY(12px) rotate(3deg)',
-            transition: `opacity 1.2s ease ${i * 0.03}s, transform 1.3s cubic-bezier(0.16,1,0.3,1) ${i * 0.03}s`,
+            transition: `opacity 0.4s ease ${i * 0.03}s, transform 0.45s cubic-bezier(0.16,1,0.3,1) ${i * 0.03}s`,
             display: char === ' ' ? 'inline' : 'inline-block',
             whiteSpace: char === ' ' ? 'pre' : 'normal',
           }}

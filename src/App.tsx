@@ -845,16 +845,20 @@ const Hero = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="max-w-3xl">
           <h1 className="font-serif text-[28px] sm:text-[42px] md:text-[60px] lg:text-[80px] font-semibold text-gray-800 leading-tight">
-  <span className="block overflow-hidden">
-    <span className="inline-block animate-slide-in" style={{ animationDelay: '0.3s' }}>
-      Слышу, что{' '}
-      <span className="whitespace-nowrap" style={{ color: '#4A5F6A' }}>вы хотите</span>
+  <span className="block">
+    Слышу, что{' '}
+    <span className="inline-block overflow-hidden">
+      <span className="inline-block animate-slide-in" style={{ animationDelay: '0.5s' }}>
+        вы хотите
+      </span>
     </span>
   </span>
-  <span className="block mt-1 overflow-hidden">
-    <span className="inline-block animate-slide-in" style={{ animationDelay: '1.2s' }}>
-      Делаю, как{' '}
-      <span className="whitespace-nowrap" style={{ color: '#4A5F6A' }}>вы мечтаете</span>
+  <span className="block mt-1">
+    Делаю, как{' '}
+    <span className="inline-block overflow-hidden">
+      <span className="inline-block animate-slide-in" style={{ animationDelay: '1.5s' }}>
+        вы мечтаете
+      </span>
     </span>
   </span>
 </h1>

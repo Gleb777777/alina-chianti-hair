@@ -454,7 +454,7 @@ const ImageRow = ({ images, title, inView, groupDelay = 0 }: { images: { src: st
               style={{ 
   opacity: inView ? 1 : 0, 
   transform: inView ? 'translateY(0)' : 'translateY(20px)', 
-  transition: `opacity 0.6s ease ${i * 0.3}s, transform 0.6s ease ${i * 0.3}s` 
+  transition: `opacity 0.6s ease ${groupDelay + i * 0.3}s, transform 0.6s ease ${groupDelay + i * 0.3}s` 
 }}
             >
               <img 

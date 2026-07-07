@@ -438,7 +438,7 @@ const SocialBtn = ({ href, icon, label, bgColor }: { href: string; icon: React.R
 // IMAGE ROW  (no SplitHoverText on title)
 // ─────────────────────────────────────────────
 
-const ImageRow = ({ images, title, inView }: { images: { src: string; label: string }[]; title: string; inView: boolean }) => {
+const ImageRow = ({ images, title, inView, groupDelay = 0 }: { images: { src: string; label: string }[]; title: string; inView: boolean; groupDelay?: number }) => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   return (
     <div className="mb-10">

@@ -245,7 +245,7 @@ const ServiceCard = ({
         boxShadow: hovered ? '0 12px 40px rgba(74,95,106,0.13)' : '',
         opacity: inView ? 1 : 0,
         transform: inView ? (hovered ? 'translateY(-4px)' : 'translateY(0)') : 'translateY(24px)',
-        transition: `opacity 0.6s ease ${index * 0.3}s, transform 0.6s ease ${index * 0.3}s, box-shadow 0.3s ease, border-color 0.3s ease`,
+        transition: `opacity 0.6s ease ${index * 0.5}s, transform 0.6s ease ${index * 0.5}s, box-shadow 0.3s ease, border-color 0.3s ease`,
 }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}

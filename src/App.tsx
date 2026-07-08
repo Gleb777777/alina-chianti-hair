@@ -1349,7 +1349,7 @@ const Testimonials = () => {
     <div ref={ref}><StackedSection testimonials={testimonials} inView={inView} /></div>
     
     <div className="mt-12 text-center">
-      <p className="text-gray-400 text-sm italic max-w-xl mx-auto">{'Ваши отзывы — это то, что вдохновляет меня становиться лучше каждый день. Спасибо за доверие!'}</p>
+      <p className="text-gray-400 text-sm italic max-w-xl mx-auto">{'Ваши отзывы — это то, что вдохновляет меня становиться лучше каждый день.Спасибо за доверие!'}</p>
     </div>
   </div>
 </section>

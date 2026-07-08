@@ -1346,9 +1346,10 @@ const Testimonials = () => {
         <div className="text-center mb-16">
           <SectionHeading text="Отзывы" className="text-4xl md:text-5xl" />
         <div className="mt-12 text-center">
+  <div className="mt-12 text-center">
   <p className="text-gray-400 text-sm italic max-w-xl mx-auto">{'Ваши отзывы — это то, что вдохновляет меня становиться лучше каждый день. Спасибо за доверие! ♡'}</p>
-    </section>
-  );
+</div>
+</section>
 };
 
 // ─────────────────────────────────────────────

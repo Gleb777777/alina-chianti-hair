@@ -311,8 +311,8 @@ const ProductCard = ({ product, index, inView }: {
         borderColor: hovered ? 'transparent' : '#d4dde6',
         boxShadow: hovered ? '0 20px 50px rgba(74,95,106,0.15)' : '0 4px 15px rgba(0,0,0,0.05)',
         opacity: inView ? 1 : 0,
-        transform: inView ? (hovered ? 'translateY(-4px)' : 'translateY(0)') : 'translateY(24px)',
-        transition: `opacity 0.6s ease ${index * 0.08}s, transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease`,
+        transform: inView ? (hovered ? 'translateY(-4px)' : 'translateY(0)') : 'translateY(30px)',
+        transition: `opacity 0.7s ease ${index * 0.12}s, transform 0.7s ease ${index * 0.12}s, box-shadow 0.3s ease, border-color 0.3s ease`,
       }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}

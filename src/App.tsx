@@ -307,6 +307,11 @@ const ProductCard = ({ product, index, inView, animKey = 0 }: {
     return () => clearTimeout(t);
   }, [animKey, index]);
 
+  const orderProduct = () => {
+    const message = `Здравствуйте! \nХочу заказать товар:\n${product.name} — ${product.price}\nПодскажите наличие и способы получения.`;
+    openTelegram(message);
+  };
+
   return (
     <div
       className="relative bg-white rounded-2xl overflow-hidden border-2 hover:-translate-y-1 transition-all duration-300 cursor-pointer"

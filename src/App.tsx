@@ -302,10 +302,15 @@ const ProductCard = ({ product, index, inView, animKey = 0 }: {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
+    if (!inView) {
+      setVisible(false);
+      return;
+    }
+    
     setVisible(false);
     const t = setTimeout(() => setVisible(true), index * 120);
     return () => clearTimeout(t);
-  }, [animKey, index]);
+  }, [inView, animKey, index]);
 
   const orderProduct = () => {
     const message = `Здравствуйте! \nХочу заказать товар:\n${product.name} — ${product.price}\nПодскажите наличие и способы получения.`;
@@ -1219,6 +1224,13 @@ const Products = () => {
   const [filter, setFilter] = useState('Все');
   const { ref, inView } = useInView(0.1);
   const [animKey, setAnimKey] = useState(0);
+  const [hasScrolled, setHasScrolled] = useState(false);
+  useEffect(() => {
+    if (inView && !hasScrolled) {
+      setHasScrolled(true);
+      setAnimKey(k => k + 1);
+    }
+  }, [inView, hasScrolled]);
   
   const categories = ['Все', 'Аксессуары', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Наборы', 'Дополнительно'];
   

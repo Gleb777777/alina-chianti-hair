@@ -313,7 +313,7 @@ const ProductCard = ({ product, index, inView, animKey = 0 }: {
   }, [inView, animKey, index]);
 
   const orderProduct = () => {
-    const message = `Здравствуйте! \nХочу заказать товар:\n${product.name} — ${product.price}\nПодскажите наличие и способы получения.`;
+    const message = `Здравствуйте! 👋 \nХочу заказать товар:\n${product.name} — ${product.price}\nПодскажите наличие и способы получения.`;
     openTelegram(message);
   };
 

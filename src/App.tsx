@@ -293,7 +293,7 @@ const ServiceCard = ({
 // 3D TILT CARD
 // ─────────────────────────────────────────────
 const ProductCard = ({ product, index, inView, animKey = 0 }: {
-  product: { id: number; name: string; description: string; price: string; category: string };
+  product: { id: number; name: string; description: string; price: string; category: string; image?: string };
   index: number;
   inView: boolean;
   animKey?: number;

@@ -331,8 +331,20 @@ const ProductCard = ({ product, index, inView, animKey = 0 }: {
       onMouseLeave={() => setHovered(false)}
     >
       {/* Заглушка вместо фото */}
-      <div className="aspect-[4/3] overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200 relative flex items-center justify-center">
-        <span className="text-gray-400 text-5xl opacity-40">📦</span>
+      <div className="aspect-[4/3] overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200 relative">
+        <img
+          src={product.image}
+          alt={product.name}
+          className="w-full h-full object-cover"
+          onError={(e) => {
+            // Если фото не загрузилось, показываем заглушку
+            (e.target as HTMLImageElement).style.display = 'none';
+            const placeholder = document.createElement('div');
+            placeholder.className = 'w-full h-full flex items-center justify-center';
+            placeholder.innerHTML = '<span className="text-gray-400 text-5xl opacity-40">📦</span>';
+            (e.target as HTMLImageElement).parentElement?.appendChild(placeholder);
+          }}
+        />
         <div className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-medium bg-white/90 backdrop-blur-sm" style={{ color: '#4A5F6A' }}>
           {product.category}
         </div>
@@ -644,9 +656,9 @@ const portfolioRows = {
 };
 const products = [
   // АКСЕССУАРЫ
-  { id: 1, name: 'Шёлковая резиночка (мал)', price: '700₽', category: 'Аксессуары', description: 'Нежная шёлковая резинка для бережной фиксации волос' },
-  { id: 2, name: 'Шёлковая резиночка (сред)', price: '1200₽', category: 'Аксессуары', description: 'Средний размер для хвостов и пучков' },
-  { id: 3, name: 'Шёлковая резиночка (больш)', price: '2500₽', category: 'Аксессуары', description: 'Большой размер для густых волос' },
+  { id: 1, name: 'Шёлковая резиночка (мал)', price: '700₽', category: 'Аксессуары', description: 'Нежная шёлковая резинка для бережной фиксации волос', image: '/products/маленькая.jpg' },
+  { id: 2, name: 'Шёлковая резиночка (сред)', price: '1200₽', category: 'Аксессуары', description: 'Средний размер для хвостов и пучков', image: '/products/средняя.jpg' },
+  { id: 3, name: 'Шёлковая резиночка (больш)', price: '2500₽', category: 'Аксессуары', description: 'Большой размер для густых волос', image: '/products/большая.jpg' },
   { id: 4, name: 'Полотенце-тюрбан', price: '2200₽', category: 'Аксессуары', description: 'Мягкое полотенце для быстрой сушки волос' },
   { id: 5, name: 'Полотенце-тюрбан с резинкой', price: '2800₽', category: 'Аксессуары', description: 'Удобная фиксация без дополнительных зажимов' },
   { id: 6, name: 'Лента для тюрбана', price: '800₽', category: 'Аксессуары', description: 'Декоративная лента для украшения тюрбана' },

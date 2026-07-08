@@ -896,17 +896,17 @@ const Header = () => {
             <Logo size={36} />
             <SplitHoverText text="Alina Chianti" className="font-serif text-2xl md:text-3xl font-semibold text-gray-800" />
           </a>
-          <nav className="hidden lg:flex flex-1 items-center justify-center gap-12 mt-1 ml-10">
-            {items.map(item => (
-              <a key={item.label} href={item.href}
-                className="relative text-gray-600 text-base font-medium tracking-wide group transition-colors duration-300"
-                onMouseEnter={e => (e.currentTarget.style.color = '#4A5F6A')}
-                onMouseLeave={e => (e.currentTarget.style.color = '')}>
-                {item.label}
-                <span className="absolute left-0 -bottom-1 w-0 h-0.5 transition-all duration-300 group-hover:w-full" style={{ backgroundColor: '#4A5F6A' }} />
-              </a>
-            ))}
-          </nav>
+          <nav className="hidden lg:flex flex-1 items-center justify-center gap-8 xl:gap-12 mt-1 ml-10">
+  {items.map(item => (
+    <a key={item.label} href={item.href}
+      className="relative text-gray-600 text-sm xl:text-base font-medium tracking-wide whitespace-nowrap group transition-colors duration-300"
+      onMouseEnter={e => (e.currentTarget.style.color = '#4A5F6A')}
+      onMouseLeave={e => (e.currentTarget.style.color = '')}>
+      {item.label}
+      <span className="absolute left-0 -bottom-1 w-0 h-0.5 transition-all duration-300 group-hover:w-full" style={{ backgroundColor: '#4A5F6A' }} />
+    </a>
+  ))}
+</nav>
           <div className="hidden lg:block w-44" />
           <button className="lg:hidden p-2 ml-auto" onClick={() => setMenuOpen(!menuOpen)} aria-label="Меню">
             {menuOpen ? <X className="w-6 h-6 text-gray-700" /> : <Menu className="w-6 h-6 text-gray-700" />}

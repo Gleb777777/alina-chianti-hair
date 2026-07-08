@@ -252,7 +252,7 @@ const ServiceCard = ({
         opacity: inView ? 1 : 0,
         transform: inView ? (hovered ? 'translateY(-4px)' : 'translateY(0)') : 'translateY(24px)',
         transition: `opacity 0.6s ease ${index * 0.5}s, transform 0.6s ease ${index * 0.5}s, box-shadow 0.3s ease, border-color 0.3s ease`,
-}}
+      }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
@@ -292,7 +292,63 @@ const ServiceCard = ({
 // ─────────────────────────────────────────────
 // 3D TILT CARD
 // ─────────────────────────────────────────────
+const ProductCard = ({ product, index, inView }: {
+  product: { id: number; name: string; description: string; price: string; category: string };
+  index: number;
+  inView: boolean;
+}) => {
+  const [hovered, setHovered] = useState(false);
 
+  const orderProduct = () => {
+    const message = `Здравствуйте! \nХочу заказать товар:\n${product.name} — ${product.price}\nПодскажите наличие и способы получения.`;
+    openTelegram(message);
+  };
+
+  return (
+    <div
+      className="relative bg-white rounded-2xl overflow-hidden border-2 hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+      style={{
+        borderColor: hovered ? 'transparent' : '#d4dde6',
+        boxShadow: hovered ? '0 20px 50px rgba(74,95,106,0.15)' : '0 4px 15px rgba(0,0,0,0.05)',
+        opacity: inView ? 1 : 0,
+        transform: inView ? (hovered ? 'translateY(-4px)' : 'translateY(0)') : 'translateY(24px)',
+        transition: `opacity 0.6s ease ${index * 0.08}s, transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease`,
+      }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
+      {/* Заглушка вместо фото */}
+      <div className="aspect-[4/3] overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200 relative flex items-center justify-center">
+        <span className="text-gray-400 text-5xl opacity-40">📦</span>
+        <div className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-medium bg-white/90 backdrop-blur-sm" style={{ color: '#4A5F6A' }}>
+          {product.category}
+        </div>
+      </div>
+
+      {/* Информация */}
+      <div className="p-5 md:p-6">
+        <h3 className="font-serif text-lg md:text-xl font-semibold text-gray-800 mb-2 leading-tight">{product.name}</h3>
+        <p className="text-gray-500 text-sm leading-relaxed mb-4">{product.description}</p>
+        
+        <div className="flex items-center justify-between pt-4 border-t border-gray-100">
+          <span className="font-serif text-xl md:text-2xl font-bold" style={{ color: '#4A5F6A' }}>{product.price}</span>
+          <button
+            onClick={orderProduct}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-white text-sm font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
+            style={{ backgroundColor: '#4A5F6A' }}
+            onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#3A4F5A')}
+            onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#4A5F6A')}
+          >
+            Заказать
+            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
 const TiltCard = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => {
   const ref = useRef<HTMLDivElement>(null);
   const [tf, setTf] = useState('perspective(1000px) rotateX(0deg) rotateY(0deg)');
@@ -825,12 +881,13 @@ const Header = () => {
     return () => window.removeEventListener('scroll', fn);
   }, []);
   const items = [
-    { label: 'Обо мне', href: '#about' },
-    { label: 'Мои услуги', href: '#services' },
-    { label: 'Портфолио', href: '#portfolio' },
-    { label: 'Отзывы', href: '#testimonials' },
-    { label: 'Как добраться?', href: '#contact' },
-  ];
+  { label: 'Обо мне', href: '#about' },
+  { label: 'Мои услуги', href: '#services' },
+  { label: 'Портфолио', href: '#portfolio' },
+  { label: 'Продукция', href: '#products' },
+  { label: 'Отзывы', href: '#testimonials' },
+  { label: 'Как добраться?', href: '#contact' },
+];
   return (
     <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-400 ${isScrolled ? 'bg-white/96 backdrop-blur-md shadow-sm border-b border-gray-100' : 'bg-transparent'}`}>
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1150,6 +1207,82 @@ onMouseEnter={e => (e.currentTarget.style.color = '#3A4F5A')} onMouseLeave={e =>
     </section>
   );
 };
+const Products = () => {
+  const [filter, setFilter] = useState('Все');
+  const { ref, inView } = useInView(0.1);
+  
+  const categories = ['Все', 'Аксессуары', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Наборы', 'Дополнительно'];
+  
+  const filteredProducts = filter === 'Все' 
+    ? products 
+    : products.filter(p => p.category === filter);
+
+  return (
+    <section id="products" className="py-24 md:py-36 bg-gray-50">
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        {/* Заголовок */}
+        <div className="text-center mb-12 md:mb-16">
+          <SectionHeading text="Профессиональная продукция" className="text-3xl sm:text-4xl md:text-5xl" />
+          <p className="text-gray-500 mt-4 text-base md:text-lg max-w-2xl mx-auto px-4">
+            Средства и аксессуары, которые я использую в работе и рекомендую своим клиентам
+          </p>
+        </div>
+
+        {/* Фильтры */}
+        <div className="flex flex-wrap justify-center gap-2 mb-10">
+          {categories.map(cat => (
+            <button 
+              key={cat} 
+              onClick={() => setFilter(cat)}
+              className="px-4 py-2 rounded-full text-sm font-medium transition-all duration-300"
+              style={filter === cat 
+                ? { backgroundColor: '#4A5F6A', color: '#fff', boxShadow: '0 4px 14px rgba(74,95,106,0.3)' } 
+                : { backgroundColor: '#fff', color: '#6b7280', border: '1px solid #e5e7eb' }}
+              onMouseEnter={e => { 
+                if (filter !== cat) { 
+                  (e.currentTarget as HTMLButtonElement).style.borderColor = '#4A5F6A'; 
+                  (e.currentTarget as HTMLButtonElement).style.color = '#4A5F6A'; 
+                } 
+              }}
+              onMouseLeave={e => { 
+                if (filter !== cat) { 
+                  (e.currentTarget as HTMLButtonElement).style.borderColor = '#e5e7eb'; 
+                  (e.currentTarget as HTMLButtonElement).style.color = '#6b7280'; 
+                } 
+              }}
+            >
+              {cat}
+            </button>
+          ))}
+        </div>
+
+        {/* Сетка товаров */}
+        <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
+          {filteredProducts.map((product, index) => (
+            <ProductCard key={product.id} product={product} index={index} inView={inView} />
+          ))}
+        </div>
+
+        {/* Подвал секции */}
+        <div className="text-center mt-12 md:mt-16">
+          <p className="text-gray-500 text-sm md:text-base mb-6">
+            Не нашли нужное? Напишите мне — помогу подобрать!
+          </p>
+          <button
+            onClick={() => openTelegram('Здравствуйте! 🌸\nИнтересует консультация по подбору продукции.\nРасскажите, пожалуйста, подробнее.')}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
+            style={{ borderColor: '#4A5F6A', color: '#4A5F6A' }}
+            onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#4A5F6A'; e.currentTarget.style.color = '#fff'; }}
+            onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#4A5F6A'; }}
+          >
+            Получить консультацию
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+};
+
 
 // ─────────────────────────────────────────────
 // TESTIMONIALS
@@ -1294,6 +1427,7 @@ function App() {
         <Services />
         <WhyMe />
         <Portfolio />
+        <Products />
         <Testimonials />
         <Contact />
       </main>

@@ -292,17 +292,20 @@ const ServiceCard = ({
 // ─────────────────────────────────────────────
 // 3D TILT CARD
 // ─────────────────────────────────────────────
-const ProductCard = ({ product, index, inView }: {
+const ProductCard = ({ product, index, inView, animKey = 0 }: {
   product: { id: number; name: string; description: string; price: string; category: string };
   index: number;
   inView: boolean;
+  animKey?: number;
 }) => {
   const [hovered, setHovered] = useState(false);
+  const [visible, setVisible] = useState(false);
 
-  const orderProduct = () => {
-    const message = `Здравствуйте! \nХочу заказать товар:\n${product.name} — ${product.price}\nПодскажите наличие и способы получения.`;
-    openTelegram(message);
-  };
+  useEffect(() => {
+    setVisible(false);
+    const t = setTimeout(() => setVisible(true), index * 120);
+    return () => clearTimeout(t);
+  }, [animKey, index]);
 
   return (
     <div
@@ -310,9 +313,9 @@ const ProductCard = ({ product, index, inView }: {
       style={{
         borderColor: hovered ? 'transparent' : '#d4dde6',
         boxShadow: hovered ? '0 20px 50px rgba(74,95,106,0.15)' : '0 4px 15px rgba(0,0,0,0.05)',
-        opacity: inView ? 1 : 0,
-        transform: inView ? (hovered ? 'translateY(-4px)' : 'translateY(0)') : 'translateY(30px)',
-        transition: `opacity 0.7s ease ${index * 0.12}s, transform 0.7s ease ${index * 0.12}s, box-shadow 0.3s ease, border-color 0.3s ease`,
+        opacity: visible && inView ? 1 : 0,
+        transform: visible && inView ? (hovered ? 'translateY(-4px)' : 'translateY(0)') : 'translateY(30px)',
+        transition: `opacity 0.7s ease, transform 0.7s ease, box-shadow 0.3s ease, border-color 0.3s ease`,
       }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -1210,12 +1213,18 @@ onMouseEnter={e => (e.currentTarget.style.color = '#3A4F5A')} onMouseLeave={e =>
 const Products = () => {
   const [filter, setFilter] = useState('Все');
   const { ref, inView } = useInView(0.1);
+  const [animKey, setAnimKey] = useState(0);
   
   const categories = ['Все', 'Аксессуары', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Наборы', 'Дополнительно'];
   
   const filteredProducts = filter === 'Все' 
     ? products 
     : products.filter(p => p.category === filter);
+
+  const handleFilterChange = (cat: string) => {
+    setFilter(cat);
+    setAnimKey(k => k + 1);
+  };
 
   return (
     <section id="products" className="py-24 md:py-36 bg-gray-50">
@@ -1233,7 +1242,7 @@ const Products = () => {
           {categories.map(cat => (
             <button 
               key={cat} 
-              onClick={() => setFilter(cat)}
+              onClick={() => handleFilterChange(cat)}
               className="px-4 py-2 rounded-full text-sm font-medium transition-all duration-300"
               style={filter === cat 
                 ? { backgroundColor: '#4A5F6A', color: '#fff', boxShadow: '0 4px 14px rgba(74,95,106,0.3)' } 
@@ -1259,7 +1268,7 @@ const Products = () => {
         {/* Сетка товаров */}
         <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
           {filteredProducts.map((product, index) => (
-            <ProductCard key={product.id} product={product} index={index} inView={inView} />
+            <ProductCard key={`${product.id}-${animKey}`} product={product} index={index} inView={inView} animKey={animKey} />
           ))}
         </div>
 

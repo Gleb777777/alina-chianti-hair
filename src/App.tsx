@@ -12,6 +12,9 @@ import {
 const openTelegram = (message: string) => {
   window.open(`https://t.me/ChiantiPro?text=${encodeURIComponent(message)}`, '_blank');
 };
+const openTelegram = (message: string) => {
+  window.open(`https://t.me/ChiantiPro?text=${encodeURIComponent(message)}`, '_blank');
+};
 
 const MSG_GENERAL = 'Алина, приветствую! 👋 \nХочу записаться к вам на услугу\nПодскажите, пожалуйста, свободное время';
 

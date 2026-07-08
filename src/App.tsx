@@ -1351,10 +1351,14 @@ const Testimonials = () => {
 </div>
 </div>
 </section>
+  );
+};
 
 // ─────────────────────────────────────────────
 // CONTACT
 // ─────────────────────────────────────────────
+
+const Contact = () => {
 
 const Contact = () => {
   const { ref, inView } = useInView(0.1);

@@ -1307,7 +1307,7 @@ const Products = () => {
             Не нашли нужное? Напишите мне — помогу подобрать!
           </p>
           <button
-            onClick={() => openTelegram('Здравствуйте! 🌸\nИнтересует консультация по подбору продукции.\nРасскажите, пожалуйста, подробнее.')}
+            onClick={() => openTelegram('Здравствуйте! 👋\nИнтересует консультация по подбору продукции.\nРасскажите, пожалуйста, подробнее.')}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
             style={{ borderColor: '#4A5F6A', color: '#4A5F6A' }}
             onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#4A5F6A'; e.currentTarget.style.color = '#fff'; }}

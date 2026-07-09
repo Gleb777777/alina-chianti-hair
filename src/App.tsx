@@ -964,7 +964,7 @@ const Hero = () => {
 
   // Разные изображения для мобильной и десктоп версий
   const backgroundImage = isMobile 
-    ? '/images/photo-mobile.jpg'  // 📱 МОБИЛЬНОЕ ФОТО (замени на своё)
+    ? '/images/photo.jpg'  // 📱 МОБИЛЬНОЕ ФОТО (замени на своё)
     : '/images/photo_2026-06-30_16-02-24.jpg';  //  ДЕСКТОП ФОТО
 
   return (

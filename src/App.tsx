@@ -1261,17 +1261,17 @@ const Products = () => {
     <section id="products" className="py-24 md:py-36 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Заголовок */}
-        <div className="text-center mb-12 md:mb-16">
-          <h2 
-  className="font-serif font-semibold text-gray-800 cursor-default text-2xl sm:text-3xl md:text-4xl lg:text-5xl"
-  style={{ whiteSpace: 'nowrap' }}
->
-  Профессиональная продукция
-</h2>
-          <p className="text-gray-500 mt-4 text-base md:text-lg max-w-2xl mx-auto px-4">
-            Средства и аксессуары, которые я использую в работе и рекомендую своим клиентам
-          </p>
-        </div>
+        <div className="text-center mb-12 md:mb-16 px-2">
+  <h2 
+    className="font-serif font-semibold text-gray-800 cursor-default text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl"
+    style={{ whiteSpace: 'nowrap' }}
+  >
+    Профессиональная продукция
+  </h2>
+  <p className="text-gray-500 mt-4 text-sm sm:text-base md:text-lg max-w-2xl mx-auto px-2">
+    Средства и аксессуары, которые я использую в работе и рекомендую своим клиентам
+  </p>
+</div>
 
         {/* Фильтры */}
         <div className="flex flex-wrap justify-center gap-2 mb-10">

@@ -1207,7 +1207,6 @@ const WhyMe = () => {
             );
           })}
         </div>
-      </div>
     </section>
   );
 };

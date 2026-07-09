@@ -942,16 +942,36 @@ const Header = () => {
 
 const Hero = () => {
   const [scrollY, setScrollY] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+
   useEffect(() => {
+    // Определяем мобильное устройство
+    const checkMobile = () => {
+      setIsMobile(window.innerWidth < 768); // md breakpoint в Tailwind
+    };
+    
+    checkMobile(); // Проверяем при загрузке
+    window.addEventListener('resize', checkMobile);
+    
     const fn = () => setScrollY(window.scrollY);
     window.addEventListener('scroll', fn, { passive: true });
-    return () => window.removeEventListener('scroll', fn);
+    
+    return () => {
+      window.removeEventListener('scroll', fn);
+      window.removeEventListener('resize', checkMobile);
+    };
   }, []);
+
+  // Разные изображения для мобильной и десктоп версий
+  const backgroundImage = isMobile 
+    ? '/images/photo-mobile.jpg'  // 📱 МОБИЛЬНОЕ ФОТО (замени на своё)
+    : '/images/photo_2026-06-30_16-02-24.jpg';  //  ДЕСКТОП ФОТО
+
   return (
     <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
       <div className="absolute inset-0 z-0 will-change-transform"
         style={{ 
-          backgroundImage: `url('/images/photo_2026-06-30_16-02-24.jpg')`, 
+          backgroundImage: `url('${backgroundImage}')`,
           backgroundSize: 'cover', 
           backgroundPosition: 'center', 
           transform: `translateY(${scrollY * 0.3}px)` 

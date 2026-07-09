@@ -998,7 +998,27 @@ const Hero = () => {
 // ─────────────────────────────────────────────
 // ABOUT
 // ─────────────────────────────────────────────
-
+const TiltCard = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => {
+  const ref = useRef<HTMLDivElement>(null);
+  const [tf, setTf] = useState('perspective(1000px) rotateX(0deg) rotateY(0deg)');
+  return (
+    <div
+      ref={ref}
+      className={className}
+      style={{ transform: tf, transition: 'transform 0.3s ease-out', transformStyle: 'preserve-3d' }}
+      onMouseMove={e => {
+        if (!ref.current) return;
+        const r = ref.current.getBoundingClientRect();
+        const rx = (e.clientY - r.top - r.height / 2) / 20;
+        const ry = (r.width / 2 - (e.clientX - r.left)) / 20;
+        setTf(`perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.02,1.02,1.02)`);
+      }}
+      onMouseLeave={() => setTf('perspective(1000px) rotateX(0deg) rotateY(0deg)')}
+    >
+      {children}
+    </div>
+  );
+};
 // ─────────────────────────────────────────────
 // ABOUT
 // ─────────────────────────────────────────────

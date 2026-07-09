@@ -356,7 +356,7 @@ const ProductCard = ({ product, index, inView, animKey = 0 }: {
         
         {/* mt-auto прижимает цену и кнопку к самому низу карточки */}
         <div className="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
-          <span className="font-sans text-xl md:text-2xl font-bold" style={{ color: '#4A5F6A' }}>{product.price}</span>
+          <span className="font-mono text-xl md:text-2xl font-bold" style={{ color: '#4A5F6A' }}>{product.price}</span>
           <button
             onClick={orderProduct}
             className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-white text-sm font-medium transition-all duration-200 hover:shadow-lg active:scale-95"

@@ -319,7 +319,7 @@ const ProductCard = ({ product, index, inView, animKey = 0 }: {
 
   return (
     <div
-      className="relative bg-white rounded-2xl overflow-hidden border-2 hover:-translate-y-1 transition-all duration-300 cursor-pointer"
+      className="relative bg-white rounded-2xl overflow-hidden border-2 hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col"
       style={{
         borderColor: hovered ? 'transparent' : '#d4dde6',
         boxShadow: hovered ? '0 20px 50px rgba(74,95,106,0.15)' : '0 4px 15px rgba(0,0,0,0.05)',
@@ -331,13 +331,12 @@ const ProductCard = ({ product, index, inView, animKey = 0 }: {
       onMouseLeave={() => setHovered(false)}
     >
       {/* Заглушка вместо фото */}
-      <div className="aspect-[4/3] overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200 relative">
+      <div className="aspect-[4/3] overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200 relative shrink-0">
         <img
           src={product.image}
           alt={product.name}
           className="w-full h-full object-cover"
           onError={(e) => {
-            // Если фото не загрузилось, показываем заглушку
             (e.target as HTMLImageElement).style.display = 'none';
             const placeholder = document.createElement('div');
             placeholder.className = 'w-full h-full flex items-center justify-center';
@@ -349,6 +348,32 @@ const ProductCard = ({ product, index, inView, animKey = 0 }: {
           {product.category}
         </div>
       </div>
+
+      {/* Информация — flex-1 заставляет этот блок растягиваться на всё доступное место */}
+      <div className="p-5 md:p-6 flex flex-col flex-1">
+        <h3 className="font-serif text-lg md:text-xl font-semibold text-gray-800 mb-2 leading-tight">{product.name}</h3>
+        <p className="text-gray-500 text-sm leading-relaxed mb-4">{product.description}</p>
+        
+        {/* mt-auto прижимает цену и кнопку к самому низу карточки */}
+        <div className="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
+          <span className="font-serif text-xl md:text-2xl font-bold" style={{ color: '#4A5F6A' }}>{product.price}</span>
+          <button
+            onClick={orderProduct}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-white text-sm font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
+            style={{ backgroundColor: '#4A5F6A' }}
+            onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#3A4F5A')}
+            onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#4A5F6A')}
+          >
+            Заказать
+            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  );
+};
 
       {/* Информация */}
       <div className="p-5 md:p-6">

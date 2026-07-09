@@ -1266,7 +1266,7 @@ const Products = () => {
     className="font-serif font-semibold text-gray-800 cursor-default text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl"
     style={{ whiteSpace: 'nowrap' }}
   >
-    Профессиональная продукция
+    Продукция
   </h2>
   <p className="text-gray-500 mt-4 text-sm sm:text-base md:text-lg max-w-2xl mx-auto px-2">
     Средства и аксессуары, которые я использую в работе и рекомендую своим клиентам

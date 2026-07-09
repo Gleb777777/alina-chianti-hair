@@ -375,51 +375,6 @@ const ProductCard = ({ product, index, inView, animKey = 0 }: {
   );
 };
 
-      {/* Информация */}
-      <div className="p-5 md:p-6">
-        <h3 className="font-serif text-lg md:text-xl font-semibold text-gray-800 mb-2 leading-tight">{product.name}</h3>
-        <p className="text-gray-500 text-sm leading-relaxed mb-4">{product.description}</p>
-        
-        <div className="flex items-center justify-between pt-4 border-t border-gray-100">
-          <span className="font-serif text-xl md:text-2xl font-bold" style={{ color: '#4A5F6A' }}>{product.price}</span>
-          <button
-            onClick={orderProduct}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-white text-sm font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
-            style={{ backgroundColor: '#4A5F6A' }}
-            onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#3A4F5A')}
-            onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#4A5F6A')}
-          >
-            Заказать
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
-            </svg>
-          </button>
-        </div>
-      </div>
-    </div>
-  );
-};
-const TiltCard = ({ children, className = '' }: { children: React.ReactNode; className?: string }) => {
-  const ref = useRef<HTMLDivElement>(null);
-  const [tf, setTf] = useState('perspective(1000px) rotateX(0deg) rotateY(0deg)');
-  return (
-    <div
-      ref={ref} className={className}
-      style={{ transform: tf, transition: 'transform 0.3s ease-out', transformStyle: 'preserve-3d' }}
-      onMouseMove={e => {
-        if (!ref.current) return;
-        const r = ref.current.getBoundingClientRect();
-        const rx = (e.clientY - r.top - r.height / 2) / 20;
-        const ry = (r.width / 2 - (e.clientX - r.left)) / 20;
-        setTf(`perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) scale3d(1.02,1.02,1.02)`);
-      }}
-      onMouseLeave={() => setTf('perspective(1000px) rotateX(0deg) rotateY(0deg)')}
-    >
-      {children}
-    </div>
-  );
-};
-
 // ─────────────────────────────────────────────
 // ANIMATED COUNTER
 // ─────────────────────────────────────────────

@@ -218,3 +218,17 @@ svg.w-18 {
   animation: slide-in 1.5s ease-out forwards;
   opacity: 0;
 }
+/* Скрываем скроллбар */
+::-webkit-scrollbar {
+  display: none;
+}
+
+html {
+  scrollbar-width: none; /* Firefox */
+  -ms-overflow-style: none; /* IE/Edge */
+}
+
+body {
+  -ms-overflow-style: none;
+  overflow-x: hidden;
+}

@@ -701,7 +701,7 @@ const products = [
   { id: 33, name: 'Travel форматы', price: '750₽', category: 'Наборы', description: 'Мини-версии средств для путешествий' },
   
   // ДОПОЛНИТЕЛЬНО
-  { id: 34, name: 'Мыло', price: '3600₽', category: 'Дополнительно', description: 'Натуральное мыло ручной работы' image: '/images/milo.jpg' },
+  { id: 34, name: 'Мыло', price: '3600₽', category: 'Дополнительно', description: 'Натуральное мыло ручной работы', image: '/images/milo.jpg' },
   { id: 35, name: 'Духи', price: '850₽', category: 'Дополнительно', description: 'Лёгкий аромат для завершения образа' },
 ];
 

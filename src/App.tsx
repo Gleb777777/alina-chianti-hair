@@ -1275,26 +1275,68 @@ const ReasonCard = ({ text, index, inView }: { text: string; index: number; inVi
 const WhyMe = () => {
   const { ref, inView } = useInView(0.1);
   const reasons = ['Профессиональный подход к делу', 'Уютная атмосфера в студии', 'Собственная линия косметики', 'Честные рекомендации без навязанных услуг'];
+  
   return (
     <section className="py-24 md:py-36 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <SectionHeading text="Почему выбирают меня?" className="text-3xl sm:text-4xl md:text-5xl" />
         </div>
-        <<div className="mb-16 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
-  {inView && (
-    <>
-      <AnimatedCounter target={15} label="лет опыта" inView={inView} duration={3000} />
-      <AnimatedCounter target={0} label="вреда для волос" inView={inView} special="zero" />
-      <AnimatedCounter target={0} label="заботы" inView={inView} special="infinity" />
-      <AnimatedCounter target={1000} label="счастливых клиентов" inView={inView} duration={1500} />
-    </>
-  )}
-</div>
+        
+        {/* Счётчики */}
+        <div className="mb-16 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
+          {inView && (
+            <>
+              <AnimatedCounter target={15} label="лет опыта" inView={inView} duration={3000} />
+              <AnimatedCounter target={0} label="вреда для волос" inView={inView} special="zero" />
+              <AnimatedCounter target={0} label="заботы" inView={inView} special="infinity" />
+              <AnimatedCounter target={1000} label="счастливых клиентов" inView={inView} duration={1500} />
+            </>
+          )}
+        </div>
+        
+        {/* Карточки с причинами */}
         <div ref={ref} className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {reasons.map((text, i) => (
-            <ReasonCard key={i} text={text} index={i} inView={inView} />
-          ))}
+          {reasons.map((text, i) => {
+            const [hovered, setHovered] = useState(false);
+            return (
+              <div 
+                key={i}
+                className="relative bg-white rounded-2xl p-7 border-2 hover:-translate-y-1 transition-all duration-300 cursor-default overflow-hidden"
+                style={{
+                  borderColor: hovered ? 'transparent' : '#c8d4dd',
+                  boxShadow: hovered ? '0 12px 40px rgba(74,95,106,0.13)' : '',
+                  opacity: inView ? 1 : 0,
+                  transform: inView ? (hovered ? 'translateY(-4px)' : 'translateY(0)') : 'translateY(20px)',
+                  transition: `opacity 0.6s ease ${index * 0.5}s, transform 0.6s ease ${index * 0.5}s, box-shadow 0.3s ease, border-color 0.3s ease`,
+                }}
+                onMouseEnter={() => setHovered(true)}
+                onMouseLeave={() => setHovered(false)}
+              >
+                {hovered && (
+                  <div className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none" style={{ zIndex: 0 }}>
+                    <div
+                      className="absolute"
+                      style={{
+                        inset: 0,
+                        borderRadius: 'inherit',
+                        background: `conic-gradient(from var(--beam-angle), transparent 0%, transparent 85%, #4A5F6A 90%, #7E9BAF 95%, transparent 100%)`,
+                        WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+                        WebkitMaskComposite: 'xor',
+                        maskComposite: 'exclude',
+                        padding: '1.5px',
+                        animation: 'beam-rotate 4s linear infinite',
+                      }}
+                    />
+                  </div>
+                )}
+                <div className="w-10 h-10 rounded-full flex items-center justify-center mb-5 relative z-10" style={{ backgroundColor: 'rgba(74,95,106,0.08)' }}>
+                  <Check className="w-5 h-5" style={{ color: '#4A5F6A' }} />
+                </div>
+                <p className="text-gray-600 leading-relaxed relative z-10">{text}</p>
+              </div>
+            );
+          })}
         </div>
       </div>
     </section>

@@ -675,12 +675,12 @@ const products = [
   { id: 21, name: 'Несмываемый кондиционер-спрей (50мл)', price: '1600₽', category: 'Спреи и стайлинг', description: 'Компактный формат для увлажнения в течение дня', image: '/images/kondic.jpg'},
   { id: 22, name: 'Спрей для локонов', price: '4900₽', category: 'Спреи и стайлинг', description: 'Подчёркивает и фиксирует естественные локоны', image: '/images/lok.webp' },
   { id: 23, name: 'Лак для волос', price: '2500₽', category: 'Спреи и стайлинг', description: 'Надёжная фиксация укладки', image: '/images/lll.webp' },
-  { id: 24, name: 'Лосьон', price: '2200₽', category: 'Спреи и стайлинг', description: 'Уход за кожей головы и волосами' },
+  { id: 24, name: 'Лосьон', price: '2200₽', category: 'Спреи и стайлинг', description: 'Уход за кожей головы и волосами', image: '/images/l.jpg'},
   
   // МАСЛА И УХОД
-  { id: 27, name: 'Масло для всех типов (100мл)', price: '3500₽', category: 'Масла и уход', description: 'Универсальное масло для блеска и питания' },
-  { id: 28, name: 'Масло для всех типов (25мл)', price: '1900₽', category: 'Масла и уход', description: 'Мини-формат для знакомства с продуктом' },
-  { id: 29, name: 'Мист-масло (25мл)', price: '2500₽', category: 'Масла и уход', description: 'Лёгкое масло-спрей для мгновенного блеска' },
+  { id: 27, name: 'Масло для всех типов (100мл)', price: '3500₽', category: 'Масла и уход', description: 'Универсальное масло для блеска и питания', image: '/images/maslo.jpg'},
+  { id: 28, name: 'Масло для всех типов (25мл)', price: '1900₽', category: 'Масла и уход', description: 'Мини-формат для знакомства с продуктом', image: '/images/25.webp'},
+  { id: 29, name: 'Мист-масло (25мл)', price: '2500₽', category: 'Масла и уход', description: 'Лёгкое масло-спрей для мгновенного блеска' , image: '/images/mist.jpg'},
   { id: 30, name: 'Крем (50мл)', price: '1700₽', category: 'Масла и уход', description: 'Питательный крем для волос' , image: '/images/krem1.jpg' },
   { id: 31, name: 'Крем (100мл)', price: '3200₽', category: 'Масла и уход', description: 'Увеличенный объём для длительного использования' , image: '/images/krem.jpg' },
   

@@ -141,6 +141,8 @@ const SplitHoverText = ({ text, className = '', noWrap = false }: { text: string
             transform: hovered ? `translateY(${i % 2 === 0 ? -4 : 4}px)` : 'translateY(0)',
             transition: `transform 0.3s cubic-bezier(0.34,1.56,0.64,1) ${i * 0.025}s`,
             whiteSpace: char === ' ' ? 'pre' : 'normal',
+            textShadow: 'none',
+            filter: 'none',
           }}
         >
           {char === ' ' ? '\u00A0' : char}
@@ -187,7 +189,11 @@ const SplitText = ({ text, className = '', delay = 0 }: { text: string; classNam
 const SectionHeading = ({ text, className = '', noWrap = false }: { text: string; className?: string; noWrap?: boolean }) => (
   <h2 
     className={`font-serif font-semibold text-gray-800 cursor-default ${className}`}
-    style={noWrap ? { whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } : {}}
+    style={{ 
+      textShadow: 'none',
+      filter: 'none',
+      whiteSpace: noWrap ? 'nowrap' : 'normal'
+    }}
   >
     <SplitHoverText text={text} noWrap={noWrap} />
   </h2>

@@ -129,7 +129,7 @@ const SplitHoverText = ({ text, className = '', noWrap = false }: { text: string
   return (
     <span
       className={`inline-flex ${noWrap ? '' : 'flex-wrap'} ${className}`}
-      style={noWrap ? { whiteSpace: 'nowrap', overflow: 'hidden' } : {}}
+      style={noWrap ? { whiteSpace: 'nowrap', overflow: 'visible' } : {}}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >

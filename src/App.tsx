@@ -651,7 +651,7 @@ const products = [
   { id: 3, name: 'Шёлковая резиночка (большая)', price: '2500₽', category: 'Аксессуары', description: 'Большой размер для густых волос', image: '/images/bolsh.jpg' },
   { id: 4, name: 'Полотенце-тюрбан', price: '2200₽', category: 'Аксессуары', description: 'Мягкое полотенце для быстрой сушки волос', image: '/images/tyrban.jpg' },
   { id: 5, name: 'Полотенце-тюрбан с резинкой', price: '2800₽', category: 'Аксессуары', description: 'Удобная фиксация без дополнительных зажимов' },
-  { id: 6, name: 'Лента для тюрбана', price: '800₽', category: 'Аксессуары', description: 'Декоративная лента для украшения тюрбана', image: '/images/lenta.jpg' },
+  { id: 6, name: 'Лента для тюрбана', price: '800₽', category: 'Аксессуары', description: 'Декоративная лента для украшения тюрбана', image: '/images/lenta.webp' },
   { id: 7, name: 'Косметичка', price: '2200₽', category: 'Аксессуары', description: 'Стильная косметичка для хранения средств',image: '/images/kosm.jpg'}, 
   { id: 8, name: 'Браслетик ручной работы', price: '2200₽', category: 'Аксессуары', description: 'Натуральные камни для энергии и гармонии',image: '/images/brasletik.jpg' },
   

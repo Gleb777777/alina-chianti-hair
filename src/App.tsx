@@ -1865,7 +1865,6 @@ const Products = () => {
 </div>
 
                 {/* Цена и кнопки */}
-{/* Цена и кнопки */}
 <div className="flex items-center justify-between pt-6 border-t border-gray-100">
   <div>
     <p className="text-gray-500 text-sm mb-1">Цена:</p>
@@ -1949,16 +1948,7 @@ ${selectedProduct.name} — ${selectedProduct.price}
       </div>
     );
   })()}
-
-              </div>
-            </div>
-          </div>
-        );
-      })()}
-    </section>
-  );
-};
-
+</div>
 
 // ─────────────────────────────────────────────
 // TESTIMONIALS

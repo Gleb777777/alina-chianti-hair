@@ -1054,7 +1054,7 @@ const TiltCard = ({ children, className = '' }: { children: React.ReactNode; cla
 // ─────────────────────────────────────────────
 
 const About = () => {
-  const { ref, inView } = useInView(0.4);
+  const { ref, inView } = useInView(0.5);
   return (
     <section id="about" className="py-24 md:py-36 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">

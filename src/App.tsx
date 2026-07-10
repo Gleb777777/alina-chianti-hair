@@ -399,8 +399,14 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
 // ANIMATED COUNTER
 // ─────────────────────────────────────────────
 
-const AnimatedCounter = ({ target, label, inView, special }: { target: number; label: string; inView: boolean; special?: 'zero' | 'infinity' }) => {
-  const count = useCounter(target, 1200, inView);
+const AnimatedCounter = ({ target, label, inView, special, duration = 1200 }: { 
+  target: number; 
+  label: string; 
+  inView: boolean; 
+  special?: 'zero' | 'infinity';
+  duration?: number;
+}) => {
+  const count = useCounter(target, duration, inView);
   return (
     <div className="text-center flex flex-col items-center justify-between h-32">
       <div className="flex items-center justify-center flex-1">
@@ -408,15 +414,15 @@ const AnimatedCounter = ({ target, label, inView, special }: { target: number; l
           <p className="font-serif text-5xl md:text-6xl font-bold animate-pulse" style={{ color: '#4A5F6A' }}>0</p>
         ) : special === 'infinity' ? (
           <svg className="w-18 h-18 md:w-24 md:h-24" style={{ transform: 'translateY(8px)' }} viewBox="0 0 100 50" fill="none">
-  {/* Фоновый бледный контур */}
-  <path d="M20 25 C20 15,35 15,50 25 C65 35,80 35,80 25 C80 15,65 15,50 25 C35 35,20 35,20 25"
-    stroke="rgba(74,95,106,0.2)" strokeWidth="4" strokeLinecap="round" />
-  {/* Анимированная яркая линия */}
-  <path d="M20 25 C20 15,35 15,50 25 C65 35,80 35,80 25 C80 15,65 15,50 25 C35 35,20 35,20 25"
-    stroke="#4A5F6A" strokeWidth="4" strokeLinecap="round"
-    strokeDasharray="80 120"
-    style={{ animation: 'infinity-flow 3.5s linear infinite' }} />
-</svg>
+            {/* Фоновый бледный контур */}
+            <path d="M20 25 C20 15,35 15,50 25 C65 35,80 35,80 25 C80 15,65 15,50 25 C35 35,20 35,20 25"
+              stroke="rgba(74,95,106,0.2)" strokeWidth="4" strokeLinecap="round" />
+            {/* Анимированная яркая линия */}
+            <path d="M20 25 C20 15,35 15,50 25 C65 35,80 35,80 25 C80 15,65 15,50 25 C35 35,20 35,20 25"
+              stroke="#4A5F6A" strokeWidth="4" strokeLinecap="round"
+              strokeDasharray="80 120"
+              style={{ animation: 'infinity-flow 3.5s linear infinite' }} />
+          </svg>
         ) : (
           <p className="font-serif text-5xl md:text-6xl font-bold" style={{ color: '#4A5F6A' }}>{count}+</p>
         )}
@@ -1276,15 +1282,15 @@ const WhyMe = () => {
           <SectionHeading text="Почему выбирают меня?" className="text-3xl sm:text-4xl md:text-5xl" />
         </div>
         <div className="mb-16 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
-          {inView && (
-            <>
-              <AnimatedCounter target={15} label="лет опыта" inView={inView} />
-              <AnimatedCounter target={0} label="вреда для волос" inView={inView} special="zero" />
-              <AnimatedCounter target={0} label="заботы" inView={inView} special="infinity" />
-              <AnimatedCounter target={1000} label="счастливых клиентов" inView={inView} />
-            </>
-          )}
-        </div>
+  {inView && (
+    <>
+      <AnimatedCounter target={15} label="лет опыта" inView={inView} duration={2500} />
+      <AnimatedCounter target={0} label="вреда для волос" inView={inView} special="zero" />
+      <AnimatedCounter target={0} label="заботы" inView={inView} special="infinity" />
+      <AnimatedCounter target={1000} label="счастливых клиентов" inView={inView} duration={1200} />
+    </>
+  )}
+</div>
         <div ref={ref} className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
           {reasons.map((text, i) => (
             <ReasonCard key={i} text={text} index={i} inView={inView} />
@@ -1490,49 +1496,59 @@ const Products = () => {
                 </p>
 
                 {/* Способ применения */}
-                <div className="bg-blue-50/50 rounded-2xl p-5 mb-5 border border-blue-100">
-                  <h4 className="font-semibold text-gray-800 mb-2 flex items-center gap-2">
-                    <svg className="w-5 h-5" style={{ color: '#4A5F6A' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-                    </svg>
-                    Способ применения
-                  </h4>
-                  <p className="text-gray-600 text-sm leading-relaxed">
-                    {usageText}
-                  </p>
-                </div>
+                <div 
+  className="bg-blue-50/50 rounded-2xl p-5 mb-5 border border-blue-100 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 hover:bg-blue-50/80"
+>
+  <h4 className="font-semibold text-gray-800 mb-2 flex items-center gap-2">
+    <svg className="w-5 h-5" style={{ color: '#4A5F6A' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+    </svg>
+    Способ применения
+  </h4>
+  <p className="text-gray-600 text-sm leading-relaxed">
+    {usageText}
+  </p>
+</div>
 
-                {/* Состав */}
-                <div className="bg-gray-50 rounded-2xl p-5 mb-5">
-                  <h4 className="font-semibold text-gray-800 mb-2 flex items-center gap-2">
-                    <svg className="w-5 h-5" style={{ color: '#4A5F6A' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-                    </svg>
-                    Состав
-                  </h4>
-                  <p className="text-gray-600 text-sm leading-relaxed">
-                    {compositionText}
-                  </p>
-                </div>
+{/* Состав */}
+<div 
+  className="bg-gray-50 rounded-2xl p-5 mb-5 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 hover:bg-gray-100"
+>
+  <h4 className="font-semibold text-gray-800 mb-2 flex items-center gap-2">
+    <svg className="w-5 h-5" style={{ color: '#4A5F6A' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+    </svg>
+    Состав
+  </h4>
+  <p className="text-gray-600 text-sm leading-relaxed">
+    {compositionText}
+  </p>
+</div>
 
                 {/* Преимущества */}
-                <div className="mb-6">
-                  <h4 className="font-semibold text-gray-800 mb-3">Преимущества:</h4>
-                  <ul className="space-y-2">
-                    <li className="flex items-start gap-2 text-gray-600">
-                      <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
-                      <span className="text-sm">Профессиональное качество</span>
-                    </li>
-                    <li className="flex items-start gap-2 text-gray-600">
-                      <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
-                      <span className="text-sm">Бережный уход за волосами</span>
-                    </li>
-                    <li className="flex items-start gap-2 text-gray-600">
-                      <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
-                      <span className="text-sm">Рекомендовано мастером</span>
-                    </li>
-                  </ul>
-                </div>
+<div className="mb-6">
+  <h4 className="font-semibold text-gray-800 mb-3">Преимущества:</h4>
+  <ul className="space-y-2">
+    <li className="flex items-start gap-2 text-gray-600 group cursor-default">
+      <Check 
+        className="w-5 h-5 text-green-500 shrink-0 mt-0.5 transition-transform duration-300 group-hover:animate-bounce" 
+      />
+      <span className="text-sm transition-colors duration-300 group-hover:text-gray-800">Профессиональное качество</span>
+    </li>
+    <li className="flex items-start gap-2 text-gray-600 group cursor-default">
+      <Check 
+        className="w-5 h-5 text-green-500 shrink-0 mt-0.5 transition-transform duration-300 group-hover:animate-bounce" 
+      />
+      <span className="text-sm transition-colors duration-300 group-hover:text-gray-800">Бережный уход за волосами</span>
+    </li>
+    <li className="flex items-start gap-2 text-gray-600 group cursor-default">
+      <Check 
+        className="w-5 h-5 text-green-500 shrink-0 mt-0.5 transition-transform duration-300 group-hover:animate-bounce" 
+      />
+      <span className="text-sm transition-colors duration-300 group-hover:text-gray-800">Рекомендовано мастером</span>
+    </li>
+  </ul>
+</div>
 
                 {/* Цена и кнопка */}
                 <div className="flex items-center justify-between pt-6 border-t border-gray-100">

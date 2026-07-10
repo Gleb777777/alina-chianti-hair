@@ -393,8 +393,9 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
   animKey?: number;
   onOpen?: () => void;
 }) => {
-  const { addToCart } = useCart(); // ← ДОБАВЬ ЭТУ СТРОКУ
+  const { addToCart } = useCart();
   const [hovered, setHovered] = useState(false);
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
     if (!inView) {
@@ -436,38 +437,39 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
             (e.target as HTMLImageElement).style.display = 'none';
             const placeholder = document.createElement('div');
             placeholder.className = 'w-full h-full flex items-center justify-center';
-            placeholder.innerHTML = '<span className="text-gray-400 text-5xl opacity-40"></span>';
+            placeholder.innerHTML = '<span className="text-gray-400 text-5xl opacity-40">📦</span>';
             (e.target as HTMLImageElement).parentElement?.appendChild(placeholder);
           }}
         />
         
         {/* Кнопка "Подробнее" — видна всегда */}
         <div className="absolute bottom-3 right-3 flex items-center gap-2 z-10">
-  <button
-    onClick={(e) => { e.stopPropagation(); onOpen?.(); }}
-    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-sm shadow-md hover:bg-white hover:shadow-lg transition-all duration-200"
-  >
-    <svg className="w-3.5 h-3.5" style={{ color: '#4A5F6A' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-    </svg>
-    <span className="text-xs font-medium" style={{ color: '#4A5F6A' }}>Подробнее</span>
-  </button>
-  
-  <button
-    onClick={(e) => { 
-      e.stopPropagation(); 
-      addToCart({ id: product.id, name: product.name, price: product.price, image: product.image });
-    }}
-    className="w-9 h-9 rounded-full bg-white/95 backdrop-blur-sm shadow-md hover:bg-white hover:shadow-lg hover:scale-110 transition-all duration-200 flex items-center justify-center"
-    style={{ color: '#4A5F6A' }}
-    aria-label="Добавить в корзину"
-  >
-    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-    </svg>
-  </button>
-</div>
+          <button
+            onClick={(e) => { e.stopPropagation(); onOpen?.(); }}
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-sm shadow-md hover:bg-white hover:shadow-lg transition-all duration-200"
+          >
+            <svg className="w-3.5 h-3.5" style={{ color: '#4A5F6A' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+            </svg>
+            <span className="text-xs font-medium" style={{ color: '#4A5F6A' }}>Подробнее</span>
+          </button>
+          
+          <button
+            onClick={(e) => { 
+              e.stopPropagation(); 
+              addToCart({ id: product.id, name: product.name, price: product.price, image: product.image });
+            }}
+            className="w-9 h-9 rounded-full bg-white/95 backdrop-blur-sm shadow-md hover:bg-white hover:shadow-lg hover:scale-110 transition-all duration-200 flex items-center justify-center"
+            style={{ color: '#4A5F6A' }}
+            aria-label="Добавить в корзину"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+            </svg>
+          </button>
+        </div>
+      </div>
 
       {/* Информация */}
       <div className="p-5 md:p-6 flex flex-col flex-1">
@@ -1876,6 +1878,15 @@ ${selectedProduct.name} — ${selectedProduct.price}
     </button>
   </div>
 </div>
+
+              </div>
+            </div>
+          </div>
+        );
+      })()}
+    </section>
+  );
+};
 
 
 // ─────────────────────────────────────────────

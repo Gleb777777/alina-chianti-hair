@@ -673,7 +673,7 @@ const products = [
   // СПРЕИ И СТАЙЛИНГ
   { id: 20, name: 'Спрей (150мл)', price: '2200₽', category: 'Спреи и стайлинг', description: 'Увлажнение и лёгкое расчёсывание', image: '/images/sprei.webp' },
   { id: 21, name: 'Несмываемый кондиционер-спрей (50мл)', price: '1600₽', category: 'Спреи и стайлинг', description: 'Компактный формат для увлажнения в течение дня', image: '/images/kondic.jpg'},
-  { id: 22, name: 'Спрей для локонов', price: '4900₽', category: 'Спреи и стайлинг', description: 'Подчёркивает и фиксирует естественные локоны', image: '/images/lokonii.webp' },
+  { id: 22, name: 'Спрей для локонов', price: '4900₽', category: 'Спреи и стайлинг', description: 'Подчёркивает и фиксирует естественные локоны', image: '/images/lokonii.jpg' },
   { id: 23, name: 'Лак для волос', price: '2500₽', category: 'Спреи и стайлинг', description: 'Надёжная фиксация укладки', image: '/images/lll.webp' },
   { id: 24, name: 'Лосьон', price: '2200₽', category: 'Спреи и стайлинг', description: 'Уход за кожей головы и волосами', image: '/images/l.jpg'},
   

@@ -385,6 +385,7 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
     </div>
   </div>
 );
+}
 
 // ─────────────────────────────────────────────
 // ANIMATED COUNTER

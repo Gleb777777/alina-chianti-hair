@@ -685,13 +685,13 @@ const products = [
   { id: 31, name: 'Крем (100мл)', price: '3200₽', category: 'Масла и уход', description: 'Увеличенный объём для длительного использования' , image: '/images/krem.jpg' },
   
   // НАБОРЫ
-  { id: 32, name: 'Шампунь + кондиционер для объёма', price: '4900₽', category: 'Наборы', description: 'Готовый набор для прикорневого объёма' },
-  { id: 33, name: 'Набор с косметичкой', price: '4000₽', category: 'Наборы', description: 'Уходовые средства в стильной косметичке' },
-  { id: 34, name: 'Travel форматы', price: '750₽', category: 'Наборы', description: 'Мини-версии средств для путешествий' },
+  { id: 32, name: 'Шампунь + кондиционер для объёма', price: '4900₽', category: 'Наборы', description: 'Готовый набор для прикорневого объёма', image: '/images/shkond.webp'},
+  { id: 33, name: 'Набор с косметичкой', price: '4000₽', category: 'Наборы', description: 'Уходовые средства в стильной косметичке', image: '/images/nabor.jpg' },
+  { id: 34, name: 'Travel формат', price: '750₽', category: 'Наборы', description: 'Мини-версия средства для путешествий' , image: '/images/travel.jpg' },
   
   // ДОПОЛНИТЕЛЬНО
   { id: 35, name: 'Мыло', price: '3600₽', category: 'Дополнительно', description: 'Натуральное мыло ручной работы', image: '/images/milo.jpg' },
-  { id: 36, name: 'Духи', price: '850₽', category: 'Дополнительно', description: 'Лёгкий аромат для завершения образа' },
+  { id: 36, name: 'Духи', price: '850₽', category: 'Дополнительно', description: 'Лёгкий аромат для завершения образа', image: '/images/dyxi.jpg' },
 ];
 
 // ─────────────────────────────────────────────

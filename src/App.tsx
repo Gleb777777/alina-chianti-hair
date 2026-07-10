@@ -1565,7 +1565,10 @@ ${selectedProduct.name} — ${selectedProduct.price}
             </div>
           </div>
         );
-      };
+      })()}
+    </section>
+  );
+};
 
 
 // ─────────────────────────────────────────────

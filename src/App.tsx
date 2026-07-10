@@ -393,9 +393,14 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
   animKey?: number;
   onOpen?: () => void;
 }) => {
-  const { addToCart } = useCart();
+  const { addToCart, cart, updateQuantity } = useCart();
   const [hovered, setHovered] = useState(false);
   const [visible, setVisible] = useState(false);
+
+  // Проверяем, есть ли товар в корзине
+  const cartItem = cart.find(item => item.id === product.id);
+  const isInCart = !!cartItem;
+  const quantity = cartItem?.quantity || 0;
 
   useEffect(() => {
     if (!inView) {
@@ -407,6 +412,24 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
     const t = setTimeout(() => setVisible(true), index * 120);
     return () => clearTimeout(t);
   }, [inView, animKey, index]);
+
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (isInCart) {
+      updateQuantity(product.id, quantity + 1);
+    } else {
+      addToCart({ id: product.id, name: product.name, price: product.price, image: product.image });
+    }
+  };
+
+  const handleRemoveFromCart = (e: React.MouseEvent) => {
+    e.stopPropagation();
+    if (quantity > 1) {
+      updateQuantity(product.id, quantity - 1);
+    } else {
+      updateQuantity(product.id, 0); // Удаляет при quantity <= 0
+    }
+  };
 
   const orderProduct = () => {
     const message = `Здравствуйте! 👋 \nХочу заказать товар:\n${product.name} — ${product.price}\nПодскажите, есть ли в наличии и как можно получить?`;
@@ -442,7 +465,7 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
           }}
         />
         
-        {/* Кнопка "Подробнее" — видна всегда */}
+        {/* Кнопка "Подробнее" */}
         <div className="absolute bottom-3 right-3 flex items-center gap-2 z-10">
           <button
             onClick={(e) => { e.stopPropagation(); onOpen?.(); }}
@@ -454,20 +477,6 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
             </svg>
             <span className="text-xs font-medium" style={{ color: '#4A5F6A' }}>Подробнее</span>
           </button>
-          
-          <button
-            onClick={(e) => { 
-              e.stopPropagation(); 
-              addToCart({ id: product.id, name: product.name, price: product.price, image: product.image });
-            }}
-            className="w-9 h-9 rounded-full bg-white/95 backdrop-blur-sm shadow-md hover:bg-white hover:shadow-lg hover:scale-110 transition-all duration-200 flex items-center justify-center"
-            style={{ color: '#4A5F6A' }}
-            aria-label="Добавить в корзину"
-          >
-            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-            </svg>
-          </button>
         </div>
       </div>
 
@@ -476,21 +485,46 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
         <h3 className="font-serif text-lg md:text-xl font-semibold text-gray-800 mb-2 leading-tight">{product.name}</h3>
         <p className="text-gray-500 text-sm leading-relaxed mb-4">{product.description}</p>
         
-        {/* Цена и кнопка */}
+        {/* Цена и кнопка/счетчик */}
         <div className="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
           <span className="font-mono text-xl md:text-2xl font-bold" style={{ color: '#4A5F6A' }}>{product.price}</span>
-          <button
-            onClick={(e) => { e.stopPropagation(); orderProduct(); }}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-white text-sm font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
-            style={{ backgroundColor: '#4A5F6A' }}
-            onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#3A4F5A')}
-            onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#4A5F6A')}
-          >
-            Заказать
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
-            </svg>
-          </button>
+          
+          {isInCart ? (
+            /* Счетчик количества */
+            <div className="flex items-center gap-2">
+              <button
+                onClick={handleRemoveFromCart}
+                className="w-8 h-8 rounded-full border-2 flex items-center justify-center transition-colors hover:bg-gray-100"
+                style={{ borderColor: '#4A5F6A', color: '#4A5F6A' }}
+              >
+                −
+              </button>
+              <span className="w-8 text-center font-bold text-lg" style={{ color: '#4A5F6A' }}>
+                {quantity}
+              </span>
+              <button
+                onClick={handleAddToCart}
+                className="w-8 h-8 rounded-full flex items-center justify-center transition-colors"
+                style={{ backgroundColor: '#4A5F6A', color: '#fff' }}
+              >
+                +
+              </button>
+            </div>
+          ) : (
+            /* Кнопка "В корзину" */
+            <button
+              onClick={handleAddToCart}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-white text-sm font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
+              style={{ backgroundColor: '#4A5F6A' }}
+              onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#3A4F5A')}
+              onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#4A5F6A')}
+            >
+              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+              В корзину
+            </button>
+          )}
         </div>
       </div>
     </div>

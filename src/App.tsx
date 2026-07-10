@@ -654,6 +654,70 @@ const portfolioRows = {
     { src: '/images/6.jpg', label: 'Креатив' },
   ],
 };
+// Данные о продуктах по категориям
+const productCategoryInfo: Record<string, { usage: string; composition: string; marketing: string }> = {
+  'Аксессуары': {
+    marketing: 'Элегантный аксессуар, созданный с заботой о ваших волосах. Сочетает эстетику и функциональность — идеальное дополнение к ежедневному уходу.',
+    usage: 'Используйте ежедневно для бережной фиксации волос. Храните в сухом месте, стирайте при необходимости вручную в прохладной воде.',
+    composition: 'Натуральные материалы высокого качества. Точный состав уточняйте у мастера.',
+  },
+  'Шампуни': {
+    marketing: 'Инновационная формула, разработанная профессионалами. Мягко очищает, не нарушая естественный баланс кожи головы, и подготавливает волосы к дальнейшему уходу.',
+    usage: 'Нанесите небольшое количество на влажные волосы, вспеньте массажными движениями, смойте тёплой водой. При необходимости повторите.',
+    composition: 'Aqua, Sodium Laureth Sulfate, Cocamidopropyl Betaine, Glycerin, Panthenol, Parfum, Citric Acid.',
+  },
+  'Маски и бальзамы': {
+    marketing: 'Глубокое питание и восстановление в одном продукте. Возвращает волосам силу, блеск и шелковистость уже после первого применения.',
+    usage: 'Нанесите на вымытые влажные волосы, избегая корней. Оставьте на 3-5 минут, затем тщательно смойте тёплой водой.',
+    composition: 'Aqua, Cetearyl Alcohol, Behentrimonium Chloride, Argania Spinosa Kernel Oil, Hydrolyzed Keratin, Tocopherol, Parfum.',
+  },
+  'Спреи и стайлинг': {
+    marketing: 'Лёгкая текстура, мощная фиксация. Создаёт идеальную основу для укладки, защищая волосы от термического воздействия и внешних факторов.',
+    usage: 'Распылите на влажные или сухие волосы с расстояния 20-30 см. Не смывать. При необходимости уложите феном или оставьте сохнуть естественно.',
+    composition: 'Aqua, PVP, VP/VA Copolymer, Panthenol, Hydrolyzed Wheat Protein, Phenoxyethanol, Parfum.',
+  },
+  'Масла и уход': {
+    marketing: 'Концентрат природных масел для преображения волос. Мгновенно впитывается, не утяжеляя, придаёт зеркальный блеск и устраняет пушистость.',
+    usage: 'Разотрите 2-3 капли в ладонях и нанесите на длину волос, избегая корней. Можно использовать на влажные волосы перед сушкой или на сухие для финиша.',
+    composition: 'Cyclopentasiloxane, Dimethiconol, Argania Spinosa Kernel Oil, Macadamia Ternifolia Seed Oil, Tocopherol, Parfum.',
+  },
+  'Наборы': {
+    marketing: 'Продуманная комбинация средств для комплексного ухода. Выгоднее, чем покупать по отдельности, и гарантирует синергию всех компонентов.',
+    usage: 'Используйте средства в рекомендованной последовательности: шампунь → маска/бальзам → спрей/масло. Подробная инструкция вложена в набор.',
+    composition: 'Состав каждого средства указан на индивидуальной упаковке.',
+  },
+  'Дополнительно': {
+    marketing: 'Уникальный продукт ручной работы, созданный с душой. Дополнит ваш уход и подарит новые приятные ощущения.',
+    usage: 'Способ применения указан на упаковке продукта.',
+    composition: 'Натуральные компоненты. Точный состав уточняйте у мастера.',
+  },
+};
+
+// Индивидуальные переопределения для конкретных товаров (по id)
+const productOverrides: Record<number, { marketing?: string; usage?: string; composition?: string }> = {
+  1: {
+    marketing: 'Миниатюрная шёлковая резинка для тонких и средних волос. Не оставляет заломов и бережно фиксирует хвост или пучок.',
+    composition: '100% натуральный шёлк высшего сорта (Mulberry Silk), эластичная нить.',
+  },
+  4: {
+    marketing: 'Мягкое махровое полотенце в форме тюрбана. Впитывает влагу в 3 раза быстрее обычного полотенца, сокращая время сушки.',
+    usage: 'После мытья оберните волосы полотенцем, закрепите резинкой или пуговицей. Носите 10-15 минут, затем досушите естественным путём.',
+    composition: 'Микрофибра премиум-класса (80% полиэстер, 20% полиамид), мягкая резинка.',
+  },
+  9: {
+    marketing: 'Базовый шампунь для ежедневного применения. Деликатно очищает, сохраняя естественную защиту волос и кожи головы.',
+    composition: 'Aqua, Sodium Cocoyl Isethionate, Cocamidopropyl Betaine, Glycerin, Aloe Barbadensis Leaf Juice, Panthenol, Parfum.',
+  },
+  11: {
+    marketing: 'Сухой шампунь для блондинок — спасение между окрашиваниями. Освежает корни, убирает жирность и не оставляет белого налёта.',
+    usage: 'Встряхните баллон. Распылите на корни с расстояния 20 см. Подождите 1-2 минуты, затем тщательно вычешите остатки щёткой.',
+    composition: 'Butane, Isobutane, Propane, Oryza Sativa Starch, Silica, CI 77891 (для нейтрализации жёлтого оттенка), Parfum.',
+  },
+  27: {
+    marketing: 'Универсальное масло для всех типов волос. Мгновенно преображает даже самые повреждённые волосы, придавая им здоровый вид.',
+    composition: 'Cyclopentasiloxane, Dimethiconol, Argania Spinosa Kernel Oil, Macadamia Ternifolia Seed Oil, Linum Usitatissimum Seed Oil, Tocopherol, Parfum.',
+  },
+};
 const products = [
   // АКСЕССУАРЫ
   { id: 1, name: 'Шёлковая резиночка (маленькая)', price: '700₽', category: 'Аксессуары', description: 'Нежная шёлковая резинка для бережной фиксации волос', image: '/images/mal.jpg' },
@@ -1372,107 +1436,136 @@ const Products = () => {
       </div>
 
       {/* МОДАЛЬНОЕ ОКНО ТОВАРА */}
-      {selectedProduct && (
-        <div 
-          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
-          onClick={() => setSelectedProduct(null)}
-        >
+            {/* МОДАЛЬНОЕ ОКНО ТОВАРА */}
+      {selectedProduct && (() => {
+        // Получаем данные категории
+        const categoryInfo = productCategoryInfo[selectedProduct.category] || productCategoryInfo['Аксессуары'];
+        // Получаем индивидуальные переопределения (если есть)
+        const overrides = productOverrides[selectedProduct.id] || {};
+        
+        // Финальные тексты: индивидуальные > категорийные
+        const marketingText = overrides.marketing || categoryInfo.marketing;
+        const usageText = overrides.usage || categoryInfo.usage;
+        const compositionText = overrides.composition || categoryInfo.composition;
+        
+        return (
           <div 
-            className="relative bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
-            onClick={e => e.stopPropagation()}
+            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+            onClick={() => setSelectedProduct(null)}
           >
-            {/* Кнопка закрытия */}
-            <button 
-              onClick={() => setSelectedProduct(null)}
-              className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm hover:bg-gray-100 flex items-center justify-center transition-colors z-10 shadow-md"
+            <div 
+              className="relative bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
+              onClick={e => e.stopPropagation()}
             >
-              <X className="w-5 h-5 text-gray-600" />
-            </button>
+              {/* Кнопка закрытия */}
+              <button 
+                onClick={() => setSelectedProduct(null)}
+                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm hover:bg-gray-100 flex items-center justify-center transition-colors z-10 shadow-md"
+              >
+                <X className="w-5 h-5 text-gray-600" />
+              </button>
 
-            {/* Увеличенное фото */}
-            <div className="aspect-square overflow-hidden rounded-t-3xl bg-gradient-to-br from-gray-100 to-gray-200">
-              <img 
-                src={selectedProduct.image || '/images/placeholder.jpg'} 
-                alt={selectedProduct.name}
-                className="w-full h-full object-cover"
-              />
-            </div>
+              {/* Увеличенное фото */}
+              <div className="aspect-square overflow-hidden rounded-t-3xl bg-gradient-to-br from-gray-100 to-gray-200">
+                <img 
+                  src={selectedProduct.image || '/images/placeholder.jpg'} 
+                  alt={selectedProduct.name}
+                  className="w-full h-full object-cover"
+                />
+              </div>
 
-            {/* Информация */}
-            <div className="p-6 md:p-8">
-              <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700 mb-4">
-                {selectedProduct.category}
-              </span>
-              
-              <h3 className="font-serif text-2xl md:text-3xl font-bold text-gray-800 mb-3">
-                {selectedProduct.name}
-              </h3>
-              
-              <p className="text-gray-600 text-base md:text-lg leading-relaxed mb-6">
-                {selectedProduct.description}
-              </p>
-
-              {/* Состав */}
-              <div className="bg-gray-50 rounded-2xl p-5 mb-6">
-                <h4 className="font-semibold text-gray-800 mb-2">Состав:</h4>
-                <p className="text-gray-600 text-sm leading-relaxed">
-                  Натуральные компоненты, безопасные для волос и кожи головы. Подробный состав уточняйте у мастера.
+              {/* Информация */}
+              <div className="p-6 md:p-8">
+                <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700 mb-4">
+                  {selectedProduct.category}
+                </span>
+                
+                <h3 className="font-serif text-2xl md:text-3xl font-bold text-gray-800 mb-3">
+                  {selectedProduct.name}
+                </h3>
+                
+                {/* Маркетинговое описание */}
+                <p className="text-gray-700 text-base md:text-lg leading-relaxed mb-6 italic">
+                  {marketingText}
                 </p>
-              </div>
 
-              {/* Преимущества */}
-              <div className="mb-8">
-                <h4 className="font-semibold text-gray-800 mb-3">Преимущества:</h4>
-                <ul className="space-y-2">
-                  <li className="flex items-start gap-2 text-gray-600">
-                    <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
-                    <span className="text-sm">Профессиональное качество</span>
-                  </li>
-                  <li className="flex items-start gap-2 text-gray-600">
-                    <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
-                    <span className="text-sm">Бережный уход за волосами</span>
-                  </li>
-                  <li className="flex items-start gap-2 text-gray-600">
-                    <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
-                    <span className="text-sm">Рекомендовано мастером</span>
-                  </li>
-                </ul>
-              </div>
-
-              {/* Цена и кнопка */}
-              <div className="flex items-center justify-between pt-6 border-t border-gray-100">
-                <div>
-                  <p className="text-gray-500 text-sm mb-1">Цена:</p>
-                  <p className="font-serif text-3xl font-bold" style={{ color: '#4A5F6A' }}>
-                    {selectedProduct.price}
+                {/* Способ применения */}
+                <div className="bg-blue-50/50 rounded-2xl p-5 mb-5 border border-blue-100">
+                  <h4 className="font-semibold text-gray-800 mb-2 flex items-center gap-2">
+                    <svg className="w-5 h-5" style={{ color: '#4A5F6A' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+                    </svg>
+                    Способ применения
+                  </h4>
+                  <p className="text-gray-600 text-sm leading-relaxed">
+                    {usageText}
                   </p>
                 </div>
-                <button
-                  onClick={() => {
-                    openTelegram(`Здравствуйте! 👋 
+
+                {/* Состав */}
+                <div className="bg-gray-50 rounded-2xl p-5 mb-5">
+                  <h4 className="font-semibold text-gray-800 mb-2 flex items-center gap-2">
+                    <svg className="w-5 h-5" style={{ color: '#4A5F6A' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+                    </svg>
+                    Состав
+                  </h4>
+                  <p className="text-gray-600 text-sm leading-relaxed">
+                    {compositionText}
+                  </p>
+                </div>
+
+                {/* Преимущества */}
+                <div className="mb-6">
+                  <h4 className="font-semibold text-gray-800 mb-3">Преимущества:</h4>
+                  <ul className="space-y-2">
+                    <li className="flex items-start gap-2 text-gray-600">
+                      <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+                      <span className="text-sm">Профессиональное качество</span>
+                    </li>
+                    <li className="flex items-start gap-2 text-gray-600">
+                      <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+                      <span className="text-sm">Бережный уход за волосами</span>
+                    </li>
+                    <li className="flex items-start gap-2 text-gray-600">
+                      <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+                      <span className="text-sm">Рекомендовано мастером</span>
+                    </li>
+                  </ul>
+                </div>
+
+                {/* Цена и кнопка */}
+                <div className="flex items-center justify-between pt-6 border-t border-gray-100">
+                  <div>
+                    <p className="text-gray-500 text-sm mb-1">Цена:</p>
+                    <p className="font-serif text-3xl font-bold" style={{ color: '#4A5F6A' }}>
+                      {selectedProduct.price}
+                    </p>
+                  </div>
+                  <button
+                    onClick={() => {
+                      openTelegram(`Здравствуйте! 👋 
 Хочу заказать товар:
 ${selectedProduct.name} — ${selectedProduct.price}
 Подскажите, есть ли в наличии и как можно получить?`);
-                    setSelectedProduct(null);
-                  }}
-                  className="inline-flex items-center gap-3 px-8 py-4 rounded-full text-white font-medium text-lg transition-all duration-200 hover:shadow-lg active:scale-95"
-                  style={{ backgroundColor: '#4A5F6A' }}
-                  onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#3A4F5A')}
-                  onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#4A5F6A')}
-                >
-                  Заказать
-                  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
-                  </svg>
-                </button>
+                      setSelectedProduct(null);
+                    }}
+                    className="inline-flex items-center gap-3 px-8 py-4 rounded-full text-white font-medium text-lg transition-all duration-200 hover:shadow-lg active:scale-95"
+                    style={{ backgroundColor: '#4A5F6A' }}
+                    onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#3A4F5A')}
+                    onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#4A5F6A')}
+                  >
+                    Заказать
+                    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                    </svg>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
-        </div>
-      )}
-    </section>
-  );
-};
+        );
+      })()}
 
 
 // ─────────────────────────────────────────────

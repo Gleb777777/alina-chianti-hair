@@ -1596,9 +1596,9 @@ const Products = () => {
                 <div className="flex items-center justify-between pt-6 border-t border-gray-100">
                   <div>
                     <p className="text-gray-500 text-sm mb-1">Цена:</p>
-                    <p className="font-serif text-3xl font-bold" style={{ color: '#4A5F6A' }}>
-                      {selectedProduct.price}
-                    </p>
+                    <p className="font-mono text-3xl font-bold" style={{ color: '#4A5F6A' }}>
+  {selectedProduct.price}
+</p>
                   </div>
                   <button
                     onClick={() => {

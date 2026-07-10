@@ -1950,9 +1950,9 @@ ${selectedProduct.name} — ${selectedProduct.price}
                   })()}
                 </div>
 
-              </div>  {/* Закрывает <div className="p-6 md:p-8"> */}
-            </div>  {/* Закрывает <div className="relative bg-white..."> */}
-          </div>  {/* Закрывает <div className="fixed inset-0..."> */}
+              </div>
+            </div>
+          </div>
         );
       })()}
     </section>

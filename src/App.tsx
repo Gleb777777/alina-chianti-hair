@@ -1273,6 +1273,7 @@ const Products = () => {
   const { ref, inView } = useInView(0.1);
   const [animKey, setAnimKey] = useState(0);
   const [hasScrolled, setHasScrolled] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState<typeof products[0] | null>(null);
   useEffect(() => {
     if (inView && !hasScrolled) {
       setHasScrolled(true);
@@ -1337,8 +1338,15 @@ const Products = () => {
         {/* Сетка товаров */}
         <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
           {filteredProducts.map((product, index) => (
-            <ProductCard key={`${product.id}-${animKey}`} product={product} index={index} inView={inView} animKey={animKey} />
-          ))}
+  <ProductCard 
+    key={`${product.id}-${animKey}`} 
+    product={product} 
+    index={index} 
+    inView={inView} 
+    animKey={animKey}
+    onOpen={() => setSelectedProduct(product)}
+  />
+))}
         </div>
 
         {/* Подвал секции */}
@@ -1355,8 +1363,108 @@ const Products = () => {
           >
             Получить консультацию
           </button>
-        </div>
+                </div>
       </div>
+
+      {/* МОДАЛЬНОЕ ОКНО ТОВАРА */}
+      {selectedProduct && (
+        <div 
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+          onClick={() => setSelectedProduct(null)}
+        >
+          <div 
+            className="relative bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
+            onClick={e => e.stopPropagation()}
+          >
+            {/* Кнопка закрытия */}
+            <button 
+              onClick={() => setSelectedProduct(null)}
+              className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm hover:bg-gray-100 flex items-center justify-center transition-colors z-10 shadow-md"
+            >
+              <X className="w-5 h-5 text-gray-600" />
+            </button>
+
+            {/* Увеличенное фото */}
+            <div className="aspect-square overflow-hidden rounded-t-3xl bg-gradient-to-br from-gray-100 to-gray-200">
+              <img 
+                src={selectedProduct.image || '/images/placeholder.jpg'} 
+                alt={selectedProduct.name}
+                className="w-full h-full object-cover"
+              />
+            </div>
+
+            {/* Информация */}
+            <div className="p-6 md:p-8">
+              <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700 mb-4">
+                {selectedProduct.category}
+              </span>
+              
+              <h3 className="font-serif text-2xl md:text-3xl font-bold text-gray-800 mb-3">
+                {selectedProduct.name}
+              </h3>
+              
+              <p className="text-gray-600 text-base md:text-lg leading-relaxed mb-6">
+                {selectedProduct.description}
+              </p>
+
+              {/* Состав */}
+              <div className="bg-gray-50 rounded-2xl p-5 mb-6">
+                <h4 className="font-semibold text-gray-800 mb-2">Состав:</h4>
+                <p className="text-gray-600 text-sm leading-relaxed">
+                  Натуральные компоненты, безопасные для волос и кожи головы. Подробный состав уточняйте у мастера.
+                </p>
+              </div>
+
+              {/* Преимущества */}
+              <div className="mb-8">
+                <h4 className="font-semibold text-gray-800 mb-3">Преимущества:</h4>
+                <ul className="space-y-2">
+                  <li className="flex items-start gap-2 text-gray-600">
+                    <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+                    <span className="text-sm">Профессиональное качество</span>
+                  </li>
+                  <li className="flex items-start gap-2 text-gray-600">
+                    <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+                    <span className="text-sm">Бережный уход за волосами</span>
+                  </li>
+                  <li className="flex items-start gap-2 text-gray-600">
+                    <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+                    <span className="text-sm">Рекомендовано мастером</span>
+                  </li>
+                </ul>
+              </div>
+
+              {/* Цена и кнопка */}
+              <div className="flex items-center justify-between pt-6 border-t border-gray-100">
+                <div>
+                  <p className="text-gray-500 text-sm mb-1">Цена:</p>
+                  <p className="font-serif text-3xl font-bold" style={{ color: '#4A5F6A' }}>
+                    {selectedProduct.price}
+                  </p>
+                </div>
+                <button
+                  onClick={() => {
+                    openTelegram(`Здравствуйте! 👋 
+Хочу заказать товар:
+${selectedProduct.name} — ${selectedProduct.price}
+Подскажите, есть ли в наличии и как можно получить?`);
+                    setSelectedProduct(null);
+                  }}
+                  className="inline-flex items-center gap-3 px-8 py-4 rounded-full text-white font-medium text-lg transition-all duration-200 hover:shadow-lg active:scale-95"
+                  style={{ backgroundColor: '#4A5F6A' }}
+                  onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#3A4F5A')}
+                  onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#4A5F6A')}
+                >
+                  Заказать
+                  <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                  </svg>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

@@ -687,7 +687,7 @@ const products = [
   // НАБОРЫ
   { id: 32, name: 'Шампунь + кондиционер для объёма', price: '4900₽', category: 'Наборы', description: 'Готовый набор для прикорневого объёма', image: '/images/shkond.webp'},
   { id: 33, name: 'Набор с косметичкой', price: '4000₽', category: 'Наборы', description: 'Уходовые средства в стильной косметичке', image: '/images/nabor.jpg' },
-  { id: 34, name: 'Travel формат', price: '750₽', category: 'Наборы', description: 'Мини-версия средства для путешествий' , image: '/images/travel.jpg' },
+  { id: 34, name: 'Travel формат', price: '750₽', category: 'Наборы', description: 'Мини-версия средства для путешествий' , image: '/images/travel.webp' },
   
   // ДОПОЛНИТЕЛЬНО
   { id: 35, name: 'Мыло', price: '3600₽', category: 'Дополнительно', description: 'Натуральное мыло ручной работы', image: '/images/milo.jpg' },

@@ -255,9 +255,10 @@ const ServiceCard = ({
 
   return (
     <div
-      className="relative bg-white rounded-2xl p-7 border-2 hover:-translate-y-1 transition-all duration-300 cursor-default overflow-hidden"
-      style={{
-        borderColor: hovered ? 'transparent' : '#d4dde6',
+  onClick={onOpen}
+  className="relative bg-white rounded-2xl overflow-hidden border-2 hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col"
+  style={{
+    borderColor: hovered ? 'transparent' : '#d4dde6',
         boxShadow: hovered ? '0 12px 40px rgba(74,95,106,0.13)' : '',
         opacity: inView ? 1 : 0,
         transform: inView ? (hovered ? 'translateY(-4px)' : 'translateY(0)') : 'translateY(24px)',
@@ -302,7 +303,13 @@ const ServiceCard = ({
 // ─────────────────────────────────────────────
 // 3D TILT CARD
 // ─────────────────────────────────────────────
-const ProductCard = ({ product, index, inView, animKey = 0 }: {
+const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
+  product: { id: number; name: string; description: string; price: string; category: string; image?: string };
+  index: number;
+  inView: boolean;
+  animKey?: number;
+  onOpen?: () => void;
+}) => {
   product: { id: number; name: string; description: string; price: string; category: string; image?: string };
   index: number;
   inView: boolean;
@@ -368,8 +375,8 @@ const ProductCard = ({ product, index, inView, animKey = 0 }: {
         <div className="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
           <span className="font-mono text-xl md:text-2xl font-bold" style={{ color: '#4A5F6A' }}>{product.price}</span>
           <button
-            onClick={orderProduct}
-            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-white text-sm font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
+  onClick={(e) => { e.stopPropagation(); orderProduct(); }}
+  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-white text-sm font-medium 
             style={{ backgroundColor: '#4A5F6A' }}
             onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#3A4F5A')}
             onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#4A5F6A')}

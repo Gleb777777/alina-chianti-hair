@@ -382,6 +382,27 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
             </svg>
           </button>
         </div>
+        {/* Анимированная стрелочка-подсказка */}
+        <div className="absolute bottom-3 left-1/2 -translate-x-1/2 opacity-60 hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+          <div className="flex flex-col items-center gap-1">
+            <span className="text-[10px] text-gray-500 font-medium uppercase tracking-wider">
+              Подробнее
+            </span>
+            <svg 
+              className="w-5 h-5 text-gray-400 animate-bounce" 
+              fill="none" 
+              stroke="currentColor" 
+              viewBox="0 0 24 24"
+            >
+              <path 
+                strokeLinecap="round" 
+                strokeLinejoin="round" 
+                strokeWidth={2} 
+                d="M19 14l-7 7m0 0l-7-7m7 7V3" 
+              />
+            </svg>
+          </div>
+        </div>
       </div>
     </div>
   );

@@ -9,6 +9,90 @@ import {
   ChevronDown,
   Check,
 } from 'lucide-react';
+// ─────────────────────────────────────────────
+// CART CONTEXT
+// ─────────────────────────────────────────────
+import { createContext, useContext } from 'react';
+
+interface CartItem {
+  id: number;
+  name: string;
+  price: string;
+  image?: string;
+  quantity: number;
+}
+
+interface CartContextType {
+  cart: CartItem[];
+  addToCart: (product: { id: number; name: string; price: string; image?: string }) => void;
+  removeFromCart: (id: number) => void;
+  updateQuantity: (id: number, quantity: number) => void;
+  clearCart: () => void;
+  cartCount: number;
+  cartTotal: number;
+}
+
+const CartContext = createContext<CartContextType | null>(null);
+
+const useCart = () => {
+  const context = useContext(CartContext);
+  if (!context) throw new Error('useCart must be used within CartProvider');
+  return context;
+};
+
+const CartProvider = ({ children }: { children: React.ReactNode }) => {
+  const [cart, setCart] = useState<CartItem[]>(() => {
+    try {
+      const saved = localStorage.getItem('cart');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  useEffect(() => {
+    localStorage.setItem('cart', JSON.stringify(cart));
+  }, [cart]);
+
+  const addToCart = (product: { id: number; name: string; price: string; image?: string }) => {
+    setCart(prev => {
+      const existing = prev.find(item => item.id === product.id);
+      if (existing) {
+        return prev.map(item =>
+          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
+        );
+      }
+      return [...prev, { ...product, quantity: 1 }];
+    });
+  };
+
+  const removeFromCart = (id: number) => {
+    setCart(prev => prev.filter(item => item.id !== id));
+  };
+
+  const updateQuantity = (id: number, quantity: number) => {
+    if (quantity <= 0) {
+      removeFromCart(id);
+      return;
+    }
+    setCart(prev => prev.map(item => item.id === id ? { ...item, quantity } : item));
+  };
+
+  const clearCart = () => setCart([]);
+
+  const cartCount = cart.reduce((sum, item) => sum + item.quantity, 0);
+  
+  const cartTotal = cart.reduce((sum, item) => {
+    const price = parseInt(item.price.replace(/[^\d]/g, '')) || 0;
+    return sum + price * item.quantity;
+  }, 0);
+
+  return (
+    <CartContext.Provider value={{ cart, addToCart, removeFromCart, updateQuantity, clearCart, cartCount, cartTotal }}>
+      {children}
+    </CartContext.Provider>
+  );
+};
 const openTelegram = (message: string) => {
   window.open(`https://t.me/ChiantiPro?text=${encodeURIComponent(message)}`, '_blank');
 };
@@ -358,17 +442,32 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
         />
         
         {/* Кнопка "Подробнее" — видна всегда */}
-        <div 
-          onClick={(e) => { e.stopPropagation(); onOpen?.(); }}
-          className="absolute bottom-3 right-3 flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-sm shadow-md hover:bg-white hover:shadow-lg transition-all duration-200 z-10"
-        >
-          <svg className="w-3.5 h-3.5" style={{ color: '#4A5F6A' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-          </svg>
-          <span className="text-xs font-medium" style={{ color: '#4A5F6A' }}>Подробнее</span>
-        </div>
-      </div>
+        <div className="absolute bottom-3 right-3 flex items-center gap-2 z-10">
+  <button
+    onClick={(e) => { e.stopPropagation(); onOpen?.(); }}
+    className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-sm shadow-md hover:bg-white hover:shadow-lg transition-all duration-200"
+  >
+    <svg className="w-3.5 h-3.5" style={{ color: '#4A5F6A' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+    </svg>
+    <span className="text-xs font-medium" style={{ color: '#4A5F6A' }}>Подробнее</span>
+  </button>
+  
+  <button
+    onClick={(e) => { 
+      e.stopPropagation(); 
+      addToCart({ id: product.id, name: product.name, price: product.price, image: product.image });
+    }}
+    className="w-9 h-9 rounded-full bg-white/95 backdrop-blur-sm shadow-md hover:bg-white hover:shadow-lg hover:scale-110 transition-all duration-200 flex items-center justify-center"
+    style={{ color: '#4A5F6A' }}
+    aria-label="Добавить в корзину"
+  >
+    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+    </svg>
+  </button>
+</div>
 
       {/* Информация */}
       <div className="p-5 md:p-6 flex flex-col flex-1">
@@ -962,7 +1061,117 @@ stroke="rgba(74,95,106,0.25)"
     </div>
   );
 };
-
+const CartModal = ({ onClose }: { onClose: () => void }) => {
+  const { cart, removeFromCart, updateQuantity, clearCart, cartTotal } = useCart();
+  
+  const handleOrder = () => {
+    if (cart.length === 0) return;
+    const itemsList = cart.map(item => `• ${item.name} × ${item.quantity} = ${item.price}`).join('\n');
+    const message = `Здравствуйте! 👋\nХочу заказать:\n\n${itemsList}\n\nИтого: ${cartTotal}₽\nПодскажите, пожалуйста, как можно получить?`;
+    openTelegram(message);
+  };
+  
+  return (
+    <div 
+      className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <div 
+        className="relative bg-white rounded-3xl max-w-lg w-full max-h-[85vh] overflow-hidden shadow-2xl flex flex-col"
+        onClick={e => e.stopPropagation()}
+      >
+        {/* Заголовок */}
+        <div className="flex items-center justify-between p-6 border-b border-gray-100">
+          <h2 className="font-serif text-2xl font-bold text-gray-800">
+            Корзина {cart.length > 0 && <span className="text-gray-400 text-lg">({cart.length})</span>}
+          </h2>
+          <button 
+            onClick={onClose}
+            className="w-10 h-10 rounded-full hover:bg-gray-100 flex items-center justify-center transition-colors"
+          >
+            <X className="w-5 h-5 text-gray-600" />
+          </button>
+        </div>
+        
+        {/* Содержимое */}
+        <div className="flex-1 overflow-y-auto p-6">
+          {cart.length === 0 ? (
+            <div className="text-center py-12">
+              <svg className="w-20 h-20 mx-auto text-gray-300 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+              <p className="text-gray-500 text-lg mb-2">Корзина пуста</p>
+              <p className="text-gray-400 text-sm">Добавьте товары, чтобы оформить заказ</p>
+            </div>
+          ) : (
+            <div className="space-y-4">
+              {cart.map(item => (
+                <div key={item.id} className="flex gap-4 p-3 rounded-2xl bg-gray-50 hover:bg-gray-100 transition-colors">
+                  {item.image && (
+                    <img src={item.image} alt={item.name} className="w-20 h-20 rounded-xl object-cover shrink-0" />
+                  )}
+                  <div className="flex-1 min-w-0">
+                    <h4 className="font-medium text-gray-800 text-sm mb-1 truncate">{item.name}</h4>
+                    <p className="font-mono font-bold text-sm" style={{ color: '#4A5F6A' }}>{item.price}</p>
+                    <div className="flex items-center gap-2 mt-2">
+                      <button 
+                        onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                        className="w-7 h-7 rounded-full bg-white border border-gray-200 hover:bg-gray-50 flex items-center justify-center text-gray-600"
+                      >
+                        −
+                      </button>
+                      <span className="text-sm font-medium w-6 text-center">{item.quantity}</span>
+                      <button 
+                        onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                        className="w-7 h-7 rounded-full bg-white border border-gray-200 hover:bg-gray-50 flex items-center justify-center text-gray-600"
+                      >
+                        +
+                      </button>
+                      <button 
+                        onClick={() => removeFromCart(item.id)}
+                        className="ml-auto text-gray-400 hover:text-red-500 transition-colors"
+                      >
+                        <X className="w-4 h-4" />
+                      </button>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
+        </div>
+        
+        {/* Футер с итогом */}
+        {cart.length > 0 && (
+          <div className="p-6 border-t border-gray-100 bg-gray-50">
+            <div className="flex items-center justify-between mb-4">
+              <span className="text-gray-600">Итого:</span>
+              <span className="font-serif text-2xl font-bold" style={{ color: '#4A5F6A' }}>{cartTotal}₽</span>
+            </div>
+            <div className="flex gap-2">
+              <button
+                onClick={clearCart}
+                className="px-4 py-3 rounded-full border border-gray-200 text-gray-600 text-sm font-medium hover:bg-white transition-colors"
+              >
+                Очистить
+              </button>
+              <button
+                onClick={handleOrder}
+                className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-white font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
+                style={{ backgroundColor: '#4A5F6A' }}
+              >
+                Оформить заказ
+                <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                </svg>
+              </button>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+};
 // ─────────────────────────────────────────────
 // HEADER
 // ─────────────────────────────────────────────
@@ -970,58 +1179,84 @@ stroke="rgba(74,95,106,0.25)"
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [cartOpen, setCartOpen] = useState(false);
+  const { cartCount } = useCart();
+  
   useEffect(() => {
     const fn = () => setIsScrolled(window.scrollY > 30);
     window.addEventListener('scroll', fn);
     return () => window.removeEventListener('scroll', fn);
   }, []);
+  
   const items = [
-  { label: 'Обо мне', href: '#about' },
-  { label: 'Мои услуги', href: '#services' },
-  { label: 'Портфолио', href: '#portfolio' },
-  { label: 'Продукция', href: '#products' },
-  { label: 'Отзывы', href: '#testimonials' },
-  { label: 'Как добраться?', href: '#contact' },
-];
+    { label: 'Обо мне', href: '#about' },
+    { label: 'Мои услуги', href: '#services' },
+    { label: 'Портфолио', href: '#portfolio' },
+    { label: 'Продукция', href: '#products' },
+    { label: 'Отзывы', href: '#testimonials' },
+    { label: 'Как добраться?', href: '#contact' },
+  ];
+  
   return (
-    <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-400 ${isScrolled ? 'bg-white/96 backdrop-blur-md shadow-sm border-b border-gray-100' : 'bg-transparent'}`}>
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center h-16 md:h-20">
-          <a href="#" className="flex items-center gap-2 shrink-0">
-            <Logo size={36} />
-            <SplitHoverText text="Alina Chianti" className="font-serif text-2xl md:text-3xl font-semibold text-gray-800" />
-          </a>
-          <nav className="hidden lg:flex flex-1 items-center justify-center gap-8 xl:gap-12 mt-1 ml-10">
-  {items.map(item => (
-    <a key={item.label} href={item.href}
-      className="relative text-gray-600 text-sm xl:text-base font-medium tracking-wide whitespace-nowrap group transition-colors duration-300"
-      onMouseEnter={e => (e.currentTarget.style.color = '#4A5F6A')}
-      onMouseLeave={e => (e.currentTarget.style.color = '')}>
-      {item.label}
-      <span className="absolute left-0 -bottom-1 w-0 h-0.5 transition-all duration-300 group-hover:w-full" style={{ backgroundColor: '#4A5F6A' }} />
-    </a>
-  ))}
-</nav>
-          <div className="hidden lg:block w-44" />
-          <button className="lg:hidden p-2 ml-auto" onClick={() => setMenuOpen(!menuOpen)} aria-label="Меню">
-            {menuOpen ? <X className="w-6 h-6 text-gray-700" /> : <Menu className="w-6 h-6 text-gray-700" />}
-          </button>
-        </div>
-        {menuOpen && (
-          <div className="lg:hidden bg-white border-t border-gray-100 rounded-b-2xl shadow-xl">
-            <nav className="py-4 px-2">
+    <>
+      <header className={`fixed top-0 left-0 right-0 z-50 transition-all duration-400 ${isScrolled ? 'bg-white/96 backdrop-blur-md shadow-sm border-b border-gray-100' : 'bg-transparent'}`}>
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex items-center h-16 md:h-20">
+            <a href="#" className="flex items-center gap-2 shrink-0">
+              <Logo size={36} />
+              <SplitHoverText text="Alina Chianti" className="font-serif text-2xl md:text-3xl font-semibold text-gray-800" />
+            </a>
+            <nav className="hidden lg:flex flex-1 items-center justify-center gap-8 xl:gap-12 mt-1 ml-10">
               {items.map(item => (
                 <a key={item.label} href={item.href}
-                  className="block py-3 px-4 text-gray-700 hover:bg-gray-50 rounded-xl transition-colors duration-200 font-medium"
+                  className="relative text-gray-600 text-sm xl:text-base font-medium tracking-wide whitespace-nowrap group transition-colors duration-300"
                   onMouseEnter={e => (e.currentTarget.style.color = '#4A5F6A')}
-                  onMouseLeave={e => (e.currentTarget.style.color = '')}
-                  onClick={() => setMenuOpen(false)}>{item.label}</a>
+                  onMouseLeave={e => (e.currentTarget.style.color = '')}>
+                  {item.label}
+                  <span className="absolute left-0 -bottom-1 w-0 h-0.5 transition-all duration-300 group-hover:w-full" style={{ backgroundColor: '#4A5F6A' }} />
+                </a>
               ))}
             </nav>
+            
+            {/* Иконка корзины */}
+            <button
+              onClick={() => setCartOpen(true)}
+              className="relative p-2 ml-2 hover:bg-gray-100 rounded-full transition-colors"
+              aria-label="Корзина"
+            >
+              <svg className="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+              </svg>
+              {cartCount > 0 && (
+                <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full text-white text-xs font-bold flex items-center justify-center" style={{ backgroundColor: '#4A5F6A' }}>
+                  {cartCount}
+                </span>
+              )}
+            </button>
+            
+            <button className="lg:hidden p-2 ml-auto" onClick={() => setMenuOpen(!menuOpen)} aria-label="Меню">
+              {menuOpen ? <X className="w-6 h-6 text-gray-700" /> : <Menu className="w-6 h-6 text-gray-700" />}
+            </button>
           </div>
-        )}
-      </div>
-    </header>
+          {menuOpen && (
+            <div className="lg:hidden bg-white border-t border-gray-100 rounded-b-2xl shadow-xl">
+              <nav className="py-4 px-2">
+                {items.map(item => (
+                  <a key={item.label} href={item.href}
+                    className="block py-3 px-4 text-gray-700 hover:bg-gray-50 rounded-xl transition-colors duration-200 font-medium"
+                    onMouseEnter={e => (e.currentTarget.style.color = '#4A5F6A')}
+                    onMouseLeave={e => (e.currentTarget.style.color = '')}
+                    onClick={() => setMenuOpen(false)}>{item.label}</a>
+                ))}
+              </nav>
+            </div>
+          )}
+        </div>
+      </header>
+      
+      {/* Модалка корзины */}
+      {cartOpen && <CartModal onClose={() => setCartOpen(false)} />}
+    </>
   );
 };
 

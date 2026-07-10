@@ -414,15 +414,15 @@ const AnimatedCounter = ({ target, label, inView, special, duration = 1200 }: {
           <p className="font-serif text-5xl md:text-6xl font-bold animate-pulse" style={{ color: '#4A5F6A' }}>0</p>
         ) : special === 'infinity' ? (
           <svg className="w-18 h-18 md:w-24 md:h-24" style={{ transform: 'translateY(8px)' }} viewBox="0 0 100 50" fill="none">
-            {/* Фоновый бледный контур */}
-            <path d="M20 25 C20 15,35 15,50 25 C65 35,80 35,80 25 C80 15,65 15,50 25 C35 35,20 35,20 25"
-              stroke="rgba(74,95,106,0.2)" strokeWidth="4" strokeLinecap="round" />
-            {/* Анимированная яркая линия */}
-            <path d="M20 25 C20 15,35 15,50 25 C65 35,80 35,80 25 C80 15,65 15,50 25 C35 35,20 35,20 25"
-              stroke="#4A5F6A" strokeWidth="4" strokeLinecap="round"
-              strokeDasharray="80 120"
-              style={{ animation: 'infinity-flow 3.5s linear infinite' }} />
-          </svg>
+  {/* Фоновый бледный контур */}
+  <path d="M20 25 C20 15,35 15,50 25 C65 35,80 35,80 25 C80 15,65 15,50 25 C35 35,20 35,20 25"
+    stroke="rgba(74,95,106,0.2)" strokeWidth="4" strokeLinecap="round" />
+  {/* Анимированная яркая линия */}
+  <path d="M20 25 C20 15,35 15,50 25 C65 35,80 35,80 25 C80 15,65 15,50 25 C35 35,20 35,20 25"
+    stroke="#4A5F6A" strokeWidth="4" strokeLinecap="round"
+    strokeDasharray="80 120"
+    style={{ animation: 'infinity-flow 3.5s linear infinite' }} />
+</svg>
         ) : (
           <p className="font-serif text-5xl md:text-6xl font-bold" style={{ color: '#4A5F6A' }}>{count}+</p>
         )}
@@ -1281,13 +1281,13 @@ const WhyMe = () => {
         <div className="text-center mb-16">
           <SectionHeading text="Почему выбирают меня?" className="text-3xl sm:text-4xl md:text-5xl" />
         </div>
-        <div className="mb-16 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
+        <<div className="mb-16 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
   {inView && (
     <>
-      <AnimatedCounter target={15} label="лет опыта" inView={inView} duration={2500} />
+      <AnimatedCounter target={15} label="лет опыта" inView={inView} duration={3000} />
       <AnimatedCounter target={0} label="вреда для волос" inView={inView} special="zero" />
       <AnimatedCounter target={0} label="заботы" inView={inView} special="infinity" />
-      <AnimatedCounter target={1000} label="счастливых клиентов" inView={inView} duration={1200} />
+      <AnimatedCounter target={1000} label="счастливых клиентов" inView={inView} duration={1500} />
     </>
   )}
 </div>

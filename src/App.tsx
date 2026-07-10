@@ -255,10 +255,9 @@ const ServiceCard = ({
 
   return (
     <div
-  onClick={onOpen}
-  className="relative bg-white rounded-2xl overflow-hidden border-2 hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col"
-  style={{
-    borderColor: hovered ? 'transparent' : '#d4dde6',
+      className="relative bg-white rounded-2xl p-7 border-2 hover:-translate-y-1 transition-all duration-300 cursor-default overflow-hidden"
+      style={{
+        borderColor: hovered ? 'transparent' : '#d4dde6',
         boxShadow: hovered ? '0 12px 40px rgba(74,95,106,0.13)' : '',
         opacity: inView ? 1 : 0,
         transform: inView ? (hovered ? 'translateY(-4px)' : 'translateY(0)') : 'translateY(24px)',
@@ -291,11 +290,11 @@ const ServiceCard = ({
       <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-100 relative z-10">
         <span className="font-semibold" style={{ color: '#4A5F6A' }}>{service.price}</span>
         <button
-  onClick={() => openTelegram(`Приветствую! 👋\nХочу записаться к вам на услугу: ${service.title} — ${service.price}\nПодскажите, пожалуйста, свободное время`)}
-  className="text-sm text-gray-400 font-medium transition-colors duration-200 hover:text-[#4A5F6A]"
->
-  Записаться →
-</button>
+          onClick={() => openTelegram(`Приветствую! 👋\nХочу записаться к вам на услугу: ${service.title} — ${service.price}\nПодскажите, пожалуйста, свободное время`)}
+          className="text-sm text-gray-400 font-medium transition-colors duration-200 hover:text-[#4A5F6A]"
+        >
+          Записаться →
+        </button>
       </div>
     </div>
   );
@@ -309,11 +308,6 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
   inView: boolean;
   animKey?: number;
   onOpen?: () => void;
-}) => {
-  product: { id: number; name: string; description: string; price: string; category: string; image?: string };
-  index: number;
-  inView: boolean;
-  animKey?: number;
 }) => {
   const [hovered, setHovered] = useState(false);
   const [visible, setVisible] = useState(false);
@@ -336,6 +330,7 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
 
   return (
     <div
+      onClick={onOpen}
       className="relative bg-white rounded-2xl overflow-hidden border-2 hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col"
       style={{
         borderColor: hovered ? 'transparent' : '#d4dde6',
@@ -366,17 +361,17 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
         </div>
       </div>
 
-      {/* Информация — flex-1 заставляет этот блок растягиваться на всё доступное место */}
+      {/* Информация */}
       <div className="p-5 md:p-6 flex flex-col flex-1">
         <h3 className="font-serif text-lg md:text-xl font-semibold text-gray-800 mb-2 leading-tight">{product.name}</h3>
         <p className="text-gray-500 text-sm leading-relaxed mb-4">{product.description}</p>
         
-        {/* mt-auto прижимает цену и кнопку к самому низу карточки */}
+        {/* Цена и кнопка */}
         <div className="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
           <span className="font-mono text-xl md:text-2xl font-bold" style={{ color: '#4A5F6A' }}>{product.price}</span>
           <button
-  onClick={(e) => { e.stopPropagation(); orderProduct(); }}
-  className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-white text-sm font-medium 
+            onClick={(e) => { e.stopPropagation(); orderProduct(); }}
+            className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-white text-sm font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
             style={{ backgroundColor: '#4A5F6A' }}
             onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#3A4F5A')}
             onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#4A5F6A')}
@@ -387,6 +382,8 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
             </svg>
           </button>
         </div>
+      </div>
+    </div>
   );
 };
 

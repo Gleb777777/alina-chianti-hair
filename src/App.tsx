@@ -387,8 +387,6 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
             </svg>
           </button>
         </div>
-      </div>
-    </div>
   );
 };
 

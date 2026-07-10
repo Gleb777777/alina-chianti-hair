@@ -1662,6 +1662,7 @@ const Products = () => {
   const [animKey, setAnimKey] = useState(0);
   const [hasScrolled, setHasScrolled] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<typeof products[0] | null>(null);
+  const { cart, addToCart, updateQuantity } = useCart();
   useEffect(() => {
     if (inView && !hasScrolled) {
       setHasScrolled(true);
@@ -1948,54 +1949,6 @@ ${selectedProduct.name} — ${selectedProduct.price}
       </div>
     );
   })()}
-</div><div className="flex items-center justify-between pt-6 border-t border-gray-100">
-  <div>
-    <p className="text-gray-500 text-sm mb-1">Цена:</p>
-    <p className="font-mono text-3xl font-bold" style={{ color: '#4A5F6A' }}>
-      {selectedProduct.price}
-    </p>
-  </div>
-  <div className="flex gap-2">
-    <button
-      onClick={() => {
-        addToCart({ 
-          id: selectedProduct.id, 
-          name: selectedProduct.name, 
-          price: selectedProduct.price, 
-          image: selectedProduct.image 
-        });
-        setSelectedProduct(null);
-      }}
-      className="inline-flex items-center gap-2 px-5 py-3 rounded-full border-2 font-medium text-sm transition-all duration-200 hover:shadow-lg active:scale-95"
-      style={{ borderColor: '#4A5F6A', color: '#4A5F6A' }}
-      onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#4A5F6A'; e.currentTarget.style.color = '#fff'; }}
-      onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#4A5F6A'; }}
-    >
-      <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-      </svg>
-      В корзину
-    </button>
-    <button
-      onClick={() => {
-        openTelegram(`Здравствуйте! 👋 
-Хочу заказать товар:
-${selectedProduct.name} — ${selectedProduct.price}
-Подскажите, есть ли в наличии и как можно получить?`);
-        setSelectedProduct(null);
-      }}
-      className="inline-flex items-center gap-2 px-6 py-3 rounded-full text-white font-medium text-sm transition-all duration-200 hover:shadow-lg active:scale-95"
-      style={{ backgroundColor: '#4A5F6A' }}
-      onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#3A4F5A')}
-      onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#4A5F6A')}
-    >
-      Заказать
-      <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
-      </svg>
-    </button>
-  </div>
-</div>
 
               </div>
             </div>

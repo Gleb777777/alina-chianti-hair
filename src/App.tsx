@@ -124,11 +124,12 @@ const PaletteIcon = ({ className }: { className?: string }) => (
 // SPLIT HOVER TEXT  (letter-by-letter bounce)
 // ─────────────────────────────────────────────
 
-const SplitHoverText = ({ text, className = '' }: { text: string; className?: string }) => {
+const SplitHoverText = ({ text, className = '', noWrap = false }: { text: string; className?: string; noWrap?: boolean }) => {
   const [hovered, setHovered] = useState(false);
   return (
     <span
-      className={`inline-flex flex-wrap ${className}`}
+      className={`inline-flex ${noWrap ? '' : 'flex-wrap'} ${className}`}
+      style={noWrap ? { whiteSpace: 'nowrap', overflow: 'hidden' } : {}}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
@@ -183,9 +184,12 @@ const SplitText = ({ text, className = '', delay = 0 }: { text: string; classNam
 // SECTION HEADING with SplitHoverText
 // ─────────────────────────────────────────────
 
-const SectionHeading = ({ text, className = '' }: { text: string; className?: string }) => (
-  <h2 className={`font-serif font-semibold text-gray-800 cursor-default ${className}`}>
-    <SplitHoverText text={text} />
+const SectionHeading = ({ text, className = '', noWrap = false }: { text: string; className?: string; noWrap?: boolean }) => (
+  <h2 
+    className={`font-serif font-semibold text-gray-800 cursor-default ${className}`}
+    style={noWrap ? { whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' } : {}}
+  >
+    <SplitHoverText text={text} noWrap={noWrap} />
   </h2>
 );
 
@@ -1282,12 +1286,11 @@ const Products = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Заголовок */}
         <div className="text-center mb-12 md:mb-16 px-2">
-  <h2 
-    className="font-serif font-semibold text-gray-800 cursor-default text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl"
-    style={{ whiteSpace: 'nowrap' }}
-  >
-    Продукция
-  </h2>
+  <SectionHeading 
+    text="Продукция" 
+    className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl"
+    noWrap={true}
+  />
   <p className="text-gray-500 mt-4 text-sm sm:text-base md:text-lg max-w-2xl mx-auto px-2">
     Средства и аксессуары, которые я использую в работе и рекомендую своим клиентам
   </p>

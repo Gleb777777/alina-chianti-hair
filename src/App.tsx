@@ -1907,16 +1907,6 @@ const ProductModal = ({
                     {quantity}
                   </span>
                   <button
-                    onClick={() => updateQuantity(product.id, quantity + 1)}
-                    className="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg active:scale-95"
-                    style={{ backgroundColor: '#4A5F6A', color: '#fff' }}
-                  >
-                    +
-                  </button>
-                </div>
-              ) : (
-                <div className="flex flex-col gap-2">
-                  <button
                     onClick={() => {
                       addToCart({ 
                         id: product.id, 
@@ -1925,44 +1915,29 @@ const ProductModal = ({
                         image: product.image 
                       });
                     }}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full border-2 font-medium transition-all duration-300 hover:shadow-lg active:scale-95 hover:-translate-y-1 group"
-                    style={{ borderColor: '#4A5F6A', color: '#4A5F6A' }}
-                    onMouseEnter={e => {
-                      (e.currentTarget as HTMLButtonElement).style.backgroundColor = '#4A5F6A';
-                      (e.currentTarget as HTMLButtonElement).style.color = '#fff';
-                      (e.currentTarget as HTMLButtonElement).style.transform = 'translateY(-2px)';
-                    }}
-                    onMouseLeave={e => {
-                      (e.currentTarget as HTMLButtonElement).style.backgroundColor = '';
-                      (e.currentTarget as HTMLButtonElement).style.color = '';
-                      (e.currentTarget as HTMLButtonElement).style.transform = '';
-                    }}
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-[#4A5F6A] text-white font-medium transition-all duration-300 hover:bg-[#3A4F5A] hover:shadow-lg hover:-translate-y-1 active:scale-95 group"
                   >
                     <svg className="w-5 h-5 transition-transform duration-300 group-hover:rotate-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                     </svg>
                     Добавить в корзину
                   </button>
-                                    <button
+                  <button
                     onClick={() => {
-                      addToCart({ 
-                        id: product.id, 
-                        name: product.name, 
-                        price: product.price, 
-                        image: product.image 
-                      });
+                      openTelegram(`Здравствуйте! 👋 
+Хочу заказать товар:
+${product.name} — ${product.price}
+Подскажите, есть ли в наличии и как можно получить?`);
+                      onClose();
                     }}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full border-2 border-[#4A5F6A] font-medium bg-white text-[#4A5F6A] transition-all duration-300 hover:bg-[#4A5F6A] hover:text-white hover:shadow-lg hover:-translate-y-1 active:scale-95 group"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-[#3A4F5A] text-white font-medium transition-all duration-300 hover:bg-[#2A3F4A] hover:shadow-xl hover:-translate-y-1 active:scale-95 group"
                   >
-                    <svg className="w-5 h-5 transition-transform duration-300 group-hover:rotate-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-                    </svg>
                     Заказать через Telegram
                     <svg className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-rotate-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
                     </svg>
                   </button>
-                </div>
+                  </div>
               )}
             </div>
           </div>

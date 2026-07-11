@@ -104,19 +104,34 @@ const MSG_GENERAL = 'Алина, приветствую! 👋 \nХочу зап�
 // HOOKS
 // ─────────────────────────────────────────────
 
-function useInView(threshold = 0.15) {
+function useInView(threshold = 0.1) {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
+  
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
+    
+    // Принудительно показываем через 800ms для мобильных
+    const timer = setTimeout(() => setInView(true), 800);
+    
     const obs = new IntersectionObserver(
-      ([entry]) => { if (entry.isIntersecting) { setInView(true); obs.disconnect(); } },
+      ([entry]) => { 
+        if (entry.isIntersecting) { 
+          setInView(true); 
+          obs.disconnect(); 
+          clearTimeout(timer);
+        } 
+      },
       { threshold }
     );
     obs.observe(el);
-    return () => obs.disconnect();
+    return () => {
+      obs.disconnect();
+      clearTimeout(timer);
+    };
   }, [threshold]);
+  
   return { ref, inView };
 }
 
@@ -403,15 +418,13 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
   const quantity = cartItem?.quantity || 0;
 
   useEffect(() => {
-    // Показываем сразу на мобильных или когда в view
-    if (!inView) {
-      setVisible(false);
-      return;
-    }
+    // На мобильных показываем сразу
+    const isMobile = window.innerWidth < 768;
+    const delay = isMobile ? 0 : index * 120;
     
-    const t = setTimeout(() => setVisible(true), index * 120);
+    const t = setTimeout(() => setVisible(true), delay);
     return () => clearTimeout(t);
-  }, [inView, animKey, index]);
+  }, [animKey, index]);
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -668,11 +681,10 @@ const ImageRow = ({ images, title, inView, groupDelay = 0 }: { images: { src: st
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [isVisible, setIsVisible] = useState(false);
   
-  // Показываем через 500ms если inView не сработал
   useEffect(() => {
-    const timer = setTimeout(() => setIsVisible(true), 500);
+    const timer = setTimeout(() => setIsVisible(true), 500 + groupDelay * 1000);
     return () => clearTimeout(timer);
-  }, []);
+  }, [groupDelay]);
   
   const showContent = inView || isVisible;
   
@@ -1422,7 +1434,17 @@ const TiltCard = ({ children, className = '' }: { children: React.ReactNode; cla
 // ─────────────────────────────────────────────
 
 const About = () => {
-  const { ref, inView } = useInView(0.15);
+  const { ref, inView } = useInView(0.1);
+  const [isVisible, setIsVisible] = useState(false);
+  
+  // Показываем через 600ms независимо от inView
+  useEffect(() => {
+    const timer = setTimeout(() => setIsVisible(true), 600);
+    return () => clearTimeout(timer);
+  }, []);
+  
+  const showContent = inView || isVisible;
+  
   return (
     <section id="about" className="py-24 md:py-36 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1432,9 +1454,9 @@ const About = () => {
           <div 
   className="lg:hidden relative transition-all duration-1000"
   style={{ 
-    opacity: inView ? 1 : 0, 
-    transform: inView ? 'translateY(0) scale(1)' : 'translateY(30px) scale(0.95)',
-    animation: inView ? 'float 6s ease-in-out infinite' : 'none'
+    opacity: showContent ? 1 : 0, 
+    transform: showContent ? 'translateY(0) scale(1)' : 'translateY(30px) scale(0.95)',
+    animation: showContent ? 'float 6s ease-in-out infinite' : 'none'
   }}
 >
   <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl">
@@ -1639,20 +1661,18 @@ onMouseEnter={e => (e.currentTarget.style.color = '#3A4F5A')} onMouseLeave={e =>
 };
 const Products = () => {
   const [filter, setFilter] = useState('Все');
-  const { ref, inView } = useInView(0.1); // ← Уменьшили threshold
+  const { ref, inView } = useInView(0.1);
   const [animKey, setAnimKey] = useState(0);
   const [hasScrolled, setHasScrolled] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<typeof products[0] | null>(null);
   const { cart, addToCart, updateQuantity } = useCart();
   
-  // Принудительно показываем через 1 секунду если inView не сработал
+  // Принудительно показываем через 500ms
   useEffect(() => {
     const timer = setTimeout(() => {
-      if (!hasScrolled) {
-        setHasScrolled(true);
-        setAnimKey(k => k + 1);
-      }
-    }, 1000);
+      setHasScrolled(true);
+      setAnimKey(k => k + 1);
+    }, 500);
     return () => clearTimeout(timer);
   }, []);
   

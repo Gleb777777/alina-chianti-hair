@@ -697,7 +697,6 @@ const ImageRow = ({ images, title, inView, groupDelay = 0 }: { images: { src: st
         <div className="flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
           {images.map((img, i) => (
             <div 
-  <div 
   key={img.src}
   className="flex-shrink-0 w-64 h-80 rounded-2xl overflow-hidden shadow-lg snap-start"
   style={{ 

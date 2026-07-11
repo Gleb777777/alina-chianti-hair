@@ -2059,12 +2059,12 @@ const Products = () => {
   />
 )}
   
-  // Анимация появления блоков
-  const [blockVisible, setBlockVisible] = useState({
-    usage: false,
-    composition: false,
-    benefits: false
-  });
+  /// Анимация появления блоков
+const [blockVisible, setBlockVisible] = useState({
+  usage: false,
+  composition: false,
+  benefits: false
+});
   
   useEffect(() => {
     const timers = [

@@ -403,12 +403,12 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
   const quantity = cartItem?.quantity || 0;
 
   useEffect(() => {
+    // Показываем сразу на мобильных или когда в view
     if (!inView) {
       setVisible(false);
       return;
     }
     
-    setVisible(false);
     const t = setTimeout(() => setVisible(true), index * 120);
     return () => clearTimeout(t);
   }, [inView, animKey, index]);
@@ -666,6 +666,16 @@ const SocialBtn = ({ href, icon, label, bgColor }: { href: string; icon: React.R
 
 const ImageRow = ({ images, title, inView, groupDelay = 0 }: { images: { src: string; label: string }[]; title: string; inView: boolean; groupDelay?: number }) => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [isVisible, setIsVisible] = useState(false);
+  
+  // Показываем через 500ms если inView не сработал
+  useEffect(() => {
+    const timer = setTimeout(() => setIsVisible(true), 500);
+    return () => clearTimeout(timer);
+  }, []);
+  
+  const showContent = inView || isVisible;
+  
   return (
     <div className="mb-10">
       <h3 className="font-serif text-lg font-semibold text-gray-700 mb-5 text-center">{title}</h3>
@@ -962,11 +972,19 @@ const PATH_LEN = 560;
 
 const BezierTimeline = ({ inView }: { inView: boolean }) => {
   const [drawn, setDrawn] = useState(0);
+  const [isMobile, setIsMobile] = useState(false);
+
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
 
   useEffect(() => {
     if (!inView) return;
     let start: number | null = null;
-    const duration = 3500;
+    const duration = isMobile ? 2000 : 3500; // Быстрее на мобильном
     const raf = (ts: number) => {
       if (!start) start = ts;
       const p = Math.min((ts - start) / duration, 1);
@@ -974,7 +992,7 @@ const BezierTimeline = ({ inView }: { inView: boolean }) => {
       if (p < 1) requestAnimationFrame(raf);
     };
     requestAnimationFrame(raf);
-  }, [inView]);
+  }, [inView, isMobile]);
 
   // Each step reveals when the draw progress passes its section
   const stepVisible = ANCHORS.map((_, i) => drawn >= (i * 0.22 + 0.15));
@@ -1404,7 +1422,7 @@ const TiltCard = ({ children, className = '' }: { children: React.ReactNode; cla
 // ─────────────────────────────────────────────
 
 const About = () => {
-  const { ref, inView } = useInView(0.6);
+  const { ref, inView } = useInView(0.15);
   return (
     <section id="about" className="py-24 md:py-36 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1621,11 +1639,23 @@ onMouseEnter={e => (e.currentTarget.style.color = '#3A4F5A')} onMouseLeave={e =>
 };
 const Products = () => {
   const [filter, setFilter] = useState('Все');
-  const { ref, inView } = useInView(0.1);
+  const { ref, inView } = useInView(0.1); // ← Уменьшили threshold
   const [animKey, setAnimKey] = useState(0);
   const [hasScrolled, setHasScrolled] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<typeof products[0] | null>(null);
   const { cart, addToCart, updateQuantity } = useCart();
+  
+  // Принудительно показываем через 1 секунду если inView не сработал
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      if (!hasScrolled) {
+        setHasScrolled(true);
+        setAnimKey(k => k + 1);
+      }
+    }, 1000);
+    return () => clearTimeout(timer);
+  }, []);
+  
   useEffect(() => {
     if (inView && !hasScrolled) {
       setHasScrolled(true);

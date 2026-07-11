@@ -697,13 +697,13 @@ const ImageRow = ({ images, title, inView, groupDelay = 0 }: { images: { src: st
         <div className="flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
           {images.map((img, i) => (
             <div 
-              key={img.src}
-              className="flex-shrink-0 w-64 h-80 rounded-2xl overflow-hidden shadow-lg snap-start"
-              style={{ 
-  opacity: inView ? 1 : 0, 
-  transform: inView ? 'translateY(0)' : 'translateY(20px)', 
-  transition: `opacity 0.6s ease ${groupDelay + i * 0.15}s, transform 0.6s ease ${groupDelay + i * 0.15}s`
-}}
+  key={img.src}
+  className="flex-shrink-0 w-64 h-80 rounded-2xl overflow-hidden shadow-lg snap-start"
+  style={{ 
+    opacity: inView ? 1 : 0, 
+    transform: inView ? 'translateY(0)' : 'translateY(20px)', 
+    transition: `opacity 0.6s ease ${groupDelay + i * 0.15}s, transform 0.6s ease ${groupDelay + i * 0.15}s`
+  }}
             >
               <img 
                 src={img.src} 
@@ -732,9 +732,9 @@ const ImageRow = ({ images, title, inView, groupDelay = 0 }: { images: { src: st
   top: 0, 
   transform: `translateX(calc(-50% + ${offset}px)) translateY(${isHovered ? -14 : 0}px) scale(${isHovered ? 1.12 : 1}) rotate(${isHovered ? 0 : (i % 2 === 0 ? -4 : 4)}deg)`, 
   zIndex: isHovered ? 20 : i + 1, 
-  opacity: inView ? 1 : 0, 
+  opacity: showContent ? 1 : 0, 
   transition: `opacity 0.6s ease ${groupDelay + i * 0.15}s`,
-  transitionDelay: inView ? `${groupDelay + i * 0.15}s` : '0s' 
+  transitionDelay: showContent ? `${groupDelay + i * 0.15}s` : '0s' 
 }}
               onMouseEnter={() => setHoveredIndex(i)} 
               onMouseLeave={() => setHoveredIndex(null)}
@@ -1467,19 +1467,19 @@ const About = () => {
     />
   </div>
   <div 
-    className="absolute bottom-4 right-4 text-white px-4 py-3 rounded-xl shadow-lg transition-all duration-500 hover:scale-110" 
-    style={{ 
-      backgroundColor: '#4A5F6A',
-      animation: inView ? 'pulse-badge 2s ease-in-out infinite' : 'none'
-    }}
-  >
+  className="absolute bottom-4 right-4 text-white px-4 py-3 rounded-xl shadow-lg transition-all duration-500 hover:scale-110" 
+  style={{ 
+    backgroundColor: '#4A5F6A',
+    animation: showContent ? 'pulse-badge 2s ease-in-out infinite' : 'none'
+  }}
+>
     <p className="font-serif text-2xl font-bold leading-none">15+</p>
     <p className="text-xs mt-0.5" style={{ color: 'rgba(255,255,255,0.9)' }}>лет опыта</p>
   </div>
 </div>
 
           {/* Десктопная версия фото */}
-          <TiltCard className={`relative hidden lg:block transition-all duration-700 ${inView ? 'opacity-100' : 'opacity-0'}`}>
+          <TiltCard className={`relative hidden lg:block transition-all duration-700 ${showContent ? 'opacity-100' : 'opacity-0'}`}>
             <div className="aspect-[4/5] rounded-3xl overflow-hidden shadow-2xl group/photo">
               <img 
                 src="/images/1.jpg" 
@@ -1497,7 +1497,7 @@ const About = () => {
           </TiltCard>
 
           {/* Правая колонка с текстом */}
-          <div className="lg:pt-4" style={{ opacity: inView ? 1 : 0, transform: inView ? 'translateY(0)' : 'translateY(24px)', transition: 'opacity 0.7s ease 0.2s, transform 0.7s ease 0.2s' }}>
+          <div className="lg:pt-4" style={{ opacity: showContent ? 1 : 0, transform: showContent ? 'translateY(0)' : 'translateY(24px)', transition: 'opacity 0.7s ease 0.2s, transform 0.7s ease 0.2s' }}>
             <SectionHeading text="Обо мне" className="text-4xl md:text-5xl mb-8" />
             <div className="space-y-4 text-gray-500 leading-relaxed text-base md:text-lg mb-10">
               <p>Меня зовут Алина, для меня волосы — это не просто стрижка или окрашивание. Это часть образа, уверенности и отношения к себе.</p>
@@ -1507,10 +1507,10 @@ const About = () => {
 
             {/* Timeline */}
             <div className="relative" style={{ height: VB_H }}>
-              <BezierTimeline inView={inView} />
+              <BezierTimeline inView={showContent} />
             </div>
 
-            <div className="mt-4 text-right pr-2" style={{ opacity: inView ? 1 : 0, transform: inView ? 'translateY(0)' : 'translateY(12px)', transition: 'opacity 0.7s ease 1.9s, transform 0.7s ease 1.9s' }}>
+            <div className="mt-4 text-right pr-2" style={{ opacity: showContent ? 1 : 0, transform: showContent ? 'translateY(0)' : 'translateY(12px)', transition: 'opacity 0.7s ease 1.9s, transform 0.7s ease 1.9s' }}>
               <span style={{ color: '#4A5F6A', fontFamily: "'Playfair Display',Georgia,serif", fontStyle: 'italic', fontSize: '1rem', opacity: 0.75 }}>
                 И это только начало &#x2661;
               </span>

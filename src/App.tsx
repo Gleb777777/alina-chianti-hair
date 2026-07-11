@@ -454,12 +454,12 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
       onClick={onOpen}
       className="relative bg-white rounded-2xl overflow-hidden border-2 hover:-translate-y-2 transition-all duration-300 cursor-pointer flex flex-col"
       style={{
-        borderColor: hovered ? 'transparent' : '#d4dde6',
-        boxShadow: hovered ? '0 20px 50px rgba(74,95,106,0.15)' : '0 4px 15px rgba(0,0,0,0.05)',
-        opacity: visible && inView ? 1 : 0,
-        transform: visible && inView ? (hovered ? 'translateY(-8px) scale(1.02)' : 'translateY(0)') : 'translateY(30px)',
-        transition: `opacity 0.7s ease, transform 0.7s ease, box-shadow 0.3s ease, border-color 0.3s ease`,
-      }}
+  borderColor: hovered ? 'transparent' : '#d4dde6',
+  boxShadow: hovered ? '0 20px 50px rgba(74,95,106,0.15)' : '0 4px 15px rgba(0,0,0,0.05)',
+  opacity: visible ? 1 : 0,
+  transform: visible ? (hovered ? 'translateY(-8px) scale(1.02)' : 'translateY(0)') : 'translateY(30px)',
+  transition: `opacity 0.7s ease, transform 0.7s ease, box-shadow 0.3s ease, border-color 0.3s ease`,
+}}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
@@ -697,14 +697,15 @@ const ImageRow = ({ images, title, inView, groupDelay = 0 }: { images: { src: st
         <div className="flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory" style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
           {images.map((img, i) => (
             <div 
+  <div 
   key={img.src}
   className="flex-shrink-0 w-64 h-80 rounded-2xl overflow-hidden shadow-lg snap-start"
   style={{ 
-    opacity: inView ? 1 : 0, 
-    transform: inView ? 'translateY(0)' : 'translateY(20px)', 
+    opacity: showContent ? 1 : 0, 
+    transform: showContent ? 'translateY(0)' : 'translateY(20px)', 
     transition: `opacity 0.6s ease ${groupDelay + i * 0.15}s, transform 0.6s ease ${groupDelay + i * 0.15}s`
   }}
-            >
+>
               <img 
                 src={img.src} 
                 alt={img.label} 

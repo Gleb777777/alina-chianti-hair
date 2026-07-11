@@ -570,23 +570,7 @@ const AnimatedCounter = ({ target, label, inView, special, duration = 1200 }: {
   special?: 'zero' | 'infinity';
   duration?: number;
 }) => {
-  const [count, setCount] = useState(0);
-  const [hasAnimated, setHasAnimated] = useState(false);
-
-  useEffect(() => {
-    if (!inView || hasAnimated) return;
-    setHasAnimated(true);
-    
-    let start = 0;
-    const step = Math.ceil(target / (duration / 40));
-    const timer = setInterval(() => {
-      start = Math.min(start + step, target);
-      setCount(start);
-      if (start >= target) clearInterval(timer);
-    }, 40);
-    return () => clearInterval(timer);
-  }, [inView, target, duration, hasAnimated]);
-
+  const count = useCounter(target, duration, inView);
   return (
     <div className="text-center flex flex-col items-center justify-between h-32">
       <div className="flex items-center justify-center flex-1">

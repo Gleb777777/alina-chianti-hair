@@ -153,17 +153,31 @@ function useInView(threshold = 0.1) {
 
 function useCounter(target: number, duration: number, active: boolean) {
   const [count, setCount] = useState(0);
+  const [hasAnimated, setHasAnimated] = useState(false);
+  
   useEffect(() => {
-    if (!active) return;
-    let start = 0;
-    const step = Math.ceil(target / (duration / 40));
-    const timer = setInterval(() => {
-      start = Math.min(start + step, target);
-      setCount(start);
-      if (start >= target) clearInterval(timer);
-    }, 40);
-    return () => clearInterval(timer);
-  }, [active, target, duration]);
+    if (!active || hasAnimated) return;
+    setHasAnimated(true);
+    
+    let startTime: number | null = null;
+    
+    const animate = (currentTime: number) => {
+      if (!startTime) startTime = currentTime;
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const currentCount = Math.floor(progress * target);
+      setCount(currentCount);
+      
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        setCount(target);
+      }
+    };
+    
+    requestAnimationFrame(animate);
+  }, [active, target, duration, hasAnimated]);
+  
   return count;
 }
 
@@ -586,7 +600,7 @@ const AnimatedCounter = ({ target, label, inView, special, duration = 1200 }: {
               style={{ animation: 'infinity-flow 3.5s linear infinite' }} />
           </svg>
         ) : (
-          <p className="font-serif text-5xl md:text-6xl font-bold" style={{ color: '#4A5F6A' }}>{count}+</p>
+          <p className="font-serif text-5xl md:text-6xl font-bold animate-count-up" style={{ color: '#4A5F6A' }}>{count}+</p>
         )}
       </div>
       <p className="text-gray-400 text-sm mt-2">{label}</p>

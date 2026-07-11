@@ -2098,19 +2098,20 @@ const Testimonials = () => {
     { text: 'Хочу выразить огромную благодарность за шампунь и бальзам! Много разных перепробовала, но от вашего эффект просто огонь ❣️\nБальзам тоже мега крутой. Всего лишь чуть-чуть и получается сказка!'},
     { text: 'Крем для волос просто чудо! Как появится ещё, напишите, я возьму) 😉'},
   ];
+  
   return (
     <section id="testimonials" className="py-24 md:py-36 bg-gray-50">
-  <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div className="text-center mb-16">
-      <SectionHeading text="Отзывы" className="text-4xl md:text-5xl" />
-    </div>
-    <div ref={ref}><StackedSection testimonials={testimonials} inView={inView} /></div>
-    
-    <div className="mt-12 text-center">
-      <p className="text-gray-400 text-sm italic max-w-xl mx-auto">{'Ваши отзывы — это то, что вдохновляет меня становиться лучше каждый день. Спасибо за доверие!'}</p>
-    </div>
-  </div>
-</section>
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-16">
+          <SectionHeading text="Отзывы" className="text-4xl md:text-5xl" />
+        </div>
+        <div ref={ref}><StackedSection testimonials={testimonials} inView={inView} /></div>
+        
+        <div className="mt-12 text-center">
+          <p className="text-gray-400 text-sm italic max-w-xl mx-auto">{'Ваши отзывы — это то, что вдохновляет меня становиться лучше каждый день. Спасибо за доверие!'}</p>
+        </div>
+      </div>
+    </section>
   );
 };
 

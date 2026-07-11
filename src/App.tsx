@@ -2067,14 +2067,17 @@ const Products = () => {
 
       {/* МОДАЛЬНОЕ ОКНО ТОВАРА */}
      {selectedProduct && (
-  <ProductModal 
-    product={selectedProduct}
-    onClose={() => setSelectedProduct(null)}
-    cart={cart}
-    addToCart={addToCart}
-    updateQuantity={updateQuantity}
-  />
-)}
+        <ProductModal 
+          product={selectedProduct}
+          onClose={() => setSelectedProduct(null)}
+          cart={cart}
+          addToCart={addToCart}
+          updateQuantity={updateQuantity}
+        />
+      )}
+    </section>
+  );
+};
   
 
 // ─────────────────────────────────────────────

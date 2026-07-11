@@ -1766,7 +1766,7 @@ const ProductModal = ({
         {/* Кнопка закрытия */}
         <button 
           onClick={onClose}
-          className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm hover:bg-gray-100 flex items-center justify-center transition-colors z-10 shadow-md"
+          className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm hover:bg-gray-100 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:rotate-90 z-10 shadow-md"
         >
           <X className="w-5 h-5 text-gray-600" />
         </button>
@@ -1796,14 +1796,23 @@ const ProductModal = ({
 
           {/* Способ применения */}
           <div 
-            className="bg-blue-50/50 rounded-2xl p-5 mb-5 border border-blue-100 transition-all duration-500"
+            className="bg-blue-50/50 rounded-2xl p-5 mb-5 border border-blue-100 transition-all duration-700 hover:shadow-lg hover:-translate-y-1"
             style={{ 
               opacity: blockVisible.usage ? 1 : 0,
-              transform: blockVisible.usage ? 'translateY(0)' : 'translateY(20px)'
+              transform: blockVisible.usage ? 'translateY(0)' : 'translateY(20px)',
+              transition: 'opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease'
+            }}
+            onMouseEnter={e => {
+              (e.currentTarget as HTMLDivElement).style.boxShadow = '0 10px 30px rgba(74,95,106,0.12)';
+              (e.currentTarget as HTMLDivElement).style.borderColor = '#4A5F6A';
+            }}
+            onMouseLeave={e => {
+              (e.currentTarget as HTMLDivElement).style.boxShadow = '';
+              (e.currentTarget as HTMLDivElement).style.borderColor = '';
             }}
           >
-            <h4 className="font-semibold text-gray-800 mb-2 flex items-center gap-2">
-              <svg className="w-5 h-5" style={{ color: '#4A5F6A' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <h4 className="font-semibold text-gray-800 mb-2 flex items-center gap-2 group">
+              <svg className="w-5 h-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12" style={{ color: '#4A5F6A' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
               </svg>
               Способ применения
@@ -1815,15 +1824,24 @@ const ProductModal = ({
 
           {/* Состав */}
           <div 
-            className="bg-gray-50 rounded-2xl p-5 mb-5 transition-all duration-500"
+            className="bg-gray-50 rounded-2xl p-5 mb-5 transition-all duration-700 hover:shadow-lg hover:-translate-y-1"
             style={{ 
               opacity: blockVisible.composition ? 1 : 0,
               transform: blockVisible.composition ? 'translateY(0)' : 'translateY(20px)',
-              transitionDelay: '100ms'
+              transitionDelay: '100ms',
+              transition: 'opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease'
+            }}
+            onMouseEnter={e => {
+              (e.currentTarget as HTMLDivElement).style.boxShadow = '0 10px 30px rgba(74,95,106,0.12)';
+              (e.currentTarget as HTMLDivElement).style.backgroundColor = '#f9fafb';
+            }}
+            onMouseLeave={e => {
+              (e.currentTarget as HTMLDivElement).style.boxShadow = '';
+              (e.currentTarget as HTMLDivElement).style.backgroundColor = '';
             }}
           >
-            <h4 className="font-semibold text-gray-800 mb-2 flex items-center gap-2">
-              <svg className="w-5 h-5" style={{ color: '#4A5F6A' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <h4 className="font-semibold text-gray-800 mb-2 flex items-center gap-2 group">
+              <svg className="w-5 h-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12" style={{ color: '#4A5F6A' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
               </svg>
               Состав
@@ -1835,26 +1853,27 @@ const ProductModal = ({
 
           {/* Преимущества */}
           <div 
-            className="mb-6 transition-all duration-500"
+            className="mb-6 transition-all duration-700"
             style={{ 
               opacity: blockVisible.benefits ? 1 : 0,
               transform: blockVisible.benefits ? 'translateY(0)' : 'translateY(20px)',
-              transitionDelay: '200ms'
+              transitionDelay: '200ms',
+              transition: 'opacity 0.6s ease, transform 0.6s ease'
             }}
           >
             <h4 className="font-semibold text-gray-800 mb-3">Преимущества:</h4>
             <ul className="space-y-2">
-              <li className="flex items-start gap-2 text-gray-600">
-                <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
-                <span className="text-sm">Профессиональное качество</span>
+              <li className="flex items-start gap-2 text-gray-600 group cursor-default">
+                <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5 transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
+                <span className="text-sm transition-colors duration-300 group-hover:text-gray-800">Профессиональное качество</span>
               </li>
-              <li className="flex items-start gap-2 text-gray-600">
-                <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
-                <span className="text-sm">Бережный уход за волосами</span>
+              <li className="flex items-start gap-2 text-gray-600 group cursor-default">
+                <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5 transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
+                <span className="text-sm transition-colors duration-300 group-hover:text-gray-800">Бережный уход за волосами</span>
               </li>
-              <li className="flex items-start gap-2 text-gray-600">
-                <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
-                <span className="text-sm">Рекомендовано мастером</span>
+              <li className="flex items-start gap-2 text-gray-600 group cursor-default">
+                <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5 transition-transform duration-300 group-hover:scale-125 group-hover:rotate-12" />
+                <span className="text-sm transition-colors duration-300 group-hover:text-gray-800">Рекомендовано мастером</span>
               </li>
             </ul>
           </div>
@@ -1864,7 +1883,7 @@ const ProductModal = ({
             <div className="flex flex-col gap-4 max-w-[600px] mx-auto">
               <div>
                 <p className="text-gray-500 text-sm mb-1">Цена:</p>
-                <p className="font-mono text-3xl md:text-4xl font-bold" style={{ color: '#4A5F6A' }}>
+                <p className="font-mono text-3xl md:text-4xl font-bold transition-transform duration-300 hover:scale-110" style={{ color: '#4A5F6A' }}>
                   {product.price}
                 </p>
               </div>
@@ -1879,7 +1898,7 @@ const ProductModal = ({
                         updateQuantity(product.id, 0);
                       }
                     }}
-                    className="w-12 h-12 rounded-full border-2 flex items-center justify-center transition-colors hover:bg-gray-100"
+                    className="w-12 h-12 rounded-full border-2 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg active:scale-95"
                     style={{ borderColor: '#4A5F6A', color: '#4A5F6A' }}
                   >
                     −
@@ -1889,7 +1908,7 @@ const ProductModal = ({
                   </span>
                   <button
                     onClick={() => updateQuantity(product.id, quantity + 1)}
-                    className="w-12 h-12 rounded-full flex items-center justify-center transition-colors"
+                    className="w-12 h-12 rounded-full flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg active:scale-95"
                     style={{ backgroundColor: '#4A5F6A', color: '#fff' }}
                   >
                     +
@@ -1906,10 +1925,20 @@ const ProductModal = ({
                         image: product.image 
                       });
                     }}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full border-2 font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full border-2 font-medium transition-all duration-300 hover:shadow-lg active:scale-95 hover:-translate-y-1 group"
                     style={{ borderColor: '#4A5F6A', color: '#4A5F6A' }}
+                    onMouseEnter={e => {
+                      (e.currentTarget as HTMLButtonElement).style.backgroundColor = '#4A5F6A';
+                      (e.currentTarget as HTMLButtonElement).style.color = '#fff';
+                      (e.currentTarget as HTMLButtonElement).style.transform = 'translateY(-2px)';
+                    }}
+                    onMouseLeave={e => {
+                      (e.currentTarget as HTMLButtonElement).style.backgroundColor = '';
+                      (e.currentTarget as HTMLButtonElement).style.color = '';
+                      (e.currentTarget as HTMLButtonElement).style.transform = '';
+                    }}
                   >
-                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <svg className="w-5 h-5 transition-transform duration-300 group-hover:rotate-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                       <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
                     </svg>
                     Добавить в корзину
@@ -1922,11 +1951,19 @@ ${product.name} — ${product.price}
 Подскажите, есть ли в наличии и как можно получить?`);
                       onClose();
                     }}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full text-white font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full text-white font-medium transition-all duration-300 hover:shadow-lg active:scale-95 hover:-translate-y-1 group"
                     style={{ backgroundColor: '#4A5F6A' }}
+                    onMouseEnter={e => {
+                      (e.currentTarget as HTMLButtonElement).style.backgroundColor = '#3A4F5A';
+                      (e.currentTarget as HTMLButtonElement).style.transform = 'translateY(-2px) scale(1.02)';
+                    }}
+                    onMouseLeave={e => {
+                      (e.currentTarget as HTMLButtonElement).style.backgroundColor = '';
+                      (e.currentTarget as HTMLButtonElement).style.transform = '';
+                    }}
                   >
                     Заказать через Telegram
-                    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                    <svg className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-rotate-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                       <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
                     </svg>
                   </button>

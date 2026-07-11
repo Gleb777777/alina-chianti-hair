@@ -570,7 +570,23 @@ const AnimatedCounter = ({ target, label, inView, special, duration = 1200 }: {
   special?: 'zero' | 'infinity';
   duration?: number;
 }) => {
-  const count = useCounter(target, duration, inView);
+  const [count, setCount] = useState(0);
+  const [hasAnimated, setHasAnimated] = useState(false);
+
+  useEffect(() => {
+    if (!inView || hasAnimated) return;
+    setHasAnimated(true);
+    
+    let start = 0;
+    const step = Math.ceil(target / (duration / 40));
+    const timer = setInterval(() => {
+      start = Math.min(start + step, target);
+      setCount(start);
+      if (start >= target) clearInterval(timer);
+    }, 40);
+    return () => clearInterval(timer);
+  }, [inView, target, duration, hasAnimated]);
+
   return (
     <div className="text-center flex flex-col items-center justify-between h-32">
       <div className="flex items-center justify-center flex-1">
@@ -578,15 +594,13 @@ const AnimatedCounter = ({ target, label, inView, special, duration = 1200 }: {
           <p className="font-serif text-5xl md:text-6xl font-bold animate-pulse" style={{ color: '#4A5F6A' }}>0</p>
         ) : special === 'infinity' ? (
           <svg className="w-18 h-18 md:w-24 md:h-24" style={{ transform: 'translateY(8px)' }} viewBox="0 0 100 50" fill="none">
-  {/* Фоновый бледный контур */}
-  <path d="M20 25 C20 15,35 15,50 25 C65 35,80 35,80 25 C80 15,65 15,50 25 C35 35,20 35,20 25"
-    stroke="rgba(74,95,106,0.2)" strokeWidth="4" strokeLinecap="round" />
-  {/* Анимированная яркая линия */}
-  <path d="M20 25 C20 15,35 15,50 25 C65 35,80 35,80 25 C80 15,65 15,50 25 C35 35,20 35,20 25"
-    stroke="#4A5F6A" strokeWidth="4" strokeLinecap="round"
-    strokeDasharray="80 120"
-    style={{ animation: 'infinity-flow 3.5s linear infinite' }} />
-</svg>
+            <path d="M20 25 C20 15,35 15,50 25 C65 35,80 35,80 25 C80 15,65 15,50 25 C35 35,20 35,20 25"
+              stroke="rgba(74,95,106,0.2)" strokeWidth="4" strokeLinecap="round" />
+            <path d="M20 25 C20 15,35 15,50 25 C65 35,80 35,80 25 C80 15,65 15,50 25 C35 35,20 35,20 25"
+              stroke="#4A5F6A" strokeWidth="4" strokeLinecap="round"
+              strokeDasharray="80 120"
+              style={{ animation: 'infinity-flow 3.5s linear infinite' }} />
+          </svg>
         ) : (
           <p className="font-serif text-5xl md:text-6xl font-bold" style={{ color: '#4A5F6A' }}>{count}+</p>
         )}

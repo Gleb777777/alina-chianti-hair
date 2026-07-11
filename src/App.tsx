@@ -2058,7 +2058,6 @@ const Products = () => {
           updateQuantity={updateQuantity}
         />
       )}
-})()}
     </section>
   );
 };

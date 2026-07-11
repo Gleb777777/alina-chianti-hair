@@ -112,7 +112,7 @@ function useInView(threshold = 0.1) {
     const el = ref.current;
     if (!el) return;
     
-    // Принудительно показываем через 800ms для мобильных
+    // Fallback для мобильных
     const timer = setTimeout(() => setInView(true), 800);
     
     const obs = new IntersectionObserver(
@@ -123,7 +123,7 @@ function useInView(threshold = 0.1) {
           clearTimeout(timer);
         } 
       },
-      { threshold }
+      { threshold, rootMargin: '50px' }
     );
     obs.observe(el);
     return () => {
@@ -1528,6 +1528,15 @@ const About = () => {
 
 const Services = () => {
   const { ref, inView } = useInView(0.1);
+  const [isVisible, setIsVisible] = useState(false);
+  
+  useEffect(() => {
+    const timer = setTimeout(() => setIsVisible(true), 600);
+    return () => clearTimeout(timer);
+  }, []);
+  
+  const showContent = inView || isVisible;
+  
   return (
     <section id="services" className="py-24 md:py-36 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -1535,7 +1544,18 @@ const Services = () => {
           <SectionHeading text="Мои услуги" className="text-4xl md:text-5xl" />
         </div>
         <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
-          {services.map((s, i) => <ServiceCard key={i} service={s} index={i} inView={inView} />)}
+          {services.map((s, i) => (
+            <div 
+              key={i}
+              style={{
+                opacity: showContent ? 1 : 0,
+                transform: showContent ? 'translateY(0)' : 'translateY(20px)',
+                transition: `opacity 0.6s ease ${i * 0.15}s, transform 0.6s ease ${i * 0.15}s`
+              }}
+            >
+              <ServiceCard service={s} index={i} inView={showContent} />
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -1586,7 +1606,15 @@ const ReasonCard = ({ text, index, inView }: { text: string; index: number; inVi
 
 const WhyMe = () => {
   const { ref, inView } = useInView(0.1);
+  const [isVisible, setIsVisible] = useState(false);
   const reasons = ['Профессиональный подход к делу', 'Уютная атмосфера в студии', 'Собственная линия косметики', 'Честные рекомендации без навязанных услуг'];
+  
+  useEffect(() => {
+    const timer = setTimeout(() => setIsVisible(true), 600);
+    return () => clearTimeout(timer);
+  }, []);
+  
+  const showContent = inView || isVisible;
   
   return (
     <section className="py-24 md:py-36 bg-white">
@@ -1595,22 +1623,29 @@ const WhyMe = () => {
           <SectionHeading text="Почему выбирают меня?" className="text-3xl sm:text-4xl md:text-5xl" />
         </div>
         
-        {/* Счётчики */}
         <div className="mb-16 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
-          {inView && (
+          {showContent && (
             <>
-              <AnimatedCounter target={15} label="лет опыта" inView={inView} duration={3000} />
-              <AnimatedCounter target={0} label="вреда для волос" inView={inView} special="zero" />
-              <AnimatedCounter target={0} label="заботы" inView={inView} special="infinity" />
-              <AnimatedCounter target={1000} label="счастливых клиентов" inView={inView} duration={1500} />
+              <AnimatedCounter target={15} label="лет опыта" inView={showContent} duration={3000} />
+              <AnimatedCounter target={0} label="вреда для волос" inView={showContent} special="zero" />
+              <AnimatedCounter target={0} label="заботы" inView={showContent} special="infinity" />
+              <AnimatedCounter target={1000} label="счастливых клиентов" inView={showContent} duration={1500} />
             </>
           )}
         </div>
         
-        {/* Карточки с причинами */}
         <div ref={ref} className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
           {reasons.map((text, i) => (
-            <ReasonCard key={i} text={text} index={i} inView={inView} />
+            <div
+              key={i}
+              style={{
+                opacity: showContent ? 1 : 0,
+                transform: showContent ? 'translateY(0)' : 'translateY(20px)',
+                transition: `opacity 0.6s ease ${i * 0.15}s, transform 0.6s ease ${i * 0.15}s`
+              }}
+            >
+              <ReasonCard text={text} index={i} inView={showContent} />
+            </div>
           ))}
         </div>
       </div>
@@ -1771,205 +1806,179 @@ const Products = () => {
 
       {/* МОДАЛЬНОЕ ОКНО ТОВАРА */}
             {/* МОДАЛЬНОЕ ОКНО ТОВАРА */}
-      {selectedProduct && (() => {
-        // Получаем данные категории
-        const categoryInfo = productCategoryInfo[selectedProduct.category] || productCategoryInfo['Аксессуары'];
-        // Получаем индивидуальные переопределения (если есть)
-        const overrides = productOverrides[selectedProduct.id] || {};
-        
-        // Финальные тексты: индивидуальные > категорийные
-        const marketingText = overrides.marketing || categoryInfo.marketing;
-        const usageText = overrides.usage || categoryInfo.usage;
-        const compositionText = overrides.composition || categoryInfo.composition;
-        
-        return (
-          <div 
-            className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
-            onClick={() => setSelectedProduct(null)}
-          >
-            <div 
-              className="relative bg-white rounded-3xl max-w-2xl w-full max-h-[90vh] overflow-y-auto shadow-2xl"
-              onClick={e => e.stopPropagation()}
-            >
-              {/* Кнопка закрытия */}
-              <button 
-                onClick={() => setSelectedProduct(null)}
-                className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm hover:bg-gray-100 flex items-center justify-center transition-colors z-10 shadow-md"
-              >
-                <X className="w-5 h-5 text-gray-600" />
-              </button>
-
-              {/* Увеличенное фото */}
-              <div className="aspect-square overflow-hidden rounded-t-3xl bg-gradient-to-br from-gray-100 to-gray-200">
-                <img 
-                  src={selectedProduct.image || '/images/placeholder.jpg'} 
-                  alt={selectedProduct.name}
-                  className="w-full h-full object-cover"
-                />
-              </div>
-
-              {/* Информация */}
-              <div className="p-6 md:p-8">
-                <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700 mb-4">
-                  {selectedProduct.category}
-                </span>
-                
-                <h3 className="font-serif text-2xl md:text-3xl font-bold text-gray-800 mb-3">
-                  {selectedProduct.name}
-                </h3>
-                
-                {/* Маркетинговое описание */}
-                <p className="text-gray-700 text-base md:text-lg leading-relaxed mb-6 italic">
-                  {marketingText}
-                </p>
-
-                {/* Способ применения */}
-                <div 
-  className="bg-blue-50/50 rounded-2xl p-5 mb-5 border border-blue-100 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 hover:bg-blue-50/80"
->
-  <h4 className="font-semibold text-gray-800 mb-2 flex items-center gap-2">
-    <svg className="w-5 h-5" style={{ color: '#4A5F6A' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-    </svg>
-    Способ применения
-  </h4>
-  <p className="text-gray-600 text-sm leading-relaxed">
-    {usageText}
-  </p>
-</div>
-
-{/* Состав */}
-<div 
-  className="bg-gray-50 rounded-2xl p-5 mb-5 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 hover:bg-gray-100"
->
-  <h4 className="font-semibold text-gray-800 mb-2 flex items-center gap-2">
-    <svg className="w-5 h-5" style={{ color: '#4A5F6A' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-    </svg>
-    Состав
-  </h4>
-  <p className="text-gray-600 text-sm leading-relaxed">
-    {compositionText}
-  </p>
-</div>
-
-                {/* Преимущества */}
-<div className="mb-6">
-  <h4 className="font-semibold text-gray-800 mb-3">Преимущества:</h4>
-  <ul className="space-y-2">
-    <li className="flex items-start gap-2 text-gray-600 group cursor-default">
-      <Check 
-        className="w-5 h-5 text-green-500 shrink-0 mt-0.5 transition-transform duration-300 group-hover:animate-bounce" 
-      />
-      <span className="text-sm transition-colors duration-300 group-hover:text-gray-800">Профессиональное качество</span>
-    </li>
-    <li className="flex items-start gap-2 text-gray-600 group cursor-default">
-      <Check 
-        className="w-5 h-5 text-green-500 shrink-0 mt-0.5 transition-transform duration-300 group-hover:animate-bounce" 
-      />
-      <span className="text-sm transition-colors duration-300 group-hover:text-gray-800">Бережный уход за волосами</span>
-    </li>
-    <li className="flex items-start gap-2 text-gray-600 group cursor-default">
-      <Check 
-        className="w-5 h-5 text-green-500 shrink-0 mt-0.5 transition-transform duration-300 group-hover:animate-bounce" 
-      />
-      <span className="text-sm transition-colors duration-300 group-hover:text-gray-800">Рекомендовано мастером</span>
-    </li>
-  </ul>
-</div>
-
-                                {/* Цена и кнопки */}
-                <div className="flex flex-col gap-4 pt-6 border-t border-gray-100">
-  {/* Цена */}
-  <div>
-    <p className="text-gray-500 text-sm mb-1">Цена:</p>
-    <p className="font-mono text-2xl md:text-3xl font-bold" style={{ color: '#4A5F6A' }}>
-      {selectedProduct.price}
-    </p>
-  </div>
+     {selectedProduct && (() => {
+  const categoryInfo = productCategoryInfo[selectedProduct.category] || productCategoryInfo['Аксессуары'];
+  const overrides = productOverrides[selectedProduct.id] || {};
+  const marketingText = overrides.marketing || categoryInfo.marketing;
+  const usageText = overrides.usage || categoryInfo.usage;
+  const compositionText = overrides.composition || categoryInfo.composition;
   
-  {(() => {
-    const cartItem = cart.find(item => item.id === selectedProduct.id);
-    const isInCart = !!cartItem;
-    const quantity = cartItem?.quantity || 0;
-    
-    return isInCart ? (
-      /* Счетчик количества */
-      <div className="flex items-center justify-center gap-4">
-        <button
-          onClick={() => {
-            if (quantity > 1) {
-              updateQuantity(selectedProduct.id, quantity - 1);
-            } else {
-              updateQuantity(selectedProduct.id, 0);
-            }
-          }}
-          className="w-12 h-12 rounded-full border-2 flex items-center justify-center transition-colors hover:bg-gray-100"
-          style={{ borderColor: '#4A5F6A', color: '#4A5F6A' }}
+  return (
+    <div 
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+      onClick={() => setSelectedProduct(null)}
+    >
+      <div 
+        className="relative bg-white rounded-3xl w-full max-h-[95vh] overflow-y-auto shadow-2xl"
+        style={{ maxWidth: '600px' }}
+        onClick={e => e.stopPropagation()}
+      >
+        {/* Кнопка закрытия */}
+        <button 
+          onClick={() => setSelectedProduct(null)}
+          className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm hover:bg-gray-100 flex items-center justify-center transition-colors z-10 shadow-md"
         >
-          −
+          <X className="w-5 h-5 text-gray-600" />
         </button>
-        <span className="text-center font-bold text-xl min-w-[3rem]" style={{ color: '#4A5F6A' }}>
-          {quantity}
-        </span>
-        <button
-          onClick={() => updateQuantity(selectedProduct.id, quantity + 1)}
-          className="w-12 h-12 rounded-full flex items-center justify-center transition-colors"
-          style={{ backgroundColor: '#4A5F6A', color: '#fff' }}
-        >
-          +
-        </button>
-      </div>
-    ) : (
-      /* Кнопки */
-      <div className="flex flex-col gap-2">
-        <button
-          onClick={() => {
-            addToCart({ 
-              id: selectedProduct.id, 
-              name: selectedProduct.name, 
-              price: selectedProduct.price, 
-              image: selectedProduct.image 
-            });
-          }}
-          className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full border-2 font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
-          style={{ borderColor: '#4A5F6A', color: '#4A5F6A' }}
-          onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#4A5F6A'; e.currentTarget.style.color = '#fff'; }}
-          onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#4A5F6A'; }}
-        >
-          <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-          </svg>
-          Добавить в корзину
-        </button>
-        <button
-          onClick={() => {
-            openTelegram(`Здравствуйте! 👋 
+
+        {/* Увеличенное фото */}
+        <div className="aspect-square overflow-hidden rounded-t-3xl bg-gradient-to-br from-gray-100 to-gray-200">
+          <img 
+            src={selectedProduct.image || '/images/placeholder.jpg'} 
+            alt={selectedProduct.name}
+            className="w-full h-full object-cover"
+          />
+        </div>
+
+        {/* Информация */}
+        <div className="p-6 md:p-8">
+          <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700 mb-4">
+            {selectedProduct.category}
+          </span>
+          
+          <h3 className="font-serif text-2xl md:text-3xl font-bold text-gray-800 mb-3">
+            {selectedProduct.name}
+          </h3>
+          
+          <p className="text-gray-700 text-base md:text-lg leading-relaxed mb-6 italic">
+            {marketingText}
+          </p>
+
+          <div className="bg-blue-50/50 rounded-2xl p-5 mb-5 border border-blue-100">
+            <h4 className="font-semibold text-gray-800 mb-2 flex items-center gap-2">
+              <svg className="w-5 h-5" style={{ color: '#4A5F6A' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+              </svg>
+              Способ применения
+            </h4>
+            <p className="text-gray-600 text-sm leading-relaxed">
+              {usageText}
+            </p>
+          </div>
+
+          <div className="bg-gray-50 rounded-2xl p-5 mb-5">
+            <h4 className="font-semibold text-gray-800 mb-2 flex items-center gap-2">
+              <svg className="w-5 h-5" style={{ color: '#4A5F6A' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+              </svg>
+              Состав
+            </h4>
+            <p className="text-gray-600 text-sm leading-relaxed">
+              {compositionText}
+            </p>
+          </div>
+
+          <div className="mb-6">
+            <h4 className="font-semibold text-gray-800 mb-3">Преимущества:</h4>
+            <ul className="space-y-2">
+              <li className="flex items-start gap-2 text-gray-600 group cursor-default">
+                <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+                <span className="text-sm">Профессиональное качество</span>
+              </li>
+              <li className="flex items-start gap-2 text-gray-600 group cursor-default">
+                <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+                <span className="text-sm">Бережный уход за волосами</span>
+              </li>
+              <li className="flex items-start gap-2 text-gray-600 group cursor-default">
+                <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5" />
+                <span className="text-sm">Рекомендовано мастером</span>
+              </li>
+            </ul>
+          </div>
+
+          <div className="flex flex-col gap-4 pt-6 border-t border-gray-100">
+            <div>
+              <p className="text-gray-500 text-sm mb-1">Цена:</p>
+              <p className="font-mono text-2xl md:text-3xl font-bold" style={{ color: '#4A5F6A' }}>
+                {selectedProduct.price}
+              </p>
+            </div>
+            
+            {(() => {
+              const cartItem = cart.find(item => item.id === selectedProduct.id);
+              const isInCart = !!cartItem;
+              const quantity = cartItem?.quantity || 0;
+              
+              return isInCart ? (
+                <div className="flex items-center justify-center gap-4">
+                  <button
+                    onClick={() => {
+                      if (quantity > 1) {
+                        updateQuantity(selectedProduct.id, quantity - 1);
+                      } else {
+                        updateQuantity(selectedProduct.id, 0);
+                      }
+                    }}
+                    className="w-12 h-12 rounded-full border-2 flex items-center justify-center transition-colors hover:bg-gray-100"
+                    style={{ borderColor: '#4A5F6A', color: '#4A5F6A' }}
+                  >
+                    −
+                  </button>
+                  <span className="text-center font-bold text-xl min-w-[3rem]" style={{ color: '#4A5F6A' }}>
+                    {quantity}
+                  </span>
+                  <button
+                    onClick={() => updateQuantity(selectedProduct.id, quantity + 1)}
+                    className="w-12 h-12 rounded-full flex items-center justify-center transition-colors"
+                    style={{ backgroundColor: '#4A5F6A', color: '#fff' }}
+                  >
+                    +
+                  </button>
+                </div>
+              ) : (
+                <div className="flex flex-col gap-2">
+                  <button
+                    onClick={() => {
+                      addToCart({ 
+                        id: selectedProduct.id, 
+                        name: selectedProduct.name, 
+                        price: selectedProduct.price, 
+                        image: selectedProduct.image 
+                      });
+                    }}
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full border-2 font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
+                    style={{ borderColor: '#4A5F6A', color: '#4A5F6A' }}
+                  >
+                    <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                    </svg>
+                    Добавить в корзину
+                  </button>
+                  <button
+                    onClick={() => {
+                      openTelegram(`Здравствуйте! 👋 
 Хочу заказать товар:
 ${selectedProduct.name} — ${selectedProduct.price}
 Подскажите, есть ли в наличии и как можно получить?`);
-            setSelectedProduct(null);
-          }}
-          className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full text-white font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
-          style={{ backgroundColor: '#4A5F6A' }}
-          onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#3A4F5A')}
-          onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#4A5F6A')}
-        >
-          Заказать через Telegram
-          <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
-          </svg>
-        </button>
-      </div>
-    );
-  })()}
-</div>
-
-              </div>
-            </div>
+                      setSelectedProduct(null);
+                    }}
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-full text-white font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
+                    style={{ backgroundColor: '#4A5F6A' }}
+                  >
+                    Заказать через Telegram
+                    <svg className="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                    </svg>
+                  </button>
+                </div>
+              );
+            })()}
           </div>
-        );
-      })()}
+        </div>
+      </div>
+    </div>
+  );
+})()}
     </section>
   );
 };

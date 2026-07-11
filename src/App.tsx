@@ -2225,7 +2225,7 @@ backgroundColor = '#4A5F6A',
     </a>
   );
 };
-function App() 
+function App() {
   return (
     <CartProvider>
       <SlideUpStyle />

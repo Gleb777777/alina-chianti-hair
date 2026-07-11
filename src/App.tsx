@@ -1937,7 +1937,7 @@ ${product.name} — ${product.price}
 Подскажите, есть ли в наличии и как можно получить?`);
                       onClose();
                     }}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-[#3A4F5A] text-white font-medium transition-all duration-300 hover:bg-[#2A3F4A] hover:shadow-xl hover:-translate-y-1 active:scale-95 group"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-[#4A5F6A] text-white font-medium transition-all duration-300 hover:bg-[#3A4F5A] hover:shadow-xl hover:-translate-y-1 active:scale-95 group"
                   >
                     Заказать через Telegram
                     <svg className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-rotate-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">

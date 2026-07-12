@@ -1348,21 +1348,16 @@ const Header = () => {
             
             {/* Иконка корзины */}
             <button
+ <button
   onClick={() => setCartOpen(true)}
-  className="relative p-2 ml-2 transition-all duration-300 hover:scale-125"
+  className="relative p-2 ml-2 transition-all duration-300 hover:scale-110"
   aria-label="Корзина"
-  style={{
-    borderRadius: '50%',
-    border: '2px solid transparent',
-  }}
   onMouseEnter={e => {
-  e.currentTarget.style.borderColor = '#5C6B5E';
-  e.currentTarget.style.animation = 'pulse 0.6s ease-in-out';
-}}
-onMouseLeave={e => {
-  e.currentTarget.style.borderColor = 'transparent';
-  e.currentTarget.style.animation = 'none';
-}}
+    e.currentTarget.style.transform = 'translateY(-3px)';
+  }}
+  onMouseLeave={e => {
+    e.currentTarget.style.transform = 'translateY(0)';
+  }}
 >
   <svg
   className="w-6 h-6 transition-colors duration-300"

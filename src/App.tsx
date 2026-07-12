@@ -1984,6 +1984,9 @@ const Products = () => {
   const [selectedProduct, setSelectedProduct] = useState<typeof products[0] | null>(null);
   const { cart, addToCart, updateQuantity } = useCart();
   
+  // НОВОЕ: состояние для последовательного появления карточек
+  const [visibleCards, setVisibleCards] = useState<number[]>([]);
+  
   // Принудительно показываем через 500ms
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -1999,6 +2002,26 @@ const Products = () => {
       setAnimKey(k => k + 1);
     }
   }, [inView, hasScrolled]);
+  
+  // НОВОЕ: последовательное появление карточек слева направо
+  useEffect(() => {
+    if (inView && filteredProducts.length > 0) {
+      setVisibleCards([]); // Сброс
+      const timeouts: NodeJS.Timeout[] = [];
+      
+      filteredProducts.forEach((_, index) => {
+        const timeout = setTimeout(() => {
+          setVisibleCards(prev => [...prev, index]);
+        }, index * 100); // Задержка 100ms между карточками
+        
+        timeouts.push(timeout);
+      });
+      
+      return () => {
+        timeouts.forEach(clearTimeout);
+      };
+    }
+  }, [inView, filteredProducts.length, animKey]);
   
   const categories = ['Все', 'Аксессуары', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Наборы', 'Дополнительно'];
   
@@ -2016,15 +2039,15 @@ const Products = () => {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         {/* Заголовок */}
         <div className="text-center mb-12 md:mb-16 px-2">
-  <SectionHeading 
-    text="Продукция" 
-    className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl"
-    noWrap={true}
-  />
-  <p className="text-gray-500 mt-4 text-sm sm:text-base md:text-lg max-w-2xl mx-auto px-2">
-    Средства и аксессуары, которые я использую в работе и рекомендую своим клиентам
-  </p>
-</div>
+          <SectionHeading 
+            text="Продукция" 
+            className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl"
+            noWrap={true}
+          />
+          <p className="text-gray-500 mt-4 text-sm sm:text-base md:text-lg max-w-2xl mx-auto px-2">
+            Средства и аксессуары, которые я использую в работе и рекомендую своим клиентам
+          </p>
+        </div>
 
         {/* Фильтры */}
         <div className="flex flex-wrap justify-center gap-2 mb-10">
@@ -2056,16 +2079,28 @@ const Products = () => {
 
         {/* Сетка товаров */}
         <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
-          {filteredProducts.map((product, index) => (
-  <ProductCard 
-    key={`${product.id}-${animKey}`} 
-    product={product} 
-    index={index} 
-    inView={inView} 
-    animKey={animKey}
-    onOpen={() => setSelectedProduct(product)}
-  />
-))}
+          {filteredProducts.map((product, index) => {
+            const isVisible = visibleCards.includes(index);
+            
+            return (
+              <div
+                key={`${product.id}-${animKey}`}
+                style={{
+                  opacity: isVisible ? 1 : 0,
+                  transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
+                  transition: `opacity 0.6s ease, transform 0.6s ease`
+                }}
+              >
+                <ProductCard 
+                  product={product} 
+                  index={index} 
+                  inView={isVisible} 
+                  animKey={animKey}
+                  onOpen={() => setSelectedProduct(product)}
+                />
+              </div>
+            );
+          })}
         </div>
 
         {/* Подвал секции */}
@@ -2082,11 +2117,11 @@ const Products = () => {
           >
             Получить консультацию
           </button>
-                </div>
+        </div>
       </div>
 
       {/* МОДАЛЬНОЕ ОКНО ТОВАРА */}
-            {selectedProduct && (
+      {selectedProduct && (
         <ProductModal 
           product={selectedProduct}
           onClose={() => setSelectedProduct(null)}

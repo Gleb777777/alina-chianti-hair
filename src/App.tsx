@@ -448,8 +448,6 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
   const quantity = cartItem?.quantity || 0;
 
   useEffect(() => {
-    // На мобильных показываем сразу
-    useEffect(() => {
   const isMobile = window.innerWidth < 768;
   const delay = isMobile ? 0 : index * 120;
   

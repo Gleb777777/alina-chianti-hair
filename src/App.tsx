@@ -579,38 +579,38 @@ const AnimatedCounter = ({ target, label, inView, special, duration = 2000 }: {
 }) => {
   const [count, setCount] = useState(0);
   const hasAnimatedRef = useRef(false);
-  
+
   useEffect(() => {
     if (!inView || hasAnimatedRef.current) return;
     hasAnimatedRef.current = true;
-    
+
     let startTime: number | null = null;
     let animationId: number;
-    
+
     const animate = (currentTime: number) => {
       if (!startTime) startTime = currentTime;
       const elapsed = currentTime - startTime;
       const progress = Math.min(elapsed / duration, 1);
       
-      // Ease out cubic
+      // Ease out cubic для плавности
       const eased = 1 - Math.pow(1 - progress, 3);
       const currentCount = Math.floor(eased * target);
       
       setCount(currentCount);
-      
+
       if (progress < 1) {
         animationId = requestAnimationFrame(animate);
       } else {
         setCount(target);
       }
     };
-    
+
     animationId = requestAnimationFrame(animate);
     return () => {
       if (animationId) cancelAnimationFrame(animationId);
     };
   }, [inView, target, duration]);
-  
+
   return (
     <div className="text-center flex flex-col items-center justify-between h-32">
       <div className="flex items-center justify-center flex-1">

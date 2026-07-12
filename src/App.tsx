@@ -1364,12 +1364,11 @@ const Hero = () => {
   const [isMobile, setIsMobile] = useState(false);
 
   useEffect(() => {
-    // Определяем мобильное устройство
     const checkMobile = () => {
-      setIsMobile(window.innerWidth < 768); // md breakpoint в Tailwind
+      setIsMobile(window.innerWidth < 768);
     };
     
-    checkMobile(); // Проверяем при загрузке
+    checkMobile();
     window.addEventListener('resize', checkMobile);
     
     const fn = () => setScrollY(window.scrollY);
@@ -1381,10 +1380,12 @@ const Hero = () => {
     };
   }, []);
 
-  // Разные изображения для мобильной и десктоп версий
   const backgroundImage = isMobile 
-    ? '/images/photo_2026-06-30_16-02-24_(2).jpg'  // 📱 МОБИЛЬНОЕ ФОТО (замени на своё)
-    : '/images/photo_2026-06-30_16-02-24.jpg';  //  ДЕСКТОП ФОТО
+    ? '/images/photo_2026-06-30_16-02-24_(2).jpg'
+    : '/images/photo_2026-06-30_16-02-24.jpg';
+
+  const heroColor = '#540A56';
+  const heroColorHover = '#3A0740';
 
   return (
     <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
@@ -1400,34 +1401,42 @@ const Hero = () => {
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="max-w-3xl">
           <h1 className="font-serif text-[30px] sm:text-[44px] md:text-[62px] lg:text-[82px] font-semibold text-gray-800 leading-tight">
-  Слышу, что{' '}<span className="whitespace-nowrap" style={{ color: '#4A5F6A' }}><SplitText text="вы хотите" delay={300} /></span>
-  <br />
-  Делаю, как{' '}<span className="whitespace-nowrap" style={{ color: '#4A5F6A' }}><SplitText text="вы мечтаете" delay={1000} /></span>
-</h1>
+            Слышу, что{' '}
+            <span className="whitespace-nowrap" style={{ color: heroColor }}>
+              <SplitText text="вы хотите" delay={300} />
+            </span>
+            <br />
+            Делаю, как{' '}
+            <span className="whitespace-nowrap" style={{ color: heroColor }}>
+              <SplitText text="вы мечтаете" delay={1000} />
+            </span>
+          </h1>
           <div className="mt-10 flex justify-center sm:justify-start">
-  <div className="relative inline-block">
-            <span
-              className="absolute inset-0 rounded-full pointer-events-none"
-              style={{ backgroundColor: '#4A5F6A', animation: 'pulse-ring 2.7s cubic-bezier(0.4,0,0.6,1) infinite' }}
-              aria-hidden="true"
-            />
-            <button
-  onClick={() => openTelegram(MSG_GENERAL)}
-  className="group inline-flex items-center text-white font-bold px-7 py-4 rounded-full transition-all duration-200 active:scale-95 hover:shadow-xl text-base cursor-pointer"
-  style={{ backgroundColor: '#4A5F6A' }}
-  onMouseEnter={(e: React.MouseEvent<HTMLButtonElement>) => (e.currentTarget.style.backgroundColor = '#3A4F5A')}
-  onMouseLeave={(e: React.MouseEvent<HTMLButtonElement>) => (e.currentTarget.style.backgroundColor = '#4A5F6A')}>
-  Записаться в Telegram
-  <svg className="w-9 ml-3 transition-transform duration-300 group-hover:translate-x-1.5" viewBox="0 0 46 16" fill="none">
-    <path d="M0 8H42M35 1.5L43.5 8L35 14.5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-  </svg>
-</button>
-          </div>
+            <div className="relative inline-block">
+              <span
+                className="absolute inset-0 rounded-full pointer-events-none"
+                style={{ backgroundColor: heroColor, animation: 'pulse-ring 2.7s cubic-bezier(0.4,0,0.6,1) infinite' }}
+                aria-hidden="true"
+              />
+              <button
+                onClick={() => openTelegram(MSG_GENERAL)}
+                className="group inline-flex items-center text-white font-bold px-7 py-4 rounded-full transition-all duration-200 active:scale-95 hover:shadow-xl text-base cursor-pointer"
+                style={{ backgroundColor: heroColor }}
+                onMouseEnter={(e: React.MouseEvent<HTMLButtonElement>) => (e.currentTarget.style.backgroundColor = heroColorHover)}
+                onMouseLeave={(e: React.MouseEvent<HTMLButtonElement>) => (e.currentTarget.style.backgroundColor = heroColor)}>
+                Записаться в Telegram
+                <svg className="w-9 ml-3 transition-transform duration-300 group-hover:translate-x-1.5" viewBox="0 0 46 16" fill="none">
+                  <path d="M0 8H42M35 1.5L43.5 8L35 14.5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
       </div>
-      <a href="#about" className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce text-gray-400 transition-colors"
-        onMouseEnter={e => (e.currentTarget.style.color = '#4A5F6A')} onMouseLeave={e => (e.currentTarget.style.color = '')}>
+      <a href="#about" className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce transition-colors"
+        style={{ color: '#9ca3af' }}
+        onMouseEnter={e => (e.currentTarget.style.color = heroColor)}
+        onMouseLeave={e => (e.currentTarget.style.color = '#9ca3af')}>
         <ChevronDown className="w-7 h-7" />
       </a>
     </section>

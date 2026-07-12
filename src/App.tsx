@@ -1351,14 +1351,12 @@ const Header = () => {
     border: '2px solid transparent',
   }}
   onMouseEnter={e => {
-  e.currentTarget.style.borderColor = '#5C6B5E';
-  e.currentTarget.style.transform = 'translateY(-6px) scale(1.1)';
-  e.currentTarget.style.boxShadow = '0 8px 20px rgba(92,107,94,0.3)';
+  e.currentTarget.style.backgroundColor = 'rgba(92,107,94,0.1)';
+  e.currentTarget.style.transform = 'scale(1.1)';
 }}
 onMouseLeave={e => {
-  e.currentTarget.style.borderColor = 'transparent';
-  e.currentTarget.style.transform = 'translateY(0) scale(1)';
-  e.currentTarget.style.boxShadow = 'none';
+  e.currentTarget.style.backgroundColor = 'transparent';
+  e.currentTarget.style.transform = 'scale(1)';
 }}
 >
   <svg

@@ -738,7 +738,7 @@ const ImageRow = ({ images, title, inView, groupDelay = 0 }: {
               style={{
                 opacity: inView ? 1 : 0,
                 transform: inView ? 'translateX(0)' : 'translateX(-50px)',
-                transition: `opacity 0.6s ease ${groupDelay + i * 0.2}s, transform 0.6s ease ${groupDelay + i * 0.2}s`
+                transition: `opacity 0.6s ease ${groupDelay + i * 0.3}s, transform 0.6s ease ${groupDelay + i * 0.3}s`
               }}
             >
               <img src={img.src} alt={img.label} className="w-full h-full object-cover" />
@@ -765,7 +765,7 @@ const ImageRow = ({ images, title, inView, groupDelay = 0 }: {
                 transform: `translateX(calc(-50% + ${offset}px)) translateY(${isHovered ? -14 : 0}px) scale(${isHovered ? 1.12 : 1}) rotate(${isHovered ? 0 : (i % 2 === 0 ? -4 : 4)}deg)`,
                 zIndex: isHovered ? 20 : i + 1,
                 opacity: inView ? 1 : 0,
-                transitionDelay: inView ? `${i * 0.55}s` : '0s'
+                transitionDelay: inView ? `${i * 0.35}s` : '0s'
               }}
               onMouseEnter={() => setHoveredIndex(i)}
               onMouseLeave={() => setHoveredIndex(null)}
@@ -1714,9 +1714,9 @@ onMouseLeave={e => { if (filter !== f) { (e.currentTarget as HTMLButtonElement).
         </div>
         <div ref={ref} className="space-y-12">
   {(filter === 'Все' || filter === 'Стрижки') && <ImageRow images={portfolioRows.female} title="Женские стрижки" inView={inView} groupDelay={0} />}
-  {(filter === 'Все' || filter === 'Стрижки') && <ImageRow images={portfolioRows.male} title="Мужские стрижки" inView={inView} groupDelay={0.4} />}
-  {(filter === 'Все' || filter === 'Стрижки') && <ImageRow images={portfolioRows.kids} title="Детские стрижки" inView={inView} groupDelay={0.8} />}
-  {(filter === 'Все' || filter === 'Окрашивания') && <ImageRow images={portfolioRows.color} title="Окрашивания" inView={inView} groupDelay={1.2} />}
+  {(filter === 'Все' || filter === 'Стрижки') && <ImageRow images={portfolioRows.male} title="Мужские стрижки" inView={inView} groupDelay={1.2} />}
+  {(filter === 'Все' || filter === 'Стрижки') && <ImageRow images={portfolioRows.kids} title="Детские стрижки" inView={inView} groupDelay={2.4} />}
+  {(filter === 'Все' || filter === 'Окрашивания') && <ImageRow images={portfolioRows.color} title="Окрашивания" inView={inView} groupDelay={3.6} />}
 </div>
         <p className="text-center mt-10 text-gray-400 text-sm">
           Больше работ в Instagram{' '}

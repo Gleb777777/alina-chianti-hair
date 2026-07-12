@@ -1305,10 +1305,10 @@ const Header = () => {
               {items.map(item => (
                 <a key={item.label} href={item.href}
                   className="relative text-gray-600 text-sm xl:text-base font-medium tracking-wide whitespace-nowrap group transition-colors duration-300"
-                  onMouseEnter={e => (e.currentTarget.style.color = '#4A5F6A')}
+                  onMouseEnter={e => (e.currentTarget.style.color = '#5C6B5E')}
                   onMouseLeave={e => (e.currentTarget.style.color = '')}>
                   {item.label}
-                  <span className="absolute left-0 -bottom-1 w-0 h-0.5 transition-all duration-300 group-hover:w-full" style={{ backgroundColor: '#4A5F6A' }} />
+                  <span className="absolute left-0 -bottom-1 w-0 h-0.5 transition-all duration-300 group-hover:w-full" style={{ backgroundColor: '#5C6B5E' }} />
                 </a>
               ))}
             </nav>
@@ -1319,11 +1319,11 @@ const Header = () => {
               className="relative p-2 ml-2 hover:bg-gray-100 rounded-full transition-colors"
               aria-label="Корзина"
             >
-              <svg className="w-6 h-6 text-gray-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-6 h-6" style={{ color: '#5C6B5E' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
               </svg>
               {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full text-white text-xs font-bold flex items-center justify-center" style={{ backgroundColor: '#4A5F6A' }}>
+                <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full text-white text-xs font-bold flex items-center justify-center" style={{ backgroundColor: '#5C6B5E' }}>
                   {cartCount}
                 </span>
               )}
@@ -1338,10 +1338,12 @@ const Header = () => {
               <nav className="py-4 px-2">
                 {items.map(item => (
                   <a key={item.label} href={item.href}
-                    className="block py-3 px-4 text-gray-700 hover:bg-gray-50 rounded-xl transition-colors duration-200 font-medium"
-                    onMouseEnter={e => (e.currentTarget.style.color = '#4A5F6A')}
-                    onMouseLeave={e => (e.currentTarget.style.color = '')}
-                    onClick={() => setMenuOpen(false)}>{item.label}</a>
+                  className="relative text-gray-600 text-sm xl:text-base font-medium tracking-wide whitespace-nowrap group transition-colors duration-300"
+                  onMouseEnter={e => (e.currentTarget.style.color = '#5C6B5E')}
+                  onMouseLeave={e => (e.currentTarget.style.color = '')}>
+                  {item.label}
+                  <span className="absolute left-0 -bottom-1 w-0 h-0.5 transition-all duration-300 group-hover:w-full" style={{ backgroundColor: '#5C6B5E' }} />
+                </a>
                 ))}
               </nav>
             </div>

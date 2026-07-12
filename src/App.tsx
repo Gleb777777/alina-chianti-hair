@@ -19,13 +19,14 @@ const globalStyles = `
   @keyframes soft-pulse {
     0%, 100% { opacity: 1; }
     50% { opacity: 0.35; }
-  }
-  .animate-soft-pulse { animation: soft-pulse 2.5s ease-in-out infinite; }
-`;
-@keyframes pulse {
+  @keyframes pulse {
   0%, 100% { transform: scale(1); }
   50% { transform: scale(1.15); }
 }
+  }
+  .animate-soft-pulse { animation: soft-pulse 2.5s ease-in-out infinite; }
+`;
+
 
 // ─────────────────────────────────────────────
 // CART CONTEXT

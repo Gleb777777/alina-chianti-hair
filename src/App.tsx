@@ -1506,13 +1506,6 @@ const TiltCard = ({ children, className = '' }: { children: React.ReactNode; cla
 
 const About = () => {
   const { ref, inView } = useInView(0.1);
-  const [isVisible, setIsVisible] = useState(false);
-  
-  // Показываем через 600ms независимо от inView
-  useEffect(() => {
-    const timer = setTimeout(() => setIsVisible(true), 600);
-    return () => clearTimeout(timer);
-  }, []);
   
   const showContent = inView || isVisible;
   

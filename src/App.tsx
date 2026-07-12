@@ -1843,7 +1843,7 @@ const ProductModal = ({
 
           {/* Состав */}
           <div 
-  className="bg-gray-50 rounded-2xl p-5 mb-5 transition-all duration-700 hover:shadow-lg hover:-translate-y-1"
+    className="group bg-gray-50 rounded-2xl p-5 mb-5 transition-all duration-700 hover:shadow-lg hover:-translate-y-1"
             style={{ 
               opacity: blockVisible.composition ? 1 : 0,
               transform: blockVisible.composition ? 'translateY(0)' : 'translateY(20px)',

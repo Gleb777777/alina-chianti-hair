@@ -441,19 +441,17 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
   const { addToCart, cart, updateQuantity } = useCart();
   const [hovered, setHovered] = useState(false);
   const [visible, setVisible] = useState(false);
-
-  // Проверяем, есть ли товар в корзине
+  
   const cartItem = cart.find(item => item.id === product.id);
   const isInCart = !!cartItem;
   const quantity = cartItem?.quantity || 0;
-
-  useEffect(() => {
-  const isMobile = window.innerWidth < 768;
-  const delay = isMobile ? 0 : index * 120;
   
-  const t = setTimeout(() => setVisible(true), delay);
-  return () => clearTimeout(t);
-}, [animKey, index]);
+  useEffect(() => {
+    const isMobile = window.innerWidth < 768;
+    const delay = isMobile ? 0 : index * 120; // Последовательная анимация слева направо
+    const t = setTimeout(() => setVisible(true), delay);
+    return () => clearTimeout(t);
+  }, [animKey, index]);
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.stopPropagation();

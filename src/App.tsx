@@ -1685,11 +1685,15 @@ const WhyMe = () => {
         
         {/* СЧЁТЧИКИ — анимируются только когда видны */}
         <div className="mb-16 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
-          <AnimatedCounter target={15} label="лет опыта" inView={inView} duration={3000} />
-          <AnimatedCounter target={0} label="вреда для волос" inView={inView} special="zero" />
-          <AnimatedCounter target={0} label="заботы" inView={inView} special="infinity" />
-          <AnimatedCounter target={1000} label="счастливых клиентов" inView={inView} duration={3000} />
-        </div>
+  {showContent && (
+    <>
+      <AnimatedCounter target={15} label="лет опыта" inView={showContent} duration={3000} />
+      <AnimatedCounter target={0} label="вреда для волос" inView={showContent} special="zero" />
+      <AnimatedCounter target={0} label="заботы" inView={showContent} special="infinity" />
+      <AnimatedCounter target={1000} label="счастливых клиентов" inView={showContent} duration={3000} />
+    </>
+  )}
+</div>
         
         {/* Прямоугольники — появляются последовательно */}
         <div ref={ref} className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">

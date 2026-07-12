@@ -592,7 +592,6 @@ const AnimatedCounter = ({ target, label, inView, special, duration = 2000 }: {
       const elapsed = currentTime - startTime;
       const progress = Math.min(elapsed / duration, 1);
       
-      // Ease out cubic
       const eased = 1 - Math.pow(1 - progress, 3);
       const currentCount = Math.floor(eased * target);
       

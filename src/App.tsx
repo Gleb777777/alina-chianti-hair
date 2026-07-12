@@ -1506,7 +1506,8 @@ const TiltCard = ({ children, className = '' }: { children: React.ReactNode; cla
 const About = () => {
   const { ref, inView } = useInView(0.1);
   
-  const showContent = inView || isVisible;
+  // ИСПРАВЛЕНО: просто используем inView, без isVisible
+  const showContent = inView;
   
   return (
     <section id="about" className="py-24 md:py-36 bg-white">
@@ -1515,31 +1516,31 @@ const About = () => {
 
           {/* Мобильная версия фото */}
           <div 
-  className="lg:hidden relative transition-all duration-1000"
-  style={{ 
-    opacity: showContent ? 1 : 0, 
-    transform: showContent ? 'translateY(0) scale(1)' : 'translateY(30px) scale(0.95)',
-    animation: showContent ? 'float 6s ease-in-out infinite' : 'none'
-  }}
->
-  <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl">
-    <img 
-      src="/images/1.jpg" 
-      alt="Алина Кьянти — парикмахер-стилист" 
-      className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" 
-    />
-  </div>
-  <div 
-  className="absolute bottom-4 right-4 text-white px-4 py-3 rounded-xl shadow-lg transition-all duration-500 hover:scale-110" 
-  style={{ 
-    backgroundColor: '#5C6B5E',
-    animation: showContent ? 'pulse-badge 2s ease-in-out infinite' : 'none'
-  }}
->
-    <p className="font-serif text-2xl font-bold leading-none">15+</p>
-    <p className="text-xs mt-0.5" style={{ color: 'rgba(255,255,255,0.9)' }}>лет опыта</p>
-  </div>
-</div>
+            className="lg:hidden relative transition-all duration-1000"
+            style={{ 
+              opacity: showContent ? 1 : 0, 
+              transform: showContent ? 'translateY(0) scale(1)' : 'translateY(30px) scale(0.95)',
+              animation: showContent ? 'float 6s ease-in-out infinite' : 'none'
+            }}
+          >
+            <div className="aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl">
+              <img 
+                src="/images/1.jpg" 
+                alt="Алина Кьянти — парикмахер-стилист" 
+                className="w-full h-full object-cover transition-transform duration-700 hover:scale-105" 
+              />
+            </div>
+            <div 
+              className="absolute bottom-4 right-4 text-white px-4 py-3 rounded-xl shadow-lg transition-all duration-500 hover:scale-110" 
+              style={{ 
+                backgroundColor: '#5C6B5E',
+                animation: showContent ? 'pulse-badge 2s ease-in-out infinite' : 'none'
+              }}
+            >
+              <p className="font-serif text-2xl font-bold leading-none">15+</p>
+              <p className="text-xs mt-0.5" style={{ color: 'rgba(255,255,255,0.9)' }}>лет опыта</p>
+            </div>
+          </div>
 
           {/* Десктопная версия фото */}
           <TiltCard className={`relative hidden lg:block transition-all duration-700 ${showContent ? 'opacity-100' : 'opacity-0'}`}>
@@ -1561,24 +1562,24 @@ const About = () => {
 
           {/* Правая колонка с текстом */}
           <div className="lg:pt-4" style={{ opacity: showContent ? 1 : 0, transform: showContent ? 'translateY(0)' : 'translateY(24px)', transition: 'opacity 0.7s ease 0.2s, transform 0.7s ease 0.2s' }}>
-  <SectionHeading text="Обо мне" className="text-4xl md:text-5xl mb-8" />
-  <div className="space-y-4 text-gray-500 leading-relaxed text-base md:text-lg mb-10">
-    <p>Меня зовут Алина, для меня волосы — это не просто стрижка или окрашивание. Это часть образа, уверенности и отношения к себе.</p>
-    <p>Я стремлюсь сделать так, чтобы образ подходил именно вам, а волосы оставались здоровыми.</p>
-    <p>Моя задача — чтобы результат радовал не только сегодня, но и спустя месяцы.</p>
-  </div>
+            <SectionHeading text="Обо мне" className="text-4xl md:text-5xl mb-8" />
+            <div className="space-y-4 text-gray-500 leading-relaxed text-base md:text-lg mb-10">
+              <p>Меня зовут Алина, для меня волосы — это не просто стрижка или окрашивание. Это часть образа, уверенности и отношения к себе.</p>
+              <p>Я стремлюсь сделать так, чтобы образ подходил именно вам, а волосы оставались здоровыми.</p>
+              <p>Моя задача — чтобы результат радовал не только сегодня, но и спустя месяцы.</p>
+            </div>
 
-  {/* Timeline */}
-  <div className="relative" style={{ height: VB_H }}>
-    <BezierTimeline inView={showContent} />
-  </div>
+            {/* Timeline */}
+            <div className="relative" style={{ height: VB_H }}>
+              <BezierTimeline inView={showContent} />
+            </div>
 
-  <div className="mt-4 text-right pr-2" style={{ opacity: showContent ? 1 : 0, transform: showContent ? 'translateY(0)' : 'translateY(12px)', transition: 'opacity 0.7s ease 1.9s, transform 0.7s ease 1.9s' }}>
-    <span style={{ color: '#5C6B5E', fontFamily: "'Playfair Display',Georgia,serif", fontStyle: 'italic', fontSize: '1rem', opacity: 0.75 }}>
-      И это только начало &#x2661;
-    </span>
-  </div>
-</div>
+            <div className="mt-4 text-right pr-2" style={{ opacity: showContent ? 1 : 0, transform: showContent ? 'translateY(0)' : 'translateY(12px)', transition: 'opacity 0.7s ease 1.9s, transform 0.7s ease 1.9s' }}>
+              <span style={{ color: '#5C6B5E', fontFamily: "'Playfair Display',Georgia,serif", fontStyle: 'italic', fontSize: '1rem', opacity: 0.75 }}>
+                И это только начало &#x2661;
+              </span>
+            </div>
+          </div>
         </div>
       </div>
     </section>

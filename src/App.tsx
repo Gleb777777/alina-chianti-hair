@@ -1698,17 +1698,18 @@ const WhyMe = () => {
         
         <div ref={ref} className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
           {reasons.map((text, i) => (
-  <div
-    key={i}
-    style={{
-      opacity: showContent ? 1 : 0,
-      transform: showContent ? 'translateY(0)' : 'translateY(20px)',
-      transition: `opacity 0.6s ease ${i * 0.15}s, transform 0.6s ease ${i * 0.15}s`
-    }}
-  >
-    <ReasonCard text={text} index={i} inView={showContent} />
-  </div>
-))}
+            <div
+              key={i}
+              style={{
+                opacity: showContent ? 1 : 0,
+                transform: showContent ? 'translateY(0)' : 'translateY(20px)',
+                // ИЗМЕНЕНО: задержка 0.3s между карточками, длительность 0.8s
+                transition: `opacity 0.8s ease ${i * 0.3}s, transform 0.8s ease ${i * 0.3}s`
+              }}
+            >
+              <ReasonCard text={text} index={i} inView={showContent} />
+            </div>
+          ))}
         </div>
       </div>
     </section>

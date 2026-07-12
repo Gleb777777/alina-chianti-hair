@@ -414,16 +414,16 @@ const ServiceCard = ({
           />
         </div>
       )}
-      <service.icon className="w-8 h-8 mb-5 relative z-10" style={{ color: '#4A5F6A' } as React.CSSProperties} />
+      <service.icon className="w-8 h-8 mb-5 relative z-10" style={{ color: '#5C6B5E' }} />
       <h3 className="font-serif text-xl font-semibold text-gray-800 mb-2 relative z-10">{service.title}</h3>
       <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-100 relative z-10">
-        <span className="font-semibold" style={{ color: '#4A5F6A' }}>{service.price}</span>
+        <span className="font-semibold" style={{ color: '#5C6B5E' }}>{service.price}</span>
         <button
-          onClick={() => openTelegram(`Приветствую! 👋\nХочу записаться к вам на услугу: ${service.title} — ${service.price}\nПодскажите, пожалуйста, свободное время`)}
-          className="text-sm text-gray-400 font-medium transition-colors duration-200 hover:text-[#4A5F6A]"
-        >
-          Записаться →
-        </button>
+  onClick={() => openTelegram(`Приветствую! 👋\nХочу записаться к вам на услугу: ${service.title} — ${service.price}\nПодскажите, пожалуйста, свободное время`)}
+  className="text-sm text-gray-400 font-medium transition-colors duration-200 hover:text-[#5C6B5E]"
+>
+  Записаться →
+</button>
       </div>
     </div>
   );
@@ -1054,7 +1054,7 @@ const BezierTimeline = ({ inView }: { inView: boolean }) => {
           style={{ overflow: 'visible', position: 'absolute', top: 0, left: 0 }}
         >
           {/* Faint full-path background (always visible, very light) */}
-          <path d={CURVE} fill="none" stroke="rgba(74,95,106,0.08)" strokeWidth="1.5" strokeLinecap="round" />
+          <path d={CURVE} fill="none" stroke="#5C6B5E" strokeWidth="1.5" strokeDasharray={PATH_LEN} strokeDashoffset={PATH_LEN * (1 - drawn)} />
           {/* Animated draw path */}
           <path
             d={CURVE}
@@ -1069,7 +1069,7 @@ const BezierTimeline = ({ inView }: { inView: boolean }) => {
           {ANCHORS.map((a, i) => (
             <g key={i} style={{ opacity: stepVisible[i] ? 1 : 0, transition: 'opacity 0.5s ease' }}>
               {/* Small dot on the curve */}
-              <circle cx={a.cx} cy={a.cy} r={3.5} fill="#4A5F6A" />
+              <circle cx={a.cx} cy={a.cy} r={3.5} fill="#5C6B5E" />
               {/* Faint dashed connector from curve dot to icon circle */}
               <line
                 x1={a.cx + 4} y1={a.cy}
@@ -1116,7 +1116,7 @@ stroke="rgba(74,95,106,0.25)"
     }}
   >
     <step.Icon 
-  color="#4A5F6A" 
+  color="#5C6B5E" 
   size={iconSize} 
       className="w-full h-full transition-all duration-300"
     />
@@ -1141,9 +1141,9 @@ stroke="rgba(74,95,106,0.25)"
               transition: 'opacity 0.5s ease, transform 0.5s ease',
             }}
           >
-            <div className="text-sm font-bold tracking-wider mb-0.5" style={{ color: '#4A5F6A' }}>
-              {step.year}
-            </div>
+            <div className="text-sm font-bold tracking-wider mb-0.5" style={{ color: '#5C6B5E' }}>
+  {step.year}
+</div>
             <div className="font-serif text-lg font-bold text-gray-800 leading-tight mb-1">
               {step.title}
             </div>
@@ -1632,9 +1632,9 @@ const ReasonCard = ({ text, index, inView }: { text: string; index: number; inVi
           />
         </div>
       )}
-      <div className="w-10 h-10 rounded-full flex items-center justify-center mb-5 relative z-10" style={{ backgroundColor: 'rgba(74,95,106,0.08)' }}>
-        <Check className="w-5 h-5" style={{ color: '#4A5F6A' }} />
-      </div>
+      <div className="w-10 h-10 rounded-full flex items-center justify-center mb-5 relative z-10" style={{ backgroundColor: 'rgba(92,107,94,0.08)' }}>
+  <Check className="w-5 h-5" style={{ color: '#5C6B5E' }} />
+</div>
       <p className="text-gray-600 leading-relaxed relative z-10">{text}</p>
     </div>
   );

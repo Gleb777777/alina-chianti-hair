@@ -1658,30 +1658,26 @@ const ReasonCard = ({ text, index, inView }: { text: string; index: number; inVi
 // ─────────────────────────────────────────────
 
 const WhyMe = () => {
-  const { ref, inView } = useInView(0.1);
+  const { ref, inView } = useInView(0.15);
   const reasons = ['Профессиональный подход к делу', 'Уютная атмосфера в студии', 'Собственная линия косметики', 'Честные рекомендации без навязанных услуг'];
   
   return (
-    <section className="py-24 md:py-36 bg-white">
+    <section ref={ref} className="py-24 md:py-36 bg-white">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <SectionHeading text="Почему выбирают меня?" className="text-3xl sm:text-4xl md:text-5xl" />
         </div>
         
-        {/* СЧЁТЧИКИ — анимируются только когда видны */}
+        {/* СЧЁТЧИКИ — всегда в DOM, анимация по inView */}
         <div className="mb-16 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
-          {inView && (
-            <>
-              <AnimatedCounter target={15} label="лет опыта" inView={inView} duration={3000} />
-              <AnimatedCounter target={0} label="вреда для волос" inView={inView} special="zero" />
-              <AnimatedCounter target={0} label="заботы" inView={inView} special="infinity" />
-              <AnimatedCounter target={1000} label="счастливых клиентов" inView={inView} duration={3000} />
-            </>
-          )}
+          <AnimatedCounter target={15} label="лет опыта" inView={inView} duration={3000} />
+          <AnimatedCounter target={0} label="вреда для волос" inView={inView} special="zero" />
+          <AnimatedCounter target={0} label="заботы" inView={inView} special="infinity" />
+          <AnimatedCounter target={1000} label="счастливых клиентов" inView={inView} duration={3000} />
         </div>
         
         {/* Прямоугольники — появляются последовательно */}
-        <div ref={ref} className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
           {reasons.map((text, i) => (
             <div
               key={i}
@@ -2278,6 +2274,7 @@ backgroundColor = '#5C6B5E',
 function App() {
   return (
     <CartProvider>
+      <style>{globalStyles}</style>
       <div className="bg-white min-h-screen font-sans">
         <Header />
         <main>

@@ -1987,6 +1987,13 @@ const Products = () => {
   // НОВОЕ: состояние для последовательного появления карточек
   const [visibleCards, setVisibleCards] = useState<number[]>([]);
   
+  const categories = ['Все', 'Аксессуары', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Наборы', 'Дополнительно'];
+  
+  // ВАЖНО: filteredProducts объявлена ПЕРЕД useEffect, который её использует
+  const filteredProducts = filter === 'Все' 
+    ? products 
+    : products.filter(p => p.category === filter);
+  
   // Принудительно показываем через 500ms
   useEffect(() => {
     const timer = setTimeout(() => {
@@ -2022,12 +2029,6 @@ const Products = () => {
       };
     }
   }, [inView, filteredProducts.length, animKey]);
-  
-  const categories = ['Все', 'Аксессуары', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Наборы', 'Дополнительно'];
-  
-  const filteredProducts = filter === 'Все' 
-    ? products 
-    : products.filter(p => p.category === filter);
 
   const handleFilterChange = (cat: string) => {
     setFilter(cat);

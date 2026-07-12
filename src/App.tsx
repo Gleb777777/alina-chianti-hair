@@ -1352,15 +1352,15 @@ const Header = () => {
   className="relative p-2 ml-2 transition-all duration-300"
   aria-label="Корзина"
   onMouseEnter={e => {
-    e.currentTarget.style.transform = 'scale(1.1)';
+    e.currentTarget.style.transform = 'scale(1.1) translateY(-3px)';
   }}
   onMouseLeave={e => {
-    e.currentTarget.style.transform = 'scale(1)';
+    e.currentTarget.style.transform = 'scale(1) translateY(0)';
   }}
 >
   <svg
     className="w-7 h-7 transition-all duration-300"
-    style={{ color: cartCount > 0 ? '#5C6B5E' : '#5C6B5E' }}
+    style={{ color: '#5C6B5E' }}
     fill="none"
     stroke="currentColor"
     viewBox="0 0 24 24"
@@ -1369,11 +1369,11 @@ const Header = () => {
   </svg>
   
   {/* Анимация коробок при наведении */}
-  <div className="absolute -top-1 -right-1 opacity-0 hover:opacity-100 transition-opacity duration-300 pointer-events-none">
+  <div className="absolute -top-2 -right-2 opacity-0 hover:opacity-100 transition-opacity duration-300 pointer-events-none">
     <div className="flex flex-col gap-0.5">
-      <div className="w-2 h-2 rounded-sm bg-[#5C6B5E] animate-ping" style={{ animationDuration: '0.6s' }} />
-      <div className="w-2 h-2 rounded-sm bg-[#5C6B5E] animate-ping" style={{ animationDuration: '0.8s', marginLeft: '4px' }} />
-      <div className="w-2 h-2 rounded-sm bg-[#5C6B5E] animate-ping" style={{ animationDuration: '1s' }} />
+      <div className="w-2.5 h-2.5 rounded-sm bg-[#5C6B5E] animate-ping" style={{ animationDuration: '0.6s' }} />
+      <div className="w-2.5 h-2.5 rounded-sm bg-[#5C6B5E] animate-ping" style={{ animationDuration: '0.8s', marginLeft: '3px' }} />
+      <div className="w-2.5 h-2.5 rounded-sm bg-[#5C6B5E] animate-ping" style={{ animationDuration: '1s' }} />
     </div>
   </div>
   

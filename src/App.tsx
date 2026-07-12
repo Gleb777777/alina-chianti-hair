@@ -579,7 +579,7 @@ ${product.name} — ${product.price}
 // ANIMATED COUNTER
 // ─────────────────────────────────────────────
 
-const AnimatedCounter = ({ target, label, inView, special, duration = 1200 }: {
+const AnimatedCounter = ({ target, label, inView, special, duration = 2000 }: {
   target: number;
   label: string;
   inView: boolean;
@@ -600,6 +600,8 @@ const AnimatedCounter = ({ target, label, inView, special, duration = 1200 }: {
       if (!startTime) startTime = currentTime;
       const elapsed = currentTime - startTime;
       const progress = Math.min(elapsed / duration, 1);
+      
+      // Ease out cubic
       const eased = 1 - Math.pow(1 - progress, 3);
       const currentCount = Math.floor(eased * target);
       

@@ -576,16 +576,16 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
 // ANIMATED COUNTER
 // ─────────────────────────────────────────────
 
-const AnimatedCounter = ({ target, label, inView, special, duration = 1200 }: { 
-  target: number; 
-  label: string; 
-  inView: boolean; 
+const AnimatedCounter = ({ target, label, inView, special, duration = 1200 }: {
+  target: number;
+  label: string;
+  inView: boolean;
   special?: 'zero' | 'infinity';
   duration?: number;
 }) => {
   const [count, setCount] = useState(0);
   const hasAnimatedRef = useRef(false);
-
+  
   useEffect(() => {
     if (!inView || hasAnimatedRef.current) return;
     hasAnimatedRef.current = true;
@@ -597,9 +597,9 @@ const AnimatedCounter = ({ target, label, inView, special, duration = 1200 }: {
       if (!startTime) startTime = currentTime;
       const elapsed = currentTime - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      
       const eased = 1 - Math.pow(1 - progress, 3);
       const currentCount = Math.floor(eased * target);
+      
       setCount(currentCount);
       
       if (progress < 1) {
@@ -610,12 +610,11 @@ const AnimatedCounter = ({ target, label, inView, special, duration = 1200 }: {
     };
     
     animationId = requestAnimationFrame(animate);
-    
     return () => {
       if (animationId) cancelAnimationFrame(animationId);
     };
   }, [inView, target, duration]);
-
+  
   return (
     <div className="text-center flex flex-col items-center justify-between h-32">
       <div className="flex items-center justify-center flex-1">

@@ -185,7 +185,7 @@ function useCounter(target: number, duration: number, active: boolean) {
 // SVG ICONS  (outline, strokeWidth 1.6, all identical weight)
 // ─────────────────────────────────────────────
 
-const IconScissors = ({ color = "#4A5F6A", size = 22 }: { color?: string; size?: number }) => (
+const IconScissors = ({ color = "#5C6B5E", size = 22 }: { color?: string; size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
     <circle cx="6" cy="6" r="3" /><circle cx="6" cy="18" r="3" />
     <line x1="20" y1="4" x2="8.12" y2="15.88" />
@@ -194,7 +194,7 @@ const IconScissors = ({ color = "#4A5F6A", size = 22 }: { color?: string; size?:
   </svg>
 );
 
-const IconGradCap = ({ color = '#4A5F6A', size = 22 }: { color?: string; size?: number }) => (
+const IconGradCap = ({ color = '#5C6B5E', size = 22 }: { color?: string; size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
     <path d="M22 10L12 5 2 10l10 5 10-5z" />
     <path d="M6 12v5c0 1 2.5 3 6 3s6-2 6-3v-5" />
@@ -202,13 +202,13 @@ const IconGradCap = ({ color = '#4A5F6A', size = 22 }: { color?: string; size?: 
   </svg>
 );
 
-const IconStar = ({ color = '#4A5F6A', size = 22 }: { color?: string; size?: number }) => (
+const IconStar = ({ color = '#5C6B5E', size = 22 }: { color?: string; size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
     <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2" />
   </svg>
 );
 
-const IconPin = ({ color = '#4A5F6A', size = 22 }: { color?: string; size?: number }) => (
+const IconPin = ({ color = '#5C6B5E', size = 22 }: { color?: string; size?: number }) => (
   <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
     <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z" />
     <circle cx="12" cy="10" r="3" />
@@ -332,7 +332,7 @@ const SectionHeading = ({ text, className = '', noWrap = false }: { text: string
 // BORDER BEAM  (rotating glow around card border)
 // ─────────────────────────────────────────────
 
-const BorderBeam = ({ size = 80, duration = 3, colorFrom = '#4A5F6A', colorTo = '#7E9BAF' }: {
+const BorderBeam = ({ size = 80, duration = 3, colorFrom = '#5C6B5E', colorTo = '#8A9B8C' }: {
   size?: number; duration?: number; colorFrom?: string; colorTo?: string;
 }) => (
   <div
@@ -387,7 +387,7 @@ const ServiceCard = ({
       className="relative bg-white rounded-2xl p-7 border-2 hover:-translate-y-1 transition-all duration-300 cursor-default overflow-hidden"
       style={{
         borderColor: hovered ? 'transparent' : '#d4dde6',
-        boxShadow: hovered ? '0 12px 40px rgba(74,95,106,0.13)' : '',
+        boxShadow: hovered ? '0 12px 40px rgba(92,107,94,0.13)' : '',
         opacity: inView ? 1 : 0,
         transform: inView ? (hovered ? 'translateY(-4px)' : 'translateY(0)') : 'translateY(24px)',
         transition: `opacity 0.6s ease ${index * 0.5}s, transform 0.6s ease ${index * 0.5}s, box-shadow 0.3s ease, border-color 0.3s ease`,
@@ -404,7 +404,7 @@ const ServiceCard = ({
             style={{
               inset: 0,
               borderRadius: 'inherit',
-              background: `conic-gradient(from var(--beam-angle), transparent 0%, transparent 85%, ${' #4A5F6A'} 90%, ${'#7E9BAF'} 95%, transparent 100%)`,
+              background: `conic-gradient(from var(--beam-angle), transparent 0%, transparent 85%, ${' #5C6B5E'} 90%, ${'#8A9B8C'} 95%, transparent 100%)`,
               WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
               WebkitMaskComposite: 'xor',
               maskComposite: 'exclude',
@@ -485,7 +485,7 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
       className="relative bg-white rounded-2xl overflow-hidden border-2 hover:-translate-y-2 transition-all duration-300 cursor-pointer flex flex-col"
       style={{
   borderColor: hovered ? 'transparent' : '#d4dde6',
-  boxShadow: hovered ? '0 20px 50px rgba(74,95,106,0.15)' : '0 4px 15px rgba(0,0,0,0.05)',
+  boxShadow: hovered ? '0 20px 50px rgba(92,107,94,0.15)' : '0 4px 15px rgba(0,0,0,0.05)',
   opacity: visible ? 1 : 0,
   transform: visible ? (hovered ? 'translateY(-8px) scale(1.02)' : 'translateY(0)') : 'translateY(30px)',
   transition: `opacity 0.7s ease, transform 0.7s ease, box-shadow 0.3s ease, border-color 0.3s ease`,
@@ -514,11 +514,11 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
             onClick={(e) => { e.stopPropagation(); onOpen?.(); }}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-white/95 backdrop-blur-sm shadow-md hover:bg-white hover:shadow-lg transition-all duration-200"
           >
-            <svg className="w-3.5 h-3.5" style={{ color: '#4A5F6A' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <svg className="w-3.5 h-3.5" style={{ color: '#5C6B5E' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
             </svg>
-            <span className="text-xs font-medium" style={{ color: '#4A5F6A' }}>Подробнее</span>
+            <span className="text-xs font-medium" style={{ color: '#5C6B5E' }}>Подробнее</span>
           </button>
         </div>
       </div>
@@ -530,7 +530,7 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
         
         {/* Цена и кнопка/счетчик */}
         <div className="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
-          <span className="font-mono text-xl md:text-2xl font-bold" style={{ color: '#4A5F6A' }}>{product.price}</span>
+          <span className="font-mono text-xl md:text-2xl font-bold" style={{ color: '#5C6B5E' }}>{product.price}</span>
           
           {isInCart ? (
             /* Счетчик количества */
@@ -538,17 +538,17 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
               <button
                 onClick={handleRemoveFromCart}
                 className="w-8 h-8 rounded-full border-2 flex items-center justify-center transition-colors hover:bg-gray-100"
-                style={{ borderColor: '#4A5F6A', color: '#4A5F6A' }}
+                style={{ borderColor: '#5C6B5E', color: '#5C6B5E' }}
               >
                 −
               </button>
-              <span className="w-8 text-center font-bold text-lg" style={{ color: '#4A5F6A' }}>
+              <span className="w-8 text-center font-bold text-lg" style={{ color: '#5C6B5E' }}>
                 {quantity}
               </span>
               <button
                 onClick={handleAddToCart}
                 className="w-8 h-8 rounded-full flex items-center justify-center transition-colors"
-                style={{ backgroundColor: '#4A5F6A', color: '#fff' }}
+                style={{ backgroundColor: '#5C6B5E', color: '#fff' }}
               >
                 +
               </button>
@@ -558,9 +558,9 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
             <button
               onClick={handleAddToCart}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-white text-sm font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
-              style={{ backgroundColor: '#4A5F6A' }}
-              onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#3A4F5A')}
-              onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#4A5F6A')}
+              style={{ backgroundColor: '#5C6B5E' }}
+              onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#4A5A4D')}
+              onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#5C6B5E')}
             >
               <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
@@ -589,18 +589,18 @@ const AnimatedCounter = ({ target, label, inView, special, duration = 1200 }: {
     <div className="text-center flex flex-col items-center justify-between h-32">
       <div className="flex items-center justify-center flex-1">
         {special === 'zero' ? (
-          <p className="font-serif text-5xl md:text-6xl font-bold animate-pulse" style={{ color: '#4A5F6A' }}>0</p>
+          <p className="font-serif text-5xl md:text-6xl font-bold animate-pulse" style={{ color: '#5C6B5E' }}>0</p>
         ) : special === 'infinity' ? (
           <svg className="w-18 h-18 md:w-24 md:h-24" style={{ transform: 'translateY(8px)' }} viewBox="0 0 100 50" fill="none">
             <path d="M20 25 C20 15,35 15,50 25 C65 35,80 35,80 25 C80 15,65 15,50 25 C35 35,20 35,20 25"
-              stroke="rgba(74,95,106,0.2)" strokeWidth="4" strokeLinecap="round" />
+              stroke="rgba(92,107,94,0.2)" strokeWidth="4" strokeLinecap="round" />
             <path d="M20 25 C20 15,35 15,50 25 C65 35,80 35,80 25 C80 15,65 15,50 25 C35 35,20 35,20 25"
-              stroke="#4A5F6A" strokeWidth="4" strokeLinecap="round"
+              stroke="#5C6B5E" strokeWidth="4" strokeLinecap="round"
               strokeDasharray="80 120"
               style={{ animation: 'infinity-flow 3.5s linear infinite' }} />
           </svg>
         ) : (
-          <p className="font-serif text-5xl md:text-6xl font-bold animate-count-up" style={{ color: '#4A5F6A' }}>{count}+</p>
+          <p className="font-serif text-5xl md:text-6xl font-bold animate-count-up" style={{ color: '#5C6B5E' }}>{count}+</p>
         )}
       </div>
       <p className="text-gray-400 text-sm mt-2">{label}</p>
@@ -669,12 +669,12 @@ const StackedSection = ({ testimonials, inView }: { testimonials: { text: string
           >
             <div 
               className="bg-white rounded-2xl p-5 md:p-6 border border-gray-100 shadow-lg mx-auto max-w-2xl transition-shadow duration-300"
-              onMouseEnter={e => (e.currentTarget.style.boxShadow = '0 25px 50px rgba(74,95,106,0.12)')}
+              onMouseEnter={e => (e.currentTarget.style.boxShadow = '0 25px 50px rgba(92,107,94,0.12)')}
               onMouseLeave={e => (e.currentTarget.style.boxShadow = '')}
             >
               <div className="flex gap-1 mb-3">
                 {[...Array(5)].map((_, j) => (
-                  <Star key={j} className="w-5 h-5 fill-current" style={{ color: '#4A5F6A' }} />
+                  <Star key={j} className="w-5 h-5 fill-current" style={{ color: '#5C6B5E' }} />
                 ))}
               </div>
               <p className="text-gray-700 leading-relaxed mb-3 italic text-sm md:text-base font-medium whitespace-pre-line">
@@ -1059,7 +1059,7 @@ const BezierTimeline = ({ inView }: { inView: boolean }) => {
           <path
             d={CURVE}
             fill="none"
-            stroke="#4A5F6A"
+            stroke="#5C6B5E"
             strokeWidth="1.5"
             strokeLinecap="round"
             strokeDasharray={PATH_LEN}
@@ -1074,7 +1074,7 @@ const BezierTimeline = ({ inView }: { inView: boolean }) => {
               <line
                 x1={a.cx + 4} y1={a.cy}
                 x2={ICON_CX - ICON_R + 2} y2={a.cy}
-                stroke="rgba(74,95,106,0.18)"
+                stroke="rgba(92,107,94,0.18)"
                 strokeWidth="1"
                 strokeDasharray="2 3"
               />
@@ -1082,7 +1082,7 @@ const BezierTimeline = ({ inView }: { inView: boolean }) => {
               <circle
                 cx={ICON_CX} cy={a.cy} r={ICON_R}
                 fill="#f4f6f8"
-stroke="rgba(74,95,106,0.25)"
+stroke="rgba(92,107,94,0.25)"
                 strokeWidth="1.2"
               />
             </g>
@@ -1207,7 +1207,7 @@ const CartModal = ({ onClose }: { onClose: () => void }) => {
                   )}
                   <div className="flex-1 min-w-0">
                     <h4 className="font-medium text-gray-800 text-sm mb-1 truncate">{item.name}</h4>
-                    <p className="font-mono font-bold text-sm" style={{ color: '#4A5F6A' }}>{item.price}</p>
+                    <p className="font-mono font-bold text-sm" style={{ color: '#5C6B5E' }}>{item.price}</p>
                     <div className="flex items-center gap-2 mt-2">
                       <button 
                         onClick={() => updateQuantity(item.id, item.quantity - 1)}
@@ -1241,7 +1241,7 @@ const CartModal = ({ onClose }: { onClose: () => void }) => {
           <div className="p-6 border-t border-gray-100 bg-gray-50">
             <div className="flex items-center justify-between mb-4">
               <span className="text-gray-600">Итого:</span>
-              <span className="font-serif text-2xl font-bold" style={{ color: '#4A5F6A' }}>{cartTotal}₽</span>
+              <span className="font-serif text-2xl font-bold" style={{ color: '#5C6B5E' }}>{cartTotal}₽</span>
             </div>
             <div className="flex gap-2">
               <button
@@ -1253,7 +1253,7 @@ const CartModal = ({ onClose }: { onClose: () => void }) => {
               <button
                 onClick={handleOrder}
                 className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-white font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
-                style={{ backgroundColor: '#4A5F6A' }}
+                style={{ backgroundColor: '#5C6B5E' }}
               >
                 Оформить заказ
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -1509,7 +1509,7 @@ const About = () => {
   <div 
   className="absolute bottom-4 right-4 text-white px-4 py-3 rounded-xl shadow-lg transition-all duration-500 hover:scale-110" 
   style={{ 
-    backgroundColor: '#4A5F6A',
+    backgroundColor: '#5C6B5E',
     animation: showContent ? 'pulse-badge 2s ease-in-out infinite' : 'none'
   }}
 >
@@ -1529,7 +1529,7 @@ const About = () => {
             </div>
             <div 
               className="absolute -bottom-6 -right-6 text-white px-6 py-5 rounded-2xl shadow-xl transition-all duration-300 hover:scale-110 cursor-default" 
-              style={{ backgroundColor: '#4A5F6A' }}
+              style={{ backgroundColor: '#5C6B5E' }}
             >
               <p className="font-serif text-3xl font-bold leading-none">15+</p>
               <p className="text-sm mt-1" style={{ color: 'rgba(255,255,255,0.8)' }}>лет опыта</p>
@@ -1607,7 +1607,7 @@ const ReasonCard = ({ text, index, inView }: { text: string; index: number; inVi
       className="relative bg-white rounded-2xl p-7 border-2 hover:-translate-y-1 transition-all duration-300 cursor-default overflow-hidden"
       style={{
         borderColor: hovered ? 'transparent' : '#c8d4dd',
-        boxShadow: hovered ? '0 12px 40px rgba(74,95,106,0.13)' : '',
+        boxShadow: hovered ? '0 12px 40px rgba(92,107,94,0.13)' : '',
         opacity: inView ? 1 : 0,
         transform: inView ? (hovered ? 'translateY(-4px)' : 'translateY(0)') : 'translateY(20px)',
         transition: `opacity 0.6s ease ${index * 0.5}s, transform 0.6s ease ${index * 0.5}s, box-shadow 0.3s ease, border-color 0.3s ease`,
@@ -1622,7 +1622,7 @@ const ReasonCard = ({ text, index, inView }: { text: string; index: number; inVi
             style={{
               inset: 0,
               borderRadius: 'inherit',
-              background: `conic-gradient(from var(--beam-angle), transparent 0%, transparent 85%, #4A5F6A 90%, #7E9BAF 95%, transparent 100%)`,
+              background: `conic-gradient(from var(--beam-angle), transparent 0%, transparent 85%, #5C6B5E 90%, #8A9B8C 95%, transparent 100%)`,
               WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
               WebkitMaskComposite: 'xor',
               maskComposite: 'exclude',
@@ -1709,8 +1709,8 @@ const Portfolio = () => {
           {filters.map(f => (
             <button key={f} onClick={() => setFilter(f)}
               className="px-5 py-2 rounded-full text-sm font-medium transition-all duration-300"
-              style={filter === f ? { backgroundColor: '#4A5F6A', color: '#fff', boxShadow: '0 4px 14px rgba(74,95,106,0.3)' } : { backgroundColor: '#fff', color: '#6b7280', border: '1px solid #e5e7eb' }}
-             onMouseEnter={e => { if (filter !== f) { (e.currentTarget as HTMLButtonElement).style.borderColor = '#4A5F6A'; (e.currentTarget as HTMLButtonElement).style.color = '#4A5F6A'; } }}
+              style={filter === f ? { backgroundColor: '#5C6B5E', color: '#fff', boxShadow: '0 4px 14px rgba(92,107,94,0.3)' } : { backgroundColor: '#fff', color: '#6b7280', border: '1px solid #e5e7eb' }}
+             onMouseEnter={e => { if (filter !== f) { (e.currentTarget as HTMLButtonElement).style.borderColor = '#5C6B5E'; (e.currentTarget as HTMLButtonElement).style.color = '#5C6B5E'; } }}
 onMouseLeave={e => { if (filter !== f) { (e.currentTarget as HTMLButtonElement).style.borderColor = '#e5e7eb'; (e.currentTarget as HTMLButtonElement).style.color = '#6b7280'; } }}>
               {f}
             </button>
@@ -1725,8 +1725,8 @@ onMouseLeave={e => { if (filter !== f) { (e.currentTarget as HTMLButtonElement).
         <p className="text-center mt-10 text-gray-400 text-sm">
           Больше работ в Instagram{' '}
           <a href="https://instagram.com/alina_chianti" target="_blank" rel="noopener noreferrer"
-            className="font-medium transition-colors duration-200" style={{ color: '#4A5F6A' }}
-onMouseEnter={e => (e.currentTarget.style.color = '#3A4F5A')} onMouseLeave={e => (e.currentTarget.style.color = '#4A5F6A')}>
+            className="font-medium transition-colors duration-200" style={{ color: '#5C6B5E' }}
+onMouseEnter={e => (e.currentTarget.style.color = '#4A5A4D')} onMouseLeave={e => (e.currentTarget.style.color = '#5C6B5E')}>
             @alina_chianti
           </a>
         </p>
@@ -1826,8 +1826,8 @@ const ProductModal = ({
               transition: 'opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease'
             }}
             onMouseEnter={e => {
-              (e.currentTarget as HTMLDivElement).style.boxShadow = '0 10px 30px rgba(74,95,106,0.12)';
-              (e.currentTarget as HTMLDivElement).style.borderColor = '#4A5F6A';
+              (e.currentTarget as HTMLDivElement).style.boxShadow = '0 10px 30px rgba(92,107,94,0.12)';
+              (e.currentTarget as HTMLDivElement).style.borderColor = '#5C6B5E';
             }}
             onMouseLeave={e => {
               (e.currentTarget as HTMLDivElement).style.boxShadow = '';
@@ -1835,7 +1835,7 @@ const ProductModal = ({
             }}
           >
             <h4 className="font-semibold text-gray-800 mb-2 flex items-center gap-2 group">
-              <svg className="w-5 h-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12" style={{ color: '#4A5F6A' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12" style={{ color: '#5C6B5E' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
               </svg>
               Способ применения
@@ -1855,7 +1855,7 @@ const ProductModal = ({
               transition: 'opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease'
             }}
             onMouseEnter={e => {
-              (e.currentTarget as HTMLDivElement).style.boxShadow = '0 10px 30px rgba(74,95,106,0.12)';
+              (e.currentTarget as HTMLDivElement).style.boxShadow = '0 10px 30px rgba(92,107,94,0.12)';
               (e.currentTarget as HTMLDivElement).style.backgroundColor = '#f9fafb';
             }}
             onMouseLeave={e => {
@@ -1864,7 +1864,7 @@ const ProductModal = ({
             }}
           >
             <h4 className="font-semibold text-gray-800 mb-2 flex items-center gap-2 group">
-              <svg className="w-5 h-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12" style={{ color: '#4A5F6A' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <svg className="w-5 h-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12" style={{ color: '#5C6B5E' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
               </svg>
               Состав
@@ -1905,7 +1905,7 @@ const ProductModal = ({
             <div className="flex flex-col gap-4 max-w-[600px] mx-auto">
               <div>
                 <p className="text-gray-500 text-sm mb-1">Цена:</p>
-                <p className="font-mono text-3xl md:text-4xl font-bold" style={{ color: '#4A5F6A' }}>
+                <p className="font-mono text-3xl md:text-4xl font-bold" style={{ color: '#5C6B5E' }}>
                   {product.price}
                 </p>
               </div>
@@ -1920,16 +1920,16 @@ const ProductModal = ({
                         updateQuantity(product.id, 0);
                       }
                     }}
-                    className="w-12 h-12 rounded-full border-2 border-[#4A5F6A] text-[#4A5F6A] flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg active:scale-95"
+                    className="w-12 h-12 rounded-full border-2 border-[#5C6B5E] text-[#5C6B5E] flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg active:scale-95"
                   >
                     −
                   </button>
-                  <span className="text-center font-bold text-xl min-w-[3rem]" style={{ color: '#4A5F6A' }}>
+                  <span className="text-center font-bold text-xl min-w-[3rem]" style={{ color: '#5C6B5E' }}>
                     {quantity}
                   </span>
                   <button
                     onClick={() => updateQuantity(product.id, quantity + 1)}
-                    className="w-12 h-12 rounded-full bg-[#4A5F6A] text-white flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg active:scale-95"
+                    className="w-12 h-12 rounded-full bg-[#5C6B5E] text-white flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg active:scale-95"
                   >
                     +
                   </button>
@@ -1945,7 +1945,7 @@ const ProductModal = ({
                         image: product.image 
                       });
                     }}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-[#4A5F6A] text-white font-medium transition-all duration-300 hover:bg-[#3A4F5A] hover:shadow-lg hover:-translate-y-1 active:scale-95 group"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-[#5C6B5E] text-white font-medium transition-all duration-300 hover:bg-[#4A5A4D] hover:shadow-lg hover:-translate-y-1 active:scale-95 group"
                   >
                     <span className="w-5 h-5 flex items-center justify-center">
                       <svg className="w-5 h-5 transition-transform duration-300 group-hover:rotate-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -1962,7 +1962,7 @@ ${product.name} — ${product.price}
 Подскажите, есть ли в наличии и как можно получить?`);
                       onClose();
                     }}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-[#4A5F6A] text-white font-medium transition-all duration-300 hover:bg-[#3A4F5A] hover:shadow-xl hover:-translate-y-1 active:scale-95 group"
+                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-[#5C6B5E] text-white font-medium transition-all duration-300 hover:bg-[#4A5A4D] hover:shadow-xl hover:-translate-y-1 active:scale-95 group"
                   >
                     <span className="w-5 h-5 flex items-center justify-center">
                       <svg className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-rotate-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
@@ -2038,12 +2038,12 @@ const Products = () => {
               onClick={() => handleFilterChange(cat)}
               className="px-4 py-2 rounded-full text-sm font-medium transition-all duration-300"
               style={filter === cat 
-                ? { backgroundColor: '#4A5F6A', color: '#fff', boxShadow: '0 4px 14px rgba(74,95,106,0.3)' } 
+                ? { backgroundColor: '#5C6B5E', color: '#fff', boxShadow: '0 4px 14px rgba(92,107,94,0.3)' } 
                 : { backgroundColor: '#fff', color: '#6b7280', border: '1px solid #e5e7eb' }}
               onMouseEnter={e => { 
                 if (filter !== cat) { 
-                  (e.currentTarget as HTMLButtonElement).style.borderColor = '#4A5F6A'; 
-                  (e.currentTarget as HTMLButtonElement).style.color = '#4A5F6A'; 
+                  (e.currentTarget as HTMLButtonElement).style.borderColor = '#5C6B5E'; 
+                  (e.currentTarget as HTMLButtonElement).style.color = '#5C6B5E'; 
                 } 
               }}
               onMouseLeave={e => { 
@@ -2080,9 +2080,9 @@ const Products = () => {
           <button
             onClick={() => openTelegram('Здравствуйте! 👋\nИнтересует консультация по подбору продукции.\nРасскажите, пожалуйста, подробнее.')}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
-            style={{ borderColor: '#4A5F6A', color: '#4A5F6A' }}
-            onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#4A5F6A'; e.currentTarget.style.color = '#fff'; }}
-            onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#4A5F6A'; }}
+            style={{ borderColor: '#5C6B5E', color: '#5C6B5E' }}
+            onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#5C6B5E'; e.currentTarget.style.color = '#fff'; }}
+            onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#5C6B5E'; }}
           >
             Получить консультацию
           </button>
@@ -2161,16 +2161,16 @@ const Contact = () => {
               <div key={label}
                 className="flex items-center gap-5 bg-gray-50 rounded-2xl px-7 py-6 border border-gray-100 hover:-translate-y-1 transition-all duration-300 cursor-default"
                 style={{ opacity: inView ? 1 : 0, transform: inView ? undefined : 'translateY(20px)', transitionDelay: `${i * 0.1}s` }}
-                onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.borderColor = '#c8d4dd'; (e.currentTarget as HTMLDivElement).style.boxShadow = '0 8px 24px rgba(74,95,106,0.08)'; }}
+                onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.borderColor = '#c8d4dd'; (e.currentTarget as HTMLDivElement).style.boxShadow = '0 8px 24px rgba(92,107,94,0.08)'; }}
                 onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.borderColor = ''; (e.currentTarget as HTMLDivElement).style.boxShadow = ''; }}>
-                <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: 'rgba(74,95,106,0.08)' }}>
-                  <Icon className="w-5 h-5" style={{ color: '#4A5F6A' }} />
+                <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: 'rgba(92,107,94,0.08)' }}>
+                  <Icon className="w-5 h-5" style={{ color: '#5C6B5E' }} />
                 </div>
                 <div>
                   <p className="text-xs text-gray-400 uppercase tracking-widest mb-0.5">{label}</p>
                   {href ? (
                     <a href={href} className="text-gray-800 font-medium transition-colors duration-200"
-                      onMouseEnter={e => (e.currentTarget.style.color = '#4A5F6A')} onMouseLeave={e => (e.currentTarget.style.color = '')}>{content}</a>
+                      onMouseEnter={e => (e.currentTarget.style.color = '#5C6B5E')} onMouseLeave={e => (e.currentTarget.style.color = '')}>{content}</a>
                   ) : (
                     <p className="text-gray-800 font-medium">{content}</p>
                   )}
@@ -2221,8 +2221,8 @@ const Footer = () => (
 const PulsatingButton = ({ 
   text, 
   href, 
-  pulseColor = '#4A5F6A',
-backgroundColor = '#4A5F6A',
+  pulseColor = '#5C6B5E',
+backgroundColor = '#5C6B5E',
   children 
 }: {
   text?: string;

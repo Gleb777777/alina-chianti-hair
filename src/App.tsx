@@ -22,6 +22,10 @@ const globalStyles = `
   }
   .animate-soft-pulse { animation: soft-pulse 2.5s ease-in-out infinite; }
 `;
+@keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
 
 // ─────────────────────────────────────────────
 // CART CONTEXT
@@ -1352,13 +1356,11 @@ const Header = () => {
   }}
   onMouseEnter={e => {
   e.currentTarget.style.borderColor = '#5C6B5E';
-  const svg = e.currentTarget.querySelector('svg');
-  if (svg) svg.style.transform = 'rotate(360deg)';
+  e.currentTarget.style.animation = 'pulse 0.6s ease-in-out';
 }}
 onMouseLeave={e => {
   e.currentTarget.style.borderColor = 'transparent';
-  const svg = e.currentTarget.querySelector('svg');
-  if (svg) svg.style.transform = 'rotate(0deg)';
+  e.currentTarget.style.animation = 'none';
 }}
 >
   <svg

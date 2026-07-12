@@ -24,7 +24,7 @@ const globalStyles = `
   .animate-slide-up {
     animation: slide-up 0.3s ease-out;
   }
-`;
+  
 const globalStyles = `
   @keyframes slide-up {
     from { transform: translateY(100%); opacity: 0; }

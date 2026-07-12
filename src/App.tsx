@@ -1612,7 +1612,7 @@ const Services = () => {
               style={{
                 opacity: inView ? 1 : 0,
                 transform: inView ? 'translateY(0)' : 'translateY(40px)',
-                transition: `opacity 0.7s ease ${i * 0.2}s, transform 0.7s ease ${i * 0.2}s`
+                transition: `opacity 0.7s ease ${i * 0.5}s, transform 0.7s ease ${i * 0.5}s`
               }}
             >
               <ServiceCard service={s} index={i} inView={inView} />

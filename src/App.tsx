@@ -1675,7 +1675,7 @@ const WhyMe = () => {
           <AnimatedCounter target={15} label="лет опыта" inView={inView} duration={3000} />
           <AnimatedCounter target={0} label="вреда для волос" inView={inView} special="zero" />
           <AnimatedCounter target={0} label="заботы" inView={inView} special="infinity" />
-          <AnimatedCounter target={1000} label="счастливых клиентов" inView={inView} duration={1500} />
+          <AnimatedCounter target={1000} label="счастливых клиентов" inView={inView} duration={3000} />
         </div>
         
         {/* Прямоугольники — появляются последовательно */}

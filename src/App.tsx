@@ -1538,24 +1538,24 @@ const About = () => {
 
           {/* Правая колонка с текстом */}
           <div className="lg:pt-4" style={{ opacity: showContent ? 1 : 0, transform: showContent ? 'translateY(0)' : 'translateY(24px)', transition: 'opacity 0.7s ease 0.2s, transform 0.7s ease 0.2s' }}>
-            <SectionHeading text="Обо мне" className="text-4xl md:text-5xl mb-8" />
-            <div className="space-y-4 text-gray-500 leading-relaxed text-base md:text-lg mb-10">
-              <p>Меня зовут Алина, для меня волосы — это не просто стрижка или окрашивание. Это часть образа, уверенности и отношения к себе.</p>
-              <p>Я стремлюсь сделать так, чтобы образ подходил именно вам, а волосы оставались здоровыми.</p>
-              <p>Моя задача — чтобы результат радовал не только сегодня, но и спустя месяцы.</p>
-            </div>
+  <SectionHeading text="Обо мне" className="text-4xl md:text-5xl mb-8" />
+  <div className="space-y-4 text-gray-500 leading-relaxed text-base md:text-lg mb-10">
+    <p>Меня зовут Алина, для меня волосы — это не просто стрижка или окрашивание. Это часть образа, уверенности и отношения к себе.</p>
+    <p>Я стремлюсь сделать так, чтобы образ подходил именно вам, а волосы оставались здоровыми.</p>
+    <p>Моя задача — чтобы результат радовал не только сегодня, но и спустя месяцы.</p>
+  </div>
 
-            {/* Timeline */}
-            <div className="relative" style={{ height: VB_H }}>
-              <BezierTimeline inView={showContent} />
-            </div>
+  {/* Timeline */}
+  <div className="relative" style={{ height: VB_H }}>
+    <BezierTimeline inView={showContent} />
+  </div>
 
-            <div className="mt-4 text-right pr-2" style={{ opacity: showContent ? 1 : 0, transform: showContent ? 'translateY(0)' : 'translateY(12px)', transition: 'opacity 0.7s ease 1.9s, transform 0.7s ease 1.9s' }}>
-              <span style={{ color: '#4A5F6A', fontFamily: "'Playfair Display',Georgia,serif", fontStyle: 'italic', fontSize: '1rem', opacity: 0.75 }}>
-                И это только начало &#x2661;
-              </span>
-            </div>
-          </div>
+  <div className="mt-4 text-right pr-2" style={{ opacity: showContent ? 1 : 0, transform: showContent ? 'translateY(0)' : 'translateY(12px)', transition: 'opacity 0.7s ease 1.9s, transform 0.7s ease 1.9s' }}>
+    <span style={{ color: '#5C6B5E', fontFamily: "'Playfair Display',Georgia,serif", fontStyle: 'italic', fontSize: '1rem', opacity: 0.75 }}>
+      И это только начало &#x2661;
+    </span>
+  </div>
+</div>
         </div>
       </div>
     </section>

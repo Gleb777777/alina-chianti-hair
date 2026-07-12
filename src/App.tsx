@@ -1661,17 +1661,7 @@ const ReasonCard = ({ text, index, inView }: { text: string; index: number; inVi
 
 const WhyMe = () => {
   const { ref, inView } = useInView(0.1);
-  // УДАЛИ эту строку: const [isVisible, setIsVisible] = useState(false);
-  // УДАЛИ этот useEffect:
-  // useEffect(() => {
-  //   const timer = setTimeout(() => setIsVisible(true), 600);
-  //   return () => clearTimeout(timer);
-  // }, []);
-  
   const reasons = ['Профессиональный подход к делу', 'Уютная атмосфера в студии', 'Собственная линия косметики', 'Честные рекомендации без навязанных услуг'];
-  
-  // ИЗМЕНИ на просто inView
-  const showContent = inView;
   
   return (
     <section className="py-24 md:py-36 bg-white">
@@ -1680,17 +1670,15 @@ const WhyMe = () => {
           <SectionHeading text="Почему выбирают меня?" className="text-3xl sm:text-4xl md:text-5xl" />
         </div>
         
+        {/* СЧЁТЧИКИ — анимируются только когда видны */}
         <div className="mb-16 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
-          {showContent && (
-            <>
-              <AnimatedCounter target={15} label="лет опыта" inView={showContent} duration={3000} />
-              <AnimatedCounter target={0} label="вреда для волос" inView={showContent} special="zero" />
-              <AnimatedCounter target={0} label="заботы" inView={showContent} special="infinity" />
-              <AnimatedCounter target={1000} label="счастливых клиентов" inView={showContent} duration={1500} />
-            </>
-          )}
+          <AnimatedCounter target={15} label="лет опыта" inView={inView} duration={3000} />
+          <AnimatedCounter target={0} label="вреда для волос" inView={inView} special="zero" />
+          <AnimatedCounter target={0} label="заботы" inView={inView} special="infinity" />
+          <AnimatedCounter target={1000} label="счастливых клиентов" inView={inView} duration={1500} />
         </div>
         
+        {/* Прямоугольники — появляются последовательно */}
         <div ref={ref} className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
           {reasons.map((text, i) => (
             <div
@@ -1698,7 +1686,7 @@ const WhyMe = () => {
               style={{
                 opacity: inView ? 1 : 0,
                 transform: inView ? 'translateY(0)' : 'translateY(20px)',
-                transition: `opacity 1.2s ease ${i * 0.5}s, transform 0.6s ease ${i * 0.5}s`
+                transition: `opacity 0.8s ease ${i * 0.3}s, transform 0.8s ease ${i * 0.3}s`
               }}
             >
               <ReasonCard text={text} index={i} inView={inView} />

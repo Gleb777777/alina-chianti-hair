@@ -722,20 +722,12 @@ const StackedSection = ({ testimonials, inView }: { testimonials: { text: string
 // SOCIAL BUTTON
 // ─────────────────────────────────────────────
 
-const SocialBtn = ({ href, icon, label, bgColor }: { href: string; icon: React.ReactNode; label: string; bgColor: string }) => (
-  <a href={href} target="_blank" rel="noopener noreferrer"
-    className="group relative flex items-center gap-3 px-4 py-2.5 bg-gray-700 rounded-full overflow-hidden transition-all duration-300 hover:scale-105" aria-label={label}>
-    <span className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" style={{ background: bgColor }} />
-    <span className="relative z-10 w-5 h-5 flex items-center justify-center">{icon}</span>
-    <span className="relative z-10 text-sm font-medium text-white/90">{label}</span>
-  </a>
-);
-
-// ─────────────────────────────────────────────
-// IMAGE ROW  (no SplitHoverText on title)
-// ─────────────────────────────────────────────
-
-const ImageRow = ({ images, title, inView, groupDelay = 0 }: { images: { src: string; label: string }[]; title: string; inView: boolean; groupDelay?: number }) => {
+const ImageRow = ({ images, title, inView, groupDelay = 0 }: { 
+  images: { src: string; label: string }[]; 
+  title: string; 
+  inView: boolean; 
+  groupDelay?: number 
+}) => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [isVisible, setIsVisible] = useState(false);
   
@@ -750,59 +742,54 @@ const ImageRow = ({ images, title, inView, groupDelay = 0 }: { images: { src: st
     <div className="mb-10">
       <h3 className="font-serif text-lg font-semibold text-gray-700 mb-5 text-center">{title}</h3>
       
-      {/* Мобильная версия — горизонтальный скролл */}
+      {/* Мобильная версия — горизонтальный скролл с анимацией */}
       <div className="md:hidden">
-  <div className="flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory px-4" 
-       style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-    {images.map((img, i) => (
-      <div 
-        key={img.src}
-        className="flex-shrink-0 w-64 h-80 rounded-2xl overflow-hidden shadow-lg snap-start"
-        style={{ 
-          opacity: showContent ? 1 : 0, 
-          transform: showContent ? 'translateY(0)' : 'translateY(20px)', 
-          transition: `opacity 0.6s ease ${groupDelay + i * 0.15}s, transform 0.6s ease ${groupDelay + i * 0.15}s`
-        }}
-      >
-        <img 
-          src={img.src} 
-          alt={img.label} 
-          className="w-full h-full object-cover" 
-        />
-        <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
-          <p className="text-white font-semibold text-sm">{img.label}</p>
+        <div className="flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory px-4"
+          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
+          {images.map((img, i) => (
+            <div
+              key={img.src}
+              className="flex-shrink-0 w-64 h-80 rounded-2xl overflow-hidden shadow-lg snap-start"
+              style={{
+                opacity: showContent ? 1 : 0,
+                transform: showContent ? 'translateX(0)' : 'translateX(-50px)',
+                transition: `opacity 0.6s ease ${i * 0.15}s, transform 0.6s ease ${i * 0.15}s`
+              }}
+            >
+              <img src={img.src} alt={img.label} className="w-full h-full object-cover" />
+              <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
+                <p className="text-white font-semibold text-sm">{img.label}</p>
+              </div>
+            </div>
+          ))}
         </div>
       </div>
-    ))}
-  </div>
-</div>
-
-      {/* Десктопная версия — карусель (старая) */}
+      
+      {/* Десктопная версия — карусель с последовательной анимацией */}
       <div className="hidden md:block relative h-72 w-full">
         {images.map((img, i) => {
           const isHovered = hoveredIndex === i;
           const offset = (i - (images.length - 1) / 2) * 115;
           return (
-            <div 
+            <div
               key={img.src}
               className="absolute w-52 h-72 rounded-2xl overflow-hidden shadow-xl cursor-pointer transition-all duration-500 ease-out"
-              style={{ 
-  left: '50%', 
-  top: 0, 
-  transform: `translateX(calc(-50% + ${offset}px)) translateY(${isHovered ? -14 : 0}px) scale(${isHovered ? 1.12 : 1}) rotate(${isHovered ? 0 : (i % 2 === 0 ? -4 : 4)}deg)`, 
-  zIndex: isHovered ? 20 : i + 1, 
-  opacity: showContent ? 1 : 0, 
-  transition: `opacity 0.6s ease ${groupDelay + i * 0.15}s`,
-  transitionDelay: showContent ? `${groupDelay + i * 0.15}s` : '0s' 
-}}
-              onMouseEnter={() => setHoveredIndex(i)} 
+              style={{
+                left: '50%',
+                top: 0,
+                transform: `translateX(calc(-50% + ${offset}px)) translateY(${isHovered ? -14 : 0}px) scale(${isHovered ? 1.12 : 1}) rotate(${isHovered ? 0 : (i % 2 === 0 ? -4 : 4)}deg)`,
+                zIndex: isHovered ? 20 : i + 1,
+                opacity: showContent ? 1 : 0,
+                transitionDelay: showContent ? `${i * 0.15}s` : '0s'
+              }}
+              onMouseEnter={() => setHoveredIndex(i)}
               onMouseLeave={() => setHoveredIndex(null)}
             >
-              <img 
-                src={img.src} 
-                alt={img.label} 
-                className="w-full h-full object-cover transition-transform duration-500" 
-                style={{ transform: isHovered ? 'scale(1.08)' : 'scale(1)' }} 
+              <img
+                src={img.src}
+                alt={img.label}
+                className="w-full h-full object-cover transition-transform duration-500"
+                style={{ transform: isHovered ? 'scale(1.08)' : 'scale(1)' }}
               />
               <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent transition-opacity duration-300" style={{ opacity: isHovered ? 1 : 0 }}>
                 <div className="absolute bottom-0 left-0 right-0 p-4">

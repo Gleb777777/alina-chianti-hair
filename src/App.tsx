@@ -1883,15 +1883,15 @@ const ProductModal = ({
             <h4 className="font-semibold text-gray-800 mb-3">Преимущества:</h4>
             <ul className="space-y-2">
               <li className="flex items-start gap-2 text-gray-600 group cursor-default">
-                <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
+                <Check className="w-5 h-5 text-[#5C6B5E] shrink-0 mt-0.5 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
                 <span className="text-sm transition-colors duration-300 group-hover:text-gray-800">Профессиональное качество</span>
               </li>
               <li className="flex items-start gap-2 text-gray-600 group cursor-default">
-                <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
+                <Check className="w-5 h-5 text-[#5C6B5E] shrink-0 mt-0.5 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
                 <span className="text-sm transition-colors duration-300 group-hover:text-gray-800">Бережный уход за волосами</span>
               </li>
               <li className="flex items-start gap-2 text-gray-600 group cursor-default">
-                <Check className="w-5 h-5 text-green-500 shrink-0 mt-0.5 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
+                <Check className="w-5 h-5 text-[#5C6B5E] shrink-0 mt-0.5 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
                 <span className="text-sm transition-colors duration-300 group-hover:text-gray-800">Рекомендовано мастером</span>
               </li>
             </ul>

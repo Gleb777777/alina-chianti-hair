@@ -1352,12 +1352,11 @@ const Header = () => {
   }}
   onMouseEnter={e => {
   e.currentTarget.style.borderColor = '#5C6B5E';
-  e.currentTarget.style.transform = 'rotate(-15deg)';
-  e.currentTarget.style.transition = 'transform 0.3s ease';
+  e.currentTarget.style.animation = 'pulse 0.6s ease-in-out';
 }}
 onMouseLeave={e => {
   e.currentTarget.style.borderColor = 'transparent';
-  e.currentTarget.style.transform = 'rotate(0deg)';
+  e.currentTarget.style.animation = 'none';
 }}
 >
   <svg

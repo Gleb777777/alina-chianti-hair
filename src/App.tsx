@@ -1351,13 +1351,14 @@ const Header = () => {
     border: '2px solid transparent',
   }}
   onMouseEnter={e => {
-    e.currentTarget.style.borderColor = '#5C6B5E';
-    e.currentTarget.style.transform = 'scale(1.2) translateY(-4px)';
-  }}
-  onMouseLeave={e => {
-    e.currentTarget.style.borderColor = 'transparent';
-    e.currentTarget.style.transform = 'scale(1) translateY(0)';
-  }}
+  e.currentTarget.style.borderColor = '#5C6B5E';
+  e.currentTarget.style.transform = 'rotate(-15deg)';
+  e.currentTarget.style.transition = 'transform 0.3s ease';
+}}
+onMouseLeave={e => {
+  e.currentTarget.style.borderColor = 'transparent';
+  e.currentTarget.style.transform = 'rotate(0deg)';
+}}
 >
   <svg
   className="w-6 h-6 transition-colors duration-300"

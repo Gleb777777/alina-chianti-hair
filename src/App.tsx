@@ -1351,12 +1351,14 @@ const Header = () => {
     border: '2px solid transparent',
   }}
   onMouseEnter={e => {
-  e.currentTarget.style.backgroundColor = 'rgba(92,107,94,0.1)';
-  e.currentTarget.style.transform = 'scale(1.1)';
+  e.currentTarget.style.borderColor = '#5C6B5E';
+  const svg = e.currentTarget.querySelector('svg');
+  if (svg) svg.style.transform = 'rotate(360deg)';
 }}
 onMouseLeave={e => {
-  e.currentTarget.style.backgroundColor = 'transparent';
-  e.currentTarget.style.transform = 'scale(1)';
+  e.currentTarget.style.borderColor = 'transparent';
+  const svg = e.currentTarget.querySelector('svg');
+  if (svg) svg.style.transform = 'rotate(0deg)';
 }}
 >
   <svg

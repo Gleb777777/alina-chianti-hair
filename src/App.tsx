@@ -1698,7 +1698,7 @@ const WhyMe = () => {
               style={{
                 opacity: inView ? 1 : 0,
                 transform: inView ? 'translateY(0)' : 'translateY(20px)',
-                transition: `opacity 1.2s ease ${i * 0.4}s, transform 0.6s ease ${i * 0.4}s`
+                transition: `opacity 1.2s ease ${i * 0.5}s, transform 0.6s ease ${i * 0.5}s`
               }}
             >
               <ReasonCard text={text} index={i} inView={inView} />

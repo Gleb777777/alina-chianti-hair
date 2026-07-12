@@ -145,7 +145,6 @@ function useInView(threshold = 0.1) {
   
   return { ref, inView };
 }
-}
 
 function useCounter(target: number, duration: number, active: boolean) {
   const [count, setCount] = useState(0);

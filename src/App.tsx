@@ -1347,14 +1347,26 @@ const Header = () => {
             {/* Иконка корзины */}
             <button
   onClick={() => setCartOpen(true)}
-  className="relative p-2 ml-2 hover:bg-gray-100 rounded-full transition-all duration-300 hover:scale-110"
+  className="relative p-2 ml-2 transition-all duration-300 hover:scale-125"
   aria-label="Корзина"
+  style={{
+    borderRadius: '50%',
+    border: '2px solid transparent',
+  }}
+  onMouseEnter={e => {
+    e.currentTarget.style.borderColor = '#5C6B5E';
+    e.currentTarget.style.transform = 'scale(1.2) translateY(-4px)';
+  }}
+  onMouseLeave={e => {
+    e.currentTarget.style.borderColor = 'transparent';
+    e.currentTarget.style.transform = 'scale(1) translateY(0)';
+  }}
 >
-  <svg 
-    className="w-6 h-6 transition-colors duration-300" 
-    style={{ color: cartCount > 0 ? '#5C6B5E' : '#9ca3af' }} 
-    fill="none" 
-    stroke="currentColor" 
+  <svg
+    className="w-6 h-6 transition-colors duration-300"
+    style={{ color: cartCount > 0 ? '#5C6B5E' : '#9ca3af' }}
+    fill="none"
+    stroke="currentColor"
     viewBox="0 0 24 24"
   >
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />

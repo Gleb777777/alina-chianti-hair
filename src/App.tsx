@@ -1999,7 +1999,7 @@ const Products = () => {
     const timer = setTimeout(() => {
       setHasScrolled(true);
       setAnimKey(k => k + 1);
-    }, 500);
+    }, 300);
     return () => clearTimeout(timer);
   }, []);
   
@@ -2019,7 +2019,7 @@ const Products = () => {
       filteredProducts.forEach((_, index) => {
         const timeout = setTimeout(() => {
           setVisibleCards(prev => [...prev, index]);
-        }, index * 100); // Задержка 100ms между карточками
+        }, index * 300); // Задержка 100ms между карточками
         
         timeouts.push(timeout);
       });

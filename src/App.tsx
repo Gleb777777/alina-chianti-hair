@@ -382,24 +382,20 @@ const ServiceCard = ({
       className="relative bg-white rounded-2xl p-7 border-2 hover:-translate-y-1 transition-all duration-300 cursor-default overflow-hidden"
       style={{
         borderColor: hovered ? 'transparent' : '#d4dde6',
-        boxShadow: hovered ? '0 12px 40px rgba(92,107,94,0.13)' : '',
-        opacity: inView ? 1 : 0,
-        transform: inView ? (hovered ? 'translateY(-4px)' : 'translateY(0)') : 'translateY(24px)',
-        transition: `opacity 0.6s ease ${index * 0.5}s, transform 0.6s ease ${index * 0.5}s, box-shadow 0.3s ease, border-color 0.3s ease`,
+        boxShadow: hovered ? '0 12px 40px rgba(92,107,94,0.13)' : '0 4px 15px rgba(0,0,0,0.05)',
+        // УБРАНЫ opacity и transform зависящие от inView — они теперь во внешнем div
       }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      {/* Border Beam overlay — only visible on hover */}
       {hovered && (
         <div className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none" style={{ zIndex: 0 }}>
-          {/* Rotating beam that traces the border */}
           <div
             className="absolute"
             style={{
               inset: 0,
               borderRadius: 'inherit',
-              background: `conic-gradient(from var(--beam-angle), transparent 0%, transparent 85%, ${' #5C6B5E'} 90%, ${'#8A9B8C'} 95%, transparent 100%)`,
+              background: `conic-gradient(from var(--beam-angle), transparent 0%, transparent 85%, #5C6B5E 90%, #8A9B8C 95%, transparent 100%)`,
               WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
               WebkitMaskComposite: 'xor',
               maskComposite: 'exclude',
@@ -414,13 +410,13 @@ const ServiceCard = ({
       <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-100 relative z-10">
         <span className="font-semibold" style={{ color: '#5C6B5E' }}>{service.price}</span>
         <button
-  onClick={() => openTelegram(`Приветствую! 👋
+          onClick={() => openTelegram(`Приветствую! 👋
 Хочу записаться к вам на услугу: ${service.title} — ${service.price}
 Подскажите, пожалуйста, свободное время`)}
-  className="text-sm text-gray-400 font-medium transition-colors duration-200 hover:text-[#5C6B5E]"
->
-  Записаться →
-</button>
+          className="text-sm text-gray-400 font-medium transition-colors duration-200 hover:text-[#5C6B5E]"
+        >
+          Записаться →
+        </button>
       </div>
     </div>
   );

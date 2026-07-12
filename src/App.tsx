@@ -585,30 +585,38 @@ const AnimatedCounter = ({ target, label, inView, special, duration = 1200 }: {
   duration?: number;
 }) => {
   const [count, setCount] = useState(0);
-  const [hasAnimated, setHasAnimated] = useState(false);
+  const hasAnimatedRef = useRef(false);
 
   useEffect(() => {
-    if (!inView || hasAnimated) return;
-    setHasAnimated(true);
+    if (!inView || hasAnimatedRef.current) return;
+    hasAnimatedRef.current = true;
     
     let startTime: number | null = null;
+    let animationId: number;
     
     const animate = (currentTime: number) => {
       if (!startTime) startTime = currentTime;
       const elapsed = currentTime - startTime;
       const progress = Math.min(elapsed / duration, 1);
-      const currentCount = Math.floor(progress * target);
+      
+      // Плавная кривая (ease-out)
+      const eased = 1 - Math.pow(1 - progress, 3);
+      const currentCount = Math.floor(eased * target);
       setCount(currentCount);
       
       if (progress < 1) {
-        requestAnimationFrame(animate);
+        animationId = requestAnimationFrame(animate);
       } else {
         setCount(target);
       }
     };
     
-    requestAnimationFrame(animate);
-  }, [inView, target, duration, hasAnimated]);
+    animationId = requestAnimationFrame(animate);
+    
+    return () => {
+      if (animationId) cancelAnimationFrame(animationId);
+    };
+  }, [inView, target, duration]);
 
   return (
     <div className="text-center flex flex-col items-center justify-between h-32">

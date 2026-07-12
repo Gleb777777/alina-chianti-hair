@@ -1348,7 +1348,6 @@ const Header = () => {
             
             {/* Иконка корзины */}
             <button
- <button
   onClick={() => setCartOpen(true)}
   className="relative p-2 ml-2 transition-all duration-300 hover:scale-110"
   aria-label="Корзина"

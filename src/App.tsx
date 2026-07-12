@@ -128,15 +128,11 @@ function useInView(threshold = 0.1) {
     const el = ref.current;
     if (!el) return;
     
-    // Fallback для мобильных
-    const timer = setTimeout(() => setInView(true), 800);
-    
     const obs = new IntersectionObserver(
       ([entry]) => { 
         if (entry.isIntersecting) { 
           setInView(true); 
           obs.disconnect(); 
-          clearTimeout(timer);
         } 
       },
       { threshold, rootMargin: '50px' }
@@ -144,11 +140,11 @@ function useInView(threshold = 0.1) {
     obs.observe(el);
     return () => {
       obs.disconnect();
-      clearTimeout(timer);
     };
   }, [threshold]);
   
   return { ref, inView };
+}
 }
 
 function useCounter(target: number, duration: number, active: boolean) {

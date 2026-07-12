@@ -641,6 +641,29 @@ const StackedSection = ({ testimonials, inView }: { testimonials: { text: string
   const lastScrollRef = useRef(0);
   const containerRef = useRef<HTMLDivElement>(null);
   
+  // НОВОЕ: состояние для последовательного появления отзывов
+  const [visibleTestimonials, setVisibleTestimonials] = useState<number[]>([]);
+  
+  // НОВОЕ: последовательное появление отзывов с задержкой
+  useEffect(() => {
+    if (inView) {
+      setVisibleTestimonials([]); // Сброс
+      const timeouts: NodeJS.Timeout[] = [];
+      
+      testimonials.forEach((_, index) => {
+        const timeout = setTimeout(() => {
+          setVisibleTestimonials(prev => [...prev, index]);
+        }, index * 300); // Задержка 300ms между отзывами
+        
+        timeouts.push(timeout);
+      });
+      
+      return () => {
+        timeouts.forEach(clearTimeout);
+      };
+    }
+  }, [inView, testimonials.length]);
+  
   useEffect(() => {
     const el = containerRef.current;
     if (!el) return;
@@ -675,6 +698,9 @@ const StackedSection = ({ testimonials, inView }: { testimonials: { text: string
           ? testimonials.length - i 
           : i + 1;
         
+        // НОВОЕ: проверяем, появился ли отзыв
+        const isVisible = visibleTestimonials.includes(i);
+        
         return (
           <div 
             key={i} 
@@ -683,8 +709,8 @@ const StackedSection = ({ testimonials, inView }: { testimonials: { text: string
               top: scrollDirection === 'down' ? '6rem' : 'auto',
               bottom: scrollDirection === 'up' ? '6rem' : 'auto',
               zIndex: zIndex,
-              opacity: inView ? 1 - p * 0.3 : 0, 
-              transform: inView 
+              opacity: isVisible ? (1 - p * 0.3) : 0, 
+              transform: isVisible
                 ? `translateY(${p * -30}px) scale(${1 - p * 0.05}) rotate(${(i % 2 === 0 ? -1 : 1) * p * 2}deg)` 
                 : 'translateY(40px)', 
               transition: `opacity 0.5s ease ${i * 0.12}s, transform 0.5s ease ${i * 0.12}s` 

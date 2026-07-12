@@ -419,7 +419,9 @@ const ServiceCard = ({
       <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-100 relative z-10">
         <span className="font-semibold" style={{ color: '#5C6B5E' }}>{service.price}</span>
         <button
-  onClick={() => openTelegram(`Приветствую! 👋\nХочу записаться к вам на услугу: ${service.title} — ${service.price}\nПодскажите, пожалуйста, свободное время`)}
+  onClick={() => openTelegram(`Приветствую! 👋
+Хочу записаться к вам на услугу: ${service.title} — ${service.price}
+Подскажите, пожалуйста, свободное время`)}
   className="text-sm text-gray-400 font-medium transition-colors duration-200 hover:text-[#5C6B5E]"
 >
   Записаться →
@@ -472,7 +474,10 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
   };
 
   const orderProduct = () => {
-    const message = `Здравствуйте! 👋 \nХочу заказать товар:\n${product.name} — ${product.price}\nПодскажите, есть ли в наличии и как можно получить?`;
+    const message = `Здравствуйте! 👋 
+Хочу заказать товар:
+${product.name} — ${product.price}
+Подскажите, есть ли в наличии и как можно получить?`;
     openTelegram(message);
   };
 
@@ -2221,7 +2226,27 @@ const Contact = () => {
     </section>
   );
 };
-
+const SocialBtn = ({ href, icon, label, bgColor }: { 
+  href: string; 
+  icon: React.ReactNode; 
+  label: string; 
+  bgColor: string 
+}) => (
+  <a 
+    href={href} 
+    target="_blank" 
+    rel="noopener noreferrer"
+    className="group relative flex items-center gap-3 px-4 py-2.5 bg-gray-700 rounded-full overflow-hidden transition-all duration-300 hover:scale-105" 
+    aria-label={label}
+  >
+    <span 
+      className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" 
+      style={{ background: bgColor }} 
+    />
+    <span className="relative z-10 w-5 h-5 flex items-center justify-center">{icon}</span>
+    <span className="relative z-10 text-sm font-medium text-white/90">{label}</span>
+  </a>
+);
 // ─────────────────────────────────────────────
 // FOOTER
 // ─────────────────────────────────────────────

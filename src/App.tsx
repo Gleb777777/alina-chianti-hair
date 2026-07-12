@@ -653,7 +653,7 @@ const StackedSection = ({ testimonials, inView }: { testimonials: { text: string
       testimonials.forEach((_, index) => {
         const timeout = setTimeout(() => {
           setVisibleTestimonials(prev => [...prev, index]);
-        }, index * 300); // Задержка 300ms между отзывами
+        }, index * 500); // Задержка 300ms между отзывами
         
         timeouts.push(timeout);
       });

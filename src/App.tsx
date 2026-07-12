@@ -449,12 +449,13 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
 
   useEffect(() => {
     // На мобильных показываем сразу
-    const isMobile = window.innerWidth < 768;
-    const delay = isMobile ? 0 : index * 120;
-    
-    const t = setTimeout(() => setVisible(true), delay);
-    return () => clearTimeout(t);
-  }, [animKey, index]);
+    useEffect(() => {
+  const isMobile = window.innerWidth < 768;
+  const delay = isMobile ? 0 : index * 120;
+  
+  const t = setTimeout(() => setVisible(true), delay);
+  return () => clearTimeout(t);
+}, [animKey, index]);
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -599,7 +600,6 @@ const AnimatedCounter = ({ target, label, inView, special, duration = 1200 }: {
       const elapsed = currentTime - startTime;
       const progress = Math.min(elapsed / duration, 1);
       
-      // Плавная кривая (ease-out)
       const eased = 1 - Math.pow(1 - progress, 3);
       const currentCount = Math.floor(eased * target);
       setCount(currentCount);
@@ -1348,19 +1348,25 @@ const Header = () => {
             
             {/* Иконка корзины */}
             <button
-              onClick={() => setCartOpen(true)}
-              className="relative p-2 ml-2 hover:bg-gray-100 rounded-full transition-colors"
-              aria-label="Корзина"
-            >
-              <svg className="w-6 h-6" style={{ color: '#5C6B5E' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-              </svg>
-              {cartCount > 0 && (
-                <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full text-white text-xs font-bold flex items-center justify-center" style={{ backgroundColor: '#5C6B5E' }}>
-                  {cartCount}
-                </span>
-              )}
-            </button>
+  onClick={() => setCartOpen(true)}
+  className="relative p-2 ml-2 hover:bg-gray-100 rounded-full transition-all duration-300 hover:scale-110"
+  aria-label="Корзина"
+>
+  <svg 
+    className="w-6 h-6 transition-colors duration-300" 
+    style={{ color: cartCount > 0 ? '#5C6B5E' : '#9ca3af' }} 
+    fill="none" 
+    stroke="currentColor" 
+    viewBox="0 0 24 24"
+  >
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+  </svg>
+  {cartCount > 0 && (
+    <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full text-white text-xs font-bold flex items-center justify-center transition-transform duration-300 hover:scale-125" style={{ backgroundColor: '#5C6B5E' }}>
+      {cartCount}
+    </span>
+  )}
+</button>
             
             <button className="lg:hidden p-2 ml-auto" onClick={() => setMenuOpen(!menuOpen)} aria-label="Меню">
               {menuOpen ? <X className="w-6 h-6 text-gray-700" /> : <Menu className="w-6 h-6 text-gray-700" />}
@@ -1617,17 +1623,17 @@ const Services = () => {
         </div>
         <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
           {services.map((s, i) => (
-            <div 
-              key={i}
-              style={{
-                opacity: showContent ? 1 : 0,
-                transform: showContent ? 'translateY(0)' : 'translateY(20px)',
-                transition: `opacity 0.6s ease ${i * 0.15}s, transform 0.6s ease ${i * 0.15}s`
-              }}
-            >
-              <ServiceCard service={s} index={i} inView={showContent} />
-            </div>
-          ))}
+  <div 
+    key={i}
+    style={{
+      opacity: showContent ? 1 : 0,
+      transform: showContent ? 'translateY(0)' : 'translateY(20px)',
+      transition: `opacity 0.6s ease ${i * 0.15}s, transform 0.6s ease ${i * 0.15}s`
+    }}
+  >
+    <ServiceCard service={s} index={i} inView={showContent} />
+  </div>
+))}
         </div>
       </div>
     </section>
@@ -1708,17 +1714,17 @@ const WhyMe = () => {
         
         <div ref={ref} className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
           {reasons.map((text, i) => (
-            <div
-              key={i}
-              style={{
-                opacity: showContent ? 1 : 0,
-                transform: showContent ? 'translateY(0)' : 'translateY(20px)',
-                transition: `opacity 0.6s ease ${i * 0.15}s, transform 0.6s ease ${i * 0.15}s`
-              }}
-            >
-              <ReasonCard text={text} index={i} inView={showContent} />
-            </div>
-          ))}
+  <div
+    key={i}
+    style={{
+      opacity: showContent ? 1 : 0,
+      transform: showContent ? 'translateY(0)' : 'translateY(20px)',
+      transition: `opacity 0.6s ease ${i * 0.15}s, transform 0.6s ease ${i * 0.15}s`
+    }}
+  >
+    <ReasonCard text={text} index={i} inView={showContent} />
+  </div>
+))}
         </div>
       </div>
     </section>

@@ -1610,7 +1610,7 @@ const Services = () => {
   const [isVisible, setIsVisible] = useState(false);
   
   useEffect(() => {
-    const timer = setTimeout(() => setIsVisible(true), 600);
+    const timer = setTimeout(() => setIsVisible(true), 300);
     return () => clearTimeout(timer);
   }, []);
   
@@ -1624,17 +1624,17 @@ const Services = () => {
         </div>
         <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
           {services.map((s, i) => (
-  <div 
-    key={i}
-    style={{
-      opacity: showContent ? 1 : 0,
-      transform: showContent ? 'translateY(0)' : 'translateY(20px)',
-      transition: `opacity 0.6s ease ${i * 0.15}s, transform 0.6s ease ${i * 0.15}s`
-    }}
-  >
-    <ServiceCard service={s} index={i} inView={showContent} />
-  </div>
-))}
+            <div
+              key={i}
+              style={{
+                opacity: showContent ? 1 : 0,
+                transform: showContent ? 'translateY(0)' : 'translateY(30px)',
+                transition: `opacity 0.7s ease ${i * 0.15}s, transform 0.7s ease ${i * 0.15}s`
+              }}
+            >
+              <ServiceCard service={s} index={i} inView={showContent} />
+            </div>
+          ))}
         </div>
       </div>
     </section>

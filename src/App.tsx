@@ -472,18 +472,18 @@ ${product.name} — ${product.price}
 
   return (
     <div
-      onClick={onOpen}
-      className="relative bg-white rounded-2xl overflow-hidden border-2 hover:-translate-y-2 transition-all duration-300 cursor-pointer flex flex-col"
-      style={{
-  borderColor: hovered ? 'transparent' : '#d4dde6',
-  boxShadow: hovered ? '0 20px 50px rgba(92,107,94,0.15)' : '0 4px 15px rgba(0,0,0,0.05)',
-  opacity: visible ? 1 : 0,
-  transform: visible ? (hovered ? 'translateY(-8px) scale(1.02)' : 'translateY(0)') : 'translateY(30px)',
-  transition: `opacity 0.7s ease, transform 0.7s ease, box-shadow 0.3s ease, border-color 0.3s ease`,
-}}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
+    onClick={onOpen}
+    className="relative bg-white rounded-2xl overflow-hidden border-2 hover:-translate-y-2 transition-all duration-300 cursor-pointer flex flex-col h-full"
+    style={{
+      borderColor: hovered ? 'transparent' : '#d4dde6',
+      boxShadow: hovered ? '0 20px 50px rgba(92,107,94,0.15)' : '0 4px 15px rgba(0,0,0,0.05)',
+      opacity: visible ? 1 : 0,
+      transform: visible ? (hovered ? 'translateY(-8px) scale(1.02)' : 'translateY(0)') : 'translateY(30px)',
+      transition: `opacity 0.7s ease, transform 0.7s ease, box-shadow 0.3s ease, border-color 0.3s ease`,
+    }}
+    onMouseEnter={() => setHovered(true)}
+    onMouseLeave={() => setHovered(false)}
+  >
       {/* Фото с кнопкой "Подробнее" */}
       <div className="aspect-[4/3] overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200 relative shrink-0">
         <img
@@ -2079,7 +2079,7 @@ const Products = () => {
         </div>
 
         {/* Сетка товаров */}
-        <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
+        <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6 items-stretch">
           {filteredProducts.map((product, index) => {
             const isVisible = visibleCards.includes(index);
             

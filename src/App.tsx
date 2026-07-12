@@ -584,7 +584,32 @@ const AnimatedCounter = ({ target, label, inView, special, duration = 1200 }: {
   special?: 'zero' | 'infinity';
   duration?: number;
 }) => {
-  const count = useCounter(target, duration, inView);
+  const [count, setCount] = useState(0);
+  const [hasAnimated, setHasAnimated] = useState(false);
+
+  useEffect(() => {
+    if (!inView || hasAnimated) return;
+    setHasAnimated(true);
+    
+    let startTime: number | null = null;
+    
+    const animate = (currentTime: number) => {
+      if (!startTime) startTime = currentTime;
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const currentCount = Math.floor(progress * target);
+      setCount(currentCount);
+      
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        setCount(target);
+      }
+    };
+    
+    requestAnimationFrame(animate);
+  }, [inView, target, duration, hasAnimated]);
+
   return (
     <div className="text-center flex flex-col items-center justify-between h-32">
       <div className="flex items-center justify-center flex-1">
@@ -600,7 +625,7 @@ const AnimatedCounter = ({ target, label, inView, special, duration = 1200 }: {
               style={{ animation: 'infinity-flow 3.5s linear infinite' }} />
           </svg>
         ) : (
-          <p className="font-serif text-5xl md:text-6xl font-bold animate-count-up" style={{ color: '#5C6B5E' }}>{count}+</p>
+          <p className="font-serif text-5xl md:text-6xl font-bold" style={{ color: '#5C6B5E' }}>{count}+</p>
         )}
       </div>
       <p className="text-gray-400 text-sm mt-2">{label}</p>

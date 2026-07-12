@@ -1384,8 +1384,8 @@ const Hero = () => {
     ? '/images/photo_2026-06-30_16-02-24_(2).jpg'
     : '/images/photo_2026-06-30_16-02-24.jpg';
 
-  const heroColor = '#7A8F7A';
-  const heroColorHover = '#3A0740';
+  const heroColor = '#5C6B5E';
+  const heroColorHover = '#4A5A4D';
 
   return (
     <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">

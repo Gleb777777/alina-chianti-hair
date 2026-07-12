@@ -1384,7 +1384,7 @@ const Hero = () => {
     ? '/images/photo_2026-06-30_16-02-24_(2).jpg'
     : '/images/photo_2026-06-30_16-02-24.jpg';
 
-  const heroColor = '#C08497';
+  const heroColor = '#4A5F6A';
   const heroColorHover = '#3A0740';
 
   return (

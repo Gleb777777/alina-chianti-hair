@@ -1668,15 +1668,17 @@ const ReasonCard = ({ text, index, inView }: { text: string; index: number; inVi
 
 const WhyMe = () => {
   const { ref, inView } = useInView(0.1);
-  const [isVisible, setIsVisible] = useState(false);
+  // УДАЛИ эту строку: const [isVisible, setIsVisible] = useState(false);
+  // УДАЛИ этот useEffect:
+  // useEffect(() => {
+  //   const timer = setTimeout(() => setIsVisible(true), 600);
+  //   return () => clearTimeout(timer);
+  // }, []);
+  
   const reasons = ['Профессиональный подход к делу', 'Уютная атмосфера в студии', 'Собственная линия косметики', 'Честные рекомендации без навязанных услуг'];
   
-  useEffect(() => {
-    const timer = setTimeout(() => setIsVisible(true), 600);
-    return () => clearTimeout(timer);
-  }, []);
-  
-  const showContent = inView || isVisible;
+  // ИЗМЕНИ на просто inView
+  const showContent = inView;
   
   return (
     <section className="py-24 md:py-36 bg-white">
@@ -1686,30 +1688,30 @@ const WhyMe = () => {
         </div>
         
         <div className="mb-16 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
-  {showContent && (
-    <>
-      <AnimatedCounter target={15} label="лет опыта" inView={showContent} duration={3000} />
-      <AnimatedCounter target={0} label="вреда для волос" inView={showContent} special="zero" />
-      <AnimatedCounter target={0} label="заботы" inView={showContent} special="infinity" />
-      <AnimatedCounter target={1000} label="счастливых клиентов" inView={showContent} duration={1500} />
-    </>
-  )}
-</div>
+          {showContent && (
+            <>
+              <AnimatedCounter target={15} label="лет опыта" inView={showContent} duration={3000} />
+              <AnimatedCounter target={0} label="вреда для волос" inView={showContent} special="zero" />
+              <AnimatedCounter target={0} label="заботы" inView={showContent} special="infinity" />
+              <AnimatedCounter target={1000} label="счастливых клиентов" inView={showContent} duration={1500} />
+            </>
+          )}
+        </div>
         
         <div ref={ref} className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-  {reasons.map((text, i) => (
-    <div
-      key={i}
-      style={{
-        opacity: showContent ? 1 : 0,
-        transform: showContent ? 'translateY(0)' : 'translateY(20px)',
-        transition: `opacity 0.6s ease ${i * 0.2}s, transform 0.6s ease ${i * 0.2}s`
-      }}
-    >
-      <ReasonCard text={text} index={i} inView={showContent} />
-    </div>
-  ))}
-</div>
+          {reasons.map((text, i) => (
+            <div
+              key={i}
+              style={{
+                opacity: inView ? 1 : 0,
+                transform: inView ? 'translateY(0)' : 'translateY(20px)',
+                transition: `opacity 0.6s ease ${i * 0.2}s, transform 0.6s ease ${i * 0.2}s`
+              }}
+            >
+              <ReasonCard text={text} index={i} inView={inView} />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
   );

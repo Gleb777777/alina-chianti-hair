@@ -1686,31 +1686,31 @@ const WhyMe = () => {
         </div>
         
         <div className="mb-16 grid grid-cols-2 md:grid-cols-4 gap-8 max-w-3xl mx-auto">
-          {showContent && (
-            <>
-              <AnimatedCounter target={15} label="лет опыта" inView={showContent} duration={3000} />
-              <AnimatedCounter target={0} label="вреда для волос" inView={showContent} special="zero" />
-              <AnimatedCounter target={0} label="заботы" inView={showContent} special="infinity" />
-              <AnimatedCounter target={1000} label="счастливых клиентов" inView={showContent} duration={1500} />
-            </>
-          )}
-        </div>
+  {showContent && (
+    <>
+      <AnimatedCounter target={15} label="лет опыта" inView={showContent} duration={3000} />
+      <AnimatedCounter target={0} label="вреда для волос" inView={showContent} special="zero" />
+      <AnimatedCounter target={0} label="заботы" inView={showContent} special="infinity" />
+      <AnimatedCounter target={1000} label="счастливых клиентов" inView={showContent} duration={1500} />
+    </>
+  )}
+</div>
         
         <div ref={ref} className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
-          {reasons.map((text, i) => (
-            <div
-              key={i}
-              style={{
-                opacity: showContent ? 1 : 0,
-                transform: showContent ? 'translateY(0)' : 'translateY(20px)',
-                // ИЗМЕНЕНО: задержка 0.3s между карточками, длительность 0.8s
-                transition: `opacity 0.8s ease ${i * 0.3}s, transform 0.8s ease ${i * 0.3}s`
-              }}
-            >
-              <ReasonCard text={text} index={i} inView={showContent} />
-            </div>
-          ))}
-        </div>
+  {reasons.map((text, i) => (
+    <div
+      key={i}
+      style={{
+        opacity: showContent ? 1 : 0,
+        transform: showContent ? 'translateY(0)' : 'translateY(20px)',
+        // Задержка 0.3s между карточками, длительность 0.8s
+        transition: `opacity 0.8s ease ${i * 0.3}s, transform 0.8s ease ${i * 0.3}s`
+      }}
+    >
+      <ReasonCard text={text} index={i} inView={showContent} />
+    </div>
+  ))}
+</div>
       </div>
     </section>
   );

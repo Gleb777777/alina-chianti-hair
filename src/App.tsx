@@ -627,8 +627,8 @@ const AnimatedCounter = ({ target, label, inView, special, duration = 2000 }: {
     <div className="text-center flex flex-col items-center justify-between h-32">
       <div className="flex items-center justify-center flex-1">
         {special === 'zero' ? (
-          <p className="font-serif text-5xl md:text-6xl font-bold" style={{ color: '#5C6B5E' }}>0</p>
-        ) : special === 'infinity' ? (
+  <p className="font-serif text-5xl md:text-6xl font-bold animate-soft-pulse" style={{ color: '#5C6B5E' }}>0</p>
+) : special === 'infinity' ? (
           <svg className="w-18 h-18 md:w-24 md:h-24" style={{ transform: 'translateY(8px)' }} viewBox="0 0 100 50" fill="none">
             <path d="M20 25 C20 15,35 15,50 25 C65 35,80 35,80 25 C80 15,65 15,50 25 C35 35,20 35,20 25"
               stroke="rgba(92,107,94,0.2)" strokeWidth="4" strokeLinecap="round" />

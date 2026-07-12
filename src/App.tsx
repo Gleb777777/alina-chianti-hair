@@ -1602,15 +1602,7 @@ const About = () => {
 // ─────────────────────────────────────────────
 
 const Services = () => {
-  const { ref, inView } = useInView(0.1);
-  const [isVisible, setIsVisible] = useState(false);
-  
-  useEffect(() => {
-    const timer = setTimeout(() => setIsVisible(true), 300);
-    return () => clearTimeout(timer);
-  }, []);
-  
-  const showContent = inView || isVisible;
+  const { ref, inView } = useInView(0.15);
   
   return (
     <section id="services" className="py-24 md:py-36 bg-gray-50">
@@ -1623,12 +1615,12 @@ const Services = () => {
             <div
               key={i}
               style={{
-                opacity: showContent ? 1 : 0,
-                transform: showContent ? 'translateY(0)' : 'translateY(30px)',
-                transition: `opacity 0.7s ease ${i * 0.15}s, transform 0.7s ease ${i * 0.15}s`
+                opacity: inView ? 1 : 0,
+                transform: inView ? 'translateY(0)' : 'translateY(40px)',
+                transition: `opacity 0.7s ease ${i * 0.2}s, transform 0.7s ease ${i * 0.2}s`
               }}
             >
-              <ServiceCard service={s} index={i} inView={showContent} />
+              <ServiceCard service={s} index={i} inView={inView} />
             </div>
           ))}
         </div>

@@ -1703,8 +1703,7 @@ const WhyMe = () => {
       style={{
         opacity: showContent ? 1 : 0,
         transform: showContent ? 'translateY(0)' : 'translateY(20px)',
-        // Задержка 0.3s между карточками, длительность 0.8s
-        transition: `opacity 0.8s ease ${i * 0.3}s, transform 0.8s ease ${i * 0.3}s`
+        transition: `opacity 0.6s ease ${i * 0.2}s, transform 0.6s ease ${i * 0.2}s`
       }}
     >
       <ReasonCard text={text} index={i} inView={showContent} />

@@ -1989,7 +1989,7 @@ ${product.name} — ${product.price}
 };
 const Products = () => {
   const [filter, setFilter] = useState('Все');
-  const { ref, inView } = useInView(0.15);
+  const { ref, inView } = useInView(0.01);
   const [selectedProduct, setSelectedProduct] = useState<typeof products[0] | null>(null);
   const { cart, addToCart, updateQuantity } = useCart();
   

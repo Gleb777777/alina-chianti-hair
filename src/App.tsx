@@ -1991,12 +1991,46 @@ const Products = () => {
   const [filter, setFilter] = useState('Все');
   const [selectedProduct, setSelectedProduct] = useState<typeof products[0] | null>(null);
   const { cart, addToCart, updateQuantity } = useCart();
+  const [visibleCards, setVisibleCards] = useState<number[]>([]);
+  const [isMobile, setIsMobile] = useState(false);
   
   const categories = ['Все', 'Аксессуары', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Наборы', 'Дополнительно'];
   
   const filteredProducts = filter === 'Все' 
     ? products 
     : products.filter(p => p.category === filter);
+  
+  // Определяем мобильное устройство
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+  
+  // Анимация только для десктопа
+  useEffect(() => {
+    if (isMobile) {
+      // На мобильном показываем все сразу
+      setVisibleCards(filteredProducts.map((_, i) => i));
+    } else {
+      // На десктопе показываем последовательно
+      setVisibleCards([]);
+      const timeouts: ReturnType<typeof setTimeout>[] = [];
+      
+      filteredProducts.forEach((_, index) => {
+        const timeout = setTimeout(() => {
+          setVisibleCards(prev => [...prev, index]);
+        }, index * 150);
+        
+        timeouts.push(timeout);
+      });
+      
+      return () => {
+        timeouts.forEach(clearTimeout);
+      };
+    }
+  }, [filteredProducts.length, filter, isMobile]);
 
   const handleFilterChange = (cat: string) => {
     setFilter(cat);
@@ -2037,19 +2071,28 @@ const Products = () => {
               <p>Товары не найдены</p>
             </div>
           ) : (
-            filteredProducts.map((product) => (
-              <div
-                key={product.id}
-                className="w-full"
-              >
-                <ProductCard 
-                  product={product} 
-                  index={0}
-                  inView={true} 
-                  onOpen={() => setSelectedProduct(product)}
-                />
-              </div>
-            ))
+            filteredProducts.map((product, index) => {
+              const isVisible = visibleCards.includes(index);
+              
+              return (
+                <div
+                  key={product.id}
+                  className="w-full"
+                  style={{
+                    opacity: isVisible ? 1 : 0,
+                    transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
+                    transition: `opacity 0.6s ease, transform 0.6s ease`
+                  }}
+                >
+                  <ProductCard 
+                    product={product} 
+                    index={index} 
+                    inView={true} 
+                    onOpen={() => setSelectedProduct(product)}
+                  />
+                </div>
+              );
+            })
           )}
         </div>
 

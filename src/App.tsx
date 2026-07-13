@@ -1989,10 +1989,11 @@ ${product.name} — ${product.price}
 };
 const Products = () => {
   const [filter, setFilter] = useState('Все');
-  const { ref } = useInView(0.1);
+  const sectionRef = useRef<HTMLElement>(null);
   const [selectedProduct, setSelectedProduct] = useState<typeof products[0] | null>(null);
   const { cart, addToCart, updateQuantity } = useCart();
   const [visibleCards, setVisibleCards] = useState<number[]>([]);
+  const [hasAnimated, setHasAnimated] = useState(false);
   
   const categories = ['Все', 'Аксессуары', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Наборы', 'Дополнительно'];
   
@@ -2000,36 +2001,50 @@ const Products = () => {
     ? products 
     : products.filter(p => p.category === filter);
   
-  // Запуск анимации при смене фильтра
+  // Intersection Observer для отслеживания появления секции
   useEffect(() => {
-    setVisibleCards([]);
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting && !hasAnimated && filteredProducts.length > 0) {
+          setHasAnimated(true);
+          setVisibleCards([]);
+          
+          const timeouts: ReturnType<typeof setTimeout>[] = [];
+          
+          filteredProducts.forEach((_, index) => {
+            const timeout = setTimeout(() => {
+              setVisibleCards(prev => [...prev, index]);
+            }, index * 150);
+            
+            timeouts.push(timeout);
+          });
+          
+          return () => {
+            timeouts.forEach(clearTimeout);
+          };
+        }
+      },
+      { threshold: 0.1, rootMargin: '0px' }
+    );
     
-    const timeouts: ReturnType<typeof setTimeout>[] = [];
-    
-    filteredProducts.forEach((_, index) => {
-      const timeout = setTimeout(() => {
-        setVisibleCards(prev => {
-          if (!prev.includes(index)) {
-            return [...prev, index];
-          }
-          return prev;
-        });
-      }, index * 100);
-      
-      timeouts.push(timeout);
-    });
+    if (sectionRef.current) {
+      observer.observe(sectionRef.current);
+    }
     
     return () => {
-      timeouts.forEach(clearTimeout);
+      observer.disconnect();
     };
-  }, [filter, filteredProducts.length]);
-
+  }, [hasAnimated, filteredProducts.length]);
+  
+  // Сброс анимации при смене фильтра
   const handleFilterChange = (cat: string) => {
     setFilter(cat);
+    setHasAnimated(false);
+    setVisibleCards([]);
   };
 
   return (
-    <section id="products" className="py-24 md:py-36 bg-gray-50">
+    <section ref={sectionRef} id="products" className="py-24 md:py-36 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12 md:mb-16 px-2">
           <SectionHeading 
@@ -2057,7 +2072,7 @@ const Products = () => {
           ))}
         </div>
 
-        <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
           {filteredProducts.length === 0 ? (
             <div className="col-span-full text-center py-12 text-gray-500">
               <p>Товары не найдены</p>
@@ -2073,7 +2088,7 @@ const Products = () => {
                   style={{
                     opacity: isVisible ? 1 : 0,
                     transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
-                    transition: `opacity 0.5s ease, transform 0.5s ease`
+                    transition: `opacity 0.6s ease, transform 0.6s ease`
                   }}
                 >
                   <ProductCard 

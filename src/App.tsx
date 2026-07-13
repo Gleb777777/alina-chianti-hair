@@ -2010,7 +2010,7 @@ const Products = () => {
       filteredProducts.forEach((_, index) => {
         const timeout = setTimeout(() => {
           setVisibleCards(prev => [...prev, index]);
-        }, index * 150); // Задержка 150ms между карточками
+        }, index * 300); // Задержка 150ms между карточками
         
         timeouts.push(timeout);
       });

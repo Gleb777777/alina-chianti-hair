@@ -1989,7 +1989,7 @@ ${product.name} — ${product.price}
 };
 const Products = () => {
   const [filter, setFilter] = useState('Все');
-  const { ref, inView } = useInView(0.1);
+  const { ref } = useInView(0.1);
   const [selectedProduct, setSelectedProduct] = useState<typeof products[0] | null>(null);
   const { cart, addToCart, updateQuantity } = useCart();
   const [visibleCards, setVisibleCards] = useState<number[]>([]);
@@ -2000,26 +2000,29 @@ const Products = () => {
     ? products 
     : products.filter(p => p.category === filter);
   
-  // Запуск анимации когда секция появляется в viewport
+  // Запуск анимации при смене фильтра
   useEffect(() => {
-    if (inView && filteredProducts.length > 0) {
-      setVisibleCards([]);
+    setVisibleCards([]);
+    
+    const timeouts: ReturnType<typeof setTimeout>[] = [];
+    
+    filteredProducts.forEach((_, index) => {
+      const timeout = setTimeout(() => {
+        setVisibleCards(prev => {
+          if (!prev.includes(index)) {
+            return [...prev, index];
+          }
+          return prev;
+        });
+      }, index * 100);
       
-      const timeouts: ReturnType<typeof setTimeout>[] = [];
-      
-      filteredProducts.forEach((_, index) => {
-        const timeout = setTimeout(() => {
-          setVisibleCards(prev => [...prev, index]);
-        }, index * 100);
-        
-        timeouts.push(timeout);
-      });
-      
-      return () => {
-        timeouts.forEach(clearTimeout);
-      };
-    }
-  }, [inView, filter, filteredProducts.length]);
+      timeouts.push(timeout);
+    });
+    
+    return () => {
+      timeouts.forEach(clearTimeout);
+    };
+  }, [filter, filteredProducts.length]);
 
   const handleFilterChange = (cat: string) => {
     setFilter(cat);

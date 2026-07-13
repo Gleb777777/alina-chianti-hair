@@ -436,7 +436,7 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
 }) => {
   const { addToCart, cart, updateQuantity } = useCart();
   const [hovered, setHovered] = useState(false);
-  const [visible, setVisible] = useState(false); // Изменено на true, чтобы было видно по умолчанию
+  const [visible, setVisible] = useState(true); // Изменено на true, чтобы было видно по умолчанию
   
   const cartItem = cart.find(item => item.id === product.id);
   const isInCart = !!cartItem;
@@ -2051,7 +2051,7 @@ const Products = () => {
       filteredProducts.forEach((_, index) => {
         const timeout = setTimeout(() => {
           setVisibleCards(prev => [...prev, index]);
-        }, index * 180); // Задержка 180ms между карточками
+        }, index * 240); // Задержка 180ms между карточками
         
         timeouts.push(timeout);
       });

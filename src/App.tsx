@@ -2228,7 +2228,7 @@ const Contact = () => {
       items.forEach((_, index) => {
         const timeout = setTimeout(() => {
           setVisibleItems(prev => [...prev, index]);
-        }, index * 400);
+        }, index * 700);
         timeouts.push(timeout);
       });
       

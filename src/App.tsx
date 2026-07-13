@@ -436,7 +436,7 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
 }) => {
   const { addToCart, cart, updateQuantity } = useCart();
   const [hovered, setHovered] = useState(false);
-  const [visible, setVisible] = useState(true); // Изменено на true, чтобы было видно по умолчанию
+  const [visible, setVisible] = useState(false); // Изменено на true, чтобы было видно по умолчанию
   
   const cartItem = cart.find(item => item.id === product.id);
   const isInCart = !!cartItem;
@@ -2117,21 +2117,21 @@ const Products = () => {
             
             return (
               <div
-                key={`${product.id}-${animKey}`}
-                style={{
-                  opacity: isVisible ? 1 : 0,
-                  transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
-                  transition: `opacity 0.8s ease, transform 0.8s ease`
-                }}
-              >
-                <ProductCard 
-                  product={product} 
-                  index={index} 
-                  inView={isVisible} 
-                  animKey={animKey}
-                  onOpen={() => setSelectedProduct(product)}
-                />
-              </div>
+  key={`${product.id}-${animKey}`}
+  style={{
+    opacity: isVisible ? 1 : 0,
+    transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
+    transition: `opacity 0.8s ease, transform 0.8s ease`
+  }}
+>
+  <ProductCard 
+    product={product} 
+    index={index} 
+    inView={true} 
+    animKey={animKey}
+    onOpen={() => setSelectedProduct(product)}
+  />
+</div>
             );
           })}
         </div>

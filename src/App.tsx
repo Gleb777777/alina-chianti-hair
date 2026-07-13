@@ -2227,7 +2227,7 @@ const Contact = () => {
             {items.map(({ icon: Icon, label, content, href }, i) => (
               <div key={label}
                 className="flex items-center gap-5 bg-gray-50 rounded-2xl px-7 py-6 border border-gray-100 cursor-default transition-all duration-300 hover:scale-[1.02]"
-                style={{ opacity: inView ? 1 : 0, transform: inView ? undefined : 'translateY(20px)', transitionDelay: `${i * 0.1}s` }}
+                style={{ opacity: inView ? 1 : 0, transform: inView ? undefined : 'translateY(20px)', transitionDelay: `${i * 0.4}s` }}
                 onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.borderColor = '#c8d4dd'; (e.currentTarget as HTMLDivElement).style.boxShadow = '0 8px 24px rgba(92,107,94,0.08)'; }}
                 onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.borderColor = ''; (e.currentTarget as HTMLDivElement).style.boxShadow = ''; }}>
                 <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: 'rgba(92,107,94,0.08)' }}>
@@ -2246,7 +2246,7 @@ const Contact = () => {
             ))}
           </div>
           <div className="rounded-3xl overflow-hidden shadow-xl h-80 lg:h-96 transition-all duration-500 hover:scale-[1.02]"
-            style={{ opacity: inView ? 1 : 0, transform: inView ? 'translateX(0)' : 'translateX(30px)', transition: 'opacity 0.6s ease 1s, transform 0.6s ease 1s' }}>
+            style={{ opacity: inView ? 1 : 0, transform: inView ? 'translateX(0)' : 'translateX(30px)', transition: 'opacity 0.6s ease 1.2s, transform 0.6s ease 1.2s' }}>
             <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3Acc67cf6bb0e5dfd1aeeffa09bb255d3e69df89a21065443cc86c7816a8a925f5&source=constructor"
               width="100%" height="100%" style={{ border: 0 }} title="Студия на карте" allowFullScreen />
           </div>

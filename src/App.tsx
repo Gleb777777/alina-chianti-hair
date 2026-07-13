@@ -1992,7 +1992,7 @@ const Products = () => {
   const [selectedProduct, setSelectedProduct] = useState<typeof products[0] | null>(null);
   const { cart, addToCart, updateQuantity } = useCart();
   const [visibleCards, setVisibleCards] = useState<number[]>([]);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isDesktop, setIsDesktop] = useState(false);
   
   const categories = ['Все', 'Аксессуары', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Наборы', 'Дополнительно'];
   
@@ -2000,22 +2000,28 @@ const Products = () => {
     ? products 
     : products.filter(p => p.category === filter);
   
-  // Определяем мобильное устройство
+  // Проверяем размер экрана
   useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
+    const checkScreen = () => {
+      setIsDesktop(window.innerWidth >= 768);
+    };
+    
+    checkScreen();
+    window.addEventListener('resize', checkScreen);
+    return () => window.removeEventListener('resize', checkScreen);
   }, []);
   
-  // Анимация только для десктопа
+  // Анимация появления карточек
   useEffect(() => {
-    if (isMobile) {
+    if (filteredProducts.length === 0) return;
+    
+    if (!isDesktop) {
       // На мобильном показываем все сразу
       setVisibleCards(filteredProducts.map((_, i) => i));
     } else {
       // На десктопе показываем последовательно
       setVisibleCards([]);
+      
       const timeouts: ReturnType<typeof setTimeout>[] = [];
       
       filteredProducts.forEach((_, index) => {
@@ -2030,7 +2036,7 @@ const Products = () => {
         timeouts.forEach(clearTimeout);
       };
     }
-  }, [filteredProducts.length, filter, isMobile]);
+  }, [filteredProducts.length, filter, isDesktop]);
 
   const handleFilterChange = (cat: string) => {
     setFilter(cat);

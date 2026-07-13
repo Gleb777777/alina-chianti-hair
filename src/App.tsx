@@ -2211,35 +2211,11 @@ const Testimonials = () => {
 
 const Contact = () => {
   const { ref, inView } = useInView(0.1);
-  const [visibleItems, setVisibleItems] = useState<number[]>([]);
-  
   const items = [
     { icon: MapPin, label: 'Адрес', content: 'мкр. Сходня, ул. Овражная, вл. 22, 2-ой этаж' },
     { icon: Phone,  label: 'Телефон', content: '+7 (926) 436-77-79', href: 'tel:+79264367779' },
     { icon: Clock,  label: 'Часы работы', content: 'Понедельник — Суббота с 10:00 до 21:00, по записи' },
   ];
-  
-  // Последовательное появление карточек при скролле
-  useEffect(() => {
-    if (inView && visibleItems.length === 0) {
-      const timeouts: ReturnType<typeof setTimeout>[] = [];
-      
-      // Карточки появляются по одной с задержкой 0.4s
-      items.forEach((_, index) => {
-        const timeout = setTimeout(() => {
-          setVisibleItems(prev => [...prev, index]);
-        }, index * 900);
-        timeouts.push(timeout);
-      });
-      
-      return () => {
-        timeouts.forEach(clearTimeout);
-      };
-    }
-  }, [inView]);
-  
-  const isMapVisible = visibleItems.length === items.length;
-  
   return (
     <section id="contact" className="py-24 md:py-36 bg-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2248,52 +2224,29 @@ const Contact = () => {
         </div>
         <div className="grid lg:grid-cols-2 gap-8 items-center">
           <div ref={ref} className="flex flex-col gap-4">
-            {items.map(({ icon: Icon, label, content, href }, i) => {
-              const isVisible = visibleItems.includes(i);
-              return (
-                <div key={label}
-                  className="flex items-center gap-5 bg-gray-50 rounded-2xl px-7 py-6 border border-gray-100 cursor-default transition-all duration-300"
-                  style={{ 
-                    opacity: isVisible ? 1 : 0, 
-                    transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
-                  }}
-                  onMouseEnter={e => { 
-                    (e.currentTarget as HTMLDivElement).style.borderColor = '#c8d4dd'; 
-                    (e.currentTarget as HTMLDivElement).style.boxShadow = '0 8px 24px rgba(92,107,94,0.08)';
-                    (e.currentTarget as HTMLDivElement).style.transform = 'translateY(-6px) scale(1.02)';
-                  }}
-                  onMouseLeave={e => { 
-                    (e.currentTarget as HTMLDivElement).style.borderColor = ''; 
-                    (e.currentTarget as HTMLDivElement).style.boxShadow = '';
-                    (e.currentTarget as HTMLDivElement).style.transform = 'translateY(0) scale(1)';
-                  }}>
-                  <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-all duration-300" style={{ backgroundColor: 'rgba(92,107,94,0.08)' }}>
-                    <Icon className="w-5 h-5" style={{ color: '#5C6B5E' }} />
-                  </div>
-                  <div>
-                    <p className="text-xs text-gray-400 uppercase tracking-widest mb-0.5">{label}</p>
-                    {href ? (
-                      <a href={href} className="text-gray-800 font-medium transition-colors duration-200"
-                        onMouseEnter={e => (e.currentTarget.style.color = '#5C6B5E')} onMouseLeave={e => (e.currentTarget.style.color = '')}>{content}</a>
-                    ) : (
-                      <p className="text-gray-800 font-medium">{content}</p>
-                    )}
-                  </div>
+            {items.map(({ icon: Icon, label, content, href }, i) => (
+              <div key={label}
+                className="flex items-center gap-5 bg-gray-50 rounded-2xl px-7 py-6 border border-gray-100 cursor-default transition-all duration-300 hover:scale-[1.02]"
+                style={{ opacity: inView ? 1 : 0, transform: inView ? undefined : 'translateY(20px)', transitionDelay: `${i * 0.1}s` }}
+                onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.borderColor = '#c8d4dd'; (e.currentTarget as HTMLDivElement).style.boxShadow = '0 8px 24px rgba(92,107,94,0.08)'; }}
+                onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.borderColor = ''; (e.currentTarget as HTMLDivElement).style.boxShadow = ''; }}>
+                <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: 'rgba(92,107,94,0.08)' }}>
+                  <Icon className="w-5 h-5" style={{ color: '#5C6B5E' }} />
                 </div>
-              );
-            })}
+                <div>
+                  <p className="text-xs text-gray-400 uppercase tracking-widest mb-0.5">{label}</p>
+                  {href ? (
+                    <a href={href} className="text-gray-800 font-medium transition-colors duration-200"
+                      onMouseEnter={e => (e.currentTarget.style.color = '#5C6B5E')} onMouseLeave={e => (e.currentTarget.style.color = '')}>{content}</a>
+                  ) : (
+                    <p className="text-gray-800 font-medium">{content}</p>
+                  )}
+                </div>
+              </div>
+            ))}
           </div>
-          <div className="rounded-3xl overflow-hidden shadow-xl h-80 lg:h-96 transition-all duration-500"
-            style={{ 
-              opacity: isMapVisible ? 1 : 0, 
-              transform: isMapVisible ? 'translateX(0) scale(1)' : 'translateX(30px) scale(0.95)',
-            }}
-            onMouseEnter={e => {
-              (e.currentTarget as HTMLDivElement).style.transform = 'scale(1.02)';
-            }}
-            onMouseLeave={e => {
-              (e.currentTarget as HTMLDivElement).style.transform = 'scale(1)';
-            }}>
+          <div className="rounded-3xl overflow-hidden shadow-xl h-80 lg:h-96 transition-all duration-500 hover:scale-[1.02]"
+            style={{ opacity: inView ? 1 : 0, transform: inView ? 'translateX(0)' : 'translateX(30px)', transition: 'opacity 0.6s ease 0.8s, transform 0.6s ease 0.8s' }}>
             <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3Acc67cf6bb0e5dfd1aeeffa09bb255d3e69df89a21065443cc86c7816a8a925f5&source=constructor"
               width="100%" height="100%" style={{ border: 0 }} title="Студия на карте" allowFullScreen />
           </div>

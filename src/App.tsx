@@ -1989,9 +1989,7 @@ ${product.name} — ${product.price}
 };
 const Products = () => {
   const [filter, setFilter] = useState('Все');
-  const { ref, inView } = useInView(0.01);
-  const [animKey, setAnimKey] = useState(0);
-  const [hasScrolled, setHasScrolled] = useState(false);
+  const { ref, inView } = useInView(0.15);
   const [selectedProduct, setSelectedProduct] = useState<typeof products[0] | null>(null);
   const { cart, addToCart, updateQuantity } = useCart();
   
@@ -2005,14 +2003,6 @@ const Products = () => {
     ? products 
     : products.filter(p => p.category === filter);
   
-  // Принудительно показываем через 500ms
-  useEffect(() => {
-    const timer = setTimeout(() => {
-      setHasScrolled(true);
-      setAnimKey(k => k + 1);
-    }, 300);
-    return () => clearTimeout(timer);
-  }, []);
   
   useEffect(() => {
     if (inView && !hasScrolled) {
@@ -2042,9 +2032,8 @@ const Products = () => {
   }, [inView, hasScrolled, filteredProducts.length, animKey]);
 
   const handleFilterChange = (cat: string) => {
-    setFilter(cat);
-    setAnimKey(k => k + 1);
-  };
+  setFilter(cat);
+};
 
   return (
     <section id="products" className="py-24 md:py-36 bg-gray-50">
@@ -2101,7 +2090,7 @@ const Products = () => {
       
       return (
         <div
-          key={`${product.id}-${animKey}`}
+          key={product.id}
           className="w-full"
           style={{
             opacity: isVisible ? 1 : 0,

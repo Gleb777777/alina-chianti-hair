@@ -1993,34 +1993,24 @@ const Products = () => {
   const [selectedProduct, setSelectedProduct] = useState<typeof products[0] | null>(null);
   const { cart, addToCart, updateQuantity } = useCart();
   
-  // НОВОЕ: состояние для последовательного появления карточек
   const [visibleCards, setVisibleCards] = useState<number[]>([]);
   
   const categories = ['Все', 'Аксессуары', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Наборы', 'Дополнительно'];
   
-  // ВАЖНО: filteredProducts объявлена ПЕРЕД useEffect, который её использует
   const filteredProducts = filter === 'Все' 
     ? products 
     : products.filter(p => p.category === filter);
   
-  
+  // Последовательное появление карточек при скролле
   useEffect(() => {
-    if (inView && !hasScrolled) {
-      setHasScrolled(true);
-      setAnimKey(k => k + 1);
-    }
-  }, [inView, hasScrolled]);
-  
-  // Последовательное появление карточек сверху вниз
-  useEffect(() => {
-    if ((inView || hasScrolled) && filteredProducts.length > 0) {
-      setVisibleCards([]); // Сброс
-      const timeouts: NodeJS.Timeout[] = [];
+    if (inView && filteredProducts.length > 0) {
+      setVisibleCards([]);
+      const timeouts: ReturnType<typeof setTimeout>[] = [];
       
       filteredProducts.forEach((_, index) => {
         const timeout = setTimeout(() => {
           setVisibleCards(prev => [...prev, index]);
-        }, index * 240); // Задержка 180ms между карточками
+        }, index * 150); // Задержка 150ms между карточками
         
         timeouts.push(timeout);
       });
@@ -2029,16 +2019,15 @@ const Products = () => {
         timeouts.forEach(clearTimeout);
       };
     }
-  }, [inView, hasScrolled, filteredProducts.length, animKey]);
+  }, [inView, filteredProducts.length, filter]);
 
   const handleFilterChange = (cat: string) => {
-  setFilter(cat);
-};
+    setFilter(cat);
+  };
 
   return (
     <section id="products" className="py-24 md:py-36 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Заголовок */}
         <div className="text-center mb-12 md:mb-16 px-2">
           <SectionHeading 
             text="Продукция" 
@@ -2050,7 +2039,6 @@ const Products = () => {
           </p>
         </div>
 
-        {/* Фильтры */}
         <div className="flex flex-wrap justify-center gap-2 mb-10">
           {categories.map(cat => (
             <button 
@@ -2078,40 +2066,37 @@ const Products = () => {
           ))}
         </div>
 
-        {/* Сетка товаров */}
         <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
-  {filteredProducts.length === 0 ? (
-    <div className="col-span-full text-center py-12 text-gray-500">
-      <p>Товары не найдены</p>
-    </div>
-  ) : (
-    filteredProducts.map((product, index) => {
-      const isVisible = visibleCards.includes(index);
-      
-      return (
-        <div
-          key={product.id}
-          className="w-full"
-          style={{
-            opacity: isVisible ? 1 : 0,
-            transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
-            transition: `opacity 0.6s ease ${index * 0.15}s, transform 0.6s ease ${index * 0.15}s`
-          }}
-        >
-          <ProductCard 
-            product={product} 
-            index={index} 
-            inView={true} 
-            animKey={animKey}
-            onOpen={() => setSelectedProduct(product)}
-          />
+          {filteredProducts.length === 0 ? (
+            <div className="col-span-full text-center py-12 text-gray-500">
+              <p>Товары не найдены</p>
+            </div>
+          ) : (
+            filteredProducts.map((product, index) => {
+              const isVisible = visibleCards.includes(index);
+              
+              return (
+                <div
+                  key={product.id}
+                  className="w-full"
+                  style={{
+                    opacity: isVisible ? 1 : 0,
+                    transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
+                    transition: `opacity 0.6s ease ${index * 0.15}s, transform 0.6s ease ${index * 0.15}s`
+                  }}
+                >
+                  <ProductCard 
+                    product={product} 
+                    index={index} 
+                    inView={true} 
+                    onOpen={() => setSelectedProduct(product)}
+                  />
+                </div>
+              );
+            })
+          )}
         </div>
-      );
-    })
-  )}
-</div>
 
-        {/* Подвал секции */}
         <div className="text-center mt-12 md:mt-16">
           <p className="text-gray-500 text-sm md:text-base mb-6">
             Не нашли нужное? Напишите мне — помогу подобрать!
@@ -2128,7 +2113,6 @@ const Products = () => {
         </div>
       </div>
 
-      {/* МОДАЛЬНОЕ ОКНО ТОВАРА */}
       {selectedProduct && (
         <ProductModal 
           product={selectedProduct}

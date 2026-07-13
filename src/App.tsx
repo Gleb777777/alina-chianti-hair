@@ -2120,12 +2120,12 @@ const Products = () => {
             
             return (
               <div
-  key={`${product.id}-${animKey}`}
-  style={{
-    opacity: isVisible ? 1 : 0,
-    transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
+                key={`${product.id}-${animKey}`}
+                style={{
+                  opacity: isVisible ? 1 : 0,
+                  transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
     transition: `opacity 0.8s ease, transform 0.8s ease`
-  }}
+                }}
               >
                 <ProductCard 
                   product={product} 

@@ -485,7 +485,6 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
           }}
         />
         
-        {/* Кнопка "Подробнее" */}
         <div className="absolute bottom-3 right-3 flex items-center gap-2 z-10">
           <button
             onClick={(e) => { e.stopPropagation(); onOpen?.(); }}
@@ -500,12 +499,10 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
         </div>
       </div>
 
-      {/* Информация */}
       <div className="p-5 md:p-6 flex flex-col flex-1">
         <h3 className="font-serif text-lg md:text-xl font-semibold text-gray-800 mb-2 leading-tight">{product.name}</h3>
         <p className="text-gray-500 text-sm leading-relaxed mb-4">{product.description}</p>
         
-        {/* Цена и кнопка/счетчик */}
         <div className="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
           <span className="font-mono text-xl md:text-2xl font-bold" style={{ color: '#5C6B5E' }}>{product.price}</span>
           
@@ -2094,36 +2091,36 @@ const Products = () => {
 
         {/* Сетка товаров */}
         <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
-          {filteredProducts.length === 0 ? (
-            <div className="col-span-full text-center py-12 text-gray-500">
-              <p>Товары не найдены</p>
-            </div>
-          ) : (
-            filteredProducts.map((product, index) => {
-              const isVisible = visibleCards.includes(index);
-              
-              return (
-                <div
-                  key={`${product.id}-${animKey}`}
-                  className="w-full"
-                  style={{
-                    opacity: isVisible ? 1 : 0,
-                    transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
-                    transition: `opacity 0.6s ease ${index * 0.15}s, transform 0.6s ease ${index * 0.15}s`
-                  }}
-                >
-                  <ProductCard 
-                    product={product} 
-                    index={index} 
-                    inView={true} 
-                    animKey={animKey}
-                    onOpen={() => setSelectedProduct(product)}
-                  />
-                </div>
-              );
-            })
-          )}
+  {filteredProducts.length === 0 ? (
+    <div className="col-span-full text-center py-12 text-gray-500">
+      <p>Товары не найдены</p>
+    </div>
+  ) : (
+    filteredProducts.map((product, index) => {
+      const isVisible = visibleCards.includes(index);
+      
+      return (
+        <div
+          key={`${product.id}-${animKey}`}
+          className="w-full"
+          style={{
+            opacity: isVisible ? 1 : 0,
+            transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
+            transition: `opacity 0.6s ease ${index * 0.15}s, transform 0.6s ease ${index * 0.15}s`
+          }}
+        >
+          <ProductCard 
+            product={product} 
+            index={index} 
+            inView={true} 
+            animKey={animKey}
+            onOpen={() => setSelectedProduct(product)}
+          />
         </div>
+      );
+    })
+  )}
+</div>
 
         {/* Подвал секции */}
         <div className="text-center mt-12 md:mt-16">

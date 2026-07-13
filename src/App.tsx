@@ -436,18 +436,17 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
 }) => {
   const { addToCart, cart, updateQuantity } = useCart();
   const [hovered, setHovered] = useState(false);
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true); // Изменено на true, чтобы было видно по умолчанию
   
   const cartItem = cart.find(item => item.id === product.id);
   const isInCart = !!cartItem;
   const quantity = cartItem?.quantity || 0;
   
   useEffect(() => {
-    useEffect(() => {
-  const delay = index * 150;
-  const t = setTimeout(() => setVisible(true), delay);
-  return () => clearTimeout(t);
-}, [animKey, index]);
+    const delay = index * 150;
+    const t = setTimeout(() => setVisible(true), delay);
+    return () => clearTimeout(t);
+  }, [animKey, index]);
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -463,7 +462,7 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
     if (quantity > 1) {
       updateQuantity(product.id, quantity - 1);
     } else {
-      updateQuantity(product.id, 0); // Удаляет при quantity <= 0
+      updateQuantity(product.id, 0);
     }
   };
 
@@ -477,18 +476,18 @@ ${product.name} — ${product.price}
 
   return (
     <div
-    onClick={onOpen}
-    className="relative bg-white rounded-2xl overflow-hidden border-2 hover:-translate-y-2 transition-all duration-300 cursor-pointer flex flex-col h-full"
-    style={{
-      borderColor: hovered ? 'transparent' : '#d4dde6',
-      boxShadow: hovered ? '0 20px 50px rgba(92,107,94,0.15)' : '0 4px 15px rgba(0,0,0,0.05)',
-      opacity: visible ? 1 : 0,
-      transform: visible ? (hovered ? 'translateY(-8px) scale(1.02)' : 'translateY(0)') : 'translateY(30px)',
-      transition: `opacity 0.7s ease, transform 0.7s ease, box-shadow 0.3s ease, border-color 0.3s ease`,
-    }}
-    onMouseEnter={() => setHovered(true)}
-    onMouseLeave={() => setHovered(false)}
-  >
+      onClick={onOpen}
+      className="relative bg-white rounded-2xl overflow-hidden border-2 hover:-translate-y-2 transition-all duration-300 cursor-pointer flex flex-col h-full"
+      style={{
+        borderColor: hovered ? 'transparent' : '#d4dde6',
+        boxShadow: hovered ? '0 20px 50px rgba(92,107,94,0.15)' : '0 4px 15px rgba(0,0,0,0.05)',
+        opacity: visible ? 1 : 0,
+        transform: visible ? (hovered ? 'translateY(-8px) scale(1.02)' : 'translateY(0)') : 'translateY(30px)',
+        transition: `opacity 0.7s ease, transform 0.7s ease, box-shadow 0.3s ease, border-color 0.3s ease`,
+      }}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+    >
       {/* Фото с кнопкой "Подробнее" */}
       <div className="aspect-[4/3] overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200 relative shrink-0">
         <img
@@ -529,7 +528,6 @@ ${product.name} — ${product.price}
           <span className="font-mono text-xl md:text-2xl font-bold" style={{ color: '#5C6B5E' }}>{product.price}</span>
           
           {isInCart ? (
-            /* Счетчик количества */
             <div className="flex items-center gap-2">
               <button
                 onClick={handleRemoveFromCart}
@@ -550,7 +548,6 @@ ${product.name} — ${product.price}
               </button>
             </div>
           ) : (
-            /* Кнопка "В корзину" */
             <button
               onClick={handleAddToCart}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-white text-sm font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
@@ -568,6 +565,7 @@ ${product.name} — ${product.price}
       </div>
     </div>
   );
+};
 // ─────────────────────────────────────────────
 // ANIMATED COUNTER
 // ─────────────────────────────────────────────

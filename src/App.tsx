@@ -2126,7 +2126,7 @@ const Products = () => {
     transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
     transition: `opacity 0.8s ease, transform 0.8s ease`
   }}
->
+              >
                 <ProductCard 
                   product={product} 
                   index={index} 

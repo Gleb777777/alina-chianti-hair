@@ -2127,7 +2127,7 @@ const Products = () => {
           style={{
             opacity: isVisible ? 1 : 0,
             transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
-            transition: `opacity 0.6s ease ${index * 0.15}s, transform 0.6s ease ${index * 0.15}s`
+            transition: `opacity 0.6s ease ${index * 0.3}s, transform 0.6s ease ${index * 0.3}s`
           }}
         >
           <ProductCard 

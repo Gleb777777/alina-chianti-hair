@@ -10,19 +10,17 @@ import {
   Check,
 } from 'lucide-react';
 const globalStyles = `
-@keyframes slide-up {
-from {
-transform: translateY(100%);
-opacity: 0;
-}
-to {
-transform: translateY(0);
-opacity: 1;
-}
-}
-.animate-slide-up {
-animation: slide-up 0.3s ease-out;
-}
+  @keyframes slide-up {
+    from { transform: translateY(100%); opacity: 0; }
+    to { transform: translateY(0); opacity: 1; }
+  }
+  .animate-slide-up { animation: slide-up 0.3s ease-out; }
+
+  @keyframes soft-pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.35; }
+  }
+  .animate-soft-pulse { animation: soft-pulse 2.5s ease-in-out infinite; }
 `;
 
 

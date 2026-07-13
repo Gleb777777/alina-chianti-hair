@@ -1989,62 +1989,21 @@ ${product.name} — ${product.price}
 };
 const Products = () => {
   const [filter, setFilter] = useState('Все');
-  const sectionRef = useRef<HTMLElement>(null);
   const [selectedProduct, setSelectedProduct] = useState<typeof products[0] | null>(null);
   const { cart, addToCart, updateQuantity } = useCart();
-  const [visibleCards, setVisibleCards] = useState<number[]>([]);
-  const [hasAnimated, setHasAnimated] = useState(false);
   
   const categories = ['Все', 'Аксессуары', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Наборы', 'Дополнительно'];
   
   const filteredProducts = filter === 'Все' 
     ? products 
     : products.filter(p => p.category === filter);
-  
-  // Intersection Observer для отслеживания появления секции
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting && !hasAnimated && filteredProducts.length > 0) {
-          setHasAnimated(true);
-          setVisibleCards([]);
-          
-          const timeouts: ReturnType<typeof setTimeout>[] = [];
-          
-          filteredProducts.forEach((_, index) => {
-            const timeout = setTimeout(() => {
-              setVisibleCards(prev => [...prev, index]);
-            }, index * 150);
-            
-            timeouts.push(timeout);
-          });
-          
-          return () => {
-            timeouts.forEach(clearTimeout);
-          };
-        }
-      },
-      { threshold: 0.1, rootMargin: '0px' }
-    );
-    
-    if (sectionRef.current) {
-      observer.observe(sectionRef.current);
-    }
-    
-    return () => {
-      observer.disconnect();
-    };
-  }, [hasAnimated, filteredProducts.length]);
-  
-  // Сброс анимации при смене фильтра
+
   const handleFilterChange = (cat: string) => {
     setFilter(cat);
-    setHasAnimated(false);
-    setVisibleCards([]);
   };
 
   return (
-    <section ref={sectionRef} id="products" className="py-24 md:py-36 bg-gray-50">
+    <section id="products" className="py-24 md:py-36 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-12 md:mb-16 px-2">
           <SectionHeading 
@@ -2078,28 +2037,19 @@ const Products = () => {
               <p>Товары не найдены</p>
             </div>
           ) : (
-            filteredProducts.map((product, index) => {
-              const isVisible = visibleCards.includes(index);
-              
-              return (
-                <div
-                  key={product.id}
-                  className="w-full"
-                  style={{
-                    opacity: isVisible ? 1 : 0,
-                    transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
-                    transition: `opacity 0.6s ease, transform 0.6s ease`
-                  }}
-                >
-                  <ProductCard 
-                    product={product} 
-                    index={index} 
-                    inView={true} 
-                    onOpen={() => setSelectedProduct(product)}
-                  />
-                </div>
-              );
-            })
+            filteredProducts.map((product) => (
+              <div
+                key={product.id}
+                className="w-full"
+              >
+                <ProductCard 
+                  product={product} 
+                  index={0}
+                  inView={true} 
+                  onOpen={() => setSelectedProduct(product)}
+                />
+              </div>
+            ))
           )}
         </div>
 

@@ -2115,27 +2115,27 @@ const Products = () => {
         {/* Сетка товаров */}
         <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6 items-stretch">
           {filteredProducts.map((product, index) => {
-  const isVisible = visibleCards.includes(index);
-  
-  return (
-    <div
-      key={`${product.id}-${animKey}`}
-      style={{
-        opacity: isVisible ? 1 : 0,
-        transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
-        transition: `opacity 0.8s ease, transform 0.8s ease`
-      }}
-    >
-      <ProductCard 
-        product={product} 
-        index={index} 
-        inView={isVisible} 
-        animKey={animKey}
-        onOpen={() => setSelectedProduct(product)}
-      />
-    </div>
-  );
-})}
+            const isVisible = visibleCards.includes(index);
+            
+            return (
+              <div
+                key={`${product.id}-${animKey}`}
+                style={{
+                  opacity: isVisible ? 1 : 0,
+                  transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
+                  transition: `opacity 0.8s ease, transform 0.8s ease`
+                }}
+              >
+                <ProductCard 
+                  product={product} 
+                  index={index} 
+                  inView={isVisible} 
+                  animKey={animKey}
+                  onOpen={() => setSelectedProduct(product)}
+                />
+              </div>
+            );
+          })}
         </div>
 
         {/* Подвал секции */}

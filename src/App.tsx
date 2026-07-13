@@ -1993,7 +1993,7 @@ const Products = () => {
   const [selectedProduct, setSelectedProduct] = useState<typeof products[0] | null>(null);
   const { cart, addToCart, updateQuantity } = useCart();
   const [visibleCards, setVisibleCards] = useState<number[]>([]);
-  const [isMobile, setIsMobile] = useState(false);
+  const [hasAnimated, setHasAnimated] = useState(false);
   
   const categories = ['Все', 'Аксессуары', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Наборы', 'Дополнительно'];
   
@@ -2001,25 +2001,18 @@ const Products = () => {
     ? products 
     : products.filter(p => p.category === filter);
   
-  // Определяем мобильное устройство
+  // Принудительный запуск анимации
   useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
-  
-  // Последовательное появление карточек
-  useEffect(() => {
-    if (inView && filteredProducts.length > 0) {
+    if (!hasAnimated && filteredProducts.length > 0) {
+      setHasAnimated(true);
       setVisibleCards([]);
+      
       const timeouts: ReturnType<typeof setTimeout>[] = [];
       
       filteredProducts.forEach((_, index) => {
-        const delay = isMobile ? index * 150 : index * 150; // На телефоне быстрее
         const timeout = setTimeout(() => {
           setVisibleCards(prev => [...prev, index]);
-        }, delay);
+        }, index * 100);
         
         timeouts.push(timeout);
       });
@@ -2028,10 +2021,12 @@ const Products = () => {
         timeouts.forEach(clearTimeout);
       };
     }
-  }, [inView, filteredProducts.length, filter, isMobile]);
+  }, [filteredProducts.length, hasAnimated, filter]);
 
   const handleFilterChange = (cat: string) => {
     setFilter(cat);
+    setHasAnimated(false);
+    setVisibleCards([]);
   };
 
   return (
@@ -2057,18 +2052,6 @@ const Products = () => {
               style={filter === cat 
                 ? { backgroundColor: '#5C6B5E', color: '#fff', boxShadow: '0 4px 14px rgba(92,107,94,0.3)' } 
                 : { backgroundColor: '#fff', color: '#6b7280', border: '1px solid #e5e7eb' }}
-              onMouseEnter={e => { 
-                if (filter !== cat) { 
-                  (e.currentTarget as HTMLButtonElement).style.borderColor = '#5C6B5E'; 
-                  (e.currentTarget as HTMLButtonElement).style.color = '#5C6B5E'; 
-                } 
-              }}
-              onMouseLeave={e => { 
-                if (filter !== cat) { 
-                  (e.currentTarget as HTMLButtonElement).style.borderColor = '#e5e7eb'; 
-                  (e.currentTarget as HTMLButtonElement).style.color = '#6b7280'; 
-                } 
-              }}
             >
               {cat}
             </button>
@@ -2091,7 +2074,7 @@ const Products = () => {
                   style={{
                     opacity: isVisible ? 1 : 0,
                     transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
-                    transition: `opacity 0.6s ease, transform 0.6s ease`
+                    transition: `opacity 0.5s ease, transform 0.5s ease`
                   }}
                 >
                   <ProductCard 
@@ -2114,8 +2097,6 @@ const Products = () => {
             onClick={() => openTelegram('Здравствуйте! \nИнтересует консультация по подбору продукции.\nРасскажите, пожалуйста, подробнее.')}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
             style={{ borderColor: '#5C6B5E', color: '#5C6B5E' }}
-            onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#5C6B5E'; e.currentTarget.style.color = '#fff'; }}
-            onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#5C6B5E'; }}
           >
             Получить консультацию
           </button>

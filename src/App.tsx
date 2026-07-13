@@ -2246,7 +2246,7 @@ const Contact = () => {
             ))}
           </div>
           <div className="rounded-3xl overflow-hidden shadow-xl h-80 lg:h-96 transition-all duration-500 hover:scale-[1.02]"
-            style={{ opacity: inView ? 1 : 0, transform: inView ? 'translateX(0)' : 'translateX(30px)', transition: 'opacity 0.6s ease 0.8s, transform 0.6s ease 0.8s' }}>
+            style={{ opacity: inView ? 1 : 0, transform: inView ? 'translateX(0)' : 'translateX(30px)', transition: 'opacity 0.6s ease 1.5s, transform 0.6s ease 1.5s' }}>
             <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3Acc67cf6bb0e5dfd1aeeffa09bb255d3e69df89a21065443cc86c7816a8a925f5&source=constructor"
               width="100%" height="100%" style={{ border: 0 }} title="Студия на карте" allowFullScreen />
           </div>

@@ -284,7 +284,7 @@ const SplitHoverText = ({ text, className = '', noWrap = false }: { text: string
 // ─────────────────────────────────────────────
 
 const SplitText = ({ text, className = '', delay = 0 }: { text: string; className?: string; delay?: number }) => {
-  const [visible, setVisible] = useState(true);
+  const [visible, setVisible] = useState(false);
   useEffect(() => {
     const t = setTimeout(() => setVisible(true), delay);
     return () => clearTimeout(t);

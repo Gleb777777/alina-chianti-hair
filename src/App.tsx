@@ -1338,7 +1338,7 @@ const Header = () => {
                   onMouseEnter={e => (e.currentTarget.style.color = '#5C6B5E')}
                   onMouseLeave={e => (e.currentTarget.style.color = '')}>
                   {item.label}
-                  <span className="absolute left-0 -bottom-1 w-0 h-0.5 transition-all duration-300 group-hover:w-1/2" style={{ backgroundColor: '#5C6B5E' }} />
+                  <span className="absolute left-0 -bottom-1 w-0 h-0.5 transition-all duration-300 group-hover:w-full" style={{ backgroundColor: '#5C6B5E' }} />
                 </a>
               ))}
             </nav>
@@ -1394,7 +1394,7 @@ const Header = () => {
                   onMouseEnter={e => (e.currentTarget.style.color = '#5C6B5E')}
                   onMouseLeave={e => (e.currentTarget.style.color = '')}>
                   {item.label}
-                  <span className="absolute left-0 -bottom-1 w-0 h-0.5 transition-all duration-300 group-hover:w-full" style={{ backgroundColor: '#5C6B5E' }} />
+                  <span className="absolute left-0 -bottom-1 w-0 h-0.5 transition-all duration-300 group-hover:w-1/2" style={{ backgroundColor: '#5C6B5E' }} />
                 </a>
                 ))}
               </nav>

@@ -2111,36 +2111,26 @@ const Products = () => {
         </div>
 
         {/* Сетка товаров */}
-        <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
-  {filteredProducts.length === 0 ? (
-    <div className="col-span-full text-center py-12 text-gray-500">
-      <p>Товары не найдены</p>
-    </div>
-  ) : (
-    filteredProducts.map((product, index) => {
-      const isVisible = visibleCards.includes(index);
-      
-      return (
-        <div
-          key={`${product.id}-${animKey}`}
-          className="w-full"
-          style={{
-            opacity: isVisible ? 1 : 0,
-            transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
-            transition: `opacity 0.6s ease ${index * 0.15}s, transform 0.6s ease ${index * 0.15}s`
-          }}
-        >
-          <ProductCard 
-            product={product} 
-            index={index} 
-            inView={true} 
-            animKey={animKey}
-            onOpen={() => setSelectedProduct(product)}
-          />
-        </div>
-      );
-    })
-  )}
+        <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6 items-stretch">
+          {filteredProducts.map((product, index) => {
+            const isVisible = visibleCards.includes(index);
+            
+            return (
+              <div
+  key={`${product.id}-${animKey}`}
+  style={{
+    opacity: isVisible ? 1 : 0,
+    transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
+    transition: `opacity 0.8s ease, transform 0.8s ease`
+  }}
+>
+  <ProductCard 
+    product={product} 
+    index={index} 
+    inView={true} 
+    animKey={animKey}
+    onOpen={() => setSelectedProduct(product)}
+  />
 </div>
             );
           })}

@@ -1989,11 +1989,11 @@ ${product.name} — ${product.price}
 };
 const Products = () => {
   const [filter, setFilter] = useState('Все');
-  const { ref, inView } = useInView(0.05);
+  const { ref, inView } = useInView(0.1);
   const [selectedProduct, setSelectedProduct] = useState<typeof products[0] | null>(null);
   const { cart, addToCart, updateQuantity } = useCart();
-  
   const [visibleCards, setVisibleCards] = useState<number[]>([]);
+  const [isMobile, setIsMobile] = useState(false);
   
   const categories = ['Все', 'Аксессуары', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Наборы', 'Дополнительно'];
   
@@ -2001,16 +2001,25 @@ const Products = () => {
     ? products 
     : products.filter(p => p.category === filter);
   
-  // Последовательное появление карточек при скролле
+  // Определяем мобильное устройство
+  useEffect(() => {
+    const checkMobile = () => setIsMobile(window.innerWidth < 768);
+    checkMobile();
+    window.addEventListener('resize', checkMobile);
+    return () => window.removeEventListener('resize', checkMobile);
+  }, []);
+  
+  // Последовательное появление карточек
   useEffect(() => {
     if (inView && filteredProducts.length > 0) {
       setVisibleCards([]);
       const timeouts: ReturnType<typeof setTimeout>[] = [];
       
       filteredProducts.forEach((_, index) => {
+        const delay = isMobile ? index * 150 : index * 150; // На телефоне быстрее
         const timeout = setTimeout(() => {
           setVisibleCards(prev => [...prev, index]);
-        }, index * 300); // Задержка 150ms между карточками
+        }, delay);
         
         timeouts.push(timeout);
       });
@@ -2019,7 +2028,7 @@ const Products = () => {
         timeouts.forEach(clearTimeout);
       };
     }
-  }, [inView, filteredProducts.length, filter]);
+  }, [inView, filteredProducts.length, filter, isMobile]);
 
   const handleFilterChange = (cat: string) => {
     setFilter(cat);
@@ -2082,7 +2091,7 @@ const Products = () => {
                   style={{
                     opacity: isVisible ? 1 : 0,
                     transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
-                    transition: `opacity 0.6s ease ${index * 0.15}s, transform 0.6s ease ${index * 0.15}s`
+                    transition: `opacity 0.6s ease, transform 0.6s ease`
                   }}
                 >
                   <ProductCard 
@@ -2102,7 +2111,7 @@ const Products = () => {
             Не нашли нужное? Напишите мне — помогу подобрать!
           </p>
           <button
-            onClick={() => openTelegram('Здравствуйте! 👋\nИнтересует консультация по подбору продукции.\nРасскажите, пожалуйста, подробнее.')}
+            onClick={() => openTelegram('Здравствуйте! \nИнтересует консультация по подбору продукции.\nРасскажите, пожалуйста, подробнее.')}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
             style={{ borderColor: '#5C6B5E', color: '#5C6B5E' }}
             onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#5C6B5E'; e.currentTarget.style.color = '#fff'; }}

@@ -1989,11 +1989,10 @@ ${product.name} — ${product.price}
 };
 const Products = () => {
   const [filter, setFilter] = useState('Все');
-  const { ref, inView } = useInView(0.1);
+  const { ref } = useInView(0.1);
   const [selectedProduct, setSelectedProduct] = useState<typeof products[0] | null>(null);
   const { cart, addToCart, updateQuantity } = useCart();
   const [visibleCards, setVisibleCards] = useState<number[]>([]);
-  const [hasAnimated, setHasAnimated] = useState(false);
   
   const categories = ['Все', 'Аксессуары', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Наборы', 'Дополнительно'];
   
@@ -2001,32 +2000,32 @@ const Products = () => {
     ? products 
     : products.filter(p => p.category === filter);
   
-  // Принудительный запуск анимации
+  // Запуск анимации при смене фильтра
   useEffect(() => {
-    if (!hasAnimated && filteredProducts.length > 0) {
-      setHasAnimated(true);
-      setVisibleCards([]);
+    setVisibleCards([]);
+    
+    const timeouts: ReturnType<typeof setTimeout>[] = [];
+    
+    filteredProducts.forEach((_, index) => {
+      const timeout = setTimeout(() => {
+        setVisibleCards(prev => {
+          if (!prev.includes(index)) {
+            return [...prev, index];
+          }
+          return prev;
+        });
+      }, index * 100);
       
-      const timeouts: ReturnType<typeof setTimeout>[] = [];
-      
-      filteredProducts.forEach((_, index) => {
-        const timeout = setTimeout(() => {
-          setVisibleCards(prev => [...prev, index]);
-        }, index * 100);
-        
-        timeouts.push(timeout);
-      });
-      
-      return () => {
-        timeouts.forEach(clearTimeout);
-      };
-    }
-  }, [filteredProducts.length, hasAnimated, filter]);
+      timeouts.push(timeout);
+    });
+    
+    return () => {
+      timeouts.forEach(clearTimeout);
+    };
+  }, [filter, filteredProducts.length]);
 
   const handleFilterChange = (cat: string) => {
     setFilter(cat);
-    setHasAnimated(false);
-    setVisibleCards([]);
   };
 
   return (

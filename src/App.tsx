@@ -2284,10 +2284,10 @@ const Footer = () => (
   <footer className="bg-gray-900 text-white py-12">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="flex flex-col items-center gap-6">
-        <a href="#" className="flex items-center gap-2">
-          <Logo size={32} />
-          <span className="font-serif text-2xl font-semibold">Alina Chianti</span>
-        </a>
+        <a href="#" className="flex items-center gap-2 ml-8">
+  <Logo size={32} />
+  <span className="font-serif text-2xl font-semibold">Alina Chianti</span>
+</a>
         <div className="flex flex-wrap justify-center gap-3">
           <SocialBtn href="https://t.me/ChiantiPro" label="Telegram" bgColor="#24a1de"
             icon={<svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 text-white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.015-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.009-1.252-.242-1.865-.442-.751-.244-1.349-.374-1.297-.789.027-.216.322-.437.886-.663 3.468-1.51 5.783-2.506 6.945-2.987 3.307-1.376 4-1.613 4.453-1.622.099-.002.321.023.465.141.121.1.155.231.172.34.017.108.039.352.022.543z"/></svg>} />

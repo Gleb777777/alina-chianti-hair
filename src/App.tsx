@@ -1387,7 +1387,7 @@ const Header = () => {
           </div>
           {menuOpen && (
             <div className="lg:hidden bg-white border-t border-gray-100 rounded-b-2xl shadow-xl">
-              <nav className="py-4 px-2">
+              <nav className="flex flex-col gap-4 py-4 px-6">
                 {items.map(item => (
                   <a key={item.label} href={item.href}
                   className="relative text-gray-600 text-sm xl:text-base font-medium tracking-wide whitespace-nowrap group transition-colors duration-300"
@@ -2010,7 +2010,7 @@ ${product.name} — ${product.price}
 };
 const Products = () => {
   const [filter, setFilter] = useState('Все');
-  const { ref, inView } = useInView(0.1);
+  const { ref, inView } = useInView(0.01);
   const [animKey, setAnimKey] = useState(0);
   const [hasScrolled, setHasScrolled] = useState(false);
   const [selectedProduct, setSelectedProduct] = useState<typeof products[0] | null>(null);
@@ -2042,16 +2042,16 @@ const Products = () => {
     }
   }, [inView, hasScrolled]);
   
-  // НОВОЕ: последовательное появление карточек слева направо
+  // Последовательное появление карточек сверху вниз
   useEffect(() => {
-    if (inView && filteredProducts.length > 0) {
+    if ((inView || hasScrolled) && filteredProducts.length > 0) {
       setVisibleCards([]); // Сброс
       const timeouts: NodeJS.Timeout[] = [];
       
       filteredProducts.forEach((_, index) => {
         const timeout = setTimeout(() => {
           setVisibleCards(prev => [...prev, index]);
-        }, index * 300); // Задержка 100ms между карточками
+        }, index * 180); // Задержка 180ms между карточками
         
         timeouts.push(timeout);
       });
@@ -2060,7 +2060,7 @@ const Products = () => {
         timeouts.forEach(clearTimeout);
       };
     }
-  }, [inView, filteredProducts.length, animKey]);
+  }, [inView, hasScrolled, filteredProducts.length, animKey]);
 
   const handleFilterChange = (cat: string) => {
     setFilter(cat);

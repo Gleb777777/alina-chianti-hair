@@ -16,15 +16,18 @@ const globalStyles = `
   }
   .animate-slide-up { animation: slide-up 0.3s ease-out; }
 
-  @keyframes soft-pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.35; }
-  @keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.15); }
-}
+  @keyframes cart-box-1 {
+    0% { opacity: 0; transform: translate(0, 10px) scale(0); }
+    100% { opacity: 1; transform: translate(0, 0) scale(1); }
   }
-  .animate-soft-pulse { animation: soft-pulse 2.5s ease-in-out infinite; }
+  @keyframes cart-box-2 {
+    0% { opacity: 0; transform: translate(0, 10px) scale(0); }
+    100% { opacity: 1; transform: translate(0, 0) scale(1); }
+  }
+  @keyframes cart-box-3 {
+    0% { opacity: 0; transform: translate(0, 10px) scale(0); }
+    100% { opacity: 1; transform: translate(0, 0) scale(1); }
+  }
 `;
 
 
@@ -1308,6 +1311,7 @@ const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
+  const [isCartHovered, setIsCartHovered] = useState(false); // НОВОЕ
   const { cartCount } = useCart();
   
   useEffect(() => {
@@ -1347,15 +1351,14 @@ const Header = () => {
             </nav>
             
             {/* Иконка корзины */}
-            <button
+<button
   onClick={() => setCartOpen(true)}
   className="relative p-2 ml-2 transition-all duration-300"
   aria-label="Корзина"
-  onMouseEnter={e => {
-    e.currentTarget.style.transform = 'scale(1.1) translateY(-3px)';
-  }}
-  onMouseLeave={e => {
-    e.currentTarget.style.transform = 'scale(1) translateY(0)';
+  onMouseEnter={() => setIsCartHovered(true)}
+  onMouseLeave={() => setIsCartHovered(false)}
+  style={{
+    transform: isCartHovered ? 'scale(1.15) translateY(-3px)' : 'scale(1) translateY(0)',
   }}
 >
   <svg
@@ -1368,17 +1371,26 @@ const Header = () => {
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
   </svg>
   
-  {/* Анимация коробок при наведении */}
-  <div className="absolute -top-2 -right-2 opacity-0 hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-    <div className="flex flex-col gap-0.5">
-      <div className="w-2.5 h-2.5 rounded-sm bg-[#5C6B5E] animate-ping" style={{ animationDuration: '0.6s' }} />
-      <div className="w-2.5 h-2.5 rounded-sm bg-[#5C6B5E] animate-ping" style={{ animationDuration: '0.8s', marginLeft: '3px' }} />
-      <div className="w-2.5 h-2.5 rounded-sm bg-[#5C6B5E] animate-ping" style={{ animationDuration: '1s' }} />
-    </div>
-  </div>
+  {/* Коробочки при наведении */}
+  {isCartHovered && (
+    <>
+      <div 
+        className="absolute -top-2 -right-2 w-3 h-3 rounded-sm bg-[#5C6B5E]"
+        style={{ animation: 'cart-box-1 0.5s ease-out forwards' }}
+      />
+      <div 
+        className="absolute -top-3 -right-0 w-2.5 h-2.5 rounded-sm bg-[#8A9B8C]"
+        style={{ animation: 'cart-box-2 0.5s ease-out 0.1s forwards', opacity: 0 }}
+      />
+      <div 
+        className="absolute -top-1.5 -right-3 w-2 h-2 rounded-sm bg-[#5C6B5E]"
+        style={{ animation: 'cart-box-3 0.5s ease-out 0.2s forwards', opacity: 0 }}
+      />
+    </>
+  )}
   
   {cartCount > 0 && (
-    <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full text-white text-xs font-bold flex items-center justify-center transition-transform duration-300 hover:scale-125" style={{ backgroundColor: '#5C6B5E' }}>
+    <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full text-white text-xs font-bold flex items-center justify-center" style={{ backgroundColor: '#5C6B5E' }}>
       {cartCount}
     </span>
   )}

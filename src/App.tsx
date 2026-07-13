@@ -436,17 +436,10 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
 }) => {
   const { addToCart, cart, updateQuantity } = useCart();
   const [hovered, setHovered] = useState(false);
-  const [visible, setVisible] = useState(true); // Изменено на true, чтобы было видно по умолчанию
   
   const cartItem = cart.find(item => item.id === product.id);
   const isInCart = !!cartItem;
   const quantity = cartItem?.quantity || 0;
-  
-  useEffect(() => {
-    const delay = index * 150;
-    const t = setTimeout(() => setVisible(true), delay);
-    return () => clearTimeout(t);
-  }, [animKey, index]);
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -466,14 +459,6 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
     }
   };
 
-  const orderProduct = () => {
-    const message = `Здравствуйте! 👋 
-Хочу заказать товар:
-${product.name} — ${product.price}
-Подскажите, есть ли в наличии и как можно получить?`;
-    openTelegram(message);
-  };
-
   return (
     <div
       onClick={onOpen}
@@ -481,9 +466,6 @@ ${product.name} — ${product.price}
       style={{
         borderColor: hovered ? 'transparent' : '#d4dde6',
         boxShadow: hovered ? '0 20px 50px rgba(92,107,94,0.15)' : '0 4px 15px rgba(0,0,0,0.05)',
-        opacity: visible ? 1 : 0,
-        transform: visible ? (hovered ? 'translateY(-8px) scale(1.02)' : 'translateY(0)') : 'translateY(30px)',
-        transition: `opacity 0.7s ease, transform 0.7s ease, box-shadow 0.3s ease, border-color 0.3s ease`,
       }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -2112,36 +2094,36 @@ const Products = () => {
 
         {/* Сетка товаров */}
         <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
-  {filteredProducts.length === 0 ? (
-    <div className="col-span-full text-center py-12 text-gray-500">
-      <p>Товары не найдены</p>
-    </div>
-  ) : (
-    filteredProducts.map((product, index) => {
-      const isVisible = visibleCards.includes(index);
-      
-      return (
-        <div
-          key={`${product.id}-${animKey}`}
-          className="w-full"
-          style={{
-            opacity: isVisible ? 1 : 0,
-            transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
-            transition: `opacity 0.6s ease ${index * 0.3}s, transform 0.6s ease ${index * 0.3}s`
-          }}
-        >
-          <ProductCard 
-            product={product} 
-            index={index} 
-            inView={true} 
-            animKey={animKey}
-            onOpen={() => setSelectedProduct(product)}
-          />
+          {filteredProducts.length === 0 ? (
+            <div className="col-span-full text-center py-12 text-gray-500">
+              <p>Товары не найдены</p>
+            </div>
+          ) : (
+            filteredProducts.map((product, index) => {
+              const isVisible = visibleCards.includes(index);
+              
+              return (
+                <div
+                  key={`${product.id}-${animKey}`}
+                  className="w-full"
+                  style={{
+                    opacity: isVisible ? 1 : 0,
+                    transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
+                    transition: `opacity 0.6s ease ${index * 0.15}s, transform 0.6s ease ${index * 0.15}s`
+                  }}
+                >
+                  <ProductCard 
+                    product={product} 
+                    index={index} 
+                    inView={true} 
+                    animKey={animKey}
+                    onOpen={() => setSelectedProduct(product)}
+                  />
+                </div>
+              );
+            })
+          )}
         </div>
-      );
-    })
-  )}
-</div>
 
         {/* Подвал секции */}
         <div className="text-center mt-12 md:mt-16">

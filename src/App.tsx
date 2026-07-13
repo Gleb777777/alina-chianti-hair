@@ -284,7 +284,7 @@ const SplitHoverText = ({ text, className = '', noWrap = false }: { text: string
 // ─────────────────────────────────────────────
 
 const SplitText = ({ text, className = '', delay = 0 }: { text: string; className?: string; delay?: number }) => {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
   useEffect(() => {
     const t = setTimeout(() => setVisible(true), delay);
     return () => clearTimeout(t);
@@ -443,11 +443,11 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
   const quantity = cartItem?.quantity || 0;
   
   useEffect(() => {
-    const isMobile = window.innerWidth < 768;
-    const delay = isMobile ? 0 : index * 120; // Последовательная анимация слева направо
-    const t = setTimeout(() => setVisible(true), delay);
-    return () => clearTimeout(t);
-  }, [animKey, index]);
+    useEffect(() => {
+  const delay = index * 150;
+  const t = setTimeout(() => setVisible(true), delay);
+  return () => clearTimeout(t);
+}, [animKey, index]);
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -1058,7 +1058,7 @@ const BezierTimeline = ({ inView }: { inView: boolean }) => {
   useEffect(() => {
     if (!inView) return;
     let start: number | null = null;
-    const duration = isMobile ? 3500 : 7000; // Быстрее на мобильном
+    const duration = isMobile ? 10000 : 7000; // Быстрее на мобильном
     const raf = (ts: number) => {
       if (!start) start = ts;
       const p = Math.min((ts - start) / duration, 1);
@@ -1711,7 +1711,7 @@ const WhyMe = () => {
               style={{
                 opacity: inView ? 1 : 0,
                 transform: inView ? 'translateY(0)' : 'translateY(20px)',
-                transition: `opacity 1.2s ease ${i * 0.8}s, transform 0.8s ease ${i * 0.8}s`
+                transition: `opacity 1.2s ease ${i * 1.5}s, transform 1.2s ease ${i * 1.5}s`
               }}
             >
               <ReasonCard text={text} index={i} inView={inView} />
@@ -2120,13 +2120,13 @@ const Products = () => {
             
             return (
               <div
-                key={`${product.id}-${animKey}`}
-                style={{
-                  opacity: isVisible ? 1 : 0,
-                  transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
-                  transition: `opacity 0.6s ease, transform 0.6s ease`
-                }}
-              >
+  key={`${product.id}-${animKey}`}
+  style={{
+    opacity: isVisible ? 1 : 0,
+    transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
+    transition: `opacity 0.8s ease, transform 0.8s ease`
+  }}
+>
                 <ProductCard 
                   product={product} 
                   index={index} 

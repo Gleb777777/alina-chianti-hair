@@ -19,6 +19,10 @@ const globalStyles = `
   @keyframes soft-pulse {
     0%, 100% { opacity: 1; }
     50% { opacity: 0.35; }
+  @keyframes pulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.15); }
+}
   }
   .animate-soft-pulse { animation: soft-pulse 2.5s ease-in-out infinite; }
 `;
@@ -2207,14 +2211,11 @@ const Testimonials = () => {
 
 const Contact = () => {
   const { ref, inView } = useInView(0.1);
-  const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
-  
   const items = [
     { icon: MapPin, label: 'Адрес', content: 'мкр. Сходня, ул. Овражная, вл. 22, 2-ой этаж' },
     { icon: Phone,  label: 'Телефон', content: '+7 (926) 436-77-79', href: 'tel:+79264367779' },
     { icon: Clock,  label: 'Часы работы', content: 'Понедельник — Суббота с 10:00 до 21:00, по записи' },
   ];
-  
   return (
     <section id="contact" className="py-24 md:py-36 bg-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2223,54 +2224,30 @@ const Contact = () => {
         </div>
         <div className="grid lg:grid-cols-2 gap-8 items-center">
           <div ref={ref} className="flex flex-col gap-4">
-            {items.map(({ icon: Icon, label, content, href }, i) => {
-              const isHovered = hoveredIndex === i;
-              return (
-                <div 
-                  key={label}
-                  className="flex items-center gap-5 bg-gray-50 rounded-2xl px-7 py-6 border border-gray-100 cursor-default"
-                  style={{ 
-                    opacity: inView ? 1 : 0, 
-                    transform: isHovered ? 'translateY(-6px)' : (inView ? 'translateY(0)' : 'translateY(20px)'), 
-                    transition: `opacity 0.6s ease ${i * 0.4}s, transform 0.4s ease, box-shadow 0.4s ease, background-color 0.4s ease`,
-                    boxShadow: isHovered ? '0 12px 32px rgba(92,107,94,0.15)' : 'none',
-                    backgroundColor: isHovered ? '#f8f9fa' : '#f9fafb',
-                  }}
-                  onMouseEnter={() => setHoveredIndex(i)}
-                  onMouseLeave={() => setHoveredIndex(null)}
-                >
-                  <div 
-                    className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0 transition-all duration-400" 
-                    style={{ 
-                      backgroundColor: isHovered ? '#5C6B5E' : 'rgba(92,107,94,0.08)',
-                      transform: isHovered ? 'scale(1.1) rotate(-5deg)' : 'scale(1) rotate(0deg)',
-                    }}
-                  >
-                    <Icon 
-                      className="w-5 h-5 transition-all duration-400" 
-                      style={{ color: isHovered ? '#fff' : '#5C6B5E' }} 
-                    />
-                  </div>
-                  <div>
-                    <p 
-                      className="text-xs uppercase tracking-widest mb-0.5 transition-colors duration-400"
-                      style={{ color: isHovered ? '#5C6B5E' : '#9ca3af' }}
-                    >
-                      {label}
-                    </p>
-                    {href ? (
-                      <a href={href} className="text-gray-800 font-medium transition-colors duration-200"
-                        onMouseEnter={e => (e.currentTarget.style.color = '#5C6B5E')} 
-                        onMouseLeave={e => (e.currentTarget.style.color = '')}>
-                        {content}
-                      </a>
-                    ) : (
-                      <p className="text-gray-800 font-medium">{content}</p>
-                    )}
-                  </div>
+            {items.map(({ icon: Icon, label, content, href }, i) => (
+              <div key={label}
+                className="flex items-center gap-5 bg-gray-50 rounded-2xl px-7 py-6 border border-gray-100 hover:-translate-y-1 transition-all duration-300 cursor-default"
+                style={{ 
+                  opacity: inView ? 1 : 0, 
+                  transform: inView ? 'translateY(0)' : 'translateY(20px)', 
+                  transition: `opacity 0.6s ease ${i * 0.5}s, transform 0.6s ease ${i * 0.5}s` 
+                }}
+                onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.borderColor = '#c8d4dd'; (e.currentTarget as HTMLDivElement).style.boxShadow = '0 8px 24px rgba(92,107,94,0.08)'; }}
+                onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.borderColor = ''; (e.currentTarget as HTMLDivElement).style.boxShadow = ''; }}>
+                <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: 'rgba(92,107,94,0.08)' }}>
+                  <Icon className="w-5 h-5" style={{ color: '#5C6B5E' }} />
                 </div>
-              );
-            })}
+                <div>
+                  <p className="text-xs text-gray-400 uppercase tracking-widest mb-0.5">{label}</p>
+                  {href ? (
+                    <a href={href} className="text-gray-800 font-medium transition-colors duration-200"
+                      onMouseEnter={e => (e.currentTarget.style.color = '#5C6B5E')} onMouseLeave={e => (e.currentTarget.style.color = '')}>{content}</a>
+                  ) : (
+                    <p className="text-gray-800 font-medium">{content}</p>
+                  )}
+                </div>
+              </div>
+            ))}
           </div>
           <div className="rounded-3xl overflow-hidden shadow-xl h-80 lg:h-96"
             style={{ 
@@ -2286,6 +2263,27 @@ const Contact = () => {
     </section>
   );
 };
+const SocialBtn = ({ href, icon, label, bgColor }: { 
+  href: string; 
+  icon: React.ReactNode; 
+  label: string; 
+  bgColor: string 
+}) => (
+  <a 
+    href={href} 
+    target="_blank" 
+    rel="noopener noreferrer"
+    className="group relative flex items-center gap-3 px-4 py-2.5 bg-gray-700 rounded-full overflow-hidden transition-all duration-300 hover:scale-105" 
+    aria-label={label}
+  >
+    <span 
+      className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" 
+      style={{ background: bgColor }} 
+    />
+    <span className="relative z-10 w-5 h-5 flex items-center justify-center">{icon}</span>
+    <span className="relative z-10 text-sm font-medium text-white/90">{label}</span>
+  </a>
+);
 // ─────────────────────────────────────────────
 // FOOTER
 // ─────────────────────────────────────────────

@@ -19,14 +19,28 @@ const globalStyles = `
   @keyframes soft-pulse {
     0%, 100% { opacity: 1; }
     50% { opacity: 0.35; }
+  }
   @keyframes pulse {
-  0%, 100% { transform: scale(1); }
-  50% { transform: scale(1.15); }
-}
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.15); }
   }
   .animate-soft-pulse { animation: soft-pulse 2.5s ease-in-out infinite; }
+  
+  /* НОВАЯ АНИМАЦИЯ ДЛЯ МОДАЛКИ */
+  @keyframes slide-up {
+    from { 
+      opacity: 0;
+      transform: translateY(30px) scale(0.95);
+    }
+    to { 
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+  .animate-slide-up-modal {
+    animation: slide-up 0.3s ease-out;
+  }
 `;
-
 
 
 // ─────────────────────────────────────────────

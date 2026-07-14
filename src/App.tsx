@@ -2212,8 +2212,10 @@ const Contact = () => {
           <div className="text-center mt-12">
   <a
     href="https://dikidi.net/#widget=213542"
-    target="_blank"
-    rel="noopener noreferrer"
+    onClick={(e) => {
+      e.preventDefault();
+      window.open('https://dikidi.net/#widget=213542', '_blank', 'noopener,noreferrer');
+    }}
     className="inline-flex items-center gap-3 px-8 py-4 rounded-full text-white font-bold text-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95"
     style={{ backgroundColor: '#5C6B5E' }}
   >

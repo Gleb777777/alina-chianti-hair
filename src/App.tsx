@@ -26,6 +26,19 @@ const globalStyles = `
   }
   .animate-soft-pulse { animation: soft-pulse 2.5s ease-in-out infinite; }
 `;
+@keyframes slide-up {
+  from { 
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+  }
+  to { 
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+.animate-slide-up {
+  animation: slide-up 0.3s ease-out;
+}
 
 
 // ─────────────────────────────────────────────
@@ -2168,13 +2181,19 @@ const Testimonials = () => {
 // ─────────────────────────────────────────────
 
 
+import { useState } from 'react';
+import BookingModal from './BookingModal'; // Импортируй модалку
+
 const Contact = () => {
   const { ref, inView } = useInView(0.1);
+  const [isModalOpen, setIsModalOpen] = useState(false); // State для модалки
+  
   const items = [
     { icon: MapPin, label: 'Адрес', content: 'мкр. Сходня, ул. Овражная, вл. 22, 2-ой этаж' },
     { icon: Phone,  label: 'Телефон', content: '+7 (926) 436-77-79', href: 'tel:+79264367779' },
     { icon: Clock,  label: 'Часы работы', content: 'Понедельник — Суббота с 10:00 до 21:00, по записи' },
   ];
+  
   return (
     <section id="contact" className="py-24 md:py-36 bg-white">
       <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2209,48 +2228,29 @@ const Contact = () => {
             <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3Acc67cf6bb0e5dfd1aeeffa09bb255d3e69df89a21065443cc86c7816a8a925f5&source=constructor"
               width="100%" height="100%" style={{ border: 0 }} title="Студия на карте" allowFullScreen />
           </div>
-          <div className="text-center mt-12">
-  <a
-    href="https://dikidi.net/#widget=213542"
-    onClick={(e) => {
-      e.preventDefault();
-      window.open('https://dikidi.net/#widget=213542', '_blank', 'noopener,noreferrer');
-    }}
-    className="inline-flex items-center gap-3 px-8 py-4 rounded-full text-white font-bold text-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95"
-    style={{ backgroundColor: '#5C6B5E' }}
-  >
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-    </svg>
-    Записаться онлайн
-  </a>
-</div>
+        </div>
+        
+        {/* КНОПКА ОТКРЫТИЯ МОДАЛКИ */}
+        <div className="text-center mt-12">
+          <button
+            onClick={() => setIsModalOpen(true)}
+            className="inline-flex items-center gap-3 px-8 py-4 rounded-full text-white font-bold text-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95"
+            style={{ backgroundColor: '#5C6B5E' }}
+          >
+            <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+            Записаться онлайн
+          </button>
+          <p className="text-gray-500 text-sm mt-3">Откроется окно записи</p>
         </div>
       </div>
+      
+      {/* МОДАЛЬНОЕ ОКНО */}
+      <BookingModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </section>
   );
 };
-const SocialBtn = ({ href, icon, label, bgColor }: { 
-  href: string; 
-  icon: React.ReactNode; 
-  label: string; 
-  bgColor: string 
-}) => (
-  <a 
-    href={href} 
-    target="_blank" 
-    rel="noopener noreferrer"
-    className="group relative flex items-center gap-3 px-4 py-2.5 bg-gray-700 rounded-full overflow-hidden transition-all duration-300 hover:scale-105" 
-    aria-label={label}
-  >
-    <span 
-      className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300" 
-      style={{ background: bgColor }} 
-    />
-    <span className="relative z-10 w-5 h-5 flex items-center justify-center">{icon}</span>
-    <span className="relative z-10 text-sm font-medium text-white/90">{label}</span>
-  </a>
-);
 // ─────────────────────────────────────────────
 // FOOTER
 // ─────────────────────────────────────────────

@@ -1994,7 +1994,7 @@ const Products = () => {
   const [visibleCards, setVisibleCards] = useState<number[]>([]);
   
   // ДОБАВЬТЕ ЭТУ СТРОКУ:
-  const { ref, inView } = useInView(0.1);
+  const { ref, inView } = useInView(0.05);
   
   const categories = ['Все', 'Аксессуары', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Наборы', 'Дополнительно'];
   

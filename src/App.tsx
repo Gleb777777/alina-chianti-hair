@@ -47,7 +47,6 @@ const globalStyles = `
 // ─────────────────────────────────────────────
 // CART CONTEXT
 // ─────────────────────────────────────────────
-import { createContext, useContext } from 'react';
 
 interface CartItem {
   id: number;

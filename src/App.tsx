@@ -2183,8 +2183,6 @@ const Testimonials = () => {
 // CONTACT
 // ─────────────────────────────────────────────
 
-import BookingModal from './BookingModal'; // Импортируй модалку
-
 const Contact = () => {
   const { ref, inView } = useInView(0.1);
   const [isModalOpen, setIsModalOpen] = useState(false); // State для модалки

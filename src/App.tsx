@@ -2230,12 +2230,12 @@ const BookingModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
 
         {/* iframe с DIKIDI */}
         <iframe
-          src="https://dikidi.net/#widget=213542"
-          className="w-full h-full border-0"
-          title="DIKIDI Booking"
-          onLoad={() => setIsLoading(false)}
-          style={{ minHeight: '600px' }}
-        />
+  src="https://alinachianti.setmore.com"
+  className="w-full h-full border-0"
+  title="Setmore Booking"
+  onLoad={() => setIsLoading(false)}
+  style={{ minHeight: '700px' }}
+/>
       </div>
     </div>
   );
@@ -2293,7 +2293,8 @@ const Contact = () => {
         {/* КНОПКА ОТКРЫТИЯ МОДАЛКИ */}
         <div className="text-center mt-12">
           <button
-  onClick={() => window.open('https://dikidi.net/#widget=213542', '_blank')}
+  <button
+  onClick={() => setIsModalOpen(true)}
   className="inline-flex items-center gap-3 px-8 py-4 rounded-full text-white font-bold text-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95"
   style={{ backgroundColor: '#5C6B5E' }}
 >

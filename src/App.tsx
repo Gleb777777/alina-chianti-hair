@@ -2293,7 +2293,6 @@ const Contact = () => {
         {/* КНОПКА ОТКРЫТИЯ МОДАЛКИ */}
         <div className="text-center mt-12">
           <button
-  <button
   onClick={() => setIsModalOpen(true)}
   className="inline-flex items-center gap-3 px-8 py-4 rounded-full text-white font-bold text-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95"
   style={{ backgroundColor: '#5C6B5E' }}

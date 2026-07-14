@@ -2081,13 +2081,13 @@ useEffect(() => {
               
               return (
                 <div
-                  key={product.id}
-                  className="w-full"
-                  style={{
-                    opacity: isVisible ? 1 : 0,
-                    transform: isVisible ? 'translateY(0)' : 'translateY(40px)',
-                    transition: `opacity 0.6s ease, transform 0.6s ease`
-                  }}
+  key={product.id}
+  className="w-full"
+  style={{
+    opacity: isVisible ? 1 : 0,
+    transform: isVisible ? 'translateY(0) scale(1)' : 'translateY(40px) scale(0.95)',
+    transition: `opacity 0.6s ease ${isVisible ? index * 0.05 : 0}s, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) ${isVisible ? index * 0.05 : 0}s`
+  }}
                 >
                   <ProductCard 
                     product={product} 

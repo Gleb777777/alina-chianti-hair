@@ -2003,34 +2003,36 @@ const Products = () => {
     : products.filter(p => p.category === filter);
   
   useEffect(() => {
-    // 1. Сбрасываем массив при любом изменении фильтра или уходе со слайда
-    setVisibleCards([]);
+  const isDesktop = window.innerWidth >= 768;
+  
+  // НА МОБИЛЬНОМ - показываем ВСЕ карточки СРАЗУ без анимации
+  if (!isDesktop) {
+    const allIndices = filteredProducts.map((_, i) => i);
+    setVisibleCards(allIndices);
+    return;
+  }
+  
+  // НА ДЕСКТОПЕ - анимация (как было)
+  setVisibleCards([]);
+  
+  if (!inView) {
+    return;
+  }
+  
+  const timeouts: ReturnType<typeof setTimeout>[] = [];
+  
+  filteredProducts.forEach((_, index) => {
+    const timeout = setTimeout(() => {
+      setVisibleCards(prev => [...prev, index]);
+    }, 100 + (index * 120));
     
-    // 2. Если это не десктоп или слайд ещё не в зоне видимости — выходим, ждём
-    const isDesktop = window.innerWidth >= 768;
-    if (!isDesktop || !inView) {
-      return;
-    }
-    
-    // 3. Запускаем анимацию
-    const timeouts: ReturnType<typeof setTimeout>[] = [];
-    
-    filteredProducts.forEach((_, index) => {
-      const timeout = setTimeout(() => {
-        setVisibleCards(prev => {
-          // Защита от дубликатов
-          if (prev.includes(index)) return prev;
-          return [...prev, index];
-        });
-      }, 100 + (index * 120)); // ПЕРВАЯ карточка появится через 100мс, вторая через 220мс, третья через 340мс и т.д.
-      
-      timeouts.push(timeout);
-    });
-    
-    return () => {
-      timeouts.forEach(clearTimeout);
-    };
-  }, [inView, filter, filteredProducts.length]);
+    timeouts.push(timeout);
+  });
+  
+  return () => {
+    timeouts.forEach(clearTimeout);
+  };
+}, [inView, filter, filteredProducts.length]);
 
   const handleFilterChange = (cat: string) => {
     setFilter(cat);

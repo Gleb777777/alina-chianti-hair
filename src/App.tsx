@@ -1991,10 +1991,10 @@ const Products = () => {
   const [filter, setFilter] = useState('Все');
   const [selectedProduct, setSelectedProduct] = useState<typeof products[0] | null>(null);
   const { cart, addToCart, updateQuantity } = useCart();
-  const [visibleCards, setVisibleCards] = useState<number[]>([]);
+  const { ref, inView } = useInView(0.1);
   
-  // ДОБАВЬТЕ ЭТУ СТРОКУ:
-  const { ref, inView } = useInView(0.01);
+  // Строго пустой массив при инициализации. Ничего не видно.
+  const [visibleCards, setVisibleCards] = useState<number[]>([]);
   
   const categories = ['Все', 'Аксессуары', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Наборы', 'Дополнительно'];
   
@@ -2002,37 +2002,35 @@ const Products = () => {
     ? products 
     : products.filter(p => p.category === filter);
   
-  // Анимация появления карточек
-useEffect(() => {
-  const isDesktop = window.innerWidth >= 768;
-  
-  if (!isDesktop || !inView) {
-    // На мобильном или если секция не видна — показываем все сразу
-    setVisibleCards(filteredProducts.map((_, i) => i));
-    return;
-  }
-  
-  // На десктопе показываем последовательно только когда секция в view
-  setVisibleCards([]);
-  
-  const timeouts: ReturnType<typeof setTimeout>[] = [];
-  
-  filteredProducts.forEach((_, index) => {
-    const timeout = setTimeout(() => {
-      setVisibleCards(prev => {
-        // Предотвращаем дубликаты
-        if (prev.includes(index)) return prev;
-        return [...prev, index];
-      });
-    }, index * 150); // Задержка 150ms между карточками
+  useEffect(() => {
+    // 1. Сбрасываем массив при любом изменении фильтра или уходе со слайда
+    setVisibleCards([]);
     
-    timeouts.push(timeout);
-  });
-  
-  return () => {
-    timeouts.forEach(clearTimeout);
-  };
-}, [filteredProducts.length, filter, inView]); // Добавили inView в зависимости
+    // 2. Если это не десктоп или слайд ещё не в зоне видимости — выходим, ждём
+    const isDesktop = window.innerWidth >= 768;
+    if (!isDesktop || !inView) {
+      return;
+    }
+    
+    // 3. Запускаем анимацию
+    const timeouts: ReturnType<typeof setTimeout>[] = [];
+    
+    filteredProducts.forEach((_, index) => {
+      const timeout = setTimeout(() => {
+        setVisibleCards(prev => {
+          // Защита от дубликатов
+          if (prev.includes(index)) return prev;
+          return [...prev, index];
+        });
+      }, 100 + (index * 120)); // ПЕРВАЯ карточка появится через 100мс, вторая через 220мс, третья через 340мс и т.д.
+      
+      timeouts.push(timeout);
+    });
+    
+    return () => {
+      timeouts.forEach(clearTimeout);
+    };
+  }, [inView, filter, filteredProducts.length]);
 
   const handleFilterChange = (cat: string) => {
     setFilter(cat);
@@ -2067,10 +2065,8 @@ useEffect(() => {
           ))}
         </div>
 
-        <div 
-  ref={ref}  // ДОБАВЬТЕ ЭТУ СТРОКУ
-  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6"
->
+        {/* ref стоит здесь, чтобы отслеживать появление всей сетки */}
+        <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
           {filteredProducts.length === 0 ? (
             <div className="col-span-full text-center py-12 text-gray-500">
               <p>Товары не найдены</p>
@@ -2081,13 +2077,16 @@ useEffect(() => {
               
               return (
                 <div
-  key={product.id}
-  className="w-full"
-  style={{
-    opacity: isVisible ? 1 : 0,
-    transform: isVisible ? 'translateY(0) scale(1)' : 'translateY(40px) scale(0.95)',
-    transition: `opacity 0.6s ease ${isVisible ? index * 0.05 : 0}s, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) ${isVisible ? index * 0.05 : 0}s`
-  }}
+                  key={product.id}
+                  className="w-full"
+                  style={{
+                    // Если не видна: прозрачность 0, сдвиг вниз на 30px
+                    // Если видна: прозрачность 1, сдвиг 0
+                    opacity: isVisible ? 1 : 0,
+                    transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
+                    // Плавный переход. Если isVisible=true, применяем задержку для эффекта "волны"
+                    transition: `opacity 0.5s ease-out, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)`
+                  }}
                 >
                   <ProductCard 
                     product={product} 

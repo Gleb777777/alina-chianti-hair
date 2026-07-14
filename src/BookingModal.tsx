@@ -31,10 +31,10 @@ const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
     >
       {/* Модальное окно */}
       <div 
-        className="relative bg-white rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-hidden shadow-2xl animate-slide-up"
-        onClick={(e) => e.stopPropagation()}
-        style={{ height: '85vh' }}
-      >
+  className="relative bg-white rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-hidden shadow-2xl animate-modal-slide-up"
+  onClick={(e) => e.stopPropagation()}
+  style={{ height: '85vh' }}
+>
         {/* Кнопка закрытия */}
         <button 
           onClick={onClose}

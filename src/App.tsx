@@ -1993,6 +1993,9 @@ const Products = () => {
   const { cart, addToCart, updateQuantity } = useCart();
   const [visibleCards, setVisibleCards] = useState<number[]>([]);
   
+  // ДОБАВЬТЕ ЭТУ СТРОКУ:
+  const { ref, inView } = useInView(0.1);
+  
   const categories = ['Все', 'Аксессуары', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Наборы', 'Дополнительно'];
   
   const filteredProducts = filter === 'Все' 
@@ -2000,31 +2003,36 @@ const Products = () => {
     : products.filter(p => p.category === filter);
   
   // Анимация появления карточек
-  useEffect(() => {
-    const isDesktop = window.innerWidth >= 768;
-    
-    if (!isDesktop) {
-      // На мобильном показываем все сразу
-      setVisibleCards(filteredProducts.map((_, i) => i));
-    } else {
-      // На десктопе показываем последовательно
-      setVisibleCards([]);
-      
-      const timeouts: ReturnType<typeof setTimeout>[] = [];
-      
-      filteredProducts.forEach((_, index) => {
-        const timeout = setTimeout(() => {
-          setVisibleCards(prev => [...prev, index]);
-        }, index * 150);
-        
-        timeouts.push(timeout);
+useEffect(() => {
+  const isDesktop = window.innerWidth >= 768;
+  
+  if (!isDesktop || !inView) {
+    // На мобильном или если секция не видна — показываем все сразу
+    setVisibleCards(filteredProducts.map((_, i) => i));
+    return;
+  }
+  
+  // На десктопе показываем последовательно только когда секция в view
+  setVisibleCards([]);
+  
+  const timeouts: ReturnType<typeof setTimeout>[] = [];
+  
+  filteredProducts.forEach((_, index) => {
+    const timeout = setTimeout(() => {
+      setVisibleCards(prev => {
+        // Предотвращаем дубликаты
+        if (prev.includes(index)) return prev;
+        return [...prev, index];
       });
-      
-      return () => {
-        timeouts.forEach(clearTimeout);
-      };
-    }
-  }, [filteredProducts.length, filter]);
+    }, index * 150); // Задержка 150ms между карточками
+    
+    timeouts.push(timeout);
+  });
+  
+  return () => {
+    timeouts.forEach(clearTimeout);
+  };
+}, [filteredProducts.length, filter, inView]); // Добавили inView в зависимости
 
   const handleFilterChange = (cat: string) => {
     setFilter(cat);
@@ -2059,7 +2067,10 @@ const Products = () => {
           ))}
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
+        <div 
+  ref={ref}  // ДОБАВЬТЕ ЭТУ СТРОКУ
+  className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6"
+>
           {filteredProducts.length === 0 ? (
             <div className="col-span-full text-center py-12 text-gray-500">
               <p>Товары не найдены</p>

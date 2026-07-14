@@ -1,5 +1,4 @@
-import { useState, useEffect, useRef, useCallback } from 'react';
-import BookingModal from './BookingModal';
+import { useState, useEffect, useRef, useCallback, createContext, useContext } from 'react';
 import {
   Menu,
   X,
@@ -10,6 +9,7 @@ import {
   ChevronDown,
   Check,
 } from 'lucide-react';
+
 const globalStyles = `
   @keyframes slide-up {
     from { transform: translateY(100%); opacity: 0; }
@@ -27,8 +27,8 @@ const globalStyles = `
   }
   .animate-soft-pulse { animation: soft-pulse 2.5s ease-in-out infinite; }
   
-  /* НОВАЯ АНИМАЦИЯ ДЛЯ МОДАЛКИ */
-  @keyframes slide-up {
+  /* Уникальная анимация для модалки (без дубликатов) */
+  @keyframes modal-slide-up {
     from { 
       opacity: 0;
       transform: translateY(30px) scale(0.95);
@@ -38,8 +38,8 @@ const globalStyles = `
       transform: translateY(0) scale(1);
     }
   }
-  .animate-slide-up-modal {
-    animation: slide-up 0.3s ease-out;
+  .animate-modal-slide-up {
+    animation: modal-slide-up 0.3s ease-out;
   }
 `;
 
@@ -2178,7 +2178,69 @@ const Testimonials = () => {
 </section>
   );
 };
+// ─────────────────────────────────────────────
+// BOOKING MODAL (Встроено напрямую, чтобы избежать ошибок импорта)
+// ─────────────────────────────────────────────
+const BookingModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
+  const [isLoading, setIsLoading] = useState(true);
 
+  useEffect(() => {
+    if (isOpen) {
+      setIsLoading(true);
+      document.body.style.overflow = 'hidden'; // Блокируем скролл фона
+    } else {
+      document.body.style.overflow = 'unset';
+    }
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, [isOpen]);
+
+  if (!isOpen) return null;
+
+  return (
+    <div 
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+      onClick={onClose}
+    >
+      <div 
+        className="relative bg-white rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-hidden shadow-2xl animate-modal-slide-up"
+        onClick={(e) => e.stopPropagation()}
+        style={{ height: '85vh' }}
+      >
+        {/* Кнопка закрытия */}
+        <button 
+          onClick={onClose}
+          className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm hover:bg-gray-100 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:rotate-90 shadow-md"
+        >
+          <X className="w-5 h-5 text-gray-600" />
+        </button>
+
+        {/* Заголовок */}
+        <div className="bg-[#5C6B5E] text-white p-6 text-center">
+          <h2 className="text-2xl font-bold font-serif">Онлайн-запись</h2>
+          <p className="text-white/80 text-sm mt-1">Выберите услугу и удобное время</p>
+        </div>
+
+        {/* Индикатор загрузки */}
+        {isLoading && (
+          <div className="absolute inset-0 flex items-center justify-center bg-white/80 z-5">
+            <div className="animate-spin rounded-full h-12 w-12 border-4 border-[#5C6B5E] border-t-transparent" />
+          </div>
+        )}
+
+        {/* iframe с DIKIDI */}
+        <iframe
+          src="https://dikidi.net/#widget=213542"
+          className="w-full h-full border-0"
+          title="DIKIDI Booking"
+          onLoad={() => setIsLoading(false)}
+          style={{ minHeight: '600px' }}
+        />
+      </div>
+    </div>
+  );
+};
 // ─────────────────────────────────────────────
 // CONTACT
 // ─────────────────────────────────────────────

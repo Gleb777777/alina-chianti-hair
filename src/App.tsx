@@ -2211,7 +2211,7 @@ const Contact = () => {
           </div>
           <div className="text-center mt-12">
   <a
-    href="https://dikidi.net/booking/213542"
+    href="https://dikidi.net/#widget=213542"
     target="_blank"
     rel="noopener noreferrer"
     className="inline-flex items-center gap-3 px-8 py-4 rounded-full text-white font-bold text-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95"

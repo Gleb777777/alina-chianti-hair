@@ -2224,7 +2224,6 @@ const Contact = () => {
     </svg>
     Записаться онлайн
   </a>
-  <p className="text-gray-500 text-sm mt-3">Откроется в новой вкладке</p>
 </div>
         </div>
       </div>

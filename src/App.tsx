@@ -2204,14 +2204,9 @@ const Contact = () => {
               </div>
             ))}
           </div>
-          <div className="rounded-3xl overflow-hidden shadow-xl h-80 lg:h-96 transition-all duration-500 hover:scale-[1.02]"
-            style={{ opacity: inView ? 1 : 0, transform: inView ? 'translateX(0)' : 'translateX(30px)', transition: 'opacity 0.6s ease 2.3s, transform 0.6s ease 2.3s' }}>
-            <iframe src="https://yandex.ru/map-widget/v1/?um=constructor%3Acc67cf6bb0e5dfd1aeeffa09bb255d3e69df89a21065443cc86c7816a8a925f5&source=constructor"
-              width="100%" height="100%" style={{ border: 0 }} title="Студия на карте" allowFullScreen />
-          </div>
           <div className="text-center mt-12">
   <a
-    href="https://dikidi.net/#widget=213542"
+    href="https://dikidi.net/booking/213542"
     target="_blank"
     rel="noopener noreferrer"
     className="inline-flex items-center gap-3 px-8 py-4 rounded-full text-white font-bold text-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95"
@@ -2222,7 +2217,7 @@ const Contact = () => {
     </svg>
     Записаться онлайн
   </a>
-  <p className="text-gray-500 text-sm mt-3">Выберите удобное время и услугу в календаре</p>
+  <p className="text-gray-500 text-sm mt-3">Откроется в новой вкладке</p>
 </div>
         </div>
       </div>

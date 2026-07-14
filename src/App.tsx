@@ -26,19 +26,7 @@ const globalStyles = `
   }
   .animate-soft-pulse { animation: soft-pulse 2.5s ease-in-out infinite; }
 `;
-@keyframes slide-up {
-  from { 
-    opacity: 0;
-    transform: translateY(30px) scale(0.95);
-  }
-  to { 
-    opacity: 1;
-    transform: translateY(0) scale(1);
-  }
-}
-.animate-slide-up {
-  animation: slide-up 0.3s ease-out;
-}
+
 
 
 // ─────────────────────────────────────────────

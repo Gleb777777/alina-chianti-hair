@@ -2185,7 +2185,8 @@ const BookingModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
 
   useEffect(() => {
     if (isOpen) {
-      document.body.style.overflow = 'hidden';
+      setIsLoading(true);
+      document.body.style.overflow = 'hidden'; // Блокируем скролл фона
     } else {
       document.body.style.overflow = 'unset';
     }
@@ -2227,13 +2228,13 @@ const BookingModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
           </div>
         )}
 
-        {/* iframe с SETMORE */}
+        {/* iframe с DIKIDI */}
         <iframe
-          src="https://alinachianti.setmore.com"
+          src="https://dikidi.net/#widget=213542"
           className="w-full h-full border-0"
-          title="Setmore Booking"
+          title="DIKIDI Booking"
           onLoad={() => setIsLoading(false)}
-          style={{ minHeight: '700px' }}
+          style={{ minHeight: '600px' }}
         />
       </div>
     </div>

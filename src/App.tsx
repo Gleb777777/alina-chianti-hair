@@ -1,4 +1,5 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
+import BookingModal from './BookingModal';
 import {
   Menu,
   X,
@@ -2182,8 +2183,6 @@ const Testimonials = () => {
 // CONTACT
 // ─────────────────────────────────────────────
 
-
-import { useState } from 'react';
 import BookingModal from './BookingModal'; // Импортируй модалку
 
 const Contact = () => {

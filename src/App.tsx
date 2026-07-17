@@ -2199,13 +2199,12 @@ const BookingModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
 
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
+      className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
       onClick={onClose}
     >
       <div 
-        className="relative bg-white rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-hidden shadow-2xl animate-modal-slide-up"
+        className="relative bg-white rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-hidden shadow-2xl animate-modal-slide-up flex flex-col"
         onClick={(e) => e.stopPropagation()}
-        style={{ height: '85vh' }}
       >
         {/* Кнопка закрытия */}
         <button 
@@ -2216,25 +2215,24 @@ const BookingModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
         </button>
 
         {/* Заголовок */}
-        <div className="bg-[#5C6B5E] text-white p-6 text-center">
-          <h2 className="text-2xl font-bold font-serif">Онлайн-запись</h2>
+        <div className="bg-[#5C6B5E] text-white p-4 sm:p-6 text-center shrink-0">
+          <h2 className="text-xl sm:text-2xl font-bold font-serif">Онлайн-запись</h2>
           <p className="text-white/80 text-sm mt-1">Выберите услугу и удобное время</p>
         </div>
 
         {/* Индикатор загрузки */}
         {isLoading && (
-          <div className="absolute inset-0 flex items-center justify-center bg-white/80 z-5">
+          <div className="absolute inset-0 flex items-center justify-center bg-white/80 z-20">
             <div className="animate-spin rounded-full h-12 w-12 border-4 border-[#5C6B5E] border-t-transparent" />
           </div>
         )}
 
         {/* iframe с DIKIDI */}
         <iframe
-          src="https://dikidi.net/#widget=213542"
-          className="w-full h-full border-0"
+          src="https://dikidi.net/#widget=213697" // ⚠️ ПРОВЕРЬ ID ВИДЖЕТА! (было 213542)
+          className="w-full flex-1 border-0"
           title="DIKIDI Booking"
           onLoad={() => setIsLoading(false)}
-          style={{ minHeight: '600px' }}
         />
       </div>
     </div>
@@ -2293,10 +2291,15 @@ const Contact = () => {
         {/* КНОПКА ОТКРЫТИЯ МОДАЛКИ */}
         <div className="text-center mt-12">
           <button
-  onClick={() => window.open('https://dikidi.net/#widget=213542', '_blank')}
+  onClick={() => setIsModalOpen(true)} // ТЕПЕРЬ ОТКРЫВАЕТ МОДАЛКУ!
   className="inline-flex items-center gap-3 px-8 py-4 rounded-full text-white font-bold text-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95"
   style={{ backgroundColor: '#5C6B5E' }}
 >
+  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+  </svg>
+  Записаться онлайн
+</button>
   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
   </svg>

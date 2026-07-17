@@ -2289,18 +2289,12 @@ const Contact = () => {
         </div>
         
         {/* КНОПКА ОТКРЫТИЯ МОДАЛКИ */}
-<div className="text-center mt-12">
-  <button
-    onClick={() => setIsModalOpen(true)}
-    className="inline-flex items-center gap-3 px-8 py-4 rounded-full text-white font-bold text-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95"
-    style={{ backgroundColor: '#5C6B5E' }}
-  >
-    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-    </svg>
-    Записаться онлайн
-  </button>
-</div>
+        <div className="text-center mt-12">
+          <button
+  onClick={() => setIsModalOpen(true)} // ТЕПЕРЬ ОТКРЫВАЕТ МОДАЛКУ!
+  className="inline-flex items-center gap-3 px-8 py-4 rounded-full text-white font-bold text-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95"
+  style={{ backgroundColor: '#5C6B5E' }}
+>
   <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
   </svg>

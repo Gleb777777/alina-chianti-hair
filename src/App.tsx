@@ -41,6 +41,13 @@ const globalStyles = `
   .animate-modal-slide-up {
     animation: modal-slide-up 0.3s ease-out;
   }
+@keyframes marquee {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+  }
+  .animate-marquee { 
+    animation: marquee 30s linear infinite; 
+  }
 `;
 
 
@@ -2056,15 +2063,53 @@ const Products = () => {
   return (
     <section id="products" className="py-24 md:py-36 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-12 md:mb-16 px-2">
-          <SectionHeading 
-            text="Продукция" 
-            className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl"
+                <div className="text-center mb-8 md:mb-10 px-2">
+          <SectionHeading
+            text="Продукция"
+            className="text-4xl md:text-5xl lg:text-6xl"
             noWrap={true}
           />
         </div>
 
-        <div className="flex flex-wrap justify-center gap-2 mb-10">
+        {/* Бегущая строка */}
+        <div className="relative mb-12 overflow-hidden">
+          <div className="flex whitespace-nowrap">
+            <div className="animate-marquee flex items-center gap-8 py-3 px-4">
+              <span className="text-gray-600 text-sm md:text-base font-medium">
+                Средства и аксессуары для красоты ваших волос
+              </span>
+              <span className="text-gray-300">•</span>
+              <span className="text-gray-600 text-sm md:text-base font-medium">
+                Только проверенная продукция
+              </span>
+              <span className="text-gray-300">•</span>
+              <span className="text-gray-600 text-sm md:text-base font-medium">
+                Индивидуальный подбор под ваш тип волос
+              </span>
+              <span className="text-gray-300">•</span>
+              <span className="text-gray-600 text-sm md:text-base font-medium">
+                Средства и аксессуары для красоты ваших волос
+              </span>
+              <span className="text-gray-300">•</span>
+              <span className="text-gray-600 text-sm md:text-base font-medium">
+                Только проверенная продукция
+              </span>
+              <span className="text-gray-300">•</span>
+              <span className="text-gray-600 text-sm md:text-base font-medium">
+                Индивидуальный подбор под ваш тип волос
+              </span>
+              <span className="text-gray-300">•</span>
+              <span className="text-gray-600 text-sm md:text-base font-medium">
+                Гарантия качества и результата
+              </span>
+            </div>
+          </div>
+          {/* Градиенты по краям для плавного исчезновения */}
+          <div className="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-gray-50 to-transparent pointer-events-none" />
+          <div className="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-gray-50 to-transparent pointer-events-none" />
+        </div>
+
+        <div className="flex flex-wrap justify-center gap-3 mb-12 px-4">
           {categories.map(cat => (
             <button 
               key={cat} 

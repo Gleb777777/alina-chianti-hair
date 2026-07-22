@@ -2062,9 +2062,6 @@ const Products = () => {
             className="text-xl sm:text-2xl md:text-3xl lg:text-4xl xl:text-5xl"
             noWrap={true}
           />
-          <p className="text-gray-500 mt-4 text-sm sm:text-base md:text-lg max-w-2xl mx-auto px-2">
-            Средства и аксессуары, которые я использую в работе и рекомендую своим клиентам
-          </p>
         </div>
 
         <div className="flex flex-wrap justify-center gap-2 mb-10">

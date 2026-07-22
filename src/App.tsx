@@ -2080,11 +2080,11 @@ const Products = () => {
               </span>
               <span className="text-gray-300">•</span>
               <span className="text-gray-600 text-sm md:text-base font-medium">
-                Только проверенная продукция
+                Только проверенные товары
               </span>
               <span className="text-gray-300">•</span>
               <span className="text-gray-600 text-sm md:text-base font-medium">
-                Индивидуальный подбор под ваш тип волос
+                Индивидуальный подбор под ваш запрос
               </span>
               <span className="text-gray-300">•</span>
               <span className="text-gray-600 text-sm md:text-base font-medium">
@@ -2092,16 +2092,13 @@ const Products = () => {
               </span>
               <span className="text-gray-300">•</span>
               <span className="text-gray-600 text-sm md:text-base font-medium">
-                Только проверенная продукция
+                Только проверенные товары
               </span>
               <span className="text-gray-300">•</span>
               <span className="text-gray-600 text-sm md:text-base font-medium">
-                Индивидуальный подбор под ваш тип волос
+                Индивидуальный подбор под ваш запрос
               </span>
               <span className="text-gray-300">•</span>
-              <span className="text-gray-600 text-sm md:text-base font-medium">
-                Гарантия качества и результата
-              </span>
             </div>
           </div>
           {/* Градиенты по краям для плавного исчезновения */}

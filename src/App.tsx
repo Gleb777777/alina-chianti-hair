@@ -1568,8 +1568,17 @@ const Products = () => {
         <ProductModal product={selectedProduct} onClose={() => setSelectedProduct(null)} cart={cart} addToCart={addToCart} updateQuantity={updateQuantity} />
       )}
     </section>
-  );
-};
+  <button
+            onClick={() => openTelegram('Здравствуйте! \nИнтересует консультация по подбору продукции.\nРасскажите, пожалуйста, подробнее.')}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
+            style={{ borderColor: '#5C6B5E', color: '#5C6B5E' }}
+          >
+            Получить консультацию
+          </button>
+          {/* ЮРИДИЧЕСКАЯ ЗАЩИТА */}
+          <p className="text-[10px] text-gray-400 text-center mt-3 max-w-xs mx-auto">
+            Нажимая кнопку, вы даете согласие на обработку персональных данных
+          </p>
 
 // ─────────────────────────────────────────────
 // TESTIMONIALS

@@ -1728,15 +1728,35 @@ const PrivacyModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
         </div>
         <div className="flex-1 overflow-y-auto p-6 text-sm text-gray-600 leading-relaxed space-y-4">
           <p>Настоящая Политика определяет порядок обработки и защиты персональных данных пользователей сайта.</p>
-          <h3 className="font-semibold text-gray-800">1. Сбор данных</h3>
+          
+          <div className="flex items-baseline gap-2 mt-4">
+            <span className="font-bold text-gray-800 text-base shrink-0">1.</span>
+            <h3 className="font-semibold text-gray-800 text-base">Сбор данных</h3>
+          </div>
           <p>Мы собираем только те данные, которые вы добровольно предоставляете при записи на услуги или заказе продукции (имя, номер телефона, никнейм в Telegram). Эти данные используются исключительно для связи с вами, подтверждения записи и обработки заказа.</p>
-          <h3 className="font-semibold text-gray-800">2. Использование данных</h3>
+          
+          <div className="flex items-baseline gap-2 mt-4">
+            <span className="font-bold text-gray-800 text-base shrink-0">2.</span>
+            <h3 className="font-semibold text-gray-800 text-base">Использование данных</h3>
+          </div>
           <p>Ваши данные не передаются третьим лицам, за исключением случаев, предусмотренных законодательством РФ, а также сервисов, необходимых для оказания услуг (например, виджет онлайн-записи DIKIDI или мессенджер Telegram для связи). Мы не используем данные для спама или маркетинговых рассылок без вашего отдельного согласия.</p>
-          <h3 className="font-semibold text-gray-800">3. Защита данных</h3>
+          
+          <div className="flex items-baseline gap-2 mt-4">
+            <span className="font-bold text-gray-800 text-base shrink-0">3.</span>
+            <h3 className="font-semibold text-gray-800 text-base">Защита данных</h3>
+          </div>
           <p>Мы принимаем все необходимые организационные и технические меры (включая использование защищенных протоколов передачи данных) для защиты ваших персональных данных от неправомерного доступа, изменения или уничтожения.</p>
-          <h3 className="font-semibold text-gray-800">4. Согласие</h3>
+          
+          <div className="flex items-baseline gap-2 mt-4">
+            <span className="font-bold text-gray-800 text-base shrink-0">4.</span>
+            <h3 className="font-semibold text-gray-800 text-base">Согласие</h3>
+          </div>
           <p>Нажимая кнопки «Записаться», «Оформить заказ», «Отправить» или оставляя заявку на сайте, вы даете свое добровольное и информированное согласие на обработку ваших персональных данных в соответствии с данной Политикой и Федеральным законом № 152-ФЗ «О персональных данных».</p>
-          <h3 className="font-semibold text-gray-800">5. Контакты</h3>
+          
+          <div className="flex items-baseline gap-2 mt-4">
+            <span className="font-bold text-gray-800 text-base shrink-0">5.</span>
+            <h3 className="font-semibold text-gray-800 text-base">Контакты</h3>
+          </div>
           <p>По всем вопросам, связанным с обработкой данных, вы можете связаться с нами по телефону +7 (926) 436-77-79 или через Telegram.</p>
         </div>
       </div>

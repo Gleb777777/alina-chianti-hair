@@ -1822,11 +1822,10 @@ const ProductModal = ({
       onClick={onClose}
     >
       <div 
-        className="relative bg-white rounded-3xl overflow-hidden shadow-2xl animate-modal-slide-up w-full"
+        className="relative bg-white rounded-3xl overflow-hidden shadow-2xl animate-modal-slide-up w-full max-h-[90vh] overflow-y-auto"
         onClick={e => e.stopPropagation()}
         style={{ 
           maxWidth: '1400px',
-          maxHeight: '90vh'
         }}
       >
         <button 
@@ -1837,20 +1836,17 @@ const ProductModal = ({
         </button>
 
         {/* ДЕСКТОП: горизонтальный layout */}
-        <div className="hidden md:flex w-full h-[85vh]">
-          {/* Левая часть — фото (50%) — НЕ скроллится */}
-          <div className="w-1/2 h-full relative shrink-0 bg-gradient-to-br from-gray-100 to-gray-200">
+        <div className="hidden md:flex w-full min-h-[600px]">
+          {/* Левая часть — фото (50%) — sticky, остаётся на месте при скролле */}
+          <div className="w-1/2 relative shrink-0 bg-gradient-to-br from-gray-100 to-gray-200 sticky top-0 self-start h-[90vh]">
             <img 
               src={product.image || '/images/placeholder.jpg'} 
               alt={product.name}
               className="w-full h-full object-cover"
             />
           </div>
-          {/* Правая часть — контент (50%) — скроллится только она */}
-          <div 
-            className="w-1/2 h-full overflow-y-auto p-6 lg:p-8"
-            style={{ overscrollBehavior: 'contain' }}
-          >
+          {/* Правая часть — контент (50%) */}
+          <div className="w-1/2 p-6 lg:p-8">
             <ProductModalContent 
               product={product}
               marketingText={marketingText}
@@ -1867,7 +1863,7 @@ const ProductModal = ({
         </div>
 
         {/* МОБИЛКА: вертикальный layout */}
-        <div className="md:hidden max-h-[92vh] overflow-y-auto">
+        <div className="md:hidden">
           <div className="aspect-square overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200">
             <img 
               src={product.image || '/images/placeholder.jpg'} 

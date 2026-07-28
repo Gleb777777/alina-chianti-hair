@@ -27,6 +27,7 @@ const globalStyles = `
   }
   .animate-soft-pulse { animation: soft-pulse 2.5s ease-in-out infinite; }
   
+  /* Уникальная анимация для модалки (без дубликатов) */
   @keyframes modal-slide-up {
     from { 
       opacity: 0;
@@ -46,6 +47,12 @@ const globalStyles = `
   }
   .animate-marquee { 
     animation: marquee 30s linear infinite; 
+  }
+  
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgba(92,107,94,0.5); }
+    70% { box-shadow: 0 0 0 12px rgba(92,107,94,0); }
+    100% { box-shadow: 0 0 0 0 rgba(92,107,94,0); }
   }
 `;
 
@@ -167,6 +174,36 @@ function useInView(threshold = 0.1) {
   }, [threshold]);
   
   return { ref, inView };
+}
+
+function useCounter(target: number, duration: number, active: boolean) {
+  const [count, setCount] = useState(0);
+  const [hasAnimated, setHasAnimated] = useState(false);
+  
+  useEffect(() => {
+    if (!active || hasAnimated) return;
+    setHasAnimated(true);
+    
+    let startTime: number | null = null;
+    
+    const animate = (currentTime: number) => {
+      if (!startTime) startTime = currentTime;
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const currentCount = Math.floor(progress * target);
+      setCount(currentCount);
+      
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        setCount(target);
+      }
+    };
+    
+    requestAnimationFrame(animate);
+  }, [active, target, duration, hasAnimated]);
+  
+  return count;
 }
 
 // ─────────────────────────────────────────────
@@ -1012,11 +1049,6 @@ const CartModal = ({ onClose }: { onClose: () => void }) => {
                 </svg>
               </button>
             </div>
-            {/* ЮРИДИЧЕСКАЯ ЗАЩИТА: Конклюдентное согласие */}
-            <p className="text-[10px] text-gray-400 text-center mt-3 leading-tight">
-              Нажимая кнопку, вы даете согласие на обработку <br className="hidden sm:block" />
-              персональных данных в соответствии с Политикой конфиденциальности
-            </p>
           </div>
         )}
       </div>
@@ -1162,10 +1194,6 @@ const Hero = () => {
                   <path d="M0 8H42M35 1.5L43.5 8L35 14.5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
                 </svg>
               </button>
-              {/* ЮРИДИЧЕСКАЯ ЗАЩИТА: Конклюдентное согласие */}
-              <p className="text-[10px] text-gray-400 text-center mt-3 max-w-xs sm:max-w-none opacity-80">
-                Нажимая кнопку, вы даете согласие на обработку персональных данных
-              </p>
             </div>
           </div>
         </div>
@@ -1444,10 +1472,6 @@ const ProductModal = ({ product, onClose, cart, addToCart, updateQuantity }: { p
                     </span>
                     <span>Заказать через Telegram</span>
                   </button>
-                  {/* ЮРИДИЧЕСКАЯ ЗАЩИТА: Конклюдентное согласие */}
-                  <p className="text-[10px] text-gray-400 text-center mt-3 leading-tight">
-                    Нажимая кнопку, вы даете согласие на обработку персональных данных
-                  </p>
                 </div>
               )}
             </div>
@@ -1728,15 +1752,35 @@ const PrivacyModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
         </div>
         <div className="flex-1 overflow-y-auto p-6 text-sm text-gray-600 leading-relaxed space-y-4">
           <p>Настоящая Политика определяет порядок обработки и защиты персональных данных пользователей сайта.</p>
-          <h3 className="font-semibold text-gray-800">1. Сбор данных</h3>
+          
+          <div className="flex items-baseline gap-2 mt-4">
+            <span className="font-bold text-gray-800 text-base shrink-0">1.</span>
+            <h3 className="font-semibold text-gray-800 text-base">Сбор данных</h3>
+          </div>
           <p>Мы собираем только те данные, которые вы добровольно предоставляете при записи на услуги или заказе продукции (имя, номер телефона, никнейм в Telegram). Эти данные используются исключительно для связи с вами, подтверждения записи и обработки заказа.</p>
-          <h3 className="font-semibold text-gray-800">2. Использование данных</h3>
+          
+          <div className="flex items-baseline gap-2 mt-4">
+            <span className="font-bold text-gray-800 text-base shrink-0">2.</span>
+            <h3 className="font-semibold text-gray-800 text-base">Использование данных</h3>
+          </div>
           <p>Ваши данные не передаются третьим лицам, за исключением случаев, предусмотренных законодательством РФ, а также сервисов, необходимых для оказания услуг (например, виджет онлайн-записи DIKIDI или мессенджер Telegram для связи). Мы не используем данные для спама или маркетинговых рассылок без вашего отдельного согласия.</p>
-          <h3 className="font-semibold text-gray-800">3. Защита данных</h3>
+          
+          <div className="flex items-baseline gap-2 mt-4">
+            <span className="font-bold text-gray-800 text-base shrink-0">3.</span>
+            <h3 className="font-semibold text-gray-800 text-base">Защита данных</h3>
+          </div>
           <p>Мы принимаем все необходимые организационные и технические меры (включая использование защищенных протоколов передачи данных) для защиты ваших персональных данных от неправомерного доступа, изменения или уничтожения.</p>
-          <h3 className="font-semibold text-gray-800">4. Согласие</h3>
+          
+          <div className="flex items-baseline gap-2 mt-4">
+            <span className="font-bold text-gray-800 text-base shrink-0">4.</span>
+            <h3 className="font-semibold text-gray-800 text-base">Согласие</h3>
+          </div>
           <p>Нажимая кнопки «Записаться», «Оформить заказ», «Отправить» или оставляя заявку на сайте, вы даете свое добровольное и информированное согласие на обработку ваших персональных данных в соответствии с данной Политикой и Федеральным законом № 152-ФЗ «О персональных данных».</p>
-          <h3 className="font-semibold text-gray-800">5. Контакты</h3>
+          
+          <div className="flex items-baseline gap-2 mt-4">
+            <span className="font-bold text-gray-800 text-base shrink-0">5.</span>
+            <h3 className="font-semibold text-gray-800 text-base">Контакты</h3>
+          </div>
           <p>По всем вопросам, связанным с обработкой данных, вы можете связаться с нами по телефону +7 (926) 436-77-79 или через Telegram.</p>
         </div>
       </div>

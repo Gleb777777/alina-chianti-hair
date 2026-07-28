@@ -21,13 +21,8 @@ const globalStyles = `
     0%, 100% { opacity: 1; }
     50% { opacity: 0.35; }
   }
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.15); }
-  }
   .animate-soft-pulse { animation: soft-pulse 2.5s ease-in-out infinite; }
   
-  /* Уникальная анимация для модалки (без дубликатов) */
   @keyframes modal-slide-up {
     from { 
       opacity: 0;
@@ -41,12 +36,19 @@ const globalStyles = `
   .animate-modal-slide-up {
     animation: modal-slide-up 0.3s ease-out;
   }
-@keyframes marquee {
+  @keyframes marquee {
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
   }
   .animate-marquee { 
     animation: marquee 30s linear infinite; 
+  }
+  
+  /* Увеличение карточек продукции на 10% */
+  .product-card-wrapper {
+    transform: scale(1.1);
+    transform-origin: top center;
+    margin-bottom: -10%;
   }
 `;
 

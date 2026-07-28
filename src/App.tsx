@@ -1789,14 +1789,6 @@ const ProductModal = ({
     benefits: false
   });
   
-  // Блокируем скролл фона при открытии
-  useEffect(() => {
-    document.body.style.overflow = 'hidden';
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, []);
-  
   useEffect(() => {
     const timers = [
       setTimeout(() => setBlockVisible(p => ({ ...p, usage: true })), 200),
@@ -1818,14 +1810,15 @@ const ProductModal = ({
 
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm overflow-y-auto"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm"
       onClick={onClose}
     >
       <div 
-        className="relative bg-white rounded-3xl overflow-hidden shadow-2xl animate-modal-slide-up w-full my-8"
+        className="relative bg-white rounded-3xl overflow-hidden shadow-2xl animate-modal-slide-up w-full"
         onClick={e => e.stopPropagation()}
         style={{ 
           maxWidth: '1400px',
+          maxHeight: '90vh'
         }}
       >
         <button 
@@ -1835,19 +1828,15 @@ const ProductModal = ({
           <X className="w-5 h-5 text-gray-600" />
         </button>
 
-        {/* ДЕСКТОП: горизонтальный layout */}
-        <div className="hidden md:flex w-full">
-          {/* Левая часть — фото (50%) */}
-          <div className="w-1/2 relative shrink-0 bg-gradient-to-br from-gray-100 to-gray-200" style={{ minHeight: '600px' }}>
+        <div className="hidden md:flex w-full h-[85vh]">
+          <div className="w-1/2 h-full relative shrink-0 bg-gradient-to-br from-gray-100 to-gray-200">
             <img 
               src={product.image || '/images/placeholder.jpg'} 
               alt={product.name}
-              className="w-full h-full object-cover sticky top-0"
-              style={{ minHeight: '600px' }}
+              className="w-full h-full object-cover"
             />
           </div>
-          {/* Правая часть — контент (50%) */}
-          <div className="w-1/2 p-6 lg:p-8">
+          <div className="w-1/2 h-full overflow-y-auto p-6 lg:p-8">
             <ProductModalContent 
               product={product}
               marketingText={marketingText}
@@ -1863,8 +1852,7 @@ const ProductModal = ({
           </div>
         </div>
 
-        {/* МОБИЛКА: вертикальный layout */}
-        <div className="md:hidden">
+        <div className="md:hidden max-h-[92vh] overflow-y-auto">
           <div className="aspect-square overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200">
             <img 
               src={product.image || '/images/placeholder.jpg'} 

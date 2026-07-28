@@ -1813,208 +1813,273 @@ const ProductModal = ({
       className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm"
       onClick={onClose}
     >
+      {/* 
+        МОБИЛКА: вертикальная, снизу, как было
+        ДЕСКТОП: горизонтальная, широкая, фото слева + контент справа
+      */}
       <div 
-        className="relative bg-white rounded-t-3xl sm:rounded-3xl w-full max-h-[92vh] overflow-y-auto shadow-2xl animate-slide-up"
-        style={{ maxWidth: '600px', paddingBottom: 'env(safe-area-inset-bottom)' }}
+        className="relative bg-white rounded-t-3xl sm:rounded-3xl w-full overflow-hidden shadow-2xl animate-slide-up"
         onClick={e => e.stopPropagation()}
+        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
       >
         {/* Кнопка закрытия */}
         <button 
           onClick={onClose}
-          className="absolute top-4 right-4 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm hover:bg-gray-100 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:rotate-90 z-10 shadow-md"
+          className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm hover:bg-gray-100 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:rotate-90 shadow-md"
         >
           <X className="w-5 h-5 text-gray-600" />
         </button>
 
-        {/* Увеличенное фото */}
-        <div className="aspect-square overflow-hidden rounded-t-3xl bg-gradient-to-br from-gray-100 to-gray-200">
-          <img 
-            src={product.image || '/images/placeholder.jpg'} 
-            alt={product.name}
-            className="w-full h-full object-cover"
-          />
+        {/* ДЕСКТОП: горизонтальный layout */}
+        <div className="hidden md:flex w-full h-[85vh] max-w-6xl">
+          {/* Левая часть — фото */}
+          <div className="w-[45%] h-full relative shrink-0 bg-gradient-to-br from-gray-100 to-gray-200">
+            <img 
+              src={product.image || '/images/placeholder.jpg'} 
+              alt={product.name}
+              className="w-full h-full object-cover"
+            />
+          </div>
+          {/* Правая часть — контент */}
+          <div className="w-[55%] h-full overflow-y-auto p-8">
+            <ProductModalContent 
+              product={product}
+              categoryInfo={categoryInfo}
+              overrides={overrides}
+              marketingText={marketingText}
+              usageText={usageText}
+              compositionText={compositionText}
+              cartItem={cartItem}
+              isInCart={isInCart}
+              quantity={quantity}
+              blockVisible={blockVisible}
+              addToCart={addToCart}
+              updateQuantity={updateQuantity}
+              onClose={onClose}
+            />
+          </div>
         </div>
 
-        {/* Информация */}
-        <div className="p-5 md:p-8 pb-32">
-          <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700 mb-4">
-            {product.category}
-          </span>
-          
-          <h3 className="font-serif text-2xl md:text-3xl font-bold text-gray-800 mb-3">
-            {product.name}
-          </h3>
-          
-          <p className="text-gray-700 text-base md:text-lg leading-relaxed mb-6 italic">
-            {marketingText}
-          </p>
-
-          {/* Способ применения */}
-          <div 
-  className="group bg-blue-50/50 rounded-2xl p-5 mb-5 border border-blue-100 transition-all duration-700 hover:shadow-lg hover:-translate-y-1"
-            style={{ 
-              opacity: blockVisible.usage ? 1 : 0,
-              transform: blockVisible.usage ? 'translateY(0)' : 'translateY(20px)',
-              transition: 'opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease'
-            }}
-            onMouseEnter={e => {
-              (e.currentTarget as HTMLDivElement).style.boxShadow = '0 10px 30px rgba(92,107,94,0.12)';
-              (e.currentTarget as HTMLDivElement).style.borderColor = '#5C6B5E';
-            }}
-            onMouseLeave={e => {
-              (e.currentTarget as HTMLDivElement).style.boxShadow = '';
-              (e.currentTarget as HTMLDivElement).style.borderColor = '';
-            }}
-          >
-            <h4 className="font-semibold text-gray-800 mb-2 flex items-center gap-2">
-              <svg className="w-5 h-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12" style={{ color: '#5C6B5E' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
-              </svg>
-              Способ применения
-            </h4>
-            <p className="text-gray-600 text-sm leading-relaxed">
-              {usageText}
-            </p>
+        {/* МОБИЛКА: вертикальный layout (как было) */}
+        <div className="md:hidden max-h-[92vh] overflow-y-auto">
+          <div className="aspect-square overflow-hidden rounded-t-3xl bg-gradient-to-br from-gray-100 to-gray-200">
+            <img 
+              src={product.image || '/images/placeholder.jpg'} 
+              alt={product.name}
+              className="w-full h-full object-cover"
+            />
           </div>
-
-          {/* Состав */}
-          <div 
-    className="group bg-gray-50 rounded-2xl p-5 mb-5 transition-all duration-700 hover:shadow-lg hover:-translate-y-1"
-            style={{ 
-              opacity: blockVisible.composition ? 1 : 0,
-              transform: blockVisible.composition ? 'translateY(0)' : 'translateY(20px)',
-              transitionDelay: '100ms',
-              transition: 'opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease'
-            }}
-            onMouseEnter={e => {
-              (e.currentTarget as HTMLDivElement).style.boxShadow = '0 10px 30px rgba(92,107,94,0.12)';
-              (e.currentTarget as HTMLDivElement).style.backgroundColor = '#f9fafb';
-            }}
-            onMouseLeave={e => {
-              (e.currentTarget as HTMLDivElement).style.boxShadow = '';
-              (e.currentTarget as HTMLDivElement).style.backgroundColor = '';
-            }}
-          >
-            <h4 className="font-semibold text-gray-800 mb-2 flex items-center gap-2">
-              <svg className="w-5 h-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12" style={{ color: '#5C6B5E' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
-              </svg>
-              Состав
-            </h4>
-            <p className="text-gray-600 text-sm leading-relaxed">
-              {compositionText}
-            </p>
+          <div className="p-5 pb-32">
+            <ProductModalContent 
+              product={product}
+              categoryInfo={categoryInfo}
+              overrides={overrides}
+              marketingText={marketingText}
+              usageText={usageText}
+              compositionText={compositionText}
+              cartItem={cartItem}
+              isInCart={isInCart}
+              quantity={quantity}
+              blockVisible={blockVisible}
+              addToCart={addToCart}
+              updateQuantity={updateQuantity}
+              onClose={onClose}
+            />
           </div>
-
-          {/* Преимущества */}
-          <div 
-            className="mb-6 transition-all duration-700"
-            style={{ 
-              opacity: blockVisible.benefits ? 1 : 0,
-              transform: blockVisible.benefits ? 'translateY(0)' : 'translateY(20px)',
-              transitionDelay: '200ms',
-              transition: 'opacity 0.6s ease, transform 0.6s ease'
-            }}
-          >
-            <h4 className="font-semibold text-gray-800 mb-3">Преимущества:</h4>
-            <ul className="space-y-2">
-              <li className="flex items-start gap-2 text-gray-600 group cursor-default">
-                <Check className="w-5 h-5 text-[#5C6B5E] shrink-0 mt-0.5 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
-                <span className="text-sm transition-colors duration-300 group-hover:text-gray-800">Профессиональное качество</span>
-              </li>
-              <li className="flex items-start gap-2 text-gray-600 group cursor-default">
-                <Check className="w-5 h-5 text-[#5C6B5E] shrink-0 mt-0.5 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
-                <span className="text-sm transition-colors duration-300 group-hover:text-gray-800">Бережный уход за волосами</span>
-              </li>
-              <li className="flex items-start gap-2 text-gray-600 group cursor-default">
-                <Check className="w-5 h-5 text-[#5C6B5E] shrink-0 mt-0.5 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
-                <span className="text-sm transition-colors duration-300 group-hover:text-gray-800">Рекомендовано мастером</span>
-              </li>
-            </ul>
-          </div>
-
-          <div className="bg-white border-t border-gray-100 p-4 sm:p-0 sm:border-0 sm:bg-transparent mt-6">
-            <div className="flex flex-col gap-4 max-w-[600px] mx-auto">
-              <div>
-                <p className="text-gray-500 text-sm mb-1">Цена:</p>
-                <p className="font-mono text-3xl md:text-4xl font-bold" style={{ color: '#5C6B5E' }}>
-                  {product.price}
-                </p>
-              </div>
-              
-              {isInCart ? (
-                <div className="flex items-center justify-center gap-4">
-                  <button
-                    onClick={() => {
-                      if (quantity > 1) {
-                        updateQuantity(product.id, quantity - 1);
-                      } else {
-                        updateQuantity(product.id, 0);
-                      }
-                    }}
-                    className="w-12 h-12 rounded-full border-2 border-[#5C6B5E] text-[#5C6B5E] flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg active:scale-95"
-                  >
-                    −
-                  </button>
-                  <span className="text-center font-bold text-xl min-w-[3rem]" style={{ color: '#5C6B5E' }}>
-                    {quantity}
-                  </span>
-                  <button
-                    onClick={() => updateQuantity(product.id, quantity + 1)}
-                    className="w-12 h-12 rounded-full bg-[#5C6B5E] text-white flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg active:scale-95"
-                  >
-                    +
-                  </button>
-                </div>
-              ) : (
-                <div className="flex flex-col gap-2">
-                  <button
-                    onClick={() => {
-                      addToCart({ 
-                        id: product.id, 
-                        name: product.name, 
-                        price: product.price, 
-                        image: product.image 
-                      });
-                    }}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-[#5C6B5E] text-white font-medium transition-all duration-300 hover:bg-[#4A5A4D] hover:shadow-lg hover:scale-105 active:scale-95 group"
-                  >
-                    <span className="w-5 h-5 flex items-center justify-center">
-                      <svg className="w-5 h-5 transition-transform duration-300 group-hover:rotate-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-                      </svg>
-                    </span>
-                    <span>Добавить в корзину</span>
-                  </button>
-                  <button
-                    onClick={() => {
-                      openTelegram(`Здравствуйте! 👋 
-Хочу заказать товар:
-${product.name} — ${product.price}
-Подскажите, есть ли в наличии и как можно получить?`);
-                      onClose();
-                    }}
-                    className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-[#5C6B5E] text-white font-medium transition-all duration-300 hover:bg-[#4A5A4D] hover:shadow-xl hover:scale-105 active:scale-95 group"
-                  >
-                    <span className="w-5 h-5 flex items-center justify-center">
-                      <svg className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-rotate-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
-                      </svg>
-                    </span>
-                    <span>Заказать через Telegram</span>
-                  </button>
-                </div>
-              )}
-            </div>
-          </div>
-          <p className="text-[10px] text-gray-400 text-center mt-4">
-            Нажимая на кнопку, вы даете согласие на обработку персональных данных
-          </p>
         </div>
       </div>
     </div>
   );
 };
+
+// Вынесенный общий контент модалки (чтобы не дублировать)
+const ProductModalContent = ({ 
+  product, categoryInfo, overrides, marketingText, usageText, compositionText,
+  cartItem, isInCart, quantity, blockVisible, addToCart, updateQuantity, onClose
+}: {
+  product: typeof products[0];
+  categoryInfo: { usage: string; composition: string; marketing: string };
+  overrides: { marketing?: string; usage?: string; composition?: string };
+  marketingText: string;
+  usageText: string;
+  compositionText: string;
+  cartItem: CartItem | undefined;
+  isInCart: boolean;
+  quantity: number;
+  blockVisible: { usage: boolean; composition: boolean; benefits: boolean };
+  addToCart: (p: { id: number; name: string; price: string; image?: string }) => void;
+  updateQuantity: (id: number, qty: number) => void;
+  onClose: () => void;
+}) => (
+  <>
+    <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700 mb-4">
+      {product.category}
+    </span>
+    
+    <h3 className="font-serif text-2xl md:text-3xl font-bold text-gray-800 mb-3">
+      {product.name}
+    </h3>
+    
+    <p className="text-gray-700 text-base md:text-lg leading-relaxed mb-6 italic">
+      {marketingText}
+    </p>
+
+    <div 
+      className="group bg-blue-50/50 rounded-2xl p-5 mb-5 border border-blue-100 transition-all duration-700 hover:shadow-lg hover:-translate-y-1"
+      style={{ 
+        opacity: blockVisible.usage ? 1 : 0,
+        transform: blockVisible.usage ? 'translateY(0)' : 'translateY(20px)',
+        transition: 'opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease'
+      }}
+      onMouseEnter={e => {
+        (e.currentTarget as HTMLDivElement).style.boxShadow = '0 10px 30px rgba(92,107,94,0.12)';
+        (e.currentTarget as HTMLDivElement).style.borderColor = '#5C6B5E';
+      }}
+      onMouseLeave={e => {
+        (e.currentTarget as HTMLDivElement).style.boxShadow = '';
+        (e.currentTarget as HTMLDivElement).style.borderColor = '';
+      }}
+    >
+      <h4 className="font-semibold text-gray-800 mb-2 flex items-center gap-2">
+        <svg className="w-5 h-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12" style={{ color: '#5C6B5E' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+        </svg>
+        Способ применения
+      </h4>
+      <p className="text-gray-600 text-sm leading-relaxed">{usageText}</p>
+    </div>
+
+    <div 
+      className="group bg-gray-50 rounded-2xl p-5 mb-5 transition-all duration-700 hover:shadow-lg hover:-translate-y-1"
+      style={{ 
+        opacity: blockVisible.composition ? 1 : 0,
+        transform: blockVisible.composition ? 'translateY(0)' : 'translateY(20px)',
+        transitionDelay: '100ms',
+        transition: 'opacity 0.6s ease, transform 0.6s ease, box-shadow 0.3s ease'
+      }}
+      onMouseEnter={e => {
+        (e.currentTarget as HTMLDivElement).style.boxShadow = '0 10px 30px rgba(92,107,94,0.12)';
+        (e.currentTarget as HTMLDivElement).style.backgroundColor = '#f9fafb';
+      }}
+      onMouseLeave={e => {
+        (e.currentTarget as HTMLDivElement).style.boxShadow = '';
+        (e.currentTarget as HTMLDivElement).style.backgroundColor = '';
+      }}
+    >
+      <h4 className="font-semibold text-gray-800 mb-2 flex items-center gap-2">
+        <svg className="w-5 h-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12" style={{ color: '#5C6B5E' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z" />
+        </svg>
+        Состав
+      </h4>
+      <p className="text-gray-600 text-sm leading-relaxed">{compositionText}</p>
+    </div>
+
+    <div 
+      className="mb-6 transition-all duration-700"
+      style={{ 
+        opacity: blockVisible.benefits ? 1 : 0,
+        transform: blockVisible.benefits ? 'translateY(0)' : 'translateY(20px)',
+        transitionDelay: '200ms',
+        transition: 'opacity 0.6s ease, transform 0.6s ease'
+      }}
+    >
+      <h4 className="font-semibold text-gray-800 mb-3">Преимущества:</h4>
+      <ul className="space-y-2">
+        <li className="flex items-start gap-2 text-gray-600 group cursor-default">
+          <Check className="w-5 h-5 text-[#5C6B5E] shrink-0 mt-0.5 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
+          <span className="text-sm transition-colors duration-300 group-hover:text-gray-800">Профессиональное качество</span>
+        </li>
+        <li className="flex items-start gap-2 text-gray-600 group cursor-default">
+          <Check className="w-5 h-5 text-[#5C6B5E] shrink-0 mt-0.5 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
+          <span className="text-sm transition-colors duration-300 group-hover:text-gray-800">Бережный уход за волосами</span>
+        </li>
+        <li className="flex items-start gap-2 text-gray-600 group cursor-default">
+          <Check className="w-5 h-5 text-[#5C6B5E] shrink-0 mt-0.5 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
+          <span className="text-sm transition-colors duration-300 group-hover:text-gray-800">Рекомендовано мастером</span>
+        </li>
+      </ul>
+    </div>
+
+    <div className="mt-6">
+      <div className="flex flex-col gap-4">
+        <div>
+          <p className="text-gray-500 text-sm mb-1">Цена:</p>
+          <p className="font-mono text-3xl md:text-4xl font-bold" style={{ color: '#5C6B5E' }}>
+            {product.price}
+          </p>
+        </div>
+        
+        {isInCart ? (
+          <div className="flex items-center justify-center gap-4">
+            <button
+              onClick={() => {
+                if (quantity > 1) {
+                  updateQuantity(product.id, quantity - 1);
+                } else {
+                  updateQuantity(product.id, 0);
+                }
+              }}
+              className="w-12 h-12 rounded-full border-2 border-[#5C6B5E] text-[#5C6B5E] flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg active:scale-95"
+            >
+              −
+            </button>
+            <span className="text-center font-bold text-xl min-w-[3rem]" style={{ color: '#5C6B5E' }}>
+              {quantity}
+            </span>
+            <button
+              onClick={() => updateQuantity(product.id, quantity + 1)}
+              className="w-12 h-12 rounded-full bg-[#5C6B5E] text-white flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg active:scale-95"
+            >
+              +
+            </button>
+          </div>
+        ) : (
+          <div className="flex flex-col gap-2">
+            <button
+              onClick={() => {
+                addToCart({ 
+                  id: product.id, 
+                  name: product.name, 
+                  price: product.price, 
+                  image: product.image 
+                });
+              }}
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-[#5C6B5E] text-white font-medium transition-all duration-300 hover:bg-[#4A5A4D] hover:shadow-lg hover:scale-105 active:scale-95 group"
+            >
+              <span className="w-5 h-5 flex items-center justify-center">
+                <svg className="w-5 h-5 transition-transform duration-300 group-hover:rotate-12" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+              </span>
+              <span>Добавить в корзину</span>
+            </button>
+            <button
+              onClick={() => {
+                openTelegram(`Здравствуйте! 👋 
+Хочу заказать товар:
+${product.name} — ${product.price}
+Подскажите, есть ли в наличии и как можно получить?`);
+                onClose();
+              }}
+              className="w-full inline-flex items-center justify-center gap-2 px-4 py-3.5 rounded-full bg-[#5C6B5E] text-white font-medium transition-all duration-300 hover:bg-[#4A5A4D] hover:shadow-xl hover:scale-105 active:scale-95 group"
+            >
+              <span className="w-5 h-5 flex items-center justify-center">
+                <svg className="w-5 h-5 transition-transform duration-300 group-hover:translate-x-1 group-hover:-rotate-12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
+                </svg>
+              </span>
+              <span>Заказать через Telegram</span>
+            </button>
+          </div>
+        )}
+      </div>
+      <p className="text-[10px] text-gray-400 text-center mt-4">
+        Нажимая на кнопку, вы даете согласие на обработку персональных данных
+      </p>
+    </div>
+  </>
+);
 const Products = () => {
   const [filter, setFilter] = useState('Все');
   const [selectedProduct, setSelectedProduct] = useState<typeof products[0] | null>(null);

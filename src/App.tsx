@@ -1813,19 +1813,14 @@ const ProductModal = ({
       className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm"
       onClick={onClose}
     >
-      {/* 
-        МОБИЛКА: вертикальная, как было
-        ДЕСКТОП: горизонтальная, но компактнее
-      */}
       <div 
         className="relative bg-white rounded-3xl overflow-hidden shadow-2xl animate-modal-slide-up w-full"
         onClick={e => e.stopPropagation()}
         style={{ 
-          maxWidth: '1100px',
+          maxWidth: '1400px',
           maxHeight: '90vh'
         }}
       >
-        {/* Кнопка закрытия */}
         <button 
           onClick={onClose}
           className="absolute top-4 right-4 z-20 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm hover:bg-gray-100 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:rotate-90 shadow-md"
@@ -1833,34 +1828,30 @@ const ProductModal = ({
           <X className="w-5 h-5 text-gray-600" />
         </button>
 
-       // ДЕСКТОП: горизонтальный layout
-<div className="hidden md:flex w-full h-[85vh]">
-  {/* Левая часть — фото (шире, 45%) */}
-  <div className="w-[45%] h-full relative shrink-0 bg-gradient-to-br from-gray-100 to-gray-200">
-    <img 
-      src={product.image || '/images/placeholder.jpg'} 
-      alt={product.name}
-      className="w-full h-full object-cover"
-    />
-  </div>
-  {/* Правая часть — контент (уже, 55%) */}
-  <div className="w-[55%] h-full overflow-y-auto p-6 lg:p-8">
-    <ProductModalContent 
-      product={product}
-      marketingText={marketingText}
-      usageText={usageText}
-      compositionText={compositionText}
-      isInCart={isInCart}
-      quantity={quantity}
-      blockVisible={blockVisible}
-      addToCart={addToCart}
-      updateQuantity={updateQuantity}
-      onClose={onClose}
-    />
-  </div>
-</div>
+        <div className="hidden md:flex w-full h-[85vh]">
+          <div className="w-1/2 h-full relative shrink-0 bg-gradient-to-br from-gray-100 to-gray-200">
+            <img 
+              src={product.image || '/images/placeholder.jpg'} 
+              alt={product.name}
+              className="w-full h-full object-cover"
+            />
+          </div>
+          <div className="w-1/2 h-full overflow-y-auto p-6 lg:p-8">
+            <ProductModalContent 
+              product={product}
+              marketingText={marketingText}
+              usageText={usageText}
+              compositionText={compositionText}
+              isInCart={isInCart}
+              quantity={quantity}
+              blockVisible={blockVisible}
+              addToCart={addToCart}
+              updateQuantity={updateQuantity}
+              onClose={onClose}
+            />
+          </div>
+        </div>
 
-        {/* МОБИЛКА: вертикальный layout (как было) */}
         <div className="md:hidden max-h-[92vh] overflow-y-auto">
           <div className="aspect-square overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200">
             <img 

@@ -1810,17 +1810,20 @@ const ProductModal = ({
 
   return (
     <div 
-      className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-0 sm:p-4 bg-black/60 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm"
       onClick={onClose}
     >
       {/* 
-        МОБИЛКА: вертикальная, снизу, как было
-        ДЕСКТОП: горизонтальная, широкая, фото слева + контент справа
+        МОБИЛКА: вертикальная, как было
+        ДЕСКТОП: горизонтальная, но компактнее
       */}
       <div 
-        className="relative bg-white rounded-t-3xl sm:rounded-3xl w-full overflow-hidden shadow-2xl animate-slide-up"
+        className="relative bg-white rounded-3xl overflow-hidden shadow-2xl animate-modal-slide-up w-full"
         onClick={e => e.stopPropagation()}
-        style={{ paddingBottom: 'env(safe-area-inset-bottom)' }}
+        style={{ 
+          maxWidth: '1100px',
+          maxHeight: '90vh'
+        }}
       >
         {/* Кнопка закрытия */}
         <button 
@@ -1831,25 +1834,22 @@ const ProductModal = ({
         </button>
 
         {/* ДЕСКТОП: горизонтальный layout */}
-        <div className="hidden md:flex w-full h-[85vh] max-w-6xl">
-          {/* Левая часть — фото */}
-          <div className="w-[45%] h-full relative shrink-0 bg-gradient-to-br from-gray-100 to-gray-200">
+        <div className="hidden md:flex w-full h-[85vh]">
+          {/* Левая часть — фото (уже, 35%) */}
+          <div className="w-[35%] h-full relative shrink-0 bg-gradient-to-br from-gray-100 to-gray-200">
             <img 
               src={product.image || '/images/placeholder.jpg'} 
               alt={product.name}
               className="w-full h-full object-cover"
             />
           </div>
-          {/* Правая часть — контент */}
-          <div className="w-[55%] h-full overflow-y-auto p-8">
+          {/* Правая часть — контент (шире, 65%) */}
+          <div className="w-[65%] h-full overflow-y-auto p-6 lg:p-8">
             <ProductModalContent 
               product={product}
-              categoryInfo={categoryInfo}
-              overrides={overrides}
               marketingText={marketingText}
               usageText={usageText}
               compositionText={compositionText}
-              cartItem={cartItem}
               isInCart={isInCart}
               quantity={quantity}
               blockVisible={blockVisible}
@@ -1862,7 +1862,7 @@ const ProductModal = ({
 
         {/* МОБИЛКА: вертикальный layout (как было) */}
         <div className="md:hidden max-h-[92vh] overflow-y-auto">
-          <div className="aspect-square overflow-hidden rounded-t-3xl bg-gradient-to-br from-gray-100 to-gray-200">
+          <div className="aspect-square overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200">
             <img 
               src={product.image || '/images/placeholder.jpg'} 
               alt={product.name}
@@ -1872,12 +1872,9 @@ const ProductModal = ({
           <div className="p-5 pb-32">
             <ProductModalContent 
               product={product}
-              categoryInfo={categoryInfo}
-              overrides={overrides}
               marketingText={marketingText}
               usageText={usageText}
               compositionText={compositionText}
-              cartItem={cartItem}
               isInCart={isInCart}
               quantity={quantity}
               blockVisible={blockVisible}
@@ -1892,18 +1889,15 @@ const ProductModal = ({
   );
 };
 
-// Вынесенный общий контент модалки (чтобы не дублировать)
+// Компонент контента (убрали лишние параметры)
 const ProductModalContent = ({ 
-  product, categoryInfo, overrides, marketingText, usageText, compositionText,
-  cartItem, isInCart, quantity, blockVisible, addToCart, updateQuantity, onClose
+  product, marketingText, usageText, compositionText,
+  isInCart, quantity, blockVisible, addToCart, updateQuantity, onClose
 }: {
   product: typeof products[0];
-  categoryInfo: { usage: string; composition: string; marketing: string };
-  overrides: { marketing?: string; usage?: string; composition?: string };
   marketingText: string;
   usageText: string;
   compositionText: string;
-  cartItem: CartItem | undefined;
   isInCart: boolean;
   quantity: number;
   blockVisible: { usage: boolean; composition: boolean; benefits: boolean };
@@ -1916,11 +1910,11 @@ const ProductModalContent = ({
       {product.category}
     </span>
     
-    <h3 className="font-serif text-2xl md:text-3xl font-bold text-gray-800 mb-3">
+    <h3 className="font-serif text-2xl lg:text-3xl font-bold text-gray-800 mb-3">
       {product.name}
     </h3>
     
-    <p className="text-gray-700 text-base md:text-lg leading-relaxed mb-6 italic">
+    <p className="text-gray-700 text-base lg:text-lg leading-relaxed mb-6 italic">
       {marketingText}
     </p>
 
@@ -2005,7 +1999,7 @@ const ProductModalContent = ({
       <div className="flex flex-col gap-4">
         <div>
           <p className="text-gray-500 text-sm mb-1">Цена:</p>
-          <p className="font-mono text-3xl md:text-4xl font-bold" style={{ color: '#5C6B5E' }}>
+          <p className="font-mono text-3xl lg:text-4xl font-bold" style={{ color: '#5C6B5E' }}>
             {product.price}
           </p>
         </div>

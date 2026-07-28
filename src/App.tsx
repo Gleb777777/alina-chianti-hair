@@ -45,8 +45,6 @@ const globalStyles = `
   }
   
   /* Увеличение карточек продукции на 10% */
-  .product-card-wrapper {
-  zoom: 1.1;
 }
     transform: scale(1.1);
     transform-origin: top center;
@@ -2205,7 +2203,7 @@ const Products = () => {
       return (
         <div
   key={product.id}
-  className="w-full product-card-wrapper"
+  className="w-full"
   style={{
     opacity: isVisible ? 1 : 0,
     transform: isVisible ? 'translateY(0)' : 'translateY(30px)',

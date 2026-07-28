@@ -27,6 +27,7 @@ const globalStyles = `
   }
   .animate-soft-pulse { animation: soft-pulse 2.5s ease-in-out infinite; }
   
+  /* Уникальная анимация для модалки (без дубликатов) */
   @keyframes modal-slide-up {
     from { 
       opacity: 0;
@@ -46,6 +47,12 @@ const globalStyles = `
   }
   .animate-marquee { 
     animation: marquee 30s linear infinite; 
+  }
+  
+  @keyframes pulse-ring {
+    0% { box-shadow: 0 0 0 0 rgba(92,107,94,0.5); }
+    70% { box-shadow: 0 0 0 12px rgba(92,107,94,0); }
+    100% { box-shadow: 0 0 0 0 rgba(92,107,94,0); }
   }
 `;
 
@@ -167,6 +174,36 @@ function useInView(threshold = 0.1) {
   }, [threshold]);
   
   return { ref, inView };
+}
+
+function useCounter(target: number, duration: number, active: boolean) {
+  const [count, setCount] = useState(0);
+  const [hasAnimated, setHasAnimated] = useState(false);
+  
+  useEffect(() => {
+    if (!active || hasAnimated) return;
+    setHasAnimated(true);
+    
+    let startTime: number | null = null;
+    
+    const animate = (currentTime: number) => {
+      if (!startTime) startTime = currentTime;
+      const elapsed = currentTime - startTime;
+      const progress = Math.min(elapsed / duration, 1);
+      const currentCount = Math.floor(progress * target);
+      setCount(currentCount);
+      
+      if (progress < 1) {
+        requestAnimationFrame(animate);
+      } else {
+        setCount(target);
+      }
+    };
+    
+    requestAnimationFrame(animate);
+  }, [active, target, duration, hasAnimated]);
+  
+  return count;
 }
 
 // ─────────────────────────────────────────────
@@ -1012,11 +1049,6 @@ const CartModal = ({ onClose }: { onClose: () => void }) => {
                 </svg>
               </button>
             </div>
-            {/* ЮРИДИЧЕСКАЯ ЗАЩИТА: Конклюдентное согласие */}
-            <p className="text-[10px] text-gray-400 text-center mt-3 leading-tight">
-              Нажимая кнопку, вы даете согласие на обработку <br className="hidden sm:block" />
-              персональных данных в соответствии с Политикой конфиденциальности
-            </p>
           </div>
         )}
       </div>
@@ -1149,17 +1181,20 @@ const Hero = () => {
             </span>
           </h1>
           <div className="mt-10 flex justify-center sm:justify-start">
-            <button
-              onClick={() => openTelegram(MSG_GENERAL)}
-              className="group inline-flex items-center text-white font-bold px-7 py-4 rounded-full transition-all duration-200 active:scale-95 hover:shadow-xl text-base cursor-pointer"
-              style={{ backgroundColor: heroColor }}
-              onMouseEnter={(e: React.MouseEvent<HTMLButtonElement>) => (e.currentTarget.style.backgroundColor = heroColorHover)}
-              onMouseLeave={(e: React.MouseEvent<HTMLButtonElement>) => (e.currentTarget.style.backgroundColor = heroColor)}>
-              Записаться в Telegram
-              <svg className="w-9 ml-3 transition-transform duration-300 group-hover:translate-x-1.5" viewBox="0 0 46 16" fill="none">
-                <path d="M0 8H42M35 1.5L43.5 8L35 14.5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </button>
+            <div className="relative inline-block">
+              <span className="absolute inset-0 rounded-full pointer-events-none" style={{ backgroundColor: heroColor, animation: 'pulse-ring 2.7s cubic-bezier(0.4,0,0.6,1) infinite' }} aria-hidden="true" />
+              <button
+                onClick={() => openTelegram(MSG_GENERAL)}
+                className="group inline-flex items-center text-white font-bold px-7 py-4 rounded-full transition-all duration-200 active:scale-95 hover:shadow-xl text-base cursor-pointer"
+                style={{ backgroundColor: heroColor }}
+                onMouseEnter={(e: React.MouseEvent<HTMLButtonElement>) => (e.currentTarget.style.backgroundColor = heroColorHover)}
+                onMouseLeave={(e: React.MouseEvent<HTMLButtonElement>) => (e.currentTarget.style.backgroundColor = heroColor)}>
+                Записаться в Telegram
+                <svg className="w-9 ml-3 transition-transform duration-300 group-hover:translate-x-1.5" viewBox="0 0 46 16" fill="none">
+                  <path d="M0 8H42M35 1.5L43.5 8L35 14.5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+                </svg>
+              </button>
+            </div>
           </div>
         </div>
       </div>
@@ -1437,10 +1472,6 @@ const ProductModal = ({ product, onClose, cart, addToCart, updateQuantity }: { p
                     </span>
                     <span>Заказать через Telegram</span>
                   </button>
-                  {/* ЮРИДИЧЕСКАЯ ЗАЩИТА: Конклюдентное согласие */}
-                  <p className="text-[10px] text-gray-400 text-center mt-3 leading-tight">
-                    Нажимая кнопку, вы даете согласие на обработку персональных данных
-                  </p>
                 </div>
               )}
             </div>

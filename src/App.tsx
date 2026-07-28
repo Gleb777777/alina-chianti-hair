@@ -2170,7 +2170,6 @@ const Products = () => {
           <p className="text-[10px] text-gray-400 text-center mt-3 max-w-xs mx-auto">
             Нажимая кнопку, вы даете согласие на обработку персональных данных
           </p>
-          </button>
         </div>
       </div>
 

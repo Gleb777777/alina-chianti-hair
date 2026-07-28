@@ -2373,6 +2373,49 @@ const SocialBtn = ({ href, icon, label, bgColor }: {
     <span className="relative z-10 text-sm font-medium text-white/90">{label}</span>
   </a>
 );
+
+const PrivacyModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
+  if (!isOpen) return null;
+  return (
+    <div className="fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={onClose}>
+      <div className="relative bg-white rounded-3xl max-w-2xl w-full max-h-[85vh] overflow-hidden shadow-2xl flex flex-col animate-modal-slide-up" onClick={e => e.stopPropagation()}>
+        <div className="flex items-center justify-between p-6 border-b border-gray-100">
+          <h2 className="font-serif text-xl font-bold text-gray-800">Политика конфиденциальности</h2>
+          <button onClick={onClose} className="w-10 h-10 rounded-full hover:bg-gray-100 flex items-center justify-center transition-colors">
+            <X className="w-5 h-5 text-gray-600" />
+          </button>
+        </div>
+        <div className="flex-1 overflow-y-auto p-6 text-sm text-gray-600 leading-relaxed space-y-4">
+          <p>Настоящая Политика определяет порядок обработки и защиты персональных данных пользователей сайта.</p>
+          
+          <div className="flex items-baseline gap-2 mt-4">
+            <span className="font-bold text-gray-800 text-base shrink-0">1.</span>
+            <h3 className="font-semibold text-gray-800 text-base">Сбор данных</h3>
+          </div>
+          <p>Мы собираем только те данные, которые вы добровольно предоставляете при записи на услуги или заказе продукции (имя, номер телефона, никнейм в Telegram). Эти данные используются исключительно для связи с вами, подтверждения записи и обработки заказа.</p>
+          
+          <div className="flex items-baseline gap-2 mt-4">
+            <span className="font-bold text-gray-800 text-base shrink-0">2.</span>
+            <h3 className="font-semibold text-gray-800 text-base">Использование данных</h3>
+          </div>
+          <p>Ваши данные не передаются третьим лицам, за исключением случаев, предусмотренных законодательством РФ. Мы не используем данные для спама или маркетинговых рассылок без вашего отдельного согласия.</p>
+          
+          <div className="flex items-baseline gap-2 mt-4">
+            <span className="font-bold text-gray-800 text-base shrink-0">3.</span>
+            <h3 className="font-semibold text-gray-800 text-base">Защита данных</h3>
+          </div>
+          <p>Мы принимаем все необходимые организационные и технические меры для защиты ваших персональных данных от неправомерного доступа.</p>
+          
+          <div className="flex items-baseline gap-2 mt-4">
+            <span className="font-bold text-gray-800 text-base shrink-0">4.</span>
+            <h3 className="font-semibold text-gray-800 text-base">Согласие</h3>
+          </div>
+          <p>Нажимая кнопки «Записаться», «Оформить заказ» или оставляя заявку на сайте, вы даете свое согласие на обработку ваших персональных данных в соответствии с данной Политикой и Федеральным законом № 152-ФЗ «О персональных данных».</p>
+        </div>
+      </div>
+    </div>
+  );
+};
 // ─────────────────────────────────────────────
 // FOOTER
 // ─────────────────────────────────────────────

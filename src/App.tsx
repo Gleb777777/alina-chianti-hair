@@ -46,6 +46,8 @@ const globalStyles = `
   
   /* Увеличение карточек продукции на 10% */
   .product-card-wrapper {
+  zoom: 1.1;
+}
     transform: scale(1.1);
     transform-origin: top center;
     margin-bottom: -10%;
@@ -2202,21 +2204,21 @@ const Products = () => {
       
       return (
         <div
-          key={product.id}
-          className="w-full product-card-wrapper"
-          style={{
-            opacity: isVisible ? 1 : 0,
-            transform: isVisible ? 'scale(1.1) translateY(0)' : 'scale(1.1) translateY(30px)',
-            transition: `opacity 0.5s ease-out, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)`
-          }}
-        >
-          <ProductCard 
-            product={product} 
-            index={index} 
-            inView={true} 
-            onOpen={() => setSelectedProduct(product)}
-          />
-        </div>
+  key={product.id}
+  className="w-full product-card-wrapper"
+  style={{
+    opacity: isVisible ? 1 : 0,
+    transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
+    transition: `opacity 0.5s ease-out, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)`
+  }}
+>
+  <ProductCard 
+    product={product} 
+    index={index} 
+    inView={true} 
+    onOpen={() => setSelectedProduct(product)}
+  />
+</div>
       );
     })
   )}

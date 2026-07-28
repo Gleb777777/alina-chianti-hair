@@ -2192,38 +2192,35 @@ const Products = () => {
 
         {/* ref стоит здесь, чтобы отслеживать появление всей сетки */}
         <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
-          {filteredProducts.length === 0 ? (
-            <div className="col-span-full text-center py-12 text-gray-500">
-              <p>Товары не найдены</p>
-            </div>
-          ) : (
-            filteredProducts.map((product, index) => {
-              const isVisible = visibleCards.includes(index);
-              
-              return (
-                <div
-                  key={product.id}
-                  className="w-full"
-                  style={{
-                    // Если не видна: прозрачность 0, сдвиг вниз на 30px
-                    // Если видна: прозрачность 1, сдвиг 0
-                    opacity: isVisible ? 1 : 0,
-                    transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
-                    // Плавный переход. Если isVisible=true, применяем задержку для эффекта "волны"
-                    transition: `opacity 0.5s ease-out, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)`
-                  }}
-                >
-                  <ProductCard 
-                    product={product} 
-                    index={index} 
-                    inView={true} 
-                    onOpen={() => setSelectedProduct(product)}
-                  />
-                </div>
-              );
-            })
-          )}
+  {filteredProducts.length === 0 ? (
+    <div className="col-span-full text-center py-12 text-gray-500">
+      <p>Товары не найдены</p>
+    </div>
+  ) : (
+    filteredProducts.map((product, index) => {
+      const isVisible = visibleCards.includes(index);
+      
+      return (
+        <div
+          key={product.id}
+          className="w-full product-card-wrapper"
+          style={{
+            opacity: isVisible ? 1 : 0,
+            transform: isVisible ? 'scale(1.1) translateY(0)' : 'scale(1.1) translateY(30px)',
+            transition: `opacity 0.5s ease-out, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)`
+          }}
+        >
+          <ProductCard 
+            product={product} 
+            index={index} 
+            inView={true} 
+            onOpen={() => setSelectedProduct(product)}
+          />
         </div>
+      );
+    })
+  )}
+</div>
 
         <div className="text-center mt-12 md:mt-16">
           <p className="text-gray-500 text-sm md:text-base mb-6">

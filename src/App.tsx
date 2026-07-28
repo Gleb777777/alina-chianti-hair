@@ -2167,6 +2167,10 @@ const Products = () => {
           >
             Получить консультацию
           </button>
+          <p className="text-[10px] text-gray-400 text-center mt-3 max-w-xs mx-auto">
+            Нажимая кнопку, вы даете согласие на обработку персональных данных
+          </p>
+          </button>
         </div>
       </div>
 
@@ -2420,14 +2424,14 @@ const PrivacyModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
 // FOOTER
 // ─────────────────────────────────────────────
 
-const Footer = () => (
+const Footer = ({ onOpenPrivacy }: { onOpenPrivacy: () => void }) => (
   <footer className="bg-gray-900 text-white py-12">
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div className="flex flex-col items-center gap-6">
         <a href="#" className="flex items-center gap-2 -ml-12">
-  <Logo size={32} />
-  <span className="font-serif text-2xl font-semibold">Alina Chianti</span>
-</a>
+          <Logo size={32} />
+          <span className="font-serif text-2xl font-semibold">Alina Chianti</span>
+        </a>
         <div className="flex flex-wrap justify-center gap-3">
           <SocialBtn href="https://t.me/ChiantiPro" label="Telegram" bgColor="#24a1de"
             icon={<svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 text-white"><path d="M12 0C5.373 0 0 5.373 0 12s5.373 12 12 12 12-5.373 12-12S18.627 0 12 0zm5.562 8.161c-.18 1.897-.962 6.502-1.359 8.627-.168.9-.5 1.201-.82 1.23-.697.064-1.226-.461-1.901-.903-1.056-.692-1.653-1.123-2.678-1.799-1.185-.781-.417-1.21.258-1.911.177-.184 3.247-2.977 3.307-3.23.007-.032.015-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.139-5.062 3.345-.479.329-.913.489-1.302.481-.428-.009-1.252-.242-1.865-.442-.751-.244-1.349-.374-1.297-.789.027-.216.322-.437.886-.663 3.468-1.51 5.783-2.506 6.945-2.987 3.307-1.376 4-1.613 4.453-1.622.099-.002.321.023.465.141.121.1.155.231.172.34.017.108.039.352.022.543z"/></svg>} />
@@ -2436,6 +2440,14 @@ const Footer = () => (
           <SocialBtn href="https://instagram.com/alina_chianti" label="Instagram" bgColor="linear-gradient(45deg,#f09433 0%,#e6683c 25%,#dc2743 50%,#cc2366 75%,#bc1888 100%)"
             icon={<svg viewBox="0 0 24 24" fill="currentColor" className="w-5 h-5 text-white"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zM12 0C8.741 0 8.333.014 7.053.072 2.695.272.273 2.69.073 7.052.014 8.333 0 8.741 0 12c0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98C8.333 23.986 8.741 24 12 24c3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98C15.668.014 15.259 0 12 0zm0 5.838a6.162 6.162 0 100 12.324 6.162 6.162 0 000-12.324zM12 16a4 4 0 110-8 4 4 0 010 8zm6.406-11.845a1.44 1.44 0 100 2.881 1.44 1.44 0 000-2.881z"/></svg>} />
         </div>
+        
+        <button 
+          onClick={onOpenPrivacy}
+          className="text-gray-400 text-xs hover:text-white transition-colors underline underline-offset-4 decoration-gray-600"
+        >
+          Политика конфиденциальности
+        </button>
+        
         <p className="text-gray-400 text-sm">© 2024 Алина Кьянти. Все права защищены.</p>
       </div>
     </div>
@@ -2475,6 +2487,8 @@ backgroundColor = '#5C6B5E',
   );
 };
 function App() {
+  const [privacyOpen, setPrivacyOpen] = useState(false);
+
   return (
     <CartProvider>
       <style>{globalStyles}</style>
@@ -2490,7 +2504,8 @@ function App() {
           <Testimonials />
           <Contact />
         </main>
-        <Footer />
+        <Footer onOpenPrivacy={() => setPrivacyOpen(true)} />
+        <PrivacyModal isOpen={privacyOpen} onClose={() => setPrivacyOpen(false)} />
       </div>
     </CartProvider>
   );

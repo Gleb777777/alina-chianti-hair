@@ -1149,24 +1149,17 @@ const Hero = () => {
             </span>
           </h1>
           <div className="mt-10 flex justify-center sm:justify-start">
-            <div className="relative inline-block">
-              <span className="absolute inset-0 rounded-full pointer-events-none" style={{ backgroundColor: heroColor, animation: 'pulse-ring 2.7s cubic-bezier(0.4,0,0.6,1) infinite' }} aria-hidden="true" />
-              <button
-                onClick={() => openTelegram(MSG_GENERAL)}
-                className="group inline-flex items-center text-white font-bold px-7 py-4 rounded-full transition-all duration-200 active:scale-95 hover:shadow-xl text-base cursor-pointer"
-                style={{ backgroundColor: heroColor }}
-                onMouseEnter={(e: React.MouseEvent<HTMLButtonElement>) => (e.currentTarget.style.backgroundColor = heroColorHover)}
-                onMouseLeave={(e: React.MouseEvent<HTMLButtonElement>) => (e.currentTarget.style.backgroundColor = heroColor)}>
-                Записаться в Telegram
-                <svg className="w-9 ml-3 transition-transform duration-300 group-hover:translate-x-1.5" viewBox="0 0 46 16" fill="none">
-                  <path d="M0 8H42M35 1.5L43.5 8L35 14.5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </button>
-              {/* ЮРИДИЧЕСКАЯ ЗАЩИТА: Конклюдентное согласие */}
-              <p className="text-[10px] text-gray-400 text-center mt-3 max-w-xs sm:max-w-none opacity-80">
-                Нажимая кнопку, вы даете согласие на обработку персональных данных
-              </p>
-            </div>
+            <button
+              onClick={() => openTelegram(MSG_GENERAL)}
+              className="group inline-flex items-center text-white font-bold px-7 py-4 rounded-full transition-all duration-200 active:scale-95 hover:shadow-xl text-base cursor-pointer"
+              style={{ backgroundColor: heroColor }}
+              onMouseEnter={(e: React.MouseEvent<HTMLButtonElement>) => (e.currentTarget.style.backgroundColor = heroColorHover)}
+              onMouseLeave={(e: React.MouseEvent<HTMLButtonElement>) => (e.currentTarget.style.backgroundColor = heroColor)}>
+              Записаться в Telegram
+              <svg className="w-9 ml-3 transition-transform duration-300 group-hover:translate-x-1.5" viewBox="0 0 46 16" fill="none">
+                <path d="M0 8H42M35 1.5L43.5 8L35 14.5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
+              </svg>
+            </button>
           </div>
         </div>
       </div>

@@ -1291,9 +1291,12 @@ const CartModal = ({ onClose }: { onClose: () => void }) => {
                   <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
                 </svg>
               </button>
-            </div>
+            /div>
           </div>
-        )}
+          <p className="text-[10px] text-gray-400 text-center mt-3">
+            Нажимая кнопку, вы даете согласие на обработку персональных данных
+          </p>
+        </div>
       </div>
     </div>
   );

@@ -1789,6 +1789,14 @@ const ProductModal = ({
     benefits: false
   });
   
+  // Блокируем скролл фона при открытии модалки
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, []);
+  
   useEffect(() => {
     const timers = [
       setTimeout(() => setBlockVisible(p => ({ ...p, usage: true })), 200),
@@ -1828,7 +1836,9 @@ const ProductModal = ({
           <X className="w-5 h-5 text-gray-600" />
         </button>
 
+        {/* ДЕСКТОП: горизонтальный layout */}
         <div className="hidden md:flex w-full h-[85vh]">
+          {/* Левая часть — фото (50%) — НЕ скроллится */}
           <div className="w-1/2 h-full relative shrink-0 bg-gradient-to-br from-gray-100 to-gray-200">
             <img 
               src={product.image || '/images/placeholder.jpg'} 
@@ -1836,7 +1846,11 @@ const ProductModal = ({
               className="w-full h-full object-cover"
             />
           </div>
-          <div className="w-1/2 h-full overflow-y-auto p-6 lg:p-8">
+          {/* Правая часть — контент (50%) — скроллится только она */}
+          <div 
+            className="w-1/2 h-full overflow-y-auto p-6 lg:p-8"
+            style={{ overscrollBehavior: 'contain' }}
+          >
             <ProductModalContent 
               product={product}
               marketingText={marketingText}
@@ -1852,6 +1866,7 @@ const ProductModal = ({
           </div>
         </div>
 
+        {/* МОБИЛКА: вертикальный layout */}
         <div className="md:hidden max-h-[92vh] overflow-y-auto">
           <div className="aspect-square overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200">
             <img 

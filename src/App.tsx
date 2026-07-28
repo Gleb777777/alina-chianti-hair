@@ -1833,32 +1833,32 @@ const ProductModal = ({
           <X className="w-5 h-5 text-gray-600" />
         </button>
 
-        // ДЕСКТОП: горизонтальный layout
-<div className="hidden md:flex w-full h-[85vh]">
-  {/* Левая часть — фото (шире, 45%) */}
-  <div className="w-[45%] h-full relative shrink-0 bg-gradient-to-br from-gray-100 to-gray-200 flex items-center justify-center p-6">
-    <img 
-      src={product.image || '/images/placeholder.jpg'} 
-      alt={product.name}
-      className="max-w-full max-h-full object-contain"
-    />
-  </div>
-  {/* Правая часть — контент (уже, 55%) */}
-  <div className="w-[55%] h-full overflow-y-auto p-6 lg:p-8">
-    <ProductModalContent 
-      product={product}
-      marketingText={marketingText}
-      usageText={usageText}
-      compositionText={compositionText}
-      isInCart={isInCart}
-      quantity={quantity}
-      blockVisible={blockVisible}
-      addToCart={addToCart}
-      updateQuantity={updateQuantity}
-      onClose={onClose}
-    />
-  </div>
-</div>
+        {/* ДЕСКТОП: горизонтальный layout */}
+        <div className="hidden md:flex w-full h-[85vh]">
+          {/* Левая часть — фото (уже, 35%) */}
+          <div className="w-[35%] h-full relative shrink-0 bg-gradient-to-br from-gray-100 to-gray-200">
+            <img 
+              src={product.image || '/images/placeholder.jpg'} 
+              alt={product.name}
+              className="w-full h-full object-cover"
+            />
+          </div>
+          {/* Правая часть — контент (шире, 65%) */}
+          <div className="w-[65%] h-full overflow-y-auto p-6 lg:p-8">
+            <ProductModalContent 
+              product={product}
+              marketingText={marketingText}
+              usageText={usageText}
+              compositionText={compositionText}
+              isInCart={isInCart}
+              quantity={quantity}
+              blockVisible={blockVisible}
+              addToCart={addToCart}
+              updateQuantity={updateQuantity}
+              onClose={onClose}
+            />
+          </div>
+        </div>
 
         {/* МОБИЛКА: вертикальный layout (как было) */}
         <div className="md:hidden max-h-[92vh] overflow-y-auto">

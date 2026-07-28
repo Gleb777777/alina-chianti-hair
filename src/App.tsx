@@ -1561,17 +1561,7 @@ const Products = () => {
           <p className="text-gray-500 text-sm md:text-base mb-6">Не нашли нужное? Напишите мне — помогу подобрать!</p>
           <button onClick={() => openTelegram('Здравствуйте! \nИнтересует консультация по подбору продукции.\nРасскажите, пожалуйста, подробнее.')} className="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 font-medium transition-all duration-200 hover:shadow-lg active:scale-95" style={{ borderColor: '#5C6B5E', color: '#5C6B5E' }}>
             Получить консультацию
-          <button
-            onClick={() => openTelegram('Здравствуйте! \nИнтересует консультация по подбору продукции.\nРасскажите, пожалуйста, подробнее.')}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
-            style={{ borderColor: '#5C6B5E', color: '#5C6B5E' }}
-          >
-            Получить консультацию
           </button>
-          {/* ЮРИДИЧЕСКАЯ ЗАЩИТА */}
-          <p className="text-[10px] text-gray-400 text-center mt-3 max-w-xs mx-auto">
-            Нажимая кнопку, вы даете согласие на обработку персональных данных
-          </p>
         </div>
       </div>
       {selectedProduct && (

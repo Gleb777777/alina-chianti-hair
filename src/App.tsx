@@ -21,13 +21,8 @@ const globalStyles = `
     0%, 100% { opacity: 1; }
     50% { opacity: 0.35; }
   }
-  @keyframes pulse {
-    0%, 100% { transform: scale(1); }
-    50% { transform: scale(1.15); }
-  }
   .animate-soft-pulse { animation: soft-pulse 2.5s ease-in-out infinite; }
   
-  /* Уникальная анимация для модалки (без дубликатов) */
   @keyframes modal-slide-up {
     from { 
       opacity: 0;
@@ -41,12 +36,21 @@ const globalStyles = `
   .animate-modal-slide-up {
     animation: modal-slide-up 0.3s ease-out;
   }
-@keyframes marquee {
+  @keyframes marquee {
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
   }
   .animate-marquee { 
     animation: marquee 30s linear infinite; 
+  }
+  
+  /* Увеличение карточек продукции на 10% */
+  .product-card-wrapper {
+  zoom: 1.1;
+}
+    transform: scale(1.1);
+    transform-origin: top center;
+    margin-bottom: -10%;
   }
 `;
 
@@ -1789,6 +1793,14 @@ const ProductModal = ({
     benefits: false
   });
   
+  // Блокируем скролл фона при открытии модалки
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    return () => {
+      document.body.style.overflow = 'unset';
+    };
+  }, []);
+  
   useEffect(() => {
     const timers = [
       setTimeout(() => setBlockVisible(p => ({ ...p, usage: true })), 200),
@@ -1814,11 +1826,10 @@ const ProductModal = ({
       onClick={onClose}
     >
       <div 
-        className="relative bg-white rounded-3xl overflow-hidden shadow-2xl animate-modal-slide-up w-full"
+        className="relative bg-white rounded-3xl overflow-hidden shadow-2xl animate-modal-slide-up w-full max-h-[90vh] overflow-y-auto"
         onClick={e => e.stopPropagation()}
         style={{ 
           maxWidth: '1400px',
-          maxHeight: '90vh'
         }}
       >
         <button 
@@ -1828,15 +1839,18 @@ const ProductModal = ({
           <X className="w-5 h-5 text-gray-600" />
         </button>
 
-        <div className="hidden md:flex w-full h-[85vh]">
-          <div className="w-1/2 h-full relative shrink-0 bg-gradient-to-br from-gray-100 to-gray-200">
+        {/* ДЕСКТОП: горизонтальный layout */}
+        <div className="hidden md:flex w-full min-h-[600px]">
+          {/* Левая часть — фото (50%) — sticky, остаётся на месте при скролле */}
+          <div className="w-1/2 relative shrink-0 bg-gradient-to-br from-gray-100 to-gray-200 sticky top-0 self-start h-[90vh]">
             <img 
               src={product.image || '/images/placeholder.jpg'} 
               alt={product.name}
               className="w-full h-full object-cover"
             />
           </div>
-          <div className="w-1/2 h-full overflow-y-auto p-6 lg:p-8">
+          {/* Правая часть — контент (50%) */}
+          <div className="w-1/2 p-6 lg:p-8">
             <ProductModalContent 
               product={product}
               marketingText={marketingText}
@@ -1852,7 +1866,8 @@ const ProductModal = ({
           </div>
         </div>
 
-        <div className="md:hidden max-h-[92vh] overflow-y-auto">
+        {/* МОБИЛКА: вертикальный layout */}
+        <div className="md:hidden">
           <div className="aspect-square overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200">
             <img 
               src={product.image || '/images/placeholder.jpg'} 
@@ -2179,38 +2194,35 @@ const Products = () => {
 
         {/* ref стоит здесь, чтобы отслеживать появление всей сетки */}
         <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
-          {filteredProducts.length === 0 ? (
-            <div className="col-span-full text-center py-12 text-gray-500">
-              <p>Товары не найдены</p>
-            </div>
-          ) : (
-            filteredProducts.map((product, index) => {
-              const isVisible = visibleCards.includes(index);
-              
-              return (
-                <div
-                  key={product.id}
-                  className="w-full"
-                  style={{
-                    // Если не видна: прозрачность 0, сдвиг вниз на 30px
-                    // Если видна: прозрачность 1, сдвиг 0
-                    opacity: isVisible ? 1 : 0,
-                    transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
-                    // Плавный переход. Если isVisible=true, применяем задержку для эффекта "волны"
-                    transition: `opacity 0.5s ease-out, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)`
-                  }}
-                >
-                  <ProductCard 
-                    product={product} 
-                    index={index} 
-                    inView={true} 
-                    onOpen={() => setSelectedProduct(product)}
-                  />
-                </div>
-              );
-            })
-          )}
-        </div>
+  {filteredProducts.length === 0 ? (
+    <div className="col-span-full text-center py-12 text-gray-500">
+      <p>Товары не найдены</p>
+    </div>
+  ) : (
+    filteredProducts.map((product, index) => {
+      const isVisible = visibleCards.includes(index);
+      
+      return (
+        <div
+  key={product.id}
+  className="w-full product-card-wrapper"
+  style={{
+    opacity: isVisible ? 1 : 0,
+    transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
+    transition: `opacity 0.5s ease-out, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)`
+  }}
+>
+  <ProductCard 
+    product={product} 
+    index={index} 
+    inView={true} 
+    onOpen={() => setSelectedProduct(product)}
+  />
+</div>
+      );
+    })
+  )}
+</div>
 
         <div className="text-center mt-12 md:mt-16">
           <p className="text-gray-500 text-sm md:text-base mb-6">

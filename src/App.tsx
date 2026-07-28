@@ -2004,6 +2004,9 @@ ${product.name} — ${product.price}
               )}
             </div>
           </div>
+          <p className="text-[10px] text-gray-400 text-center mt-4">
+            Нажимая кнопку, вы даете согласие на обработку персональных данных
+          </p>
         </div>
       </div>
     </div>

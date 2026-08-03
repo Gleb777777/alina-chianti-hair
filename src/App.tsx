@@ -1484,9 +1484,12 @@ const Hero = () => {
                 aria-hidden="true"
               />
               <button
-                onClick={() => openTelegram(MSG_GENERAL)}
-                className="group inline-flex items-center text-white font-bold px-7 py-4 rounded-full transition-all duration-200 active:scale-95 hover:shadow-xl text-base cursor-pointer"
-                style={{ backgroundColor: heroColor }}
+  onClick={() => openTelegram(MSG_GENERAL)}
+  className="group inline-flex items-center text-white font-bold px-7 py-4 rounded-full transition-all duration-200 active:scale-95 hover:shadow-xl text-base cursor-pointer"
+  style={{ 
+    backgroundColor: heroColor,
+    boxShadow: '0 4px 20px rgba(0,0,0,0.4), 0 0 0 2px rgba(255,255,255,0.2)'
+  }}
                 onMouseEnter={(e: React.MouseEvent<HTMLButtonElement>) => (e.currentTarget.style.backgroundColor = heroColorHover)}
                 onMouseLeave={(e: React.MouseEvent<HTMLButtonElement>) => (e.currentTarget.style.backgroundColor = heroColor)}>
                 Записаться в Telegram

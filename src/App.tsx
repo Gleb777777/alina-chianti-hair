@@ -1448,7 +1448,7 @@ const Hero = () => {
   const heroColorHover = '#4A5A4D';
 
   return (
-    <section className="relative min-h-screen flex items-center pt-16 overflow-hidden">
+    <section className="relative min-h-screen flex overflow-hidden">
       <div className="absolute inset-0 z-0 will-change-transform"
         style={{ 
           backgroundImage: `url('${backgroundImage}')`,
@@ -1460,8 +1460,8 @@ const Hero = () => {
       </div>
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="max-w-2xl mx-auto text-center md:mx-0 md:ml-[6%] lg:ml-[10%] md:text-left">
-          <h1 className="font-serif text-[32px] sm:text-[48px] md:text-[60px] lg:text-[72px] font-semibold text-gray-900 leading-[1.15]"
+        <div className="max-w-2xl mx-auto text-center md:mx-0 md:ml-[9%] lg:ml-[13%] md:text-left pt-[26vh] md:pt-[30vh]">
+          <h1 className="font-serif text-[34px] sm:text-[52px] md:text-[68px] lg:text-[84px] font-semibold text-gray-900 leading-[1.15]"
             style={{ textShadow: '0 2px 8px rgba(0,0,0,0.15)' }}>
             Слышу, что{' '}
             <span className="whitespace-nowrap" style={{ color: heroColor }}>
@@ -1474,7 +1474,7 @@ const Hero = () => {
             </span>
           </h1>
 
-          <div className="mt-8 md:mt-9 flex justify-center md:justify-start">
+          <div className="mt-9 md:mt-10 flex justify-center md:justify-start">
             <div className="relative inline-block">
               <span
                 className="absolute inset-0 rounded-full pointer-events-none"

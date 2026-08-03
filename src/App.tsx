@@ -1461,9 +1461,9 @@ const Hero = () => {
       <div className="relative z-10 max-w-7xl ml-[8%] md:ml-[10%] lg:ml-[14%] px-4 sm:px-6 lg:px-8 pt-[8vh] pb-20">
   <div className="max-w-2xl">
           <h1 
-  className="font-serif text-[30px] sm:text-[44px] md:text-[62px] lg:text-[82px] font-bold text-gray-900 leading-tight"
+  className="font-serif text-[32px] sm:text-[48px] md:text-[68px] lg:text-[88px] xl:text-[104px] font-black text-gray-900 leading-tight"
   style={{ 
-  textShadow: '0 0 30px rgba(255,255,255,1), 0 0 60px rgba(255,255,255,0.8), 3px 3px 8px rgba(0,0,0,0.5)' 
+  textShadow: '0 0 40px rgba(255,255,255,1), 0 0 80px rgba(255,255,255,0.9), 0 0 120px rgba(255,255,255,0.6), 4px 4px 12px rgba(0,0,0,0.6)' 
 }}
 >
   Слышу, что{' '}

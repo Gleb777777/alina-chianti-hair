@@ -1460,17 +1460,22 @@ const Hero = () => {
       </div>
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
         <div className="max-w-3xl">
-          <h1 className="font-serif text-[30px] sm:text-[44px] md:text-[62px] lg:text-[82px] font-semibold text-gray-800 leading-tight">
-            Слышу, что{' '}
-            <span className="whitespace-nowrap" style={{ color: heroColor }}>
-              <SplitText text="вы хотите" delay={300} />
-            </span>
-            <br />
-            Делаю, как{' '}
-            <span className="whitespace-nowrap" style={{ color: heroColor }}>
-              <SplitText text="вы мечтаете" delay={1000} />
-            </span>
-          </h1>
+          <h1 
+  className="font-serif text-[30px] sm:text-[44px] md:text-[62px] lg:text-[82px] font-bold text-gray-900 leading-tight"
+  style={{ 
+    textShadow: '0 0 20px rgba(255,255,255,1), 0 0 40px rgba(255,255,255,0.8), 2px 2px 4px rgba(0,0,0,0.3)' 
+  }}
+>
+  Слышу, что{' '}
+  <span className="whitespace-nowrap" style={{ color: heroColor }}>
+    <SplitText text="вы хотите" delay={300} />
+  </span>
+  <br />
+  Делаю, как{' '}
+  <span className="whitespace-nowrap" style={{ color: heroColor }}>
+    <SplitText text="вы мечтаете" delay={1000} />
+  </span>
+</h1>
           <div className="mt-10 flex justify-center sm:justify-start">
             <div className="relative inline-block">
               <span

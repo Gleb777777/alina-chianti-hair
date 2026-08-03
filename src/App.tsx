@@ -50,13 +50,6 @@ const globalStyles = `
     transform-origin: top center;
     margin-bottom: -10%;
   }
-  @keyframes text-color-pulse {
-    0%, 100% { color: #4A5A4D; }
-    50% { color: #8A9B8C; }
-  }
-  .animate-text-pulse {
-    animation: text-color-pulse 2.5s ease-in-out infinite;
-  }
 `;
 
 
@@ -1471,14 +1464,14 @@ const Hero = () => {
           <h1 className="font-serif text-[34px] sm:text-[52px] md:text-[68px] lg:text-[84px] font-semibold text-gray-900 leading-[1.15]"
             style={{ textShadow: '0 2px 8px rgba(0,0,0,0.15)' }}>
             Слышу, что{' '}
-            <span className="whitespace-nowrap animate-text-pulse">
-  <SplitText text="вы хотите" delay={300} />
-</span>
+            <span className="whitespace-nowrap" style={{ color: heroColor }}>
+              <SplitText text="вы хотите" delay={300} />
+            </span>
             <br />
             Делаю, как{' '}
-            <span className="whitespace-nowrap animate-text-pulse">
-  <SplitText text="вы мечтаете" delay={1000} />
-</span>
+            <span className="whitespace-nowrap" style={{ color: heroColor }}>
+              <SplitText text="вы мечтаете" delay={1000} />
+            </span>
           </h1>
 
           <div className="mt-9 md:mt-10 flex justify-center md:justify-start">

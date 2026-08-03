@@ -1460,12 +1460,8 @@ const Hero = () => {
       </div>
       <div className="relative z-10 max-w-7xl ml-[8%] md:ml-[10%] lg:ml-[14%] px-4 sm:px-6 lg:px-8 pt-[8vh] pb-20">
   <div className="max-w-2xl">
-          <h1 
-  className="font-serif text-[28px] sm:text-[40px] md:text-[56px] lg:text-[72px] font-semibold text-gray-900 leading-tight"
-  style={{ 
-  textShadow: '0 2px 8px rgba(0,0,0,0.15)' 
-}}
->
+          <h1 className="font-serif text-[32px] sm:text-[48px] md:text-[64px] lg:text-[80px] font-semibold text-gray-900 leading-tight"
+  style={{ textShadow: '0 2px 8px rgba(0,0,0,0.15)' }}>
   Слышу, что{' '}
   <span className="whitespace-nowrap" style={{ color: heroColor }}>
     <SplitText text="вы хотите" delay={300} />
@@ -1476,6 +1472,12 @@ const Hero = () => {
     <SplitText text="вы мечтаете" delay={1000} />
   </span>
 </h1>
+
+{/* Подзаголовок */}
+<p className="mt-6 text-gray-700 text-base md:text-lg lg:text-xl max-w-lg leading-relaxed">
+  Профессиональный уход за волосами в уютной студии. 
+  Индивидуальный подход и результат, который вас порадует.
+</p>
           <div className="mt-10 flex justify-center sm:justify-start">
             <div className="relative inline-block">
               <span

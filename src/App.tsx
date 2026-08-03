@@ -50,6 +50,13 @@ const globalStyles = `
     transform-origin: top center;
     margin-bottom: -10%;
   }
+  @keyframes text-color-pulse {
+    0%, 100% { color: #4A5A4D; }
+    50% { color: #8A9B8C; }
+  }
+  .animate-text-pulse {
+    animation: text-color-pulse 2.5s ease-in-out infinite;
+  }
 `;
 
 

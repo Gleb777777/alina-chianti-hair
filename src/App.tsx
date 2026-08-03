@@ -1442,7 +1442,7 @@ const Hero = () => {
 
   const backgroundImage = isMobile 
     ? '/images/photo_2026-06-30_16-02-24_(2).jpg'
-    : '/images/photohero.jpg';
+    : '/images/photohero1.jpg';
 
   const heroColor = '#5C6B5E';
   const heroColorHover = '#4A5A4D';

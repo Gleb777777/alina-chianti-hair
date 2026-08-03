@@ -1448,7 +1448,7 @@ const Hero = () => {
   const heroColorHover = '#4A5A4D';
 
   return (
-    <section className="relative min-h-screen flex items-center pt-20 overflow-hidden">
+    <section className="relative min-h-screen flex pt-16 overflow-hidden">
       <div className="absolute inset-0 z-0 will-change-transform"
         style={{ 
           backgroundImage: `url('${backgroundImage}')`,
@@ -1458,13 +1458,13 @@ const Hero = () => {
         }}>
         <div className="absolute inset-0 bg-gradient-to-r from-gray-50/98 via-gray-50/92 to-gray-50/50" />
       </div>
-      <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-20">
-  <div className="max-w-2xl ml-[5%] md:ml-[8%] lg:ml-[10%]">
+      <div className="relative z-10 max-w-7xl ml-[8%] md:ml-[10%] lg:ml-[14%] px-4 sm:px-6 lg:px-8 pt-[8vh] pb-20">
+  <div className="max-w-2xl">
           <h1 
   className="font-serif text-[30px] sm:text-[44px] md:text-[62px] lg:text-[82px] font-bold text-gray-900 leading-tight"
   style={{ 
-    textShadow: '0 0 20px rgba(255,255,255,0.8), 0 0 40px rgba(255,255,255,0.5), 2px 2px 6px rgba(0,0,0,0.3)' 
-  }}
+  textShadow: '0 0 30px rgba(255,255,255,1), 0 0 60px rgba(255,255,255,0.8), 3px 3px 8px rgba(0,0,0,0.5)' 
+}}
 >
   Слышу, что{' '}
   <span className="whitespace-nowrap" style={{ color: heroColor }}>

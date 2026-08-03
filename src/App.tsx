@@ -1448,7 +1448,7 @@ const Hero = () => {
   const heroColorHover = '#4A5A4D';
 
   return (
-    <section className="relative min-h-screen flex pt-16 overflow-hidden">
+    <section className="relative min-h-screen flex items-center pt-16 overflow-hidden">
       <div className="absolute inset-0 z-0 will-change-transform"
         style={{ 
           backgroundImage: `url('${backgroundImage}')`,
@@ -1458,21 +1458,23 @@ const Hero = () => {
         }}>
         <div className="absolute inset-0 bg-gradient-to-r from-gray-50/98 via-gray-50/92 to-gray-50/50" />
       </div>
-      <div className="relative z-10 max-w-7xl ml-[8%] md:ml-[10%] lg:ml-[14%] px-4 sm:px-6 lg:px-8 pt-[8vh] pb-20">
-  <div className="max-w-2xl">
-          <h1 className="font-serif text-[32px] sm:text-[48px] md:text-[64px] lg:text-[80px] font-semibold text-gray-900 leading-tight"
-  style={{ textShadow: '0 2px 8px rgba(0,0,0,0.15)' }}>
-  Слышу, что{' '}
-  <span className="whitespace-nowrap" style={{ color: heroColor }}>
-    <SplitText text="вы хотите" delay={300} />
-  </span>
-  <br />
-  Делаю, как{' '}
-  <span className="whitespace-nowrap" style={{ color: heroColor }}>
-    <SplitText text="вы мечтаете" delay={1000} />
-  </span>
-</h1>
-          <div className="mt-10 flex justify-center sm:justify-start">
+
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="max-w-2xl mx-auto text-center md:mx-0 md:ml-[6%] lg:ml-[10%] md:text-left">
+          <h1 className="font-serif text-[32px] sm:text-[48px] md:text-[60px] lg:text-[72px] font-semibold text-gray-900 leading-[1.15]"
+            style={{ textShadow: '0 2px 8px rgba(0,0,0,0.15)' }}>
+            Слышу, что{' '}
+            <span className="whitespace-nowrap" style={{ color: heroColor }}>
+              <SplitText text="вы хотите" delay={300} />
+            </span>
+            <br />
+            Делаю, как{' '}
+            <span className="whitespace-nowrap" style={{ color: heroColor }}>
+              <SplitText text="вы мечтаете" delay={1000} />
+            </span>
+          </h1>
+
+          <div className="mt-8 md:mt-9 flex justify-center md:justify-start">
             <div className="relative inline-block">
               <span
                 className="absolute inset-0 rounded-full pointer-events-none"
@@ -1480,14 +1482,14 @@ const Hero = () => {
                 aria-hidden="true"
               />
               <button
-  onClick={() => openTelegram(MSG_GENERAL)}
-  className="group inline-flex items-center text-white font-bold px-7 py-4 rounded-full transition-all duration-200 active:scale-95 hover:shadow-xl text-base cursor-pointer"
-  style={{ 
-    backgroundColor: heroColor,
-    boxShadow: '0 4px 20px rgba(0,0,0,0.4), 0 0 0 2px rgba(255,255,255,0.2)'
-  }}
-                onMouseEnter={(e: React.MouseEvent<HTMLButtonElement>) => (e.currentTarget.style.backgroundColor = heroColorHover)}
-                onMouseLeave={(e: React.MouseEvent<HTMLButtonElement>) => (e.currentTarget.style.backgroundColor = heroColor)}>
+                onClick={() => openTelegram(MSG_GENERAL)}
+                className="group inline-flex items-center text-white font-bold px-7 py-4 rounded-full transition-all duration-200 active:scale-95 hover:shadow-xl text-base cursor-pointer"
+                style={{ 
+                  backgroundColor: heroColor,
+                  boxShadow: '0 4px 20px rgba(0,0,0,0.4), 0 0 0 2px rgba(255,255,255,0.2)'
+                }}
+                onMouseEnter={(e) => (e.currentTarget.style.backgroundColor = heroColorHover)}
+                onMouseLeave={(e) => (e.currentTarget.style.backgroundColor = heroColor)}>
                 Записаться в Telegram
                 <svg className="w-9 ml-3 transition-transform duration-300 group-hover:translate-x-1.5" viewBox="0 0 46 16" fill="none">
                   <path d="M0 8H42M35 1.5L43.5 8L35 14.5" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" />
@@ -1497,6 +1499,7 @@ const Hero = () => {
           </div>
         </div>
       </div>
+
       <a href="#about" className="absolute bottom-8 left-1/2 -translate-x-1/2 animate-bounce transition-colors"
         style={{ color: '#9ca3af' }}
         onMouseEnter={e => (e.currentTarget.style.color = heroColor)}

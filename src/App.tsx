@@ -1472,12 +1472,6 @@ const Hero = () => {
     <SplitText text="вы мечтаете" delay={1000} />
   </span>
 </h1>
-
-{/* Подзаголовок */}
-<p className="mt-6 text-gray-700 text-base md:text-lg lg:text-xl max-w-lg leading-relaxed">
-  Профессиональный уход за волосами в уютной студии. 
-  Индивидуальный подход и результат, который вас порадует.
-</p>
           <div className="mt-10 flex justify-center sm:justify-start">
             <div className="relative inline-block">
               <span

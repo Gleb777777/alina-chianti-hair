@@ -959,7 +959,7 @@ const products = [
   { id: 10, name: 'Шампунь для объёма', price: '1800₽', category: 'Шампуни', description: 'Придаёт волосам лёгкость и прикорневой объём', image: '/images/morocan.jpg' },
   { id: 11, name: 'Сухой шампунь для блонд (200мл)', price: '2500₽', category: 'Шампуни', description: 'Освежает волосы без воды, идеален для блонда', image: '/images/43.webp' },
   { id: 12, name: 'Сухой шампунь для блонд (65мл)', price: '1500₽', category: 'Шампуни', description: 'Компактный формат для сумочки', image: '/images/blond.webp' },
-  { id: 13, name: 'Терапевтический шампунь', price: '3500₽', category: 'Шампуни', description: 'Лечебный уход для проблемных волос', image: '/images/terap.jpg' },
+  { id: 13, name: 'Терапевтический шампунь', price: '3500₽', category: 'Шампуни', description: 'Лечебный уход для проблемных волос', image: '/images/terrip.jpg' },
   { id: 14, name: 'Оттеночный шампунь + маска (шоколад)', price: '7000₽', category: 'Шампуни', description: 'Придаёт волосам глубокий шоколадный оттенок', image: '/images/maska.jpg'},
   
   // МАСКИ И БАЛЬЗАМЫ

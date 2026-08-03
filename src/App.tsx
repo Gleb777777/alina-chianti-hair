@@ -1461,7 +1461,7 @@ const Hero = () => {
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto text-center md:mx-0 md:ml-[13%] lg:ml-[17%] md:text-left pt-[9vh] md:pt-[17vh]">
-          <h1 className="font-serif text-[34px] sm:text-[52px] md:text-[68px] lg:text-[84px] font-semibold text-gray-900 leading-[1.15]"
+          <h1 className="font-serif text-[38px] sm:text-[52px] md:text-[68px] lg:text-[84px] font-semibold text-gray-900 leading-[1.15]"
             style={{ textShadow: '0 2px 8px rgba(0,0,0,0.15)' }}>
             Слышу, что{' '}
             <span className="whitespace-nowrap" style={{ color: heroColor }}>

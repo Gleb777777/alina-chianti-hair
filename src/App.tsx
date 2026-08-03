@@ -1469,7 +1469,6 @@ const Hero = () => {
   Слышу, что{' '}
   <span className="whitespace-nowrap" style={{ color: heroColor }}>
     <SplitText text="вы хотите" delay={300} />
-    <div className="max-w-2xl bg-white/20 backdrop-blur-md rounded-2xl px-6 py-8">
   </span>
   <br />
   Делаю, как{' '}

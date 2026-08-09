@@ -1608,7 +1608,7 @@ const About = () => {
   <BezierTimeline inView={showContent} />
 </div>
 
-<div className="mt-2 text-right pr-2" style={{ opacity: showContent ? 1 : 0, transform: showContent ? 'translateY(0)' : 'translateY(12px)', transition: 'opacity 0.7s ease 2.3s, transform 0.7s ease 2.3s' }}>
+<div className="mt-6 text-right pr-2" style={{ opacity: showContent ? 1 : 0, transform: showContent ? 'translateY(0)' : 'translateY(12px)', transition: 'opacity 0.7s ease 5.5s, transform 0.7s ease 5.5s' }}>
   <span style={{ color: '#5C6B5E', fontFamily: "'Playfair Display',Georgia,serif", fontStyle: 'italic', fontSize: '1rem', opacity: 0.75 }}>
     И это только начало &#x2661;
   </span>

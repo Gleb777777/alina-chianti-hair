@@ -1060,9 +1060,9 @@ const BezierTimeline = ({ inView }: { inView: boolean }) => {
   }, []);
 
   useEffect(() => {
-    if (!inView) return;
-    let start: number | null = null;
-    const duration = isMobile ? 6000 : 6000; // Быстрее на мобильном
+  if (!inView) return;
+  let start: number | null = null;
+  const duration = isMobile ? 12000 : 6000;
     const raf = (ts: number) => {
       if (!start) start = ts;
       const p = Math.min((ts - start) / duration, 1);

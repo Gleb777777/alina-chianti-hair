@@ -1019,18 +1019,18 @@ const STEPS: TLStep[] = [
 // Text blocks sit further right (HTML layer, absolute positioning).
 
 const VB_W = 80;
-const VB_H = window.innerWidth < 768 ? 720 : 620;
+const VB_H = window.innerWidth < 768 ? 660 : 620;
 
 const ANCHORS = window.innerWidth < 768 ? [
   { cx: 16, cy: 60  },
   { cx: 10, cy: 210 },
   { cx: 20, cy: 370 },
-  { cx: 18, cy: 620 },  // На мобилке ниже
+  { cx: 18, cy: 570 },  // Уменьшил с 620 до 570
 ] : [
   { cx: 16, cy: 60  },
   { cx: 10, cy: 210 },
   { cx: 20, cy: 370 },
-  { cx: 18, cy: 530 },  // На десктопе как было
+  { cx: 18, cy: 530 },
 ];
 
 // Icon circle centres — fixed at x=50, same cy as anchors

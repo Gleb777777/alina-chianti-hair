@@ -1019,14 +1019,13 @@ const STEPS: TLStep[] = [
 // Text blocks sit further right (HTML layer, absolute positioning).
 
 const VB_W = 80;
-const VB_H = 480;
+const VB_H = 620;
 
-// Curve anchor points — gentle S-wave on the left side (x 18–28)
 const ANCHORS = [
-  { cx: 16, cy: 50  },
-  { cx: 10, cy: 170 },
-  { cx: 20, cy: 290 },
-  { cx: 18, cy: 410 },
+  { cx: 16, cy: 60  },
+  { cx: 10, cy: 210 },
+  { cx: 20, cy: 370 },
+  { cx: 18, cy: 530 },
 ];
 
 // Icon circle centres — fixed at x=50, same cy as anchors

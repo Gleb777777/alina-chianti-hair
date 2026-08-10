@@ -2131,6 +2131,9 @@ const Products = () => {
   const [openGroup, setOpenGroup] = useState<'mine' | 'others' | null>(null);
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   
+  // Состояние для анимации появления карточек
+  const [visibleProducts, setVisibleProducts] = useState<Set<number>>(new Set());
+  
   // Свои товары (аксессуары ручной работы)
   const myBrandIds = [1, 2, 3, 4, 5, 6, 7, 8, 35, 36];
   const myProducts = products.filter(p => myBrandIds.includes(p.id));
@@ -2155,10 +2158,37 @@ const Products = () => {
     if (openGroup === group) {
       setOpenGroup(null);
       setActiveCategory(null);
+      setVisibleProducts(new Set());
     } else {
       setOpenGroup(group);
       setActiveCategory('Все');
+      setVisibleProducts(new Set());
+      
+      // Запускаем последовательное появление карточек
+      setTimeout(() => {
+        const filtered = getFilteredProducts(group, 'Все');
+        filtered.forEach((product, index) => {
+          setTimeout(() => {
+            setVisibleProducts(prev => new Set([...prev, product.id]));
+          }, index * 100); // 100ms задержка между карточками
+        });
+      }, 100);
     }
+  };
+
+  const handleCategoryChange = (category: string) => {
+    setActiveCategory(category);
+    setVisibleProducts(new Set());
+    
+    // Запускаем последовательное появление карточек
+    setTimeout(() => {
+      const filtered = getFilteredProducts(openGroup!, category);
+      filtered.forEach((product, index) => {
+        setTimeout(() => {
+          setVisibleProducts(prev => new Set([...prev, product.id]));
+        }, index * 100); // 100ms задержка между карточками
+      });
+    }, 100);
   };
 
   return (
@@ -2239,7 +2269,7 @@ const Products = () => {
                   {myCategories.map(cat => (
                     <button
                       key={cat}
-                      onClick={() => setActiveCategory(cat)}
+                      onClick={() => handleCategoryChange(cat)}
                       className="px-4 py-2 rounded-full text-sm font-medium transition-all duration-300"
                       style={activeCategory === cat
                         ? { backgroundColor: '#5C6B5E', color: '#fff', boxShadow: '0 4px 14px rgba(92,107,94,0.3)' }
@@ -2250,22 +2280,30 @@ const Products = () => {
                   ))}
                 </div>
                 
-                {/* Товары */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-  {getFilteredProducts('mine', activeCategory || 'Все').map(product => (
-    <div
-      key={product.id}
-      onClick={() => setSelectedProduct(product)}
-      className="bg-gray-50 rounded-xl p-4 cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
-    >
-      <div className="aspect-square rounded-lg overflow-hidden bg-gray-200 mb-3">
-        <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
-      </div>
-      <h4 className="font-medium text-gray-800 text-sm mb-1">{product.name}</h4>
-      <p className="font-mono font-bold" style={{ color: '#5C6B5E' }}>{product.price}</p>
-    </div>
-  ))}
-</div>
+                {/* Товары с анимацией появления */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  {getFilteredProducts('mine', activeCategory || 'Все').map(product => {
+                    const isVisible = visibleProducts.has(product.id);
+                    return (
+                      <div
+                        key={product.id}
+                        onClick={() => setSelectedProduct(product)}
+                        className="bg-gray-50 rounded-2xl p-5 cursor-pointer hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-gray-100"
+                        style={{
+                          opacity: isVisible ? 1 : 0,
+                          transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
+                          transition: 'opacity 0.5s ease, transform 0.5s ease'
+                        }}
+                      >
+                        <div className="aspect-[4/3] rounded-xl overflow-hidden bg-gray-200 mb-4">
+                          <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
+                        </div>
+                        <h4 className="font-serif text-lg font-semibold text-gray-800 mb-2">{product.name}</h4>
+                        <p className="font-mono text-xl font-bold" style={{ color: '#5C6B5E' }}>{product.price}</p>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             )}
           </div>
@@ -2301,7 +2339,7 @@ const Products = () => {
                   {otherCategories.map(cat => (
                     <button
                       key={cat}
-                      onClick={() => setActiveCategory(cat)}
+                      onClick={() => handleCategoryChange(cat)}
                       className="px-4 py-2 rounded-full text-sm font-medium transition-all duration-300"
                       style={activeCategory === cat
                         ? { backgroundColor: '#5C6B5E', color: '#fff', boxShadow: '0 4px 14px rgba(92,107,94,0.3)' }
@@ -2312,22 +2350,30 @@ const Products = () => {
                   ))}
                 </div>
                 
-                {/* Товары */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-  {getFilteredProducts('mine', activeCategory || 'Все').map(product => (
-    <div
-      key={product.id}
-      onClick={() => setSelectedProduct(product)}
-      className="bg-gray-50 rounded-xl p-4 cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
-    >
-      <div className="aspect-square rounded-lg overflow-hidden bg-gray-200 mb-3">
-        <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
-      </div>
-      <h4 className="font-medium text-gray-800 text-sm mb-1">{product.name}</h4>
-      <p className="font-mono font-bold" style={{ color: '#5C6B5E' }}>{product.price}</p>
-    </div>
-  ))}
-</div>
+                {/* Товары с анимацией появления */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                  {getFilteredProducts('others', activeCategory || 'Все').map(product => {
+                    const isVisible = visibleProducts.has(product.id);
+                    return (
+                      <div
+                        key={product.id}
+                        onClick={() => setSelectedProduct(product)}
+                        className="bg-gray-50 rounded-2xl p-5 cursor-pointer hover:shadow-xl transition-all duration-300 hover:-translate-y-1 border border-gray-100"
+                        style={{
+                          opacity: isVisible ? 1 : 0,
+                          transform: isVisible ? 'translateY(0)' : 'translateY(20px)',
+                          transition: 'opacity 0.5s ease, transform 0.5s ease'
+                        }}
+                      >
+                        <div className="aspect-[4/3] rounded-xl overflow-hidden bg-gray-200 mb-4">
+                          <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
+                        </div>
+                        <h4 className="font-serif text-lg font-semibold text-gray-800 mb-2">{product.name}</h4>
+                        <p className="font-mono text-xl font-bold" style={{ color: '#5C6B5E' }}>{product.price}</p>
+                      </div>
+                    );
+                  })}
+                </div>
               </div>
             )}
           </div>

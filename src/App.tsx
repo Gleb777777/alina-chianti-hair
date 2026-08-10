@@ -849,7 +849,6 @@ const RippleButton = ({ children, href, className = '', ...props }: { children: 
 const services = [
   { title: 'Женская стрижка', price: '1500₽', icon: ScissorsIcon },
   { title: 'Мужская стрижка', price: '1500₽', icon: ScissorsIcon },
-  { title: 'Детская стрижка', price: '1000₽', icon: HeartIcon },
   { title: 'Окрашивание',     price: '4000₽', icon: PaletteIcon },
 ];
 
@@ -865,12 +864,6 @@ const portfolioRows = {
     { src: '/images/photo_2026-07-02_23-24-40.jpg', label: 'Классика' },
     { src: '/images/g.jpg', label: 'Андеркат' },
     { src: '/images/h.jpg', label: 'Кроп' },
-  ],
-  kids: [
-    { src: '/images/dk.jpg', label: 'Длинное каре' },
-    { src: '/images/d.jpg', label: 'Кородкое каре' },
-    { src: '/images/hghghgh.jpg', label: 'Текстурный кроп' },
-    { src: '/images/ff.jpg', label: 'Детский фейд' },
   ],
   color: [
     { src: '/б.jpg', label: 'Блонд' },
@@ -1763,9 +1756,8 @@ onMouseLeave={e => { if (filter !== f) { (e.currentTarget as HTMLButtonElement).
         </div>
         <div ref={ref} className="space-y-12">
   {(filter === 'Все' || filter === 'Стрижки') && <ImageRow images={portfolioRows.female} title="Женские стрижки" inView={inView} groupDelay={0} />}
-{(filter === 'Все' || filter === 'Стрижки') && <ImageRow images={portfolioRows.male} title="Мужские стрижки" inView={inView} groupDelay={1.2} />}
-{(filter === 'Все' || filter === 'Стрижки') && <ImageRow images={portfolioRows.kids} title="Детские стрижки" inView={inView} groupDelay={2.4} />}
-{(filter === 'Все' || filter === 'Окрашивания') && <ImageRow images={portfolioRows.color} title="Окрашивания" inView={inView} groupDelay={3.6} />}
+  {(filter === 'Все' || filter === 'Стрижки') && <ImageRow images={portfolioRows.male} title="Мужские стрижки" inView={inView} groupDelay={1.2} />}
+  {(filter === 'Все' || filter === 'Окрашивания') && <ImageRow images={portfolioRows.color} title="Окрашивания" inView={inView} groupDelay={2.4} />}
 </div>
         <p className="text-center mt-10 text-gray-400 text-sm">
           Больше работ в Instagram{' '}

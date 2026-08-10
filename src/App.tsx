@@ -433,8 +433,25 @@ const ServiceCard = ({
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      {/* ... остальной код ... */}
-      
+      {hovered && (
+        <div className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none" style={{ zIndex: 0 }}>
+          <div
+            className="absolute"
+            style={{
+              inset: 0,
+              borderRadius: 'inherit',
+              background: `conic-gradient(from var(--beam-angle), transparent 0%, transparent 85%, #5C6B5E 90%, #8A9B8C 95%, transparent 100%)`,
+              WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+              WebkitMaskComposite: 'xor',
+              maskComposite: 'exclude',
+              padding: '1.5px',
+              animation: 'beam-rotate 4s linear infinite',
+            }}
+          />
+        </div>
+      )}
+      <service.icon className="w-8 h-8 mb-5 relative z-10" style={{ color: '#5C6B5E' }} />
+      <h3 className="font-serif text-xl font-semibold text-gray-800 mb-2 relative z-10">{service.title}</h3>
       <div className="mt-4 pt-4 border-t border-gray-100 relative z-10">
         <button
           onClick={(e) => {

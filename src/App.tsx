@@ -410,7 +410,6 @@ const ServiceCard = ({
       style={{
         borderColor: hovered ? 'transparent' : '#d4dde6',
         boxShadow: hovered ? '0 12px 40px rgba(92,107,94,0.13)' : '0 4px 15px rgba(0,0,0,0.05)',
-        // УБРАНЫ opacity и transform зависящие от inView — они теперь во внешнем div
       }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
@@ -435,10 +434,9 @@ const ServiceCard = ({
       <service.icon className="w-8 h-8 mb-5 relative z-10" style={{ color: '#5C6B5E' }} />
       <h3 className="font-serif text-xl font-semibold text-gray-800 mb-2 relative z-10">{service.title}</h3>
       <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-100 relative z-10">
-        <span className="font-semibold" style={{ color: '#5C6B5E' }}>{service.price}</span>
         <button
           onClick={() => openTelegram(`Приветствую! 👋
-Хочу записаться к вам на услугу: ${service.title} — ${service.price}
+Хочу записаться к вам на услугу: ${service.title}
 Подскажите, пожалуйста, свободное время`)}
           className="text-sm text-gray-400 font-medium transition-colors duration-200 hover:text-[#5C6B5E]"
         >
@@ -1630,7 +1628,7 @@ const Services = () => {
         <div className="text-center mb-16">
           <SectionHeading text="Мои услуги" className="text-4xl md:text-5xl" />
         </div>
-        <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 gap-5 max-w-3xl mx-auto">
+        <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
           {services.map((s, i) => (
             <div
               key={i}

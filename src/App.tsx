@@ -778,6 +778,19 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId }: {
   sectionId?: string;
 }) => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
+  const [visibleImages, setVisibleImages] = useState<number[]>([]);
+  
+  // Анимация появления карточек
+  useEffect(() => {
+    if (inView) {
+      setVisibleImages([]);
+      images.forEach((_, index) => {
+        setTimeout(() => {
+          setVisibleImages(prev => [...prev, index]);
+        }, index * 150); // 150ms задержка между карточками
+      });
+    }
+  }, [inView, images.length]);
   
   return (
     <div className="mb-10" id={sectionId}>
@@ -811,6 +824,8 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId }: {
         {images.map((img, i) => {
           const isHovered = hoveredIndex === i;
           const offset = (i - (images.length - 1) / 2) * 115;
+          const isVisible = visibleImages.includes(i);
+          
           return (
             <div
               key={img.src}
@@ -820,9 +835,9 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId }: {
                 top: 0,
                 transform: `translateX(calc(-50% + ${offset}px)) translateY(${isHovered ? -14 : 0}px) scale(${isHovered ? 1.12 : 1}) rotate(${isHovered ? 0 : (i % 2 === 0 ? -4 : 4)}deg)`,
                 zIndex: isHovered ? 20 : i + 1,
-                opacity: inView ? 1 : 0,
-                transition: `transform 0.5s ease-out, box-shadow 0.3s ease`,
-                transitionDelay: inView && !isHovered ? `${groupDelay + i * 0.25}s` : '0s'
+                opacity: isVisible ? 1 : 0,
+                transition: `transform 0.5s ease-out, box-shadow 0.3s ease, opacity 0.5s ease`,
+                transitionDelay: isHovered ? '0s' : `${groupDelay + i * 0.15}s`
               }}
               onMouseEnter={() => setHoveredIndex(i)}
               onMouseLeave={() => setHoveredIndex(null)}

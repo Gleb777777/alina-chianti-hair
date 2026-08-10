@@ -2207,7 +2207,8 @@ const Products = () => {
         </div>
 
         {/* Две большие плашки-аккордеоны */}
-        <div className="max-w-3xl mx-auto space-y-4 mb-12">
+        {/* Две большие плашки-аккордеоны */}
+<div className="max-w-6xl mx-auto space-y-4 mb-12">
           {/* Моя косметика */}
           <div className="bg-white rounded-2xl border-2 overflow-hidden transition-all duration-300"
             style={{ borderColor: openGroup === 'mine' ? '#5C6B5E' : '#d4dde6' }}>

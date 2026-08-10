@@ -814,14 +814,15 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId }: {
           return (
             <div
               key={img.src}
-              className="absolute w-52 h-72 rounded-2xl overflow-hidden shadow-xl cursor-pointer transition-all duration-500 ease-out"
+              className="absolute w-52 h-72 rounded-2xl overflow-hidden shadow-xl cursor-pointer"
               style={{
                 left: '50%',
                 top: 0,
                 transform: `translateX(calc(-50% + ${offset}px)) translateY(${isHovered ? -14 : 0}px) scale(${isHovered ? 1.12 : 1}) rotate(${isHovered ? 0 : (i % 2 === 0 ? -4 : 4)}deg)`,
                 zIndex: isHovered ? 20 : i + 1,
                 opacity: inView ? 1 : 0,
-                transitionDelay: inView ? `${groupDelay + i * 0.25}s` : '0s'
+                transition: `transform 0.5s ease-out, box-shadow 0.3s ease`,
+                transitionDelay: inView && !isHovered ? `${groupDelay + i * 0.25}s` : '0s'
               }}
               onMouseEnter={() => setHoveredIndex(i)}
               onMouseLeave={() => setHoveredIndex(null)}
@@ -829,10 +830,19 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId }: {
               <img
                 src={img.src}
                 alt={img.label}
-                className="w-full h-full object-cover transition-transform duration-500"
-                style={{ transform: isHovered ? 'scale(1.08)' : 'scale(1)' }}
+                className="w-full h-full object-cover"
+                style={{ 
+                  transition: 'transform 0.5s ease',
+                  transform: isHovered ? 'scale(1.08)' : 'scale(1)' 
+                }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent transition-opacity duration-300" style={{ opacity: isHovered ? 1 : 0 }}>
+              <div 
+                className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
+                style={{ 
+                  transition: 'opacity 0.3s ease',
+                  opacity: isHovered ? 1 : 0 
+                }}
+              >
                 <div className="absolute bottom-0 left-0 right-0 p-4">
                   <p className="text-white font-semibold text-sm">{img.label}</p>
                 </div>

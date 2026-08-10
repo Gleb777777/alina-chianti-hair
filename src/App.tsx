@@ -404,9 +404,28 @@ const ServiceCard = ({
 }) => {
   const [hovered, setHovered] = useState(false);
 
+  const handleBooking = () => {
+    openTelegram(`Приветствую! 👋
+Хочу записаться к вам на услугу: ${service.title}
+Стоимость: ${service.price}
+Подскажите, пожалуйста, свободное время`);
+  };
+
+  const scrollToPortfolio = () => {
+    const sectionId = service.title === 'Женская стрижка' ? 'female-haircuts' :
+                      service.title === 'Мужская стрижка' ? 'male-haircuts' :
+                      'coloring';
+    
+    const element = document.getElementById(sectionId);
+    if (element) {
+      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   return (
     <div
-      className="relative bg-white rounded-2xl p-7 border-2 hover:-translate-y-1 transition-all duration-300 cursor-default overflow-hidden"
+      onClick={scrollToPortfolio}
+      className="relative bg-white rounded-2xl p-7 border-2 hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden"
       style={{
         borderColor: hovered ? 'transparent' : '#d4dde6',
         boxShadow: hovered ? '0 12px 40px rgba(92,107,94,0.13)' : '0 4px 15px rgba(0,0,0,0.05)',
@@ -414,30 +433,14 @@ const ServiceCard = ({
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      {hovered && (
-        <div className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none" style={{ zIndex: 0 }}>
-          <div
-            className="absolute"
-            style={{
-              inset: 0,
-              borderRadius: 'inherit',
-              background: `conic-gradient(from var(--beam-angle), transparent 0%, transparent 85%, #5C6B5E 90%, #8A9B8C 95%, transparent 100%)`,
-              WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-              WebkitMaskComposite: 'xor',
-              maskComposite: 'exclude',
-              padding: '1.5px',
-              animation: 'beam-rotate 4s linear infinite',
-            }}
-          />
-        </div>
-      )}
-      <service.icon className="w-8 h-8 mb-5 relative z-10" style={{ color: '#5C6B5E' }} />
-      <h3 className="font-serif text-xl font-semibold text-gray-800 mb-2 relative z-10">{service.title}</h3>
-      <div className="flex items-center justify-between mt-4 pt-4 border-t border-gray-100 relative z-10">
+      {/* ... остальной код ... */}
+      
+      <div className="mt-4 pt-4 border-t border-gray-100 relative z-10">
         <button
-          onClick={() => openTelegram(`Приветствую! 👋
-Хочу записаться к вам на услугу: ${service.title}
-Подскажите, пожалуйста, свободное время`)}
+          onClick={(e) => {
+            e.stopPropagation();
+            handleBooking();
+          }}
           className="text-sm text-gray-400 font-medium transition-colors duration-200 hover:text-[#5C6B5E]"
         >
           Записаться →
@@ -1753,9 +1756,21 @@ onMouseLeave={e => { if (filter !== f) { (e.currentTarget as HTMLButtonElement).
           ))}
         </div>
         <div ref={ref} className="space-y-12">
-  {(filter === 'Все' || filter === 'Стрижки') && <ImageRow images={portfolioRows.female} title="Женские стрижки" inView={inView} groupDelay={0} />}
-  {(filter === 'Все' || filter === 'Стрижки') && <ImageRow images={portfolioRows.male} title="Мужские стрижки" inView={inView} groupDelay={1.2} />}
-  {(filter === 'Все' || filter === 'Окрашивания') && <ImageRow images={portfolioRows.color} title="Окрашивания" inView={inView} groupDelay={2.4} />}
+  {(filter === 'Все' || filter === 'Стрижки') && (
+    <div id="female-haircuts">
+      <ImageRow images={portfolioRows.female} title="Женские стрижки" inView={inView} groupDelay={0} />
+    </div>
+  )}
+  {(filter === 'Все' || filter === 'Стрижки') && (
+    <div id="male-haircuts">
+      <ImageRow images={portfolioRows.male} title="Мужские стрижки" inView={inView} groupDelay={1.2} />
+    </div>
+  )}
+  {(filter === 'Все' || filter === 'Окрашивания') && (
+    <div id="coloring">
+      <ImageRow images={portfolioRows.color} title="Окрашивания" inView={inView} groupDelay={2.4} />
+    </div>
+  )}
 </div>
         <p className="text-center mt-10 text-gray-400 text-sm">
           Больше работ в Instagram{' '}

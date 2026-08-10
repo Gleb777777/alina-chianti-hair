@@ -2123,60 +2123,48 @@ ${product.name} — ${product.price}
   </>
 );
 const Products = () => {
-  const [filter, setFilter] = useState('Все');
   const [selectedProduct, setSelectedProduct] = useState<typeof products[0] | null>(null);
   const { cart, addToCart, updateQuantity } = useCart();
   const { ref, inView } = useInView(0.1);
   
-  // Строго пустой массив при инициализации. Ничего не видно.
-  const [visibleCards, setVisibleCards] = useState<number[]>([]);
+  // Состояние для аккордеонов
+  const [openGroup, setOpenGroup] = useState<'mine' | 'others' | null>(null);
+  const [activeCategory, setActiveCategory] = useState<string | null>(null);
   
-  const categories = ['Все', 'Аксессуары', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Наборы', 'Дополнительно'];
+  // Свои товары (аксессуары ручной работы)
+  const myBrandIds = [1, 2, 3, 4, 5, 6, 7, 8, 35, 36];
+  const myProducts = products.filter(p => myBrandIds.includes(p.id));
   
-  const filteredProducts = filter === 'Все' 
-    ? products 
-    : products.filter(p => p.category === filter);
+  // Другие бренды (профессиональная косметика)
+  const otherProducts = products.filter(p => !myBrandIds.includes(p.id));
   
-  useEffect(() => {
-  const isDesktop = window.innerWidth >= 768;
+  // Подкатегории для "Моя косметика"
+  const myCategories = ['Все', 'Аксессуары', 'Дополнительно'];
   
-  // НА МОБИЛЬНОМ - показываем ВСЕ карточки СРАЗУ без анимации
-  if (!isDesktop) {
-    const allIndices = filteredProducts.map((_, i) => i);
-    setVisibleCards(allIndices);
-    return;
-  }
+  // Подкатегории для "Другие бренды"
+  const otherCategories = ['Все', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Наборы'];
   
-  // НА ДЕСКТОПЕ - анимация (как было)
-  setVisibleCards([]);
-  
-  if (!inView) {
-    return;
-  }
-  
-  const timeouts: ReturnType<typeof setTimeout>[] = [];
-  
-  filteredProducts.forEach((_, index) => {
-    const timeout = setTimeout(() => {
-      setVisibleCards(prev => [...prev, index]);
-    }, 100 + (index * 120));
-    
-    timeouts.push(timeout);
-  });
-  
-  return () => {
-    timeouts.forEach(clearTimeout);
+  // Фильтрация
+  const getFilteredProducts = (group: 'mine' | 'others', category: string) => {
+    const base = group === 'mine' ? myProducts : otherProducts;
+    if (category === 'Все') return base;
+    return base.filter(p => p.category === category);
   };
-}, [inView, filter, filteredProducts.length]);
 
-  const handleFilterChange = (cat: string) => {
-    setFilter(cat);
+  const handleGroupToggle = (group: 'mine' | 'others') => {
+    if (openGroup === group) {
+      setOpenGroup(null);
+      setActiveCategory(null);
+    } else {
+      setOpenGroup(group);
+      setActiveCategory('Все');
+    }
   };
 
   return (
     <section id="products" className="py-24 md:py-36 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="text-center mb-8 md:mb-10 px-2">
+        <div className="text-center mb-8 md:mb-10 px-2">
           <SectionHeading
             text="Продукция"
             className="text-4xl md:text-5xl lg:text-6xl"
@@ -2214,57 +2202,136 @@ const Products = () => {
               <span className="text-gray-300">•</span>
             </div>
           </div>
-          {/* Градиенты по краям для плавного исчезновения */}
           <div className="absolute inset-y-0 left-0 w-20 bg-gradient-to-r from-gray-50 to-transparent pointer-events-none" />
           <div className="absolute inset-y-0 right-0 w-20 bg-gradient-to-l from-gray-50 to-transparent pointer-events-none" />
         </div>
 
-        <div className="flex flex-wrap justify-center gap-3 mb-12 px-4">
-          {categories.map(cat => (
-            <button 
-              key={cat} 
-              onClick={() => handleFilterChange(cat)}
-              className="px-4 py-2 rounded-full text-sm font-medium transition-all duration-300"
-              style={filter === cat 
-                ? { backgroundColor: '#5C6B5E', color: '#fff', boxShadow: '0 4px 14px rgba(92,107,94,0.3)' } 
-                : { backgroundColor: '#fff', color: '#6b7280', border: '1px solid #e5e7eb' }}
+        {/* Две большие плашки-аккордеоны */}
+        <div className="max-w-3xl mx-auto space-y-4 mb-12">
+          {/* Моя косметика */}
+          <div className="bg-white rounded-2xl border-2 overflow-hidden transition-all duration-300"
+            style={{ borderColor: openGroup === 'mine' ? '#5C6B5E' : '#d4dde6' }}>
+            <button
+              onClick={() => handleGroupToggle('mine')}
+              className="w-full px-6 py-5 flex items-center justify-between hover:bg-gray-50 transition-colors"
             >
-              {cat}
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: 'rgba(92,107,94,0.1)' }}>
+                  <svg className="w-5 h-5" style={{ color: '#5C6B5E' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                  </svg>
+                </div>
+                <span className="font-serif text-xl font-semibold text-gray-800">Моя косметика</span>
+              </div>
+              <svg 
+                className="w-6 h-6 text-gray-400 transition-transform duration-300"
+                style={{ transform: openGroup === 'mine' ? 'rotate(180deg)' : 'rotate(0deg)' }}
+                fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+              </svg>
             </button>
-          ))}
-        </div>
+            
+            {openGroup === 'mine' && (
+              <div className="px-6 pb-5 animate-slide-up">
+                {/* Подкатегории */}
+                <div className="flex flex-wrap gap-2 mb-5">
+                  {myCategories.map(cat => (
+                    <button
+                      key={cat}
+                      onClick={() => setActiveCategory(cat)}
+                      className="px-4 py-2 rounded-full text-sm font-medium transition-all duration-300"
+                      style={activeCategory === cat
+                        ? { backgroundColor: '#5C6B5E', color: '#fff', boxShadow: '0 4px 14px rgba(92,107,94,0.3)' }
+                        : { backgroundColor: '#fff', color: '#6b7280', border: '1px solid #e5e7eb' }}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+                
+                {/* Товары */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {getFilteredProducts('mine', activeCategory || 'Все').map(product => (
+                    <div
+                      key={product.id}
+                      onClick={() => setSelectedProduct(product)}
+                      className="bg-gray-50 rounded-xl p-4 cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+                    >
+                      <div className="aspect-square rounded-lg overflow-hidden bg-gray-200 mb-3">
+                        <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
+                      </div>
+                      <h4 className="font-medium text-gray-800 text-sm mb-1">{product.name}</h4>
+                      <p className="font-mono font-bold" style={{ color: '#5C6B5E' }}>{product.price}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
 
-        {/* ref стоит здесь, чтобы отслеживать появление всей сетки */}
-        <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-5 md:gap-6">
-  {filteredProducts.length === 0 ? (
-    <div className="col-span-full text-center py-12 text-gray-500">
-      <p>Товары не найдены</p>
-    </div>
-  ) : (
-    filteredProducts.map((product, index) => {
-      const isVisible = visibleCards.includes(index);
-      
-      return (
-        <div
-  key={product.id}
-  className="w-full"
-  style={{
-    opacity: isVisible ? 1 : 0,
-    transform: isVisible ? 'translateY(0)' : 'translateY(30px)',
-    transition: `opacity 0.5s ease-out, transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1)`
-  }}
->
-  <ProductCard 
-    product={product} 
-    index={index} 
-    inView={true} 
-    onOpen={() => setSelectedProduct(product)}
-  />
-</div>
-      );
-    })
-  )}
-</div>
+          {/* Другие бренды */}
+          <div className="bg-white rounded-2xl border-2 overflow-hidden transition-all duration-300"
+            style={{ borderColor: openGroup === 'others' ? '#5C6B5E' : '#d4dde6' }}>
+            <button
+              onClick={() => handleGroupToggle('others')}
+              className="w-full px-6 py-5 flex items-center justify-between hover:bg-gray-50 transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: 'rgba(92,107,94,0.1)' }}>
+                  <svg className="w-5 h-5" style={{ color: '#5C6B5E' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4" />
+                  </svg>
+                </div>
+                <span className="font-serif text-xl font-semibold text-gray-800">Другие бренды</span>
+              </div>
+              <svg 
+                className="w-6 h-6 text-gray-400 transition-transform duration-300"
+                style={{ transform: openGroup === 'others' ? 'rotate(180deg)' : 'rotate(0deg)' }}
+                fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+            
+            {openGroup === 'others' && (
+              <div className="px-6 pb-5 animate-slide-up">
+                {/* Подкатегории */}
+                <div className="flex flex-wrap gap-2 mb-5">
+                  {otherCategories.map(cat => (
+                    <button
+                      key={cat}
+                      onClick={() => setActiveCategory(cat)}
+                      className="px-4 py-2 rounded-full text-sm font-medium transition-all duration-300"
+                      style={activeCategory === cat
+                        ? { backgroundColor: '#5C6B5E', color: '#fff', boxShadow: '0 4px 14px rgba(92,107,94,0.3)' }
+                        : { backgroundColor: '#fff', color: '#6b7280', border: '1px solid #e5e7eb' }}
+                    >
+                      {cat}
+                    </button>
+                  ))}
+                </div>
+                
+                {/* Товары */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                  {getFilteredProducts('others', activeCategory || 'Все').map(product => (
+                    <div
+                      key={product.id}
+                      onClick={() => setSelectedProduct(product)}
+                      className="bg-gray-50 rounded-xl p-4 cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+                    >
+                      <div className="aspect-square rounded-lg overflow-hidden bg-gray-200 mb-3">
+                        <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
+                      </div>
+                      <h4 className="font-medium text-gray-800 text-sm mb-1">{product.name}</h4>
+                      <p className="font-mono font-bold" style={{ color: '#5C6B5E' }}>{product.price}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+        </div>
 
         <div className="text-center mt-12 md:mt-16">
           <p className="text-gray-500 text-sm md:text-base mb-6">

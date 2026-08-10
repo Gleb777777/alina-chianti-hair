@@ -2252,20 +2252,20 @@ const Products = () => {
                 
                 {/* Товары */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {getFilteredProducts('mine', activeCategory || 'Все').map(product => (
-                    <div
-                      key={product.id}
-                      onClick={() => setSelectedProduct(product)}
-                      className="bg-gray-50 rounded-xl p-4 cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
-                    >
-                      <div className="aspect-square rounded-lg overflow-hidden bg-gray-200 mb-3">
-                        <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
-                      </div>
-                      <h4 className="font-medium text-gray-800 text-sm mb-1">{product.name}</h4>
-                      <p className="font-mono font-bold" style={{ color: '#5C6B5E' }}>{product.price}</p>
-                    </div>
-                  ))}
-                </div>
+  {getFilteredProducts('mine', activeCategory || 'Все').map(product => (
+    <div
+      key={product.id}
+      onClick={() => setSelectedProduct(product)}
+      className="bg-gray-50 rounded-xl p-4 cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+    >
+      <div className="aspect-square rounded-lg overflow-hidden bg-gray-200 mb-3">
+        <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
+      </div>
+      <h4 className="font-medium text-gray-800 text-sm mb-1">{product.name}</h4>
+      <p className="font-mono font-bold" style={{ color: '#5C6B5E' }}>{product.price}</p>
+    </div>
+  ))}
+</div>
               </div>
             )}
           </div>
@@ -2314,20 +2314,20 @@ const Products = () => {
                 
                 {/* Товары */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                  {getFilteredProducts('others', activeCategory || 'Все').map(product => (
-                    <div
-                      key={product.id}
-                      onClick={() => setSelectedProduct(product)}
-                      className="bg-gray-50 rounded-xl p-4 cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
-                    >
-                      <div className="aspect-square rounded-lg overflow-hidden bg-gray-200 mb-3">
-                        <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
-                      </div>
-                      <h4 className="font-medium text-gray-800 text-sm mb-1">{product.name}</h4>
-                      <p className="font-mono font-bold" style={{ color: '#5C6B5E' }}>{product.price}</p>
-                    </div>
-                  ))}
-                </div>
+  {getFilteredProducts('mine', activeCategory || 'Все').map(product => (
+    <div
+      key={product.id}
+      onClick={() => setSelectedProduct(product)}
+      className="bg-gray-50 rounded-xl p-4 cursor-pointer hover:shadow-lg transition-all duration-300 hover:-translate-y-1"
+    >
+      <div className="aspect-square rounded-lg overflow-hidden bg-gray-200 mb-3">
+        <img src={product.image} alt={product.name} className="w-full h-full object-cover" />
+      </div>
+      <h4 className="font-medium text-gray-800 text-sm mb-1">{product.name}</h4>
+      <p className="font-mono font-bold" style={{ color: '#5C6B5E' }}>{product.price}</p>
+    </div>
+  ))}
+</div>
               </div>
             )}
           </div>

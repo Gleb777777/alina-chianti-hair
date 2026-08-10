@@ -407,8 +407,7 @@ const ServiceCard = ({
   const handleBooking = () => {
     openTelegram(`Приветствую! 👋
 Хочу записаться к вам на услугу: ${service.title}
-Стоимость: ${service.price}
-Подскажите, пожалуйста, свободное время`);
+Подскажите, пожалуйста, стоимость и ближайшее свободное время`);
   };
 
   const scrollToPortfolio = () => {

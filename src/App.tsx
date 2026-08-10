@@ -412,15 +412,21 @@ const ServiceCard = ({
   };
 
   const scrollToPortfolio = () => {
-    const sectionId = service.title === 'Женская стрижка' ? 'female-haircuts' :
-                      service.title === 'Мужская стрижка' ? 'male-haircuts' :
-                      'coloring';
+  const sectionId = service.title === 'Женская стрижка' ? 'female-haircuts' :
+                    service.title === 'Мужская стрижка' ? 'male-haircuts' :
+                    'coloring';
+  
+  const element = document.getElementById(sectionId);
+  if (element) {
+    const elementPosition = element.getBoundingClientRect().top;
+    const offsetPosition = elementPosition + window.pageYOffset - (window.innerHeight / 2) + (element.offsetHeight / 2);
     
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-  };
+    window.scrollTo({
+      top: offsetPosition,
+      behavior: 'smooth'
+    });
+  }
+};
 
   return (
     <div

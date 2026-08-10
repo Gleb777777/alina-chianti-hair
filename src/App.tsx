@@ -770,16 +770,17 @@ const StackedSection = ({ testimonials, inView }: { testimonials: { text: string
 // SOCIAL BUTTON
 // ─────────────────────────────────────────────
 
-const ImageRow = ({ images, title, inView, groupDelay = 0 }: { 
+const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId }: { 
   images: { src: string; label: string }[]; 
   title: string; 
   inView: boolean; 
-  groupDelay?: number 
+  groupDelay?: number;
+  sectionId?: string;
 }) => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   
   return (
-    <div className="mb-10">
+  <div className="mb-10" id={sectionId}>
       <h3 className="font-serif text-lg font-semibold text-gray-700 mb-5 text-center">{title}</h3>
       
       {/* Мобильная версия — горизонтальный скролл */}
@@ -1780,19 +1781,13 @@ onMouseLeave={e => { if (filter !== f) { (e.currentTarget as HTMLButtonElement).
         </div>
         <div ref={ref} className="space-y-12">
   {(filter === 'Все' || filter === 'Стрижки') && (
-    <div id="female-haircuts">
-      <ImageRow images={portfolioRows.female} title="Женские стрижки" inView={inView} groupDelay={0} />
-    </div>
+    <ImageRow images={portfolioRows.female} title="Женские стрижки" inView={inView} groupDelay={0} sectionId="female-haircuts" />
   )}
   {(filter === 'Все' || filter === 'Стрижки') && (
-    <div id="male-haircuts">
-      <ImageRow images={portfolioRows.male} title="Мужские стрижки" inView={inView} groupDelay={1.2} />
-    </div>
+    <ImageRow images={portfolioRows.male} title="Мужские стрижки" inView={inView} groupDelay={1.2} sectionId="male-haircuts" />
   )}
   {(filter === 'Все' || filter === 'Окрашивания') && (
-    <div id="coloring">
-      <ImageRow images={portfolioRows.color} title="Окрашивания" inView={inView} groupDelay={2.4} />
-    </div>
+    <ImageRow images={portfolioRows.color} title="Окрашивания" inView={inView} groupDelay={2.4} sectionId="coloring" />
   )}
 </div>
         <p className="text-center mt-10 text-gray-400 text-sm">

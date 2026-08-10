@@ -780,7 +780,7 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId }: {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   
   return (
-  <div className="mb-10" id={sectionId}>
+    <div className="mb-10" id={sectionId}>
       <h3 className="font-serif text-lg font-semibold text-gray-700 mb-5 text-center">{title}</h3>
       
       {/* Мобильная версия — горизонтальный скролл */}
@@ -806,7 +806,7 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId }: {
         </div>
       </div>
       
-      {/* Десктопная версия — карусель с последовательным появлением слева направо */}
+      {/* Десктопная версия — карусель с вылетом карточек */}
       <div className="hidden md:block relative h-72 w-full">
         {images.map((img, i) => {
           const isHovered = hoveredIndex === i;

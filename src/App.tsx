@@ -2143,7 +2143,10 @@ const Products = () => {
   const { ref, inView } = useInView(0.1);
   
   // Состояние для аккордеонов
-  const [openGroup, setOpenGroup] = useState<'mine' | 'others' | null>(null);
+  const [openGroups, setOpenGroups] = useState({
+  mine: false,
+  others: false
+});
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   
   // Свои товары (аксессуары ручной работы)
@@ -2167,14 +2170,17 @@ const Products = () => {
   };
 
   const handleGroupToggle = (group: 'mine' | 'others') => {
-    if (openGroup === group) {
-      setOpenGroup(null);
-      setActiveCategory(null);
-    } else {
-      setOpenGroup(group);
-      setActiveCategory('Все');
-    }
-  };
+  setOpenGroups(prev => ({
+    ...prev,
+    [group]: !prev[group]
+  }));
+  
+  // Сбрасываем категорию при открытии
+  if (!openGroups[group]) {
+    if (group === 'mine') setActiveCategory('Все');
+    else setActiveCategory('Все');
+  }
+};
 
   return (
     <section id="products" className="py-24 md:py-36 bg-gray-50">
@@ -2226,7 +2232,7 @@ const Products = () => {
 <div className="max-w-6xl mx-auto space-y-4 mb-12">
           {/* Моя косметика */}
           <div className="bg-white rounded-2xl border-2 overflow-hidden transition-all duration-300"
-            style={{ borderColor: openGroup === 'mine' ? '#5C6B5E' : '#d4dde6' }}>
+            style={{ borderColor: openGroups.mine ? '#5C6B5E' : '#d4dde6' }}
             <button
               onClick={() => handleGroupToggle('mine')}
               className="w-full px-6 py-5 flex items-center justify-between hover:bg-gray-50 transition-colors"
@@ -2241,14 +2247,14 @@ const Products = () => {
               </div>
               <svg 
                 className="w-6 h-6 text-gray-400 transition-transform duration-300"
-                style={{ transform: openGroup === 'mine' ? 'rotate(180deg)' : 'rotate(0deg)' }}
+                style={{ transform: openGroups.mine ? 'rotate(180deg)' : 'rotate(0deg)' }}
                 fill="none" stroke="currentColor" viewBox="0 0 24 24"
               >
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>
             </button>
             
-            {openGroup === 'mine' && (
+            {openGroups.mine && (
               <div className="px-6 pb-5 animate-slide-up">
                 {/* Подкатегории */}
                 <div className="flex flex-wrap gap-2 mb-5">
@@ -2288,7 +2294,7 @@ const Products = () => {
 
           {/* Другие бренды */}
           <div className="bg-white rounded-2xl border-2 overflow-hidden transition-all duration-300"
-            style={{ borderColor: openGroup === 'others' ? '#5C6B5E' : '#d4dde6' }}>
+            style={{ borderColor: openGroups.others ? '#5C6B5E' : '#d4dde6' }}
             <button
               onClick={() => handleGroupToggle('others')}
               className="w-full px-6 py-5 flex items-center justify-between hover:bg-gray-50 transition-colors"
@@ -2303,14 +2309,14 @@ const Products = () => {
               </div>
               <svg 
                 className="w-6 h-6 text-gray-400 transition-transform duration-300"
-                style={{ transform: openGroup === 'others' ? 'rotate(180deg)' : 'rotate(0deg)' }}
+                style={{ transform: openGroups.others ? 'rotate(180deg)' : 'rotate(0deg)' }}
                 fill="none" stroke="currentColor" viewBox="0 0 24 24"
               >
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>
             </button>
             
-            {openGroup === 'others' && (
+            {openGroups.others && (
               <div className="px-6 pb-5 animate-slide-up">
                 {/* Подкатегории */}
                 <div className="flex flex-wrap gap-2 mb-5">

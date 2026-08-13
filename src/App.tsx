@@ -8,7 +8,7 @@ import {
   Star,
   ChevronDown,
   Check,
-  Paintbrush,
+  Droplet,
 } from 'lucide-react';
 
 const globalStyles = `
@@ -281,8 +281,8 @@ const PaletteIcon = ({ className }: { className?: string }) => (
     <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.644-.946 1.338-1.823-.897-2.565.718-5.323 3.404-5.852.872-.17 1.458-1.018 1.258-1.888C16.605 7.5 14.5 5 12 2z" />
   </svg>
 );
-const BrushIcon = ({ className }: { className?: string }) => (
-  <Paintbrush className={className} strokeWidth={1.6} />
+const DropletIcon = ({ className }: { className?: string }) => (
+  <Droplet className={className} strokeWidth={1.6} />
 );
 
 // Ножницы с анимированными лезвиями — только для прелоадера
@@ -1022,7 +1022,7 @@ const Preloader = ({ onFinish }: { onFinish: () => void }) => {
 const services = [
   { title: 'Женская стрижка', price: '1500₽', icon: ScissorsIcon },
   { title: 'Мужская стрижка', price: '1500₽', icon: ScissorsIcon },
-  { title: 'Окрашивание',     price: '4000₽', icon: BrushIcon },
+  { title: 'Окрашивание',     price: '4000₽', icon: DropletIcon },
 ];
 
 const portfolioRows = {

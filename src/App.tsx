@@ -268,6 +268,22 @@ const ScissorsIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
+const ClippersIcon = ({ className }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    {/* Корпус машинки */}
+    <rect x="7" y="2" width="10" height="13" rx="2" />
+    {/* Кнопка/индикатор на корпусе */}
+    <line x1="10" y1="6.5" x2="14" y2="6.5" />
+    {/* Лезвие снизу */}
+    <rect x="8.5" y="15" width="7" height="2.5" rx="0.5" />
+    {/* Зубцы лезвия — разной длины, как у настоящей машинки */}
+    <line x1="9.5" y1="17.5" x2="9.5" y2="20" />
+    <line x1="11.5" y1="17.5" x2="11.5" y2="21.5" />
+    <line x1="13.5" y1="17.5" x2="13.5" y2="20" />
+    <line x1="15" y1="17.5" x2="15" y2="19.5" />
+  </svg>
+);
+
 const HeartIcon = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
     <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z" />
@@ -1021,7 +1037,7 @@ const Preloader = ({ onFinish }: { onFinish: () => void }) => {
 
 const services = [
   { title: 'Женская стрижка', price: '1500₽', icon: ScissorsIcon },
-  { title: 'Мужская стрижка', price: '1500₽', icon: ScissorsIcon },
+  { title: 'Мужская стрижка', price: '1500₽', icon: ClippersIcon },
   { title: 'Окрашивание',     price: '4000₽', icon: DropletIcon },
 ];
 

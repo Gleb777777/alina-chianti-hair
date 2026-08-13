@@ -24,32 +24,38 @@ const globalStyles = `
   .animate-soft-pulse { animation: soft-pulse 2.5s ease-in-out infinite; }
   
   @keyframes modal-slide-up {
-    from { 
-      opacity: 0;
-      transform: translateY(30px) scale(0.95);
-    }
-    to { 
-      opacity: 1;
-      transform: translateY(0) scale(1);
-    }
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
   }
-  .animate-modal-slide-up {
-    animation: modal-slide-up 0.3s ease-out;
-  }
+  .animate-modal-slide-up { animation: modal-slide-up 0.3s ease-out; }
+
   @keyframes marquee {
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
   }
-  .animate-marquee { 
-    animation: marquee 30s linear infinite; 
+  .animate-marquee { animation: marquee 30s linear infinite; }
+
+  /* ── ПРЕЛОАДЕР ── */
+  @keyframes preloader-draw {
+    0% { stroke-dashoffset: 220; }
+    60% { stroke-dashoffset: 0; }
+    100% { stroke-dashoffset: 0; }
   }
-  
-  /* Увеличение карточек продукции на 10% */
-}
-    transform: scale(1.1);
-    transform-origin: top center;
-    margin-bottom: -10%;
+  @keyframes preloader-fade-logo {
+    0% { opacity: 0; transform: scale(0.85); }
+    30% { opacity: 1; transform: scale(1); }
+    100% { opacity: 1; transform: scale(1); }
   }
+  @keyframes preloader-text-fade {
+    0%, 20% { opacity: 0; transform: translateY(6px); }
+    45% { opacity: 1; transform: translateY(0); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes preloader-exit {
+    0% { opacity: 1; }
+    100% { opacity: 0; visibility: hidden; }
+  }
+  .preloader-exit { animation: preloader-exit 0.6s ease forwards; }
 `;
 
 
@@ -888,6 +894,87 @@ const RippleButton = ({ children, href, className = '', ...props }: { children: 
       {ripples.map(r => <span key={r.id} className="absolute rounded-full bg-white/40 pointer-events-none" style={{ left: r.x - 50, top: r.y - 50, width: 100, height: 100, transform: 'scale(0)', animation: 'ripple 0.6s ease-out forwards' }} />)}
       {children}
     </a>
+  );
+};
+
+// ─────────────────────────────────────────────
+// PRELOADER
+// ─────────────────────────────────────────────
+
+const Preloader = ({ onFinish }: { onFinish: () => void }) => {
+  const [leaving, setLeaving] = useState(false);
+
+  useEffect(() => {
+    // Минимальное время показа, чтобы анимация всегда успевала доиграть красиво
+    const minTimer = setTimeout(() => setLeaving(true), 1600);
+
+    // На случай медленной загрузки — не держим экран дольше 4с
+    const maxTimer = setTimeout(() => setLeaving(true), 4000);
+
+    return () => {
+      clearTimeout(minTimer);
+      clearTimeout(maxTimer);
+    };
+  }, []);
+
+  useEffect(() => {
+    if (!leaving) return;
+    const t = setTimeout(onFinish, 620); // ждём конец fade-анимации
+    return () => clearTimeout(t);
+  }, [leaving, onFinish]);
+
+  return (
+    <div
+      className={`fixed inset-0 z-[100] flex items-center justify-center bg-white ${leaving ? 'preloader-exit' : ''}`}
+      style={{ transition: 'opacity 0.6s ease' }}
+      aria-hidden="true"
+    >
+      <div className="flex flex-col items-center gap-5">
+        {/* Логотип с обводкой-кольцом */}
+        <div
+          className="relative flex items-center justify-center"
+          style={{
+            width: 92,
+            height: 92,
+            animation: 'preloader-fade-logo 0.9s ease forwards',
+          }}
+        >
+          <svg width="92" height="92" viewBox="0 0 92 92" style={{ position: 'absolute', top: 0, left: 0 }}>
+            <circle
+              cx="46" cy="46" r="35"
+              fill="none"
+              stroke="#e6e9e7"
+              strokeWidth="1.5"
+            />
+            <circle
+              cx="46" cy="46" r="35"
+              fill="none"
+              stroke="#5C6B5E"
+              strokeWidth="1.5"
+              strokeLinecap="round"
+              strokeDasharray="220"
+              strokeDashoffset="220"
+              style={{
+                animation: 'preloader-draw 1.6s cubic-bezier(0.65,0,0.35,1) forwards',
+                transformOrigin: 'center',
+                transform: 'rotate(-90deg)',
+              }}
+            />
+          </svg>
+          <Logo size={44} />
+        </div>
+
+        {/* Название + подпись */}
+        <div className="text-center" style={{ animation: 'preloader-text-fade 1.6s ease forwards' }}>
+          <p className="font-serif text-xl font-semibold text-gray-800 tracking-wide">
+            Alina Chianti
+          </p>
+          <p className="text-gray-400 text-xs mt-1 tracking-[0.2em] uppercase">
+            Красота и уход
+          </p>
+        </div>
+      </div>
+    </div>
   );
 };
 
@@ -2685,10 +2772,12 @@ backgroundColor = '#5C6B5E',
 };
 function App() {
   const [privacyOpen, setPrivacyOpen] = useState(false);
+  const [loading, setLoading] = useState(true);
 
   return (
     <CartProvider>
       <style>{globalStyles}</style>
+      {loading && <Preloader onFinish={() => setLoading(false)} />}
       <div className="bg-white min-h-screen font-sans">
         <Header />
         <main>

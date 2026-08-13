@@ -1612,29 +1612,65 @@ const Hero = ({ ready }: { ready: boolean }) => {
   return (
     <section className="relative min-h-screen flex overflow-hidden">
       <div className="absolute inset-0 z-0 will-change-transform"
-        style={{ 
-          backgroundImage: `url('${backgroundImage}')`,
-          backgroundSize: 'cover', 
-          backgroundPosition: 'center', 
-          transform: `translateY(${scrollY * 0.3}px)` 
-        }}>
-        <div className="absolute inset-0 bg-gradient-to-r from-gray-50/98 via-gray-50/92 to-gray-50/50" />
-      </div>
+  style={{ 
+    backgroundImage: `url('${backgroundImage}')`,
+    backgroundSize: 'cover', 
+    backgroundPosition: 'center', 
+    transform: `translateY(${scrollY * 0.3}px)` 
+  }}>
+  <div className="absolute inset-0 bg-gradient-to-r from-gray-50/98 via-gray-50/92 to-gray-50/50" />
+  {/* Локальное затемнение именно под заголовком — усиливает контраст зелёных слов */}
+  <div
+    className="hidden md:block absolute"
+    style={{
+      left: '8%',
+      top: '14%',
+      width: '55%',
+      height: '62%',
+      background: 'radial-gradient(ellipse at center, rgba(249,250,251,0.55) 0%, rgba(249,250,251,0.25) 45%, transparent 75%)',
+      pointerEvents: 'none',
+    }}
+  />
+</div>
 
       <div className="relative z-10 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-2xl mx-auto text-center md:mx-0 md:ml-[13%] lg:ml-[17%] md:text-left pt-[5vh] md:pt-[17vh]">
           <h1 className="font-serif text-[42px] sm:text-[52px] md:text-[68px] lg:text-[84px] font-semibold text-gray-900 leading-[1.15]"
-            style={{ textShadow: '0 2px 8px rgba(0,0,0,0.15)' }}>
-            Слышу, что{' '}
-            <span className="whitespace-nowrap" style={{ color: heroColor }}>
-  <SplitText text="вы хотите" delay={300} active={ready} />
-</span>
-<br />
-Делаю, как{' '}
-<span className="whitespace-nowrap" style={{ color: heroColor }}>
-  <SplitText text="вы мечтаете" delay={1000} active={ready} />
-</span>
-          </h1>
+  style={{ textShadow: '0 2px 8px rgba(0,0,0,0.15)' }}>
+  Слышу, что{' '}
+  <span
+    className="whitespace-nowrap"
+    style={{
+      color: heroColor,
+      textShadow: `
+        -1px -1px 0 rgba(255,255,255,0.55),
+        1px -1px 0 rgba(255,255,255,0.55),
+        -1px 1px 0 rgba(255,255,255,0.55),
+        1px 1px 0 rgba(255,255,255,0.55),
+        0 4px 14px rgba(0,0,0,0.35)
+      `,
+    }}
+  >
+    <SplitText text="вы хотите" delay={300} active={ready} />
+  </span>
+  <br />
+  Делаю, как{' '}
+  <span
+    className="whitespace-nowrap"
+    style={{
+      color: heroColor,
+      textShadow: `
+        -1px -1px 0 rgba(255,255,255,0.55),
+        1px -1px 0 rgba(255,255,255,0.55),
+        -1px 1px 0 rgba(255,255,255,0.55),
+        1px 1px 0 rgba(255,255,255,0.55),
+        0 4px 14px rgba(0,0,0,0.35)
+      `,
+    }}
+  >
+    <SplitText text="вы мечтаете" delay={1000} active={ready} />
+  </span>
+</h1>
 
           <div className="mt-9 md:mt-10 flex justify-center md:justify-start">
             <div className="relative inline-block">

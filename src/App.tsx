@@ -1230,7 +1230,7 @@ const BezierTimeline = ({ inView }: { inView: boolean }) => {
     let start: number | null = null;
     // Раньше: 9000мс мобильный / 6000мс десктоп — компенсировали слишком ранний триггер.
     // Теперь триггер стартует позже и осмысленнее (см. About), так что скорость можно вернуть к нормальной.
-    const duration = isMobile ? 5200 : 4200;
+    const duration = isMobile ? 7000 : 5800;
     const raf = (ts: number) => {
       if (!start) start = ts;
       const p = Math.min((ts - start) / duration, 1);

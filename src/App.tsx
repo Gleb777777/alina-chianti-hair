@@ -46,9 +46,20 @@ const globalStyles = `
     92%  { opacity: 1; }
     100% { left: calc(100% - 4px); opacity: 0; }
   }
-  @keyframes scissors-snip {
-    0%, 100% { transform: rotate(-10deg); }
-    50%      { transform: rotate(10deg); }
+  /* Лезвие 1: раскрывается вверх и обратно */
+  @keyframes blade-open-top {
+    0%, 15%, 100% { transform: rotate(0deg); }
+    55%           { transform: rotate(-22deg); }
+  }
+  /* Лезвие 2: раскрывается вниз и обратно (зеркально) */
+  @keyframes blade-open-bottom {
+    0%, 15%, 100% { transform: rotate(0deg); }
+    55%           { transform: rotate(22deg); }
+  }
+  /* Лёгкий "подпрыг" всей иконки в момент раскрытия — добавляет живости */
+  @keyframes scissors-bob {
+    0%, 15%, 100% { transform: translateY(0) scale(1); }
+    55%           { transform: translateY(-1.5px) scale(1.06); }
   }
   @keyframes preloader-exit {
     0%   { opacity: 1; }
@@ -273,6 +284,39 @@ const PaletteIcon = ({ className }: { className?: string }) => (
     <circle cx="13.5" cy="6.5" r="2.5" /><circle cx="17.5" cy="10.5" r="2.5" />
     <circle cx="8.5" cy="7.5" r="2.5" /><circle cx="6.5" cy="12.5" r="2.5" />
     <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.644-.946 1.338-1.823-.897-2.565.718-5.323 3.404-5.852.872-.17 1.458-1.018 1.258-1.888C16.605 7.5 14.5 5 12 2z" />
+  </svg>
+);
+
+// Ножницы с анимированными лезвиями — только для прелоадера
+const AnimatedScissorsIcon = ({ color = '#5C6B5E', size = 22 }: { color?: string; size?: number }) => (
+  <svg
+    width={size}
+    height={size}
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="1.7"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+    style={{ animation: 'scissors-bob 0.9s ease-in-out infinite', transformOrigin: '12px 12px' }}
+  >
+    {/* Держатели (кольца) — статичные */}
+    <circle cx="6" cy="6" r="2.5" />
+    <circle cx="6" cy="18" r="2.5" />
+
+    {/* Руки от держателей к оси — статичные */}
+    <line x1="7.8" y1="7.8" x2="12" y2="12" />
+    <line x1="7.8" y1="16.2" x2="12" y2="12" />
+
+    {/* Лезвие 1 — вращается вокруг оси (12,12) */}
+    <g style={{ transformOrigin: '12px 12px', animation: 'blade-open-top 0.9s ease-in-out infinite' }}>
+      <line x1="12" y1="12" x2="20" y2="12" />
+    </g>
+
+    {/* Лезвие 2 — вращается вокруг оси (12,12), зеркально */}
+    <g style={{ transformOrigin: '12px 12px', animation: 'blade-open-bottom 0.9s ease-in-out infinite' }}>
+      <line x1="12" y1="12" x2="20" y2="12" />
+    </g>
   </svg>
 );
 
@@ -950,17 +994,15 @@ const Preloader = ({ onFinish }: { onFinish: () => void }) => {
 
           {/* Ножницы, едущие по верхней линии */}
           <div
-            className="absolute top-0"
-            style={{
-              left: '-6px',
-              opacity: 0,
-              animation: `scissors-travel ${TRAVEL_MS}ms linear ${TEXT_START}ms forwards`,
-            }}
-          >
-            <div style={{ animation: 'scissors-snip 0.35s ease-in-out infinite', transformOrigin: 'center' }}>
-              <IconScissors color="#5C6B5E" size={20} />
-            </div>
-          </div>
+  className="absolute top-0"
+  style={{
+    left: '-6px',
+    opacity: 0,
+    animation: `scissors-travel ${TRAVEL_MS}ms linear ${TEXT_START}ms forwards`,
+  }}
+>
+  <AnimatedScissorsIcon color="#5C6B5E" size={24} />
+</div>
 
           {/* Тонкая направляющая линия под ножницами */}
           <div

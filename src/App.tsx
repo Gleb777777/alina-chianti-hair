@@ -1643,12 +1643,12 @@ const Hero = ({ ready }: { ready: boolean }) => {
     style={{
       color: heroColor,
       textShadow: `
-        -1px -1px 0 rgba(255,255,255,0.55),
-        1px -1px 0 rgba(255,255,255,0.55),
-        -1px 1px 0 rgba(255,255,255,0.55),
-        1px 1px 0 rgba(255,255,255,0.55),
-        0 4px 14px rgba(0,0,0,0.35)
-      `,
+  -1px -1px 0 rgba(255,255,255,0.25),
+  1px -1px 0 rgba(255,255,255,0.25),
+  -1px 1px 0 rgba(255,255,255,0.25),
+  1px 1px 0 rgba(255,255,255,0.25),
+  0 3px 10px rgba(0,0,0,0.25)
+`,
     }}
   >
     <SplitText text="вы хотите" delay={300} active={ready} />
@@ -1660,12 +1660,12 @@ const Hero = ({ ready }: { ready: boolean }) => {
     style={{
       color: heroColor,
       textShadow: `
-        -1px -1px 0 rgba(255,255,255,0.55),
-        1px -1px 0 rgba(255,255,255,0.55),
-        -1px 1px 0 rgba(255,255,255,0.55),
-        1px 1px 0 rgba(255,255,255,0.55),
-        0 4px 14px rgba(0,0,0,0.35)
-      `,
+  -1px -1px 0 rgba(255,255,255,0.25),
+  1px -1px 0 rgba(255,255,255,0.25),
+  -1px 1px 0 rgba(255,255,255,0.25),
+  1px 1px 0 rgba(255,255,255,0.25),
+  0 3px 10px rgba(0,0,0,0.25)
+`,
     }}
   >
     <SplitText text="вы мечтаете" delay={1000} active={ready} />

@@ -966,47 +966,42 @@ const Preloader = ({ onFinish }: { onFinish: () => void }) => {
       <div className="flex flex-col items-center gap-5">
         {/* Логотип с обводкой-кольцом */}
         <div
-          className="relative flex items-center justify-center"
-          style={{
-            width: 92,
-            height: 92,
-            animation: 'preloader-fade-logo 0.9s ease forwards',
-          }}
-        >
-          <svg width="92" height="92" viewBox="0 0 92 92" style={{ position: 'absolute', top: 0, left: 0 }}>
-            <circle
-              cx="46" cy="46" r="35"
-              fill="none"
-              stroke="#e6e9e7"
-              strokeWidth="1.5"
-            />
-            <circle
-              cx="46" cy="46" r="35"
-              fill="none"
-              stroke="#5C6B5E"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeDasharray="220"
-              strokeDashoffset="220"
-              style={{
-                animation: 'preloader-draw 2.6s cubic-bezier(0.65,0,0.35,1) forwards',
-                transformOrigin: 'center',
-                transform: 'rotate(-90deg)',
-              }}
-            />
-          </svg>
-          <Logo size={44} />
-        </div>
+  className="relative flex items-center justify-center"
+  style={{
+    width: 116,
+    height: 116,
+    animation: 'preloader-fade-logo 0.9s ease forwards',
+  }}
+>
+  <svg width="116" height="116" viewBox="0 0 116 116" style={{ position: 'absolute', top: 0, left: 0 }}>
+    <circle cx="58" cy="58" r="44" fill="none" stroke="#e6e9e7" strokeWidth="1.5" />
+    <circle
+      cx="58" cy="58" r="44"
+      fill="none"
+      stroke="#5C6B5E"
+      strokeWidth="1.5"
+      strokeLinecap="round"
+      strokeDasharray="277"
+      strokeDashoffset="277"
+      style={{
+        animation: 'preloader-draw 2.6s cubic-bezier(0.65,0,0.35,1) forwards',
+        transformOrigin: 'center',
+        transform: 'rotate(-90deg)',
+      }}
+    />
+  </svg>
+  <Logo size={56} />
+</div>
 
         {/* Название + подпись */}
         <div className="text-center" style={{ animation: 'preloader-text-fade 2.6s ease forwards' }}>
-          <p className="font-serif text-xl font-semibold text-gray-800 tracking-wide">
-            Alina Chianti
-          </p>
-          <p className="text-gray-400 text-xs mt-1 tracking-[0.2em] uppercase">
-            Красота и уход
-          </p>
-        </div>
+  <p className="font-serif text-2xl font-semibold text-gray-800 tracking-wide">
+    Alina Chianti
+  </p>
+  <p className="text-gray-400 text-sm mt-1.5 tracking-[0.2em] uppercase">
+    Красота и уход
+  </p>
+</div>
       </div>
     </div>
   );

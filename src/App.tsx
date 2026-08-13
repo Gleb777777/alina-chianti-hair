@@ -35,24 +35,23 @@ const globalStyles = `
   }
   .animate-marquee { animation: marquee 30s linear infinite; }
 
-  /* ── ПРЕЛОАДЕР ── */
-  @keyframes preloader-draw {
-    0% { stroke-dashoffset: 220; }
-    60% { stroke-dashoffset: 0; }
-    100% { stroke-dashoffset: 0; }
-  }
+  /* ── ПРЕЛОАДЕР: ножницы ── */
   @keyframes preloader-fade-logo {
-    0% { opacity: 0; transform: scale(0.85); }
-    30% { opacity: 1; transform: scale(1); }
-    100% { opacity: 1; transform: scale(1); }
+    0% { opacity: 0; transform: scale(0.85) translateY(6px); }
+    100% { opacity: 1; transform: scale(1) translateY(0); }
   }
-  @keyframes preloader-text-fade {
-    0%, 20% { opacity: 0; transform: translateY(6px); }
-    45% { opacity: 1; transform: translateY(0); }
-    100% { opacity: 1; transform: translateY(0); }
+  @keyframes scissors-travel {
+    0%   { left: -6px;  opacity: 0; }
+    6%   { opacity: 1; }
+    92%  { opacity: 1; }
+    100% { left: calc(100% - 4px); opacity: 0; }
+  }
+  @keyframes scissors-snip {
+    0%, 100% { transform: rotate(-10deg); }
+    50%      { transform: rotate(10deg); }
   }
   @keyframes preloader-exit {
-    0% { opacity: 1; }
+    0%   { opacity: 1; }
     100% { opacity: 0; visibility: hidden; }
   }
   .preloader-exit { animation: preloader-exit 0.6s ease forwards; }
@@ -899,80 +898,107 @@ const RippleButton = ({ children, href, className = '', ...props }: { children: 
 };
 
 // ─────────────────────────────────────────────
-// PRELOADER
+// PRELOADER — ножницы состригают имя
 // ─────────────────────────────────────────────
+
+const PRELOADER_NAME = 'Alina Chianti';
 
 const Preloader = ({ onFinish }: { onFinish: () => void }) => {
   const [leaving, setLeaving] = useState(false);
+  const [lettersOn, setLettersOn] = useState(false);
+
+  const LOGO_DELAY = 150;      // логотип начинает проявляться
+  const TEXT_START = 550;      // старт движения ножниц / букв
+  const TRAVEL_MS = 1700;      // сколько едут ножницы через всё имя
+  const HOLD_AFTER = 500;      // пауза после окончания движения
+  const EXIT_MS = 620;         // длительность fade-out
 
   useEffect(() => {
-    // Минимальное время показа, чтобы анимация всегда успевала доиграть красиво
-    const minTimer = setTimeout(() => setLeaving(true), 1600);
-
-    // На случай медленной загрузки — не держим экран дольше 4с
-    const maxTimer = setTimeout(() => setLeaving(true), 4000);
-
-    return () => {
-      clearTimeout(minTimer);
-      clearTimeout(maxTimer);
-    };
+    const t1 = setTimeout(() => setLettersOn(true), TEXT_START);
+    const t2 = setTimeout(() => setLeaving(true), TEXT_START + TRAVEL_MS + HOLD_AFTER);
+    const maxTimer = setTimeout(() => setLeaving(true), 4500); // страховка на медленной загрузке
+    return () => { clearTimeout(t1); clearTimeout(t2); clearTimeout(maxTimer); };
   }, []);
 
   useEffect(() => {
     if (!leaving) return;
-    const t = setTimeout(onFinish, 620); // ждём конец fade-анимации
+    const t = setTimeout(onFinish, EXIT_MS);
     return () => clearTimeout(t);
   }, [leaving, onFinish]);
+
+  const letters = PRELOADER_NAME.split('');
 
   return (
     <div
       className={`fixed inset-0 z-[100] flex items-center justify-center bg-white ${leaving ? 'preloader-exit' : ''}`}
-      style={{ transition: 'opacity 0.6s ease' }}
       aria-hidden="true"
     >
-      <div className="flex flex-col items-center gap-5">
-        {/* Логотип с обводкой-кольцом */}
+      <div className="flex flex-col items-center gap-6">
+
+        {/* Логотип */}
         <div
-          className="relative flex items-center justify-center"
           style={{
-            width: 92,
-            height: 92,
-            animation: 'preloader-fade-logo 0.9s ease forwards',
+            opacity: 0,
+            animation: `preloader-fade-logo 0.7s ease ${LOGO_DELAY}ms forwards`,
           }}
         >
-          <svg width="92" height="92" viewBox="0 0 92 92" style={{ position: 'absolute', top: 0, left: 0 }}>
-            <circle
-              cx="46" cy="46" r="35"
-              fill="none"
-              stroke="#e6e9e7"
-              strokeWidth="1.5"
-            />
-            <circle
-              cx="46" cy="46" r="35"
-              fill="none"
-              stroke="#5C6B5E"
-              strokeWidth="1.5"
-              strokeLinecap="round"
-              strokeDasharray="220"
-              strokeDashoffset="220"
-              style={{
-                animation: 'preloader-draw 1.6s cubic-bezier(0.65,0,0.35,1) forwards',
-                transformOrigin: 'center',
-                transform: 'rotate(-90deg)',
-              }}
-            />
-          </svg>
-          <Logo size={44} />
+          <Logo size={48} />
         </div>
 
-        {/* Название + подпись */}
-        <div className="text-center" style={{ animation: 'preloader-text-fade 1.6s ease forwards' }}>
-          <p className="font-serif text-xl font-semibold text-gray-800 tracking-wide">
-            Alina Chianti
-          </p>
-          <p className="text-gray-400 text-xs mt-1 tracking-[0.2em] uppercase">
-            Красота и уход
-          </p>
+        {/* Дорожка с ножницами и именем */}
+        <div className="relative" style={{ width: 250, height: 44 }}>
+
+          {/* Ножницы, едущие по верхней линии */}
+          <div
+            className="absolute top-0"
+            style={{
+              left: '-6px',
+              opacity: 0,
+              animation: `scissors-travel ${TRAVEL_MS}ms linear ${TEXT_START}ms forwards`,
+            }}
+          >
+            <div style={{ animation: 'scissors-snip 0.35s ease-in-out infinite', transformOrigin: 'center' }}>
+              <IconScissors color="#5C6B5E" size={20} />
+            </div>
+          </div>
+
+          {/* Тонкая направляющая линия под ножницами */}
+          <div
+            className="absolute"
+            style={{
+              top: 22,
+              left: 0,
+              right: 0,
+              height: 1,
+              background: '#e6e9e7',
+            }}
+          />
+
+          {/* Имя, проявляющееся буква за буквой */}
+          <div
+            className="absolute left-0 right-0 flex justify-center"
+            style={{ top: 26 }}
+          >
+            <p className="font-serif text-xl font-semibold text-gray-800 tracking-wide flex">
+              {letters.map((char, i) => {
+                const delay = TEXT_START + (i / (letters.length - 1)) * (TRAVEL_MS * 0.82);
+                return (
+                  <span
+                    key={i}
+                    style={{
+                      display: 'inline-block',
+                      whiteSpace: char === ' ' ? 'pre' : 'normal',
+                      opacity: lettersOn ? 1 : 0,
+                      transform: lettersOn ? 'translateY(0)' : 'translateY(6px)',
+                      transition: `opacity 0.35s ease ${delay}ms, transform 0.35s ease ${delay}ms`,
+                    }}
+                  >
+                    {char === ' ' ? '\u00A0' : char}
+                  </span>
+                );
+              })}
+            </p>
+          </div>
         </div>
       </div>
     </div>

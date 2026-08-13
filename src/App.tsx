@@ -270,12 +270,9 @@ const ScissorsIcon = ({ className }: { className?: string }) => (
 
 const RazorIcon = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-    {/* Лезвие — вытянутый скошенный прямоугольник */}
-    <path d="M4 14 L15 5 L18 8 L7 17 Z" />
-    {/* Линия обуха лезвия (отделяет режущую кромку) */}
-    <line x1="6" y1="15.3" x2="16.3" y2="6.3" />
-    {/* Ручка */}
-    <path d="M7 17 L9.5 19.5 L12 17.5" />
+    <path d="M7 3h10v4h-10z" />
+    <path d="M12 7v4" />
+    <path d="M12 11a2 2 0 0 1 2 2v6a2 2 0 1 1 -4 0v-6a2 2 0 0 1 2 -2z" />
   </svg>
 );
 

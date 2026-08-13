@@ -56,6 +56,10 @@ const globalStyles = `
     100% { opacity: 0; visibility: hidden; }
   }
   .preloader-exit { animation: preloader-exit 0.6s ease forwards; }
+  @keyframes icon-pulse-glow {
+    0%   { box-shadow: 0 0 0 0 rgba(92,107,94,0.45); }
+    70%  { box-shadow: 0 0 0 10px rgba(92,107,94,0); }
+    100% { box-shadow: 0 0 0 0 rgba(92,107,94,0); }
 `;
 
 
@@ -1177,50 +1181,56 @@ const STEPS: TLStep[] = [
 // Text blocks sit further right (HTML layer, absolute positioning).
 
 const VB_W = 80;
-const VB_H = window.innerWidth < 768 ? 660 : 620;
-
-const ANCHORS = window.innerWidth < 768 ? [
-  { cx: 16, cy: 60  },
-  { cx: 10, cy: 210 },
-  { cx: 20, cy: 370 },
-  { cx: 18, cy: 570 },  // Уменьшил с 620 до 570
-] : [
-  { cx: 16, cy: 60  },
-  { cx: 10, cy: 210 },
-  { cx: 20, cy: 370 },
-  { cx: 18, cy: 530 },
-];
-
-// Icon circle centres — fixed at x=50, same cy as anchors
 const ICON_CX = 50;
 const ICON_R  = 22; // SVG-unit radius
-
-// Smooth cubic Bezier path through all 4 anchors with generous control-point
-// offsets for a flowing, organic wave — never crosses x=35 (no overlap with circles at x=50)
-const CURVE = [
-  `M ${ANCHORS[0].cx} ${ANCHORS[0].cy}`,
-  `C ${ANCHORS[0].cx + 14} ${ANCHORS[0].cy + 55}, ${ANCHORS[1].cx + 14} ${ANCHORS[1].cy - 55}, ${ANCHORS[1].cx} ${ANCHORS[1].cy}`,
-  `C ${ANCHORS[1].cx - 10} ${ANCHORS[1].cy + 55}, ${ANCHORS[2].cx + 10} ${ANCHORS[2].cy - 55}, ${ANCHORS[2].cx} ${ANCHORS[2].cy}`,
-  `C ${ANCHORS[2].cx + 14} ${ANCHORS[2].cy + 55}, ${ANCHORS[3].cx + 10} ${ANCHORS[3].cy - 55}, ${ANCHORS[3].cx} ${ANCHORS[3].cy}`,
-].join(' ');
-
 const PATH_LEN = 560;
+
+// Геометрия таймлайна реактивна к размеру экрана — пересчитывается при resize/повороте
+// телефона, а не один раз при загрузке файла (как было раньше)
+function useTimelineDims() {
+  const [isMobile, setIsMobile] = useState(() => window.innerWidth < 768);
+
+  useEffect(() => {
+    const check = () => setIsMobile(window.innerWidth < 768);
+    check();
+    window.addEventListener('resize', check);
+    return () => window.removeEventListener('resize', check);
+  }, []);
+
+  const vbH = isMobile ? 660 : 620;
+
+  const anchors = isMobile ? [
+    { cx: 16, cy: 60  },
+    { cx: 10, cy: 210 },
+    { cx: 20, cy: 370 },
+    { cx: 18, cy: 570 },
+  ] : [
+    { cx: 16, cy: 60  },
+    { cx: 10, cy: 210 },
+    { cx: 20, cy: 370 },
+    { cx: 18, cy: 530 },
+  ];
+
+  const curve = [
+    `M ${anchors[0].cx} ${anchors[0].cy}`,
+    `C ${anchors[0].cx + 14} ${anchors[0].cy + 55}, ${anchors[1].cx + 14} ${anchors[1].cy - 55}, ${anchors[1].cx} ${anchors[1].cy}`,
+    `C ${anchors[1].cx - 10} ${anchors[1].cy + 55}, ${anchors[2].cx + 10} ${anchors[2].cy - 55}, ${anchors[2].cx} ${anchors[2].cy}`,
+    `C ${anchors[2].cx + 14} ${anchors[2].cy + 55}, ${anchors[3].cx + 10} ${anchors[3].cy - 55}, ${anchors[3].cx} ${anchors[3].cy}`,
+  ].join(' ');
+
+  return { isMobile, vbH, anchors, curve };
+}
 
 const BezierTimeline = ({ inView }: { inView: boolean }) => {
   const [drawn, setDrawn] = useState(0);
-  const [isMobile, setIsMobile] = useState(false);
+  const { isMobile, vbH, anchors, curve } = useTimelineDims();
 
   useEffect(() => {
-    const checkMobile = () => setIsMobile(window.innerWidth < 768);
-    checkMobile();
-    window.addEventListener('resize', checkMobile);
-    return () => window.removeEventListener('resize', checkMobile);
-  }, []);
-
-  useEffect(() => {
-  if (!inView) return;
-  let start: number | null = null;
-  const duration = isMobile ? 9000 : 6000;
+    if (!inView) return;
+    let start: number | null = null;
+    // Раньше: 9000мс мобильный / 6000мс десктоп — компенсировали слишком ранний триггер.
+    // Теперь триггер стартует позже и осмысленнее (см. About), так что скорость можно вернуть к нормальной.
+    const duration = isMobile ? 5200 : 4200;
     const raf = (ts: number) => {
       if (!start) start = ts;
       const p = Math.min((ts - start) / duration, 1);
@@ -1231,28 +1241,28 @@ const BezierTimeline = ({ inView }: { inView: boolean }) => {
   }, [inView, isMobile]);
 
   // Each step reveals when the draw progress passes its section
-  const stepVisible = ANCHORS.map((_, i) => drawn >= (i * 0.22 + 0.15));
+  const stepVisible = anchors.map((_, i) => drawn >= (i * 0.22 + 0.15));
 
   // Pixel dimensions for the HTML overlay layer (1:1 with SVG viewBox)
   const pxW = 80;
-  const pxH = VB_H;
+  const pxH = vbH;
 
   return (
     <div className="flex gap-4 md:gap-6">
       {/* ── Left column: SVG curve + icon circles ── */}
       <div className="relative flex-shrink-0" style={{ width: pxW, height: pxH }}>
         <svg
-          viewBox={`0 0 ${VB_W} ${VB_H}`}
+          viewBox={`0 0 ${VB_W} ${vbH}`}
           width={pxW}
           height={pxH}
           aria-hidden="true"
           style={{ overflow: 'visible', position: 'absolute', top: 0, left: 0 }}
         >
           {/* Faint full-path background (always visible, very light) */}
-          <path d={CURVE} fill="none" stroke="#5C6B5E" strokeWidth="1.5" strokeDasharray={PATH_LEN} strokeDashoffset={PATH_LEN * (1 - drawn)} />
+          <path d={curve} fill="none" stroke="#5C6B5E" strokeWidth="1.5" strokeDasharray={PATH_LEN} strokeDashoffset={PATH_LEN * (1 - drawn)} />
           {/* Animated draw path */}
           <path
-            d={CURVE}
+            d={curve}
             fill="none"
             stroke="#5C6B5E"
             strokeWidth="1.5"
@@ -1261,7 +1271,7 @@ const BezierTimeline = ({ inView }: { inView: boolean }) => {
             strokeDashoffset={PATH_LEN * (1 - drawn)}
           />
           {/* Connector dots on the curve + icon circles */}
-          {ANCHORS.map((a, i) => (
+          {anchors.map((a, i) => (
             <g key={i} style={{ opacity: stepVisible[i] ? 1 : 0, transition: 'opacity 0.5s ease' }}>
               {/* Small dot on the curve */}
               <circle cx={a.cx} cy={a.cy} r={3.5} fill="#5C6B5E" />
@@ -1277,7 +1287,7 @@ const BezierTimeline = ({ inView }: { inView: boolean }) => {
               <circle
                 cx={ICON_CX} cy={a.cy} r={ICON_R}
                 fill="#f4f6f8"
-stroke="rgba(92,107,94,0.25)"
+                stroke="rgba(92,107,94,0.25)"
                 strokeWidth="1.2"
               />
             </g>
@@ -1285,38 +1295,40 @@ stroke="rgba(92,107,94,0.25)"
         </svg>
 
         {/* Icon images centred on each circle (HTML overlay) */}
-        {ANCHORS.map((a, i) => {
+        {anchors.map((a, i) => {
           const step = STEPS[i];
           const iconSize = 22;
           return (
             <div
-  key={`ic-${i}`}
-  className="absolute flex items-center justify-center group/icon"
-  style={{
-    left: ICON_CX - iconSize / 2 - 4,
-    top: a.cy - iconSize / 2 - 4,
-    width: iconSize + 8,
-    height: iconSize + 8,
-    opacity: stepVisible[i] ? 1 : 0,
-    transform: stepVisible[i] ? 'scale(1)' : 'scale(0.5)',
-    transition: 'opacity 0.4s ease 0.15s, transform 0.4s cubic-bezier(0.34,1.56,0.64,1) 0.15s',
-    cursor: 'default',
-  }}
->
-  <div
-    className="flex items-center justify-center rounded-full transition-all duration-300 group-hover/icon:scale-125"
-    style={{
-      width: iconSize,
-      height: iconSize,
-    }}
-  >
-    <step.Icon 
-  color="#5C6B5E" 
-  size={iconSize} 
-      className="w-full h-full transition-all duration-300"
-    />
-  </div>
-</div>
+              key={`ic-${i}`}
+              className="absolute flex items-center justify-center group/icon"
+              style={{
+                left: ICON_CX - iconSize / 2 - 4,
+                top: a.cy - iconSize / 2 - 4,
+                width: iconSize + 8,
+                height: iconSize + 8,
+                opacity: stepVisible[i] ? 1 : 0,
+                transform: stepVisible[i] ? 'scale(1)' : 'scale(0.5)',
+                transition: 'opacity 0.4s ease 0.15s, transform 0.4s cubic-bezier(0.34,1.56,0.64,1) 0.15s',
+                cursor: 'default',
+              }}
+            >
+              <div
+                className="flex items-center justify-center rounded-full transition-all duration-300 group-hover/icon:scale-125"
+                style={{
+                  width: iconSize,
+                  height: iconSize,
+                  // Короткая вспышка вокруг иконки ровно в момент появления шага
+                  animation: stepVisible[i] ? 'icon-pulse-glow 0.9s ease-out 0.2s' : 'none',
+                }}
+              >
+                <step.Icon
+                  color="#5C6B5E"
+                  size={iconSize}
+                  className="w-full h-full transition-all duration-300"
+                />
+              </div>
+            </div>
           );
         })}
       </div>
@@ -1328,7 +1340,7 @@ stroke="rgba(92,107,94,0.25)"
             key={i}
             className="absolute"
             style={{
-              top: `${(ANCHORS[i].cy - 24) / pxH * 100}%`,
+              top: `${(anchors[i].cy - 24) / pxH * 100}%`,
               left: 0,
               right: 0,
               opacity: stepVisible[i] ? 1 : 0,
@@ -1337,8 +1349,8 @@ stroke="rgba(92,107,94,0.25)"
             }}
           >
             <div className="text-sm font-bold tracking-wider mb-0.5" style={{ color: '#5C6B5E' }}>
-  {step.year}
-</div>
+              {step.year}
+            </div>
             <div className="font-serif text-lg font-bold text-gray-800 leading-tight mb-1">
               {step.title}
             </div>
@@ -1741,6 +1753,11 @@ const About = () => {
   
   // ИСПРАВЛЕНО: просто используем inView, без isVisible
   const showContent = inView;
+
+  // Отдельный, более поздний триггер именно для таймлайна: стартует, когда сам блок
+  // таймлайна реально доскроллен в зону видимости (а не сразу с началом секции "Обо мне")
+  const { ref: timelineRef, inView: timelineInView } = useInView(0.35);
+  const timelineDims = useTimelineDims();
   
   return (
     <section id="about" className="py-24 md:py-36 bg-white">
@@ -1802,9 +1819,9 @@ const About = () => {
   <p>Опираясь на этот опыт, я создала собственные средства для ухода за волосами и открыла свою студию — пространство, где профессиональный уход, красота и комфорт объединены в одном месте.</p>
 </div>
 
-            {/* Timeline */}
-<div className="relative" style={{ height: VB_H + 80 }}>
-  <BezierTimeline inView={showContent} />
+            {/* Timeline — свой триггер (см. выше), не зависит от showContent */}
+<div ref={timelineRef} className="relative" style={{ height: timelineDims.vbH + 80 }}>
+  <BezierTimeline inView={timelineInView} />
 </div>
 
 <div className="mt-8 md:mt-6 text-right pr-2" style={{ opacity: showContent ? 1 : 0, transform: showContent ? 'translateY(0)' : 'translateY(12px)', transition: 'opacity 0.7s ease 5.5s, transform 0.7s ease 5.5s' }}>

@@ -313,12 +313,13 @@ const SplitHoverText = ({ text, className = '', noWrap = false }: { text: string
 // SPLIT TEXT  (entrance animation for hero)
 // ─────────────────────────────────────────────
 
-const SplitText = ({ text, className = '', delay = 0 }: { text: string; className?: string; delay?: number }) => {
+const SplitText = ({ text, className = '', delay = 0, active = true }: { text: string; className?: string; delay?: number; active?: boolean }) => {
   const [visible, setVisible] = useState(false);
   useEffect(() => {
+    if (!active) return;
     const t = setTimeout(() => setVisible(true), delay);
     return () => clearTimeout(t);
-  }, [delay]);
+  }, [delay, active]);
   return (
     <span className={className} aria-label={text}>
       {text.split('').map((char, i) => (
@@ -1552,7 +1553,7 @@ const Header = () => {
 // HERO
 // ─────────────────────────────────────────────
 
-const Hero = () => {
+const Hero = ({ ready }: { ready: boolean }) => {
   const [scrollY, setScrollY] = useState(0);
   const [isMobile, setIsMobile] = useState(false);
 
@@ -1598,13 +1599,13 @@ const Hero = () => {
             style={{ textShadow: '0 2px 8px rgba(0,0,0,0.15)' }}>
             Слышу, что{' '}
             <span className="whitespace-nowrap" style={{ color: heroColor }}>
-              <SplitText text="вы хотите" delay={300} />
-            </span>
-            <br />
-            Делаю, как{' '}
-            <span className="whitespace-nowrap" style={{ color: heroColor }}>
-              <SplitText text="вы мечтаете" delay={1000} />
-            </span>
+  <SplitText text="вы хотите" delay={300} active={ready} />
+</span>
+<br />
+Делаю, как{' '}
+<span className="whitespace-nowrap" style={{ color: heroColor }}>
+  <SplitText text="вы мечтаете" delay={1000} active={ready} />
+</span>
           </h1>
 
           <div className="mt-9 md:mt-10 flex justify-center md:justify-start">
@@ -2781,7 +2782,7 @@ function App() {
       <div className="bg-white min-h-screen font-sans">
         <Header />
         <main>
-          <Hero />
+          <Hero ready={!loading} />
           <About />
           <Services />
           <WhyMe />

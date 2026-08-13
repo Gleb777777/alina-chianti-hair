@@ -271,16 +271,13 @@ const ScissorsIcon = ({ className }: { className?: string }) => (
 const ClippersIcon = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
     {/* Корпус машинки */}
-    <rect x="7" y="2" width="10" height="13" rx="2" />
-    {/* Кнопка/индикатор на корпусе */}
-    <line x1="10" y1="6.5" x2="14" y2="6.5" />
-    {/* Лезвие снизу */}
-    <rect x="8.5" y="15" width="7" height="2.5" rx="0.5" />
-    {/* Зубцы лезвия — разной длины, как у настоящей машинки */}
-    <line x1="9.5" y1="17.5" x2="9.5" y2="20" />
-    <line x1="11.5" y1="17.5" x2="11.5" y2="21.5" />
-    <line x1="13.5" y1="17.5" x2="13.5" y2="20" />
-    <line x1="15" y1="17.5" x2="15" y2="19.5" />
+    <rect x="6" y="3" width="10" height="12" rx="2.5" />
+    {/* Кнопка включения */}
+    <circle cx="15" cy="7.5" r="1" fill="currentColor" stroke="none" />
+    {/* Лезвие */}
+    <rect x="7" y="15" width="8" height="2" rx="0.5" />
+    {/* Зубцы лезвия — зигзаг, как у настоящей насадки */}
+    <path d="M7 17 L8.6 20.5 L10.2 17 L11.8 20.5 L13.4 17 L15 20.5" />
   </svg>
 );
 

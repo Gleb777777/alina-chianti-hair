@@ -940,10 +940,10 @@ const Preloader = ({ onFinish }: { onFinish: () => void }) => {
 
   useEffect(() => {
     // Минимальное время показа, чтобы анимация всегда успевала доиграть красиво
-    const minTimer = setTimeout(() => setLeaving(true), 1600);
+    const minTimer = setTimeout(() => setLeaving(true), 2600);
 
     // На случай медленной загрузки — не держим экран дольше 4с
-    const maxTimer = setTimeout(() => setLeaving(true), 4000);
+    const maxTimer = setTimeout(() => setLeaving(true), 5000);
 
     return () => {
       clearTimeout(minTimer);
@@ -989,7 +989,7 @@ const Preloader = ({ onFinish }: { onFinish: () => void }) => {
               strokeDasharray="220"
               strokeDashoffset="220"
               style={{
-                animation: 'preloader-draw 1.6s cubic-bezier(0.65,0,0.35,1) forwards',
+                animation: 'preloader-draw 2.6s cubic-bezier(0.65,0,0.35,1) forwards',
                 transformOrigin: 'center',
                 transform: 'rotate(-90deg)',
               }}
@@ -999,7 +999,7 @@ const Preloader = ({ onFinish }: { onFinish: () => void }) => {
         </div>
 
         {/* Название + подпись */}
-        <div className="text-center" style={{ animation: 'preloader-text-fade 1.6s ease forwards' }}>
+        <div className="text-center" style={{ animation: 'preloader-text-fade 2.6s ease forwards' }}>
           <p className="font-serif text-xl font-semibold text-gray-800 tracking-wide">
             Alina Chianti
           </p>

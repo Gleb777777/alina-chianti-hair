@@ -2782,10 +2782,10 @@ const Contact = () => {
           <div ref={ref} className="flex flex-col gap-4">
             {items.map(({ icon: Icon, label, content, href }, i) => (
               <div key={label}
-                className="flex items-center gap-5 bg-gray-50 rounded-2xl px-7 py-6 border border-gray-100 cursor-default transition-all duration-300 hover:scale-[1.02]"
-                style={{ opacity: inView ? 1 : 0, transform: inView ? undefined : 'translateY(20px)', transitionDelay: `${i * 0.8}s` }}
-                onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.borderColor = '#c8d4dd'; (e.currentTarget as HTMLDivElement).style.boxShadow = '0 8px 24px rgba(92,107,94,0.08)'; }}
-                onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.borderColor = ''; (e.currentTarget as HTMLDivElement).style.boxShadow = ''; }}>
+  className="flex items-center gap-5 bg-gray-50 rounded-2xl px-7 py-6 border border-gray-100 cursor-default transition-all duration-300 hover:scale-[1.02]"
+  style={{ opacity: inView ? 1 : 0, transform: inView ? undefined : 'translateY(20px)', transitionDelay: inView ? '0s' : `${i * 0.8}s` }}
+  onMouseEnter={e => { (e.currentTarget as HTMLDivElement).style.borderColor = '#c8d4dd'; (e.currentTarget as HTMLDivElement).style.boxShadow = '0 8px 24px rgba(92,107,94,0.08)'; }}
+  onMouseLeave={e => { (e.currentTarget as HTMLDivElement).style.borderColor = ''; (e.currentTarget as HTMLDivElement).style.boxShadow = ''; }}>
                 <div className="w-11 h-11 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: 'rgba(92,107,94,0.08)' }}>
                   <Icon className="w-5 h-5" style={{ color: '#5C6B5E' }} />
                 </div>

@@ -863,12 +863,12 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId, demoIndex 
     images.forEach((_, index) => {
       setTimeout(() => {
         setVisibleImages(prev => [...prev, index]);
-      }, index * 150); // 150ms задержка между карточками
+      }, index * 300); // 300ms задержка между карточками — неторопливый каскад
     });
 
     if (!demoShownRef.current) {
         demoShownRef.current = true;
-        const demoStart = groupDelay * 1000 + images.length * 150 + 500;
+        const demoStart = groupDelay * 1000 + images.length * 300 + 500;
         const demoOn = setTimeout(() => setHoveredIndex(demoIndex), demoStart);
         const demoOff = setTimeout(() => setHoveredIndex(null), demoStart + 750);
         return () => { clearTimeout(demoOn); clearTimeout(demoOff); };
@@ -905,23 +905,22 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId, demoIndex 
       {/* Десктопная версия — карусель, карточки крупнее и с меньшим нахлёстом */}
       <div className="hidden md:block relative h-80 w-full">
         {images.map((img, i) => {
-          const isHovered = hoveredIndex === i;
-          const offset = (i - (images.length - 1) / 2) * 145;
-          const isVisible = visibleImages.includes(i);
-          
-          return (
-            <div
-              key={img.src}
-              className="absolute w-64 h-80 rounded-2xl overflow-hidden shadow-xl cursor-pointer"
-              style={{
-                left: '50%',
-                top: 0,
-                transform: `translateX(calc(-50% + ${offset}px)) translateY(${isHovered ? -14 : 0}px) scale(${isHovered ? 1.1 : 1}) rotate(${isHovered ? 0 : (i % 2 === 0 ? -4 : 4)}deg)`,
-                zIndex: isHovered ? 20 : i + 1,
-                opacity: isVisible ? 1 : 0,
-                transition: `transform 0.5s ease-out, box-shadow 0.3s ease, opacity 0.5s ease`,
-                transitionDelay: isVisible ? '0s' : `${groupDelay + i * 0.15}s`
-              }}
+  const isHovered = hoveredIndex === i;
+  const offset = (i - (images.length - 1) / 2) * 145;
+  const isVisible = visibleImages.includes(i);
+  
+  return (
+    <div
+      key={img.src}
+      className="absolute w-64 h-80 rounded-2xl overflow-hidden shadow-xl cursor-pointer"
+      style={{
+        left: '50%',
+        top: 0,
+        transform: `translateX(calc(-50% + ${offset}px)) translateY(${isHovered ? -14 : 0}px) scale(${isHovered ? 1.1 : 1}) rotate(${isHovered ? 0 : (i % 2 === 0 ? -4 : 4)}deg)`,
+        zIndex: isHovered ? 20 : i + 1,
+        opacity: isVisible ? 1 : 0,
+        transition: `transform 0.5s ease-out, box-shadow 0.3s ease, opacity 0.6s ease`,
+      }}
               onMouseEnter={() => setHoveredIndex(i)}
               onMouseLeave={() => setHoveredIndex(null)}
             >

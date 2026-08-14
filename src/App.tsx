@@ -63,6 +63,7 @@ const globalStyles = `
     0%   { box-shadow: 0 0 0 0 rgba(92,107,94,0.45); }
     70%  { box-shadow: 0 0 0 10px rgba(92,107,94,0); }
     100% { box-shadow: 0 0 0 0 rgba(92,107,94,0); }
+  }
   @keyframes box-pop {
     0% { opacity: 0; transform: scale(0.3); }
     60% { opacity: 1; transform: scale(1.25); }

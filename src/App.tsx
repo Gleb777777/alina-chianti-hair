@@ -68,6 +68,13 @@ const globalStyles = `
     60% { opacity: 1; transform: scale(1.25); }
     100% { opacity: 1; transform: scale(1); }
   }
+  @keyframes cart-bounce {
+    0%   { transform: scale(1) rotate(0deg); }
+    30%  { transform: scale(1.3) rotate(-8deg); }
+    55%  { transform: scale(0.95) rotate(5deg); }
+    75%  { transform: scale(1.1) rotate(-2deg); }
+    100% { transform: scale(1) rotate(0deg); }
+  }
 `;
 
 
@@ -1541,6 +1548,42 @@ const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const { cartCount } = useCart();
+
+  // Пружинистая анимация корзины при добавлении товара
+  const [cartBounce, setCartBounce] = useState(false);
+  const prevCartCountRef = useRef(cartCount);
+
+  useEffect(() => {
+    if (cartCount > prevCartCountRef.current) {
+      setCartBounce(true);
+      const t = setTimeout(() => setCartBounce(false), 500);
+      prevCartCountRef.current = cartCount;
+      return () => clearTimeout(t);
+    }
+    prevCartCountRef.current = cartCount;
+  }, [cartCount]);
+
+  // Подсветка активного раздела при скролле
+  const sectionIds = ['about', 'services', 'portfolio', 'products', 'testimonials', 'contact'];
+  const [activeSection, setActiveSection] = useState('');
+
+  useEffect(() => {
+    const onScroll = () => {
+      const offset = 150;
+      let current = '';
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= offset) {
+          current = id;
+        }
+      }
+      setActiveSection(current);
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    onScroll();
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
   
   useEffect(() => {
     const fn = () => setIsScrolled(window.scrollY > 30);
@@ -1592,7 +1635,7 @@ const Header = () => {
 >
   <svg
     className="w-7 h-7 transition-all duration-300"
-    style={{ color: '#5C6B5E' }}
+    style={{ color: '#5C6B5E', animation: cartBounce ? 'cart-bounce 0.5s ease' : 'none' }}
     fill="none"
     stroke="currentColor"
     viewBox="0 0 24 24"
@@ -1600,45 +1643,11 @@ const Header = () => {
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
   </svg>
 
-  {/* Коробки внутри корзины — появляются/пропадают в зависимости от реального содержимого */}
-  <div className="absolute pointer-events-none" style={{ left: 9, top: 15.5, width: 12, height: 8 }}>
-    <div
-      className="absolute w-[4.5px] h-[4.5px] rounded-[1px]"
-      style={{
-        left: 0, top: 3,
-        backgroundColor: '#5C6B5E',
-        opacity: cartCount >= 1 ? 1 : 0,
-        transform: cartCount >= 1 ? 'scale(1)' : 'scale(0.3)',
-        transition: cartCount >= 1 ? 'none' : 'opacity 0.2s ease, transform 0.2s ease',
-        animation: cartCount >= 1 ? 'box-pop 0.4s ease-out' : 'none',
-      }}
-    />
-    <div
-      className="absolute w-[4.5px] h-[4.5px] rounded-[1px]"
-      style={{
-        left: 7, top: 3,
-        backgroundColor: '#5C6B5E',
-        opacity: cartCount >= 2 ? 1 : 0,
-        transform: cartCount >= 2 ? 'scale(1)' : 'scale(0.3)',
-        transition: cartCount >= 2 ? 'none' : 'opacity 0.2s ease, transform 0.2s ease',
-        animation: cartCount >= 2 ? 'box-pop 0.4s ease-out' : 'none',
-      }}
-    />
-    <div
-      className="absolute w-[4.5px] h-[4.5px] rounded-[1px]"
-      style={{
-        left: 3.5, top: 0,
-        backgroundColor: '#5C6B5E',
-        opacity: cartCount >= 3 ? 1 : 0,
-        transform: cartCount >= 3 ? 'scale(1)' : 'scale(0.3)',
-        transition: cartCount >= 3 ? 'none' : 'opacity 0.2s ease, transform 0.2s ease',
-        animation: cartCount >= 3 ? 'box-pop 0.4s ease-out' : 'none',
-      }}
-    />
-  </div>
-
   {cartCount > 0 && (
-    <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full text-white text-xs font-bold flex items-center justify-center transition-transform duration-300 hover:scale-125" style={{ backgroundColor: '#5C6B5E' }}>
+    <span
+      className="absolute -top-1 -right-1 w-5 h-5 rounded-full text-white text-xs font-bold flex items-center justify-center transition-transform duration-300 hover:scale-125"
+      style={{ backgroundColor: '#5C6B5E', animation: cartBounce ? 'cart-bounce 0.5s ease' : 'none' }}
+    >
       {cartCount}
     </span>
   )}

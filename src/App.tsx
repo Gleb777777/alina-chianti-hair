@@ -1610,16 +1610,23 @@ const Header = () => {
               <SplitHoverText text="Alina Chianti" className="font-serif text-2xl md:text-3xl font-semibold text-gray-800" />
             </a>
             <nav className="hidden lg:flex flex-1 items-center justify-center gap-8 xl:gap-12 mt-1 ml-10">
-              {items.map(item => (
-                <a key={item.label} href={item.href}
-                  className="relative text-gray-600 text-sm xl:text-base font-medium tracking-wide whitespace-nowrap group transition-colors duration-300"
-                  onMouseEnter={e => (e.currentTarget.style.color = '#5C6B5E')}
-                  onMouseLeave={e => (e.currentTarget.style.color = '')}>
-                  {item.label}
-                  <span className="absolute left-0 -bottom-1 w-0 h-0.5 transition-all duration-300 group-hover:w-full" style={{ backgroundColor: '#5C6B5E' }} />
-                </a>
-              ))}
-            </nav>
+  {items.map(item => {
+    const isActive = activeSection === item.href.slice(1);
+    return (
+      <a key={item.label} href={item.href}
+        className="relative text-sm xl:text-base font-medium tracking-wide whitespace-nowrap group transition-colors duration-300"
+        style={{ color: isActive ? '#5C6B5E' : '#4b5563' }}
+        onMouseEnter={e => (e.currentTarget.style.color = '#5C6B5E')}
+        onMouseLeave={e => (e.currentTarget.style.color = isActive ? '#5C6B5E' : '#4b5563')}>
+        {item.label}
+        <span
+          className="absolute left-0 -bottom-1 h-0.5 transition-all duration-300 group-hover:w-full"
+          style={{ backgroundColor: '#5C6B5E', width: isActive ? '100%' : '0%' }}
+        />
+      </a>
+    );
+  })}
+</nav>
             
             {/* Иконка корзины */}
             <button
@@ -1660,16 +1667,23 @@ const Header = () => {
           {menuOpen && (
             <div className="lg:hidden bg-white border-t border-gray-100 rounded-b-2xl shadow-xl">
               <nav className="flex flex-col gap-4 py-4 px-6">
-                {items.map(item => (
-                  <a key={item.label} href={item.href}
-                  className="relative text-gray-600 text-sm xl:text-base font-medium tracking-wide whitespace-nowrap group transition-colors duration-300"
-                  onMouseEnter={e => (e.currentTarget.style.color = '#5C6B5E')}
-                  onMouseLeave={e => (e.currentTarget.style.color = '')}>
-                  {item.label}
-                  <span className="absolute left-0 -bottom-1 w-0 h-0.5 transition-all duration-300 group-hover:w-2/5" style={{ backgroundColor: '#5C6B5E' }} />
-                </a>
-                ))}
-              </nav>
+  {items.map(item => {
+    const isActive = activeSection === item.href.slice(1);
+    return (
+      <a key={item.label} href={item.href}
+      className="relative text-sm xl:text-base font-medium tracking-wide whitespace-nowrap group transition-colors duration-300"
+      style={{ color: isActive ? '#5C6B5E' : '#4b5563' }}
+      onMouseEnter={e => (e.currentTarget.style.color = '#5C6B5E')}
+      onMouseLeave={e => (e.currentTarget.style.color = isActive ? '#5C6B5E' : '#4b5563')}>
+      {item.label}
+      <span
+        className="absolute left-0 -bottom-1 h-0.5 transition-all duration-300 group-hover:w-2/5"
+        style={{ backgroundColor: '#5C6B5E', width: isActive ? '40%' : '0%' }}
+      />
+    </a>
+    );
+  })}
+</nav>
             </div>
           )}
         </div>

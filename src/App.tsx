@@ -270,14 +270,14 @@ const ScissorsIcon = ({ className }: { className?: string }) => (
 
 const CombIcon = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-    {/* Планка расчёски */}
-    <line x1="3" y1="5" x2="21" y2="5" />
-    {/* Зубцы — ровные, одинаковой длины, с равным шагом */}
-    <line x1="4.5" y1="5" x2="4.5" y2="20" />
-    <line x1="8"   y1="5" x2="8"   y2="20" />
-    <line x1="11.5" y1="5" x2="11.5" y2="20" />
-    <line x1="15"  y1="5" x2="15"  y2="20" />
-    <line x1="18.5" y1="5" x2="18.5" y2="20" />
+    {/* Спинка расчёски — сплошная, плотная, контрастирует с тонкими зубцами */}
+    <rect x="3" y="4" width="18" height="3" rx="1.5" fill="currentColor" stroke="none" />
+    {/* Тонкие зубцы */}
+    <line x1="5"    y1="7" x2="5"    y2="19" />
+    <line x1="8.25" y1="7" x2="8.25" y2="19" />
+    <line x1="11.5" y1="7" x2="11.5" y2="19" />
+    <line x1="14.75" y1="7" x2="14.75" y2="19" />
+    <line x1="18"   y1="7" x2="18"   y2="19" />
   </svg>
 );
 

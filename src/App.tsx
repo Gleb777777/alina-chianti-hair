@@ -269,15 +269,17 @@ const ScissorsIcon = ({ className }: { className?: string }) => (
 );
 
 const CombIcon = ({ className }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-    {/* Спинка расчёски — сплошная, плотная, контрастирует с тонкими зубцами */}
-    <rect x="3" y="4" width="18" height="3" rx="1.5" fill="currentColor" stroke="none" />
-    {/* Тонкие зубцы */}
-    <line x1="5"    y1="7" x2="5"    y2="19" />
-    <line x1="8.25" y1="7" x2="8.25" y2="19" />
-    <line x1="11.5" y1="7" x2="11.5" y2="19" />
-    <line x1="14.75" y1="7" x2="14.75" y2="19" />
-    <line x1="18"   y1="7" x2="18"   y2="19" />
+  <svg className={className} viewBox="0 0 24 24" fill="currentColor" stroke="none">
+    {/* Ручка — вытянутая капсула снизу */}
+    <rect x="9" y="15" width="6" height="8" rx="3" />
+    {/* Спинка — широкая плашка, соединяет ручку и зубцы */}
+    <rect x="4" y="10.5" width="16" height="4" rx="2" />
+    {/* Зубцы — отдельные капсулы с закруглёнными кончиками */}
+    <rect x="4.5"  y="2" width="2.2" height="9.5" rx="1.1" />
+    <rect x="7.9"  y="2" width="2.2" height="9.5" rx="1.1" />
+    <rect x="11.3" y="2" width="2.2" height="9.5" rx="1.1" />
+    <rect x="14.7" y="2" width="2.2" height="9.5" rx="1.1" />
+    <rect x="18.1" y="2" width="2.2" height="9.5" rx="1.1" />
   </svg>
 );
 

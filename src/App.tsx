@@ -826,12 +826,12 @@ const StackedSection = ({ testimonials, inView }: { testimonials: { text: string
   onMouseLeave={e => (e.currentTarget.style.boxShadow = '')}
 >
   <span
-    className="absolute -top-2 left-3 font-serif select-none pointer-events-none"
-    style={{ fontSize: '5.5rem', lineHeight: 1, color: '#5C6B5E', opacity: 0.08 }}
-    aria-hidden="true"
-  >
-    "
-  </span>
+  className="absolute -top-2 right-3 font-serif select-none pointer-events-none"
+  style={{ fontSize: '5.5rem', lineHeight: 1, color: '#5C6B5E', opacity: 0.08 }}
+  aria-hidden="true"
+>
+  "
+</span>
   <div className="flex gap-1 mb-3 relative z-10">
     {[...Array(5)].map((_, j) => (
       <Star key={j} className="w-5 h-5 fill-current" style={{ color: '#5C6B5E' }} />
@@ -2573,7 +2573,7 @@ const Products = () => {
           </p>
           <button
   onClick={() => openTelegram('Здравствуйте! \nИнтересует консультация по подбору продукции.\nРасскажите, пожалуйста, подробнее.')}
-  className="group inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 font-medium transition-all duration-300 hover:shadow-lg active:scale-95"
+  className="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 font-medium transition-all duration-300 hover:shadow-lg active:scale-95"
   style={{ borderColor: '#5C6B5E', color: '#5C6B5E' }}
   onMouseEnter={e => {
     e.currentTarget.style.backgroundColor = '#5C6B5E';
@@ -2585,9 +2585,6 @@ const Products = () => {
   }}
 >
   Получить консультацию
-  <svg className="w-4 h-4 -mr-1 opacity-0 group-hover:opacity-100 group-hover:translate-x-0.5 transition-all duration-300" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ transform: 'translateX(-6px)' }}>
-    <path d="M5 12h14M13 6l6 6-6 6" />
-  </svg>
 </button>
           <p className="text-[10px] text-gray-400 text-center mt-3 max-w-xs mx-auto">
             Нажимая на кнопку, вы даете согласие на обработку персональных данных

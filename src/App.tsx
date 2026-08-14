@@ -843,16 +843,17 @@ const StackedSection = ({ testimonials, inView }: { testimonials: { text: string
 // SOCIAL BUTTON
 // ─────────────────────────────────────────────
 
-const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId }: { 
+const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId, demoIndex = 0 }: { 
   images: { src: string; label: string }[]; 
   title: string; 
   inView: boolean; 
   groupDelay?: number;
   sectionId?: string;
+  demoIndex?: number;
 }) => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [visibleImages, setVisibleImages] = useState<number[]>([]);
-  const demoPlayedRef = useRef(false);
+  const demoShownRef = useRef(false);
   
   // Анимация появления карточек + одноразовая демо-подсказка ("первая карточка сама выезжает")
   useEffect(() => {
@@ -865,16 +866,13 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId }: {
       }, index * 150); // 150ms задержка между карточками
     });
 
-    if (!demoPlayedRef.current) {
-      demoPlayedRef.current = true;
-      // Ждём, пока все карточки долистают появление + сдвиг по groupDelay этой конкретной строки
-      const demoDelay = images.length * 150 + groupDelay * 1000 + 500;
-      const showTimer = setTimeout(() => setHoveredIndex(0), demoDelay);
-      const hideTimer = setTimeout(() => setHoveredIndex(null), demoDelay + 750);
-      return () => {
-        clearTimeout(showTimer);
-        clearTimeout(hideTimer);
-      };
+    if (!demoShownRef.current) {
+        demoShownRef.current = true;
+        const demoStart = images.length * 150 + 500;
+        const demoOn = setTimeout(() => setHoveredIndex(demoIndex), demoStart);
+        const demoOff = setTimeout(() => setHoveredIndex(null), demoStart + 750);
+        return () => { clearTimeout(demoOn); clearTimeout(demoOff); };
+      }
     }
   }, [inView, images.length, groupDelay]);
   
@@ -2023,13 +2021,13 @@ onMouseLeave={e => { if (filter !== f) { (e.currentTarget as HTMLButtonElement).
         </div>
         <div ref={ref} className="space-y-12">
   {(filter === 'Все' || filter === 'Стрижки') && (
-    <ImageRow images={portfolioRows.female} title="Женские стрижки" inView={inView} groupDelay={0} sectionId="female-haircuts" />
+    <ImageRow images={portfolioRows.female} title="Женские стрижки" inView={inView} groupDelay={0} sectionId="female-haircuts" demoIndex={1} />
   )}
   {(filter === 'Все' || filter === 'Стрижки') && (
-    <ImageRow images={portfolioRows.male} title="Мужские стрижки" inView={inView} groupDelay={1.2} sectionId="male-haircuts" />
+    <ImageRow images={portfolioRows.male} title="Мужские стрижки" inView={inView} groupDelay={1.2} sectionId="male-haircuts" demoIndex={2} />
   )}
   {(filter === 'Все' || filter === 'Окрашивания') && (
-    <ImageRow images={portfolioRows.color} title="Окрашивания" inView={inView} groupDelay={2.4} sectionId="coloring" />
+    <ImageRow images={portfolioRows.color} title="Окрашивания" inView={inView} groupDelay={2.4} sectionId="coloring" demoIndex={1} />
   )}
 </div>
         <p className="text-center mt-10 text-gray-400 text-sm">

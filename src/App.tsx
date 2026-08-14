@@ -268,6 +268,19 @@ const ScissorsIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
+const CombIcon = ({ className }: { className?: string }) => (
+  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+    {/* Планка расчёски */}
+    <line x1="3" y1="5" x2="21" y2="5" />
+    {/* Зубцы — ровные, одинаковой длины, с равным шагом */}
+    <line x1="4.5" y1="5" x2="4.5" y2="20" />
+    <line x1="8"   y1="5" x2="8"   y2="20" />
+    <line x1="11.5" y1="5" x2="11.5" y2="20" />
+    <line x1="15"  y1="5" x2="15"  y2="20" />
+    <line x1="18.5" y1="5" x2="18.5" y2="20" />
+  </svg>
+);
+
 const RazorIcon = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
     <path d="M7 3h10v4h-10z" />
@@ -1028,8 +1041,8 @@ const Preloader = ({ onFinish }: { onFinish: () => void }) => {
 // ─────────────────────────────────────────────
 
 const services = [
-  { title: 'Женская стрижка', price: '1500₽', icon: ScissorsIcon },
-  { title: 'Мужская стрижка', price: '1500₽', icon: RazorIcon },
+  { title: 'Женская стрижка', price: '1500₽', icon: CombIcon },
+  { title: 'Мужская стрижка', price: '1500₽', icon: ScissorsIcon },
   { title: 'Окрашивание',     price: '4000₽', icon: DropletIcon },
 ];
 

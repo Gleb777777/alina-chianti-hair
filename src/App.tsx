@@ -852,31 +852,44 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId }: {
 }) => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [visibleImages, setVisibleImages] = useState<number[]>([]);
+  const demoPlayedRef = useRef(false);
   
-  // Анимация появления карточек
+  // Анимация появления карточек + одноразовая демо-подсказка ("первая карточка сама выезжает")
   useEffect(() => {
-    if (inView) {
-      setVisibleImages([]);
-      images.forEach((_, index) => {
-        setTimeout(() => {
-          setVisibleImages(prev => [...prev, index]);
-        }, index * 150); // 150ms задержка между карточками
-      });
+    if (!inView) return;
+
+    setVisibleImages([]);
+    images.forEach((_, index) => {
+      setTimeout(() => {
+        setVisibleImages(prev => [...prev, index]);
+      }, index * 150); // 150ms задержка между карточками
+    });
+
+    if (!demoPlayedRef.current) {
+      demoPlayedRef.current = true;
+      // Ждём, пока все карточки долистают появление + сдвиг по groupDelay этой конкретной строки
+      const demoDelay = images.length * 150 + groupDelay * 1000 + 500;
+      const showTimer = setTimeout(() => setHoveredIndex(0), demoDelay);
+      const hideTimer = setTimeout(() => setHoveredIndex(null), demoDelay + 750);
+      return () => {
+        clearTimeout(showTimer);
+        clearTimeout(hideTimer);
+      };
     }
-  }, [inView, images.length]);
+  }, [inView, images.length, groupDelay]);
   
   return (
     <div className="mb-10" id={sectionId}>
       <h3 className="font-serif text-lg font-semibold text-gray-700 mb-5 text-center">{title}</h3>
       
-      {/* Мобильная версия — горизонтальный скролл */}
+      {/* Мобильная версия — горизонтальный скролл, карточки увеличены */}
       <div className="md:hidden">
         <div className="flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory px-4"
           style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
           {images.map((img, i) => (
             <div
               key={img.src}
-              className="flex-shrink-0 w-64 h-80 rounded-2xl overflow-hidden shadow-lg snap-start"
+              className="flex-shrink-0 w-72 h-96 rounded-2xl overflow-hidden shadow-lg snap-start"
               style={{
                 opacity: inView ? 1 : 0,
                 transform: inView ? 'translateX(0)' : 'translateX(-50px)',
@@ -892,21 +905,21 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId }: {
         </div>
       </div>
       
-      {/* Десктопная версия — карусель с вылетом карточек */}
-      <div className="hidden md:block relative h-72 w-full">
+      {/* Десктопная версия — карусель, карточки крупнее и с меньшим нахлёстом */}
+      <div className="hidden md:block relative h-80 w-full">
         {images.map((img, i) => {
           const isHovered = hoveredIndex === i;
-          const offset = (i - (images.length - 1) / 2) * 115;
+          const offset = (i - (images.length - 1) / 2) * 145;
           const isVisible = visibleImages.includes(i);
           
           return (
             <div
               key={img.src}
-              className="absolute w-52 h-72 rounded-2xl overflow-hidden shadow-xl cursor-pointer"
+              className="absolute w-64 h-80 rounded-2xl overflow-hidden shadow-xl cursor-pointer"
               style={{
                 left: '50%',
                 top: 0,
-                transform: `translateX(calc(-50% + ${offset}px)) translateY(${isHovered ? -14 : 0}px) scale(${isHovered ? 1.12 : 1}) rotate(${isHovered ? 0 : (i % 2 === 0 ? -4 : 4)}deg)`,
+                transform: `translateX(calc(-50% + ${offset}px)) translateY(${isHovered ? -14 : 0}px) scale(${isHovered ? 1.1 : 1}) rotate(${isHovered ? 0 : (i % 2 === 0 ? -4 : 4)}deg)`,
                 zIndex: isHovered ? 20 : i + 1,
                 opacity: isVisible ? 1 : 0,
                 transition: `transform 0.5s ease-out, box-shadow 0.3s ease, opacity 0.5s ease`,

@@ -920,7 +920,7 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId, demoIndex 
                 zIndex: isHovered ? 20 : i + 1,
                 opacity: isVisible ? 1 : 0,
                 transition: `transform 0.5s ease-out, box-shadow 0.3s ease, opacity 0.5s ease`,
-                transitionDelay: isHovered ? '0s' : `${groupDelay + i * 0.15}s`
+                transitionDelay: isVisible ? '0s' : `${groupDelay + i * 0.15}s`
               }}
               onMouseEnter={() => setHoveredIndex(i)}
               onMouseLeave={() => setHoveredIndex(null)}

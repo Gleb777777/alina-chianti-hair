@@ -868,7 +868,7 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId, demoIndex 
 
     if (!demoShownRef.current) {
         demoShownRef.current = true;
-        const demoStart = images.length * 150 + 500;
+        const demoStart = groupDelay * 1000 + images.length * 150 + 500;
         const demoOn = setTimeout(() => setHoveredIndex(demoIndex), demoStart);
         const demoOff = setTimeout(() => setHoveredIndex(null), demoStart + 750);
         return () => { clearTimeout(demoOn); clearTimeout(demoOff); };

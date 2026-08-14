@@ -63,6 +63,11 @@ const globalStyles = `
     0%   { box-shadow: 0 0 0 0 rgba(92,107,94,0.45); }
     70%  { box-shadow: 0 0 0 10px rgba(92,107,94,0); }
     100% { box-shadow: 0 0 0 0 rgba(92,107,94,0); }
+  @keyframes box-pop {
+    0% { opacity: 0; transform: scale(0.3); }
+    60% { opacity: 1; transform: scale(1.25); }
+    100% { opacity: 1; transform: scale(1); }
+  }
 `;
 
 
@@ -1594,16 +1599,44 @@ const Header = () => {
   >
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
   </svg>
-  
-  {/* Анимация коробок при наведении */}
-  <div className="absolute -top-2 -right-2 opacity-0 hover:opacity-100 transition-opacity duration-300 pointer-events-none">
-    <div className="flex flex-col gap-0.5">
-      <div className="w-2.5 h-2.5 rounded-sm bg-[#5C6B5E] animate-ping" style={{ animationDuration: '0.6s' }} />
-      <div className="w-2.5 h-2.5 rounded-sm bg-[#5C6B5E] animate-ping" style={{ animationDuration: '0.8s', marginLeft: '3px' }} />
-      <div className="w-2.5 h-2.5 rounded-sm bg-[#5C6B5E] animate-ping" style={{ animationDuration: '1s' }} />
-    </div>
+
+  {/* Коробки внутри корзины — появляются/пропадают в зависимости от реального содержимого */}
+  <div className="absolute pointer-events-none" style={{ left: 9, top: 15.5, width: 12, height: 8 }}>
+    <div
+      className="absolute w-[4.5px] h-[4.5px] rounded-[1px]"
+      style={{
+        left: 0, top: 3,
+        backgroundColor: '#5C6B5E',
+        opacity: cartCount >= 1 ? 1 : 0,
+        transform: cartCount >= 1 ? 'scale(1)' : 'scale(0.3)',
+        transition: cartCount >= 1 ? 'none' : 'opacity 0.2s ease, transform 0.2s ease',
+        animation: cartCount >= 1 ? 'box-pop 0.4s ease-out' : 'none',
+      }}
+    />
+    <div
+      className="absolute w-[4.5px] h-[4.5px] rounded-[1px]"
+      style={{
+        left: 7, top: 3,
+        backgroundColor: '#5C6B5E',
+        opacity: cartCount >= 2 ? 1 : 0,
+        transform: cartCount >= 2 ? 'scale(1)' : 'scale(0.3)',
+        transition: cartCount >= 2 ? 'none' : 'opacity 0.2s ease, transform 0.2s ease',
+        animation: cartCount >= 2 ? 'box-pop 0.4s ease-out' : 'none',
+      }}
+    />
+    <div
+      className="absolute w-[4.5px] h-[4.5px] rounded-[1px]"
+      style={{
+        left: 3.5, top: 0,
+        backgroundColor: '#5C6B5E',
+        opacity: cartCount >= 3 ? 1 : 0,
+        transform: cartCount >= 3 ? 'scale(1)' : 'scale(0.3)',
+        transition: cartCount >= 3 ? 'none' : 'opacity 0.2s ease, transform 0.2s ease',
+        animation: cartCount >= 3 ? 'box-pop 0.4s ease-out' : 'none',
+      }}
+    />
   </div>
-  
+
   {cartCount > 0 && (
     <span className="absolute -top-1 -right-1 w-5 h-5 rounded-full text-white text-xs font-bold flex items-center justify-center transition-transform duration-300 hover:scale-125" style={{ backgroundColor: '#5C6B5E' }}>
       {cartCount}

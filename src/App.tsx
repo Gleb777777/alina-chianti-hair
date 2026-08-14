@@ -722,7 +722,10 @@ const AnimatedCounter = ({ target, label, inView, special, duration = 2000 }: {
               style={{ animation: 'infinity-flow 3.5s linear infinite' }} />
           </svg>
         ) : (
-          <p className="font-serif text-5xl md:text-6xl font-bold" style={{ color: '#5C6B5E' }}>{count}+</p>
+          <p className="font-serif text-5xl md:text-6xl font-bold flex items-start" style={{ color: '#5C6B5E' }}>
+  {count}
+  <span className="text-2xl md:text-3xl" style={{ marginTop: '0.15em' }}>+</span>
+</p>
         )}
       </div>
       <p className="text-gray-400 text-sm mt-2">{label}</p>
@@ -1925,8 +1928,14 @@ const ReasonCard = ({ text, index, inView }: { text: string; index: number; inVi
           />
         </div>
       )}
-      <div className="w-10 h-10 rounded-full flex items-center justify-center mb-5 relative z-10" style={{ backgroundColor: 'rgba(92,107,94,0.08)' }}>
-  <Check className="w-5 h-5" style={{ color: '#5C6B5E' }} />
+      <div
+  className="w-10 h-10 rounded-full flex items-center justify-center mb-5 relative z-10 transition-all duration-300"
+  style={{ backgroundColor: hovered ? '#5C6B5E' : 'rgba(92,107,94,0.08)' }}
+>
+  <Check
+    className="w-5 h-5 transition-all duration-300"
+    style={{ color: hovered ? '#fff' : '#5C6B5E', transform: hovered ? 'scale(1.1)' : 'scale(1)' }}
+  />
 </div>
       <p className="text-gray-600 leading-relaxed relative z-10">{text}</p>
     </div>

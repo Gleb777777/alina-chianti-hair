@@ -1043,7 +1043,7 @@ const Preloader = ({ onFinish }: { onFinish: () => void }) => {
 // ─────────────────────────────────────────────
 
 const services = [
-  { title: 'Женская стрижка', price: '1500₽', icon: CombIcon },
+  { title: 'Женская стрижка', price: '1500₽', icon: ScissorsIcon },
   { title: 'Мужская стрижка', price: '1500₽', icon: ScissorsIcon },
   { title: 'Окрашивание',     price: '4000₽', icon: DropletIcon },
 ];

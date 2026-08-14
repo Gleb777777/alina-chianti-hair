@@ -873,7 +873,6 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId, demoIndex 
         const demoOff = setTimeout(() => setHoveredIndex(null), demoStart + 750);
         return () => { clearTimeout(demoOn); clearTimeout(demoOff); };
       }
-    }
   }, [inView, images.length, groupDelay]);
   
   return (

@@ -860,15 +860,17 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId, demoIndex 
     if (!inView) return;
 
     setVisibleImages([]);
+    const startOffset = groupDelay * 1000;
+
     images.forEach((_, index) => {
       setTimeout(() => {
         setVisibleImages(prev => [...prev, index]);
-      }, index * 300); // 300ms задержка между карточками — неторопливый каскад
+      }, startOffset + index * 300); // 300ms задержка между карточками внутри ряда
     });
 
     if (!demoShownRef.current) {
         demoShownRef.current = true;
-        const demoStart = groupDelay * 1000 + images.length * 300 + 500;
+        const demoStart = startOffset + images.length * 300 + 500;
         const demoOn = setTimeout(() => setHoveredIndex(demoIndex), demoStart);
         const demoOff = setTimeout(() => setHoveredIndex(null), demoStart + 750);
         return () => { clearTimeout(demoOn); clearTimeout(demoOff); };
@@ -2022,10 +2024,10 @@ onMouseLeave={e => { if (filter !== f) { (e.currentTarget as HTMLButtonElement).
     <ImageRow images={portfolioRows.female} title="Женские стрижки" inView={inView} groupDelay={0} sectionId="female-haircuts" demoIndex={1} />
   )}
   {(filter === 'Все' || filter === 'Стрижки') && (
-    <ImageRow images={portfolioRows.male} title="Мужские стрижки" inView={inView} groupDelay={1.2} sectionId="male-haircuts" demoIndex={2} />
+    <ImageRow images={portfolioRows.male} title="Мужские стрижки" inView={inView} groupDelay={2.8} sectionId="male-haircuts" demoIndex={2} />
   )}
   {(filter === 'Все' || filter === 'Окрашивания') && (
-    <ImageRow images={portfolioRows.color} title="Окрашивания" inView={inView} groupDelay={2.4} sectionId="coloring" demoIndex={1} />
+    <ImageRow images={portfolioRows.color} title="Окрашивания" inView={inView} groupDelay={5.6} sectionId="coloring" demoIndex={1} />
   )}
 </div>
         <p className="text-center mt-10 text-gray-400 text-sm">

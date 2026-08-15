@@ -2025,6 +2025,10 @@ const ReasonCard = ({ text, index, inView }: { text: string; index: number; inVi
 const WhyMe = () => {
   const { ref, inView } = useInView(0.15);
   const reasons = ['Профессиональный подход к делу', 'Уютная атмосфера в студии', 'Собственная линия косметики', 'Честные рекомендации без навязанных услуг'];
+
+  // Отдельный триггер именно для плашек — стартует, когда они сами доскроллены в вид,
+  // а не сразу с началом секции (где сверху ещё счётчики)
+  const { ref: reasonsRef, inView: reasonsInView } = useInView(0.2);
   
   return (
     <section ref={ref} className="py-24 md:py-36 bg-white">
@@ -2041,18 +2045,18 @@ const WhyMe = () => {
           <AnimatedCounter target={1000} label="счастливых клиентов" inView={inView} duration={5000} />
         </div>
         
-        {/* Прямоугольники — появляются последовательно */}
-        <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
+        {/* Прямоугольники — появляются последовательно, свой триггер (см. выше) */}
+        <div ref={reasonsRef} className="grid md:grid-cols-2 lg:grid-cols-4 gap-5">
           {reasons.map((text, i) => (
             <div
               key={i}
               style={{
-                opacity: inView ? 1 : 0,
-                transform: inView ? 'translateY(0)' : 'translateY(20px)',
+                opacity: reasonsInView ? 1 : 0,
+                transform: reasonsInView ? 'translateY(0)' : 'translateY(20px)',
                 transition: `opacity 1.2s ease ${i * 1.5}s, transform 1.2s ease ${i * 1.5}s`
               }}
             >
-              <ReasonCard text={text} index={i} inView={inView} />
+              <ReasonCard text={text} index={i} inView={reasonsInView} />
             </div>
           ))}
         </div>

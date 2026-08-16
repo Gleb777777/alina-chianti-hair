@@ -3017,9 +3017,121 @@ backgroundColor = '#5C6B5E',
     </a>
   );
 };
+
+// ─────────────────────────────────────────────
+// ADMIN — вход
+// ─────────────────────────────────────────────
+
+const AdminPage = () => {
+  const [session, setSession] = useState<any>(null);
+  const [checkingSession, setCheckingSession] = useState(true);
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
+  const [loginError, setLoginError] = useState('');
+  const [loggingIn, setLoggingIn] = useState(false);
+
+  useEffect(() => {
+    supabase.auth.getSession().then(({ data }) => {
+      setSession(data.session);
+      setCheckingSession(false);
+    });
+
+    const { data: listener } = supabase.auth.onAuthStateChange((_event, newSession) => {
+      setSession(newSession);
+    });
+
+    return () => listener.subscription.unsubscribe();
+  }, []);
+
+  const handleLogin = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setLoginError('');
+    setLoggingIn(true);
+    const { error } = await supabase.auth.signInWithPassword({ email, password });
+    if (error) {
+      setLoginError('Неверный email или пароль');
+    }
+    setLoggingIn(false);
+  };
+
+  const handleLogout = async () => {
+    await supabase.auth.signOut();
+  };
+
+  if (checkingSession) {
+    return (
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'sans-serif' }}>
+        Загрузка...
+      </div>
+    );
+  }
+
+  if (!session) {
+    return (
+      <div style={{ minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'sans-serif', background: '#f4f4f5' }}>
+        <form
+          onSubmit={handleLogin}
+          style={{ background: '#fff', padding: 32, borderRadius: 8, width: 320, boxShadow: '0 1px 4px rgba(0,0,0,0.1)' }}
+        >
+          <h2 style={{ marginBottom: 20, fontSize: 20, fontWeight: 600 }}>Вход в админку</h2>
+          <div style={{ marginBottom: 12 }}>
+            <label style={{ display: 'block', marginBottom: 4, fontSize: 14 }}>Email</label>
+            <input
+              type="email"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+              required
+              style={{ width: '100%', padding: 8, border: '1px solid #ccc', borderRadius: 4, boxSizing: 'border-box' }}
+            />
+          </div>
+          <div style={{ marginBottom: 16 }}>
+            <label style={{ display: 'block', marginBottom: 4, fontSize: 14 }}>Пароль</label>
+            <input
+              type="password"
+              value={password}
+              onChange={e => setPassword(e.target.value)}
+              required
+              style={{ width: '100%', padding: 8, border: '1px solid #ccc', borderRadius: 4, boxSizing: 'border-box' }}
+            />
+          </div>
+          {loginError && <p style={{ color: 'red', fontSize: 13, marginBottom: 12 }}>{loginError}</p>}
+          <button
+            type="submit"
+            disabled={loggingIn}
+            style={{ width: '100%', padding: 10, background: '#5C6B5E', color: '#fff', border: 'none', borderRadius: 4, cursor: 'pointer', fontSize: 15 }}
+          >
+            {loggingIn ? 'Входим...' : 'Войти'}
+          </button>
+        </form>
+      </div>
+    );
+  }
+
+  // Пока просто заглушка после успешного входа — список товаров добавим следующим шагом
+  return (
+    <div style={{ minHeight: '100vh', fontFamily: 'sans-serif', padding: 24 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
+        <h1 style={{ fontSize: 22, fontWeight: 600 }}>Панель управления</h1>
+        <button
+          onClick={handleLogout}
+          style={{ padding: '8px 16px', background: '#eee', border: 'none', borderRadius: 4, cursor: 'pointer' }}
+        >
+          Выйти
+        </button>
+      </div>
+      <p>Вы вошли как {session.user.email}. Список товаров появится здесь на следующем шаге.</p>
+    </div>
+  );
+};
+
 function App() {
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [loading, setLoading] = useState(true);
+
+  // Если адрес /admin — показываем панель управления вместо обычного сайта
+  if (window.location.pathname === '/admin') {
+    return <AdminPage />;
+  }
 
   return (
     <CartProvider>

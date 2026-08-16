@@ -2240,7 +2240,7 @@ const ProductModalContent = ({
   product, marketingText, usageText, compositionText,
   isInCart, quantity, blockVisible, addToCart, updateQuantity, onClose
 }: {
-  product: typeof products[0];
+  typeof fallbackProducts[0];
   marketingText: string;
   usageText: string;
   compositionText: string;

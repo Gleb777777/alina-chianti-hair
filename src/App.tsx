@@ -3107,19 +3107,107 @@ const AdminPage = () => {
     );
   }
 
-  // Пока просто заглушка после успешного входа — список товаров добавим следующим шагом
+  return <AdminProductList session={session} onLogout={handleLogout} />;
+};
+
+// ─────────────────────────────────────────────
+// ADMIN — список товаров
+// ─────────────────────────────────────────────
+
+const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () => void }) => {
+  const [products, setProducts] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+
+  const loadProducts = async () => {
+    setLoading(true);
+    const { data, error } = await supabase
+      .from('products')
+      .select('*')
+      .order('id', { ascending: true });
+
+    if (error) {
+      setError('Не удалось загрузить товары: ' + error.message);
+    } else {
+      setProducts(data || []);
+      setError('');
+    }
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    loadProducts();
+  }, []);
+
+  const toggleVisible = async (id: number, currentVisible: boolean) => {
+    // Мгновенно обновляем на экране, чтобы не ждать ответа сервера
+    setProducts(prev => prev.map(p => p.id === id ? { ...p, visible: !currentVisible } : p));
+
+    const { error } = await supabase
+      .from('products')
+      .update({ visible: !currentVisible })
+      .eq('id', id);
+
+    if (error) {
+      alert('Не удалось изменить видимость: ' + error.message);
+      loadProducts(); // откатываем экран к реальному состоянию
+    }
+  };
+
   return (
-    <div style={{ minHeight: '100vh', fontFamily: 'sans-serif', padding: 24 }}>
+    <div style={{ minHeight: '100vh', fontFamily: 'sans-serif', padding: 24, maxWidth: 1000, margin: '0 auto' }}>
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
-        <h1 style={{ fontSize: 22, fontWeight: 600 }}>Панель управления</h1>
+        <div>
+          <h1 style={{ fontSize: 22, fontWeight: 600, margin: 0 }}>Товары</h1>
+          <p style={{ fontSize: 13, color: '#888', margin: '4px 0 0' }}>{session.user.email}</p>
+        </div>
         <button
-          onClick={handleLogout}
+          onClick={onLogout}
           style={{ padding: '8px 16px', background: '#eee', border: 'none', borderRadius: 4, cursor: 'pointer' }}
         >
           Выйти
         </button>
       </div>
-      <p>Вы вошли как {session.user.email}. Список товаров появится здесь на следующем шаге.</p>
+
+      {loading && <p>Загрузка...</p>}
+      {error && <p style={{ color: 'red' }}>{error}</p>}
+
+      {!loading && !error && (
+        <div style={{ border: '1px solid #e5e5e5', borderRadius: 6, overflow: 'hidden' }}>
+          {products.map((p, i) => (
+            <div
+              key={p.id}
+              style={{
+                display: 'flex',
+                alignItems: 'center',
+                gap: 12,
+                padding: 12,
+                borderBottom: i < products.length - 1 ? '1px solid #eee' : 'none',
+                background: p.visible ? '#fff' : '#fafafa',
+                opacity: p.visible ? 1 : 0.55,
+              }}
+            >
+              <img
+                src={p.image_url}
+                alt={p.name}
+                style={{ width: 48, height: 48, objectFit: 'cover', borderRadius: 4, flexShrink: 0, background: '#f0f0f0' }}
+              />
+              <div style={{ flex: 1, minWidth: 0 }}>
+                <div style={{ fontWeight: 500, fontSize: 14 }}>{p.name}</div>
+                <div style={{ fontSize: 12, color: '#888' }}>{p.category} · {p.price}₽ · {p.group_type === 'mine' ? 'Своя косметика' : 'Другие бренды'}</div>
+              </div>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, cursor: 'pointer', whiteSpace: 'nowrap' }}>
+                <input
+                  type="checkbox"
+                  checked={p.visible}
+                  onChange={() => toggleVisible(p.id, p.visible)}
+                />
+                {p.visible ? 'Показывается' : 'Скрыт'}
+              </label>
+            </div>
+          ))}
+        </div>
+      )}
     </div>
   );
 };

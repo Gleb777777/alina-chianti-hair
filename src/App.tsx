@@ -2423,7 +2423,39 @@ ${product.name} — ${product.price}
   </>
 );
 const Products = () => {
-  const [selectedProduct, setSelectedProduct] = useState<typeof products[0] | null>(null);
+  const [products, setProducts] = useState(fallbackProducts);
+  const [loadingProducts, setLoadingProducts] = useState(true);
+
+  useEffect(() => {
+    const loadProducts = async () => {
+      const { data, error } = await supabase
+        .from('products')
+        .select('*')
+        .eq('visible', true)
+        .order('id', { ascending: true });
+
+      if (!error && data) {
+        const mapped = data.map(p => ({
+          id: p.id,
+          name: p.name,
+          price: `${p.price}₽`,
+          category: p.category,
+          description: p.description,
+          image: p.image_url,
+          groupType: p.group_type,
+          marketing: p.marketing,
+          usage: p.usage_text,
+          composition: p.composition,
+        }));
+        setProducts(mapped);
+      }
+      setLoadingProducts(false);
+    };
+
+    loadProducts();
+  }, []);
+
+  const [selectedProduct, setSelectedProduct] = useState<typeof fallbackProducts[0] | null>(null);
   const { cart, addToCart, updateQuantity } = useCart();
   const { ref, inView } = useInView(0.1);
   
@@ -2434,12 +2466,11 @@ const Products = () => {
 });
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
   
-  // Свои товары (аксессуары ручной работы)
-  const myBrandIds = [1, 2, 3, 4, 5, 6, 7, 8, 35, 36];
-  const myProducts = products.filter(p => myBrandIds.includes(p.id));
+  // Свои товары (аксессуары ручной работы) — теперь по полю groupType из базы
+  const myProducts = products.filter(p => p.groupType === 'mine');
   
   // Другие бренды (профессиональная косметика)
-  const otherProducts = products.filter(p => !myBrandIds.includes(p.id));
+  const otherProducts = products.filter(p => p.groupType === 'others');
   
   // Подкатегории для "Моя косметика"
   const myCategories = ['Все', 'Аксессуары', 'Дополнительно'];

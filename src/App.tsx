@@ -2123,7 +2123,7 @@ const ProductModal = ({
   addToCart, 
   updateQuantity 
 }: { 
-  product: typeof products[0];
+  product: typeof fallbackProducts[0];
   onClose: () => void;
   cart: CartItem[];
   addToCart: (p: { id: number; name: string; price: string; image?: string }) => void;
@@ -2152,11 +2152,9 @@ const ProductModal = ({
     return () => timers.forEach(clearTimeout);
   }, []);
 
-  const categoryInfo = productCategoryInfo[product.category] || productCategoryInfo['Аксессуары'];
-  const overrides = productOverrides[product.id] || {};
-  const marketingText = overrides.marketing || categoryInfo.marketing;
-  const usageText = overrides.usage || categoryInfo.usage;
-  const compositionText = overrides.composition || categoryInfo.composition;
+  const marketingText = product.marketing || productCategoryInfo[product.category]?.marketing || productCategoryInfo['Аксессуары'].marketing;
+  const usageText = product.usage || productCategoryInfo[product.category]?.usage || productCategoryInfo['Аксессуары'].usage;
+  const compositionText = product.composition || productCategoryInfo[product.category]?.composition || productCategoryInfo['Аксессуары'].composition;
   
   const cartItem = cart.find(item => item.id === product.id);
   const isInCart = !!cartItem;

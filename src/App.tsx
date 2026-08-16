@@ -1,4 +1,3 @@
-import { useState, useEffect, useRef, useCallback, createContext, useContext } from 'react';
 import {
   Menu,
   X,
@@ -12,6 +11,7 @@ import {
   FlaskConical,
   Tag,
 } from 'lucide-react';
+import { supabase } from './lib/supabase';
 
 const globalStyles = `
   @keyframes slide-up {
@@ -1168,7 +1168,7 @@ const productOverrides: Record<number, { marketing?: string; usage?: string; com
     composition: 'Cyclopentasiloxane, Dimethiconol, Argania Spinosa Kernel Oil, Macadamia Ternifolia Seed Oil, Linum Usitatissimum Seed Oil, Tocopherol, Parfum.',
   },
 };
-const products = [
+const fallbackProducts = [
   // АКСЕССУАРЫ
   { id: 1, name: 'Шёлковая резиночка (маленькая)', price: '700₽', category: 'Аксессуары', description: 'Нежная шёлковая резинка для бережной фиксации волос', image: '/images/mal.jpg' },
   { id: 2, name: 'Шёлковая резиночка (средняя)', price: '1200₽', category: 'Аксессуары', description: 'Средний размер для хвостов и пучков', image: '/images/sred.jpg' },

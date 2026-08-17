@@ -1088,21 +1088,21 @@ const services = [
 const portfolioRows = {
   female: [
     { src: '/images/5555.jpg'},
-    { src: '/images/6666.jpg', label: 'Кудри' },
-    { src: '/images/7777.jpg', label: 'Гладкое каре' },
-    { src: '/images/8888.jpg', label: 'Градуированный боб' },
+    { src: '/images/6666.jpg'},
+    { src: '/images/7777.jpg'},
+    { src: '/images/8888.jpg'},
   ],
   male: [
-    { src: '/images/photo_2026-07-02_23-24-36.jpg', label: 'Фейд' },
-    { src: '/images/photo_2026-07-02_23-24-40.jpg', label: 'Классика' },
-    { src: '/images/g.jpg', label: 'Андеркат' },
-    { src: '/images/h.jpg', label: 'Кроп' },
+    { src: '/images/photo_2026-07-02_23-24-36.jpg'},
+    { src: '/images/photo_2026-07-02_23-24-40.jpg'},
+    { src: '/images/g.jpg'},
+    { src: '/images/h.jpg'},
   ],
   color: [
-    { src: '/б.jpg', label: 'Блонд' },
-    { src: '/5.jpg', label: 'Каштан' },
-    { src: '/images/4.jpg', label: 'Балаяж' },
-    { src: '/images/6.jpg', label: 'Креатив' },
+    { src: '/б.jpg'},
+    { src: '/5.jpg'},
+    { src: '/images/4.jpg'},
+    { src: '/images/6.jpg'},
   ],
 };
 // Данные о продуктах по категориям

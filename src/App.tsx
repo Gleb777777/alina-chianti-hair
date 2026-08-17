@@ -1087,7 +1087,7 @@ const services = [
 
 const portfolioRows = {
   female: [
-    { src: '/images/5555.jpg', label: 'Текстурное каре' },
+    { src: '/images/5555.jpg'},
     { src: '/images/6666.jpg', label: 'Кудри' },
     { src: '/images/7777.jpg', label: 'Гладкое каре' },
     { src: '/images/8888.jpg', label: 'Градуированный боб' },

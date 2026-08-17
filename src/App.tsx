@@ -3118,7 +3118,8 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
   const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [editingProduct, setEditingProduct] = useState<any | null>(null);
+  // null — форма закрыта, 'new' — создание нового товара, объект товара — редактирование
+  const [formTarget, setFormTarget] = useState<any>(null);
 
   const loadProducts = async () => {
     setLoading(true);
@@ -3156,18 +3157,25 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
   };
 
   return (
-    <div style={{ minHeight: '100vh', fontFamily: 'sans-serif', padding: 24, maxWidth: 1000, margin: '0 auto' }}>
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
         <div>
           <h1 style={{ fontSize: 22, fontWeight: 600, margin: 0 }}>Товары</h1>
           <p style={{ fontSize: 13, color: '#888', margin: '4px 0 0' }}>{session.user.email}</p>
         </div>
-        <button
-          onClick={onLogout}
-          style={{ padding: '8px 16px', background: '#eee', border: 'none', borderRadius: 4, cursor: 'pointer' }}
-        >
-          Выйти
-        </button>
+        <div style={{ display: 'flex', gap: 8 }}>
+          <button
+            onClick={() => setFormTarget('new')}
+            style={{ padding: '8px 16px', background: '#5C6B5E', color: '#fff', border: 'none', borderRadius: 4, cursor: 'pointer' }}
+          >
+            + Добавить товар
+          </button>
+          <button
+            onClick={onLogout}
+            style={{ padding: '8px 16px', background: '#eee', border: 'none', borderRadius: 4, cursor: 'pointer' }}
+          >
+            Выйти
+          </button>
+        </div>
       </div>
 
       {loading && <p>Загрузка...</p>}
@@ -3206,7 +3214,7 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
                 {p.visible ? 'Показывается' : 'Скрыт'}
               </label>
               <button
-                onClick={() => setEditingProduct(p)}
+                onClick={() => setFormTarget(p)}
                 style={{ padding: '6px 12px', fontSize: 13, background: '#5C6B5E', color: '#fff', border: 'none', borderRadius: 4, cursor: 'pointer', whiteSpace: 'nowrap' }}
               >
                 Редактировать
@@ -3216,12 +3224,12 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
         </div>
       )}
 
-      {editingProduct && (
+      {formTarget && (
         <AdminEditForm
-          product={editingProduct}
-          onClose={() => setEditingProduct(null)}
+          product={formTarget === 'new' ? null : formTarget}
+          onClose={() => setFormTarget(null)}
           onSaved={() => {
-            setEditingProduct(null);
+            setFormTarget(null);
             loadProducts();
           }}
         />
@@ -3231,48 +3239,77 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
 };
 
 // ─────────────────────────────────────────────
-// ADMIN — форма редактирования товара
+// ADMIN — форма добавления/редактирования товара
 // ─────────────────────────────────────────────
 
 const CATEGORY_OPTIONS = ['Аксессуары', 'Дополнительно', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Наборы'];
 
-const AdminEditForm = ({ product, onClose, onSaved }: { product: any; onClose: () => void; onSaved: () => void }) => {
+const AdminEditForm = ({ product, onClose, onSaved }: { product: any | null; onClose: () => void; onSaved: () => void }) => {
+  const isCreating = !product;
+
   const [form, setForm] = useState({
-    name: product.name || '',
-    price: product.price || 0,
-    category: product.category || CATEGORY_OPTIONS[0],
-    group_type: product.group_type || 'mine',
-    description: product.description || '',
-    marketing: product.marketing || '',
-    usage_text: product.usage_text || '',
-    composition: product.composition || '',
-    image_url: product.image_url || '',
+    name: product?.name || '',
+    price: product?.price || 0,
+    category: product?.category || CATEGORY_OPTIONS[0],
+    group_type: product?.group_type || 'mine',
+    description: product?.description || '',
+    marketing: product?.marketing || '',
+    usage_text: product?.usage_text || '',
+    composition: product?.composition || '',
+    image_url: product?.image_url || '',
   });
   const [saving, setSaving] = useState(false);
+  const [uploading, setUploading] = useState(false);
   const [saveError, setSaveError] = useState('');
 
   const handleChange = (field: string, value: string | number) => {
     setForm(prev => ({ ...prev, [field]: value }));
   };
 
+  const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    setUploading(true);
+    setSaveError('');
+
+    const safeName = file.name.replace(/[^a-zA-Z0-9.\-_]/g, '');
+    const path = `${Date.now()}-${Math.random().toString(36).slice(2)}-${safeName}`;
+
+    const { error: uploadError } = await supabase.storage
+      .from('product-images')
+      .upload(path, file);
+
+    if (uploadError) {
+      setSaveError('Не удалось загрузить фото: ' + uploadError.message);
+      setUploading(false);
+      return;
+    }
+
+    const { data } = supabase.storage.from('product-images').getPublicUrl(path);
+    handleChange('image_url', data.publicUrl);
+    setUploading(false);
+  };
+
   const handleSave = async () => {
     setSaving(true);
     setSaveError('');
 
-    const { error } = await supabase
-      .from('products')
-      .update({
-        name: form.name,
-        price: Number(form.price),
-        category: form.category,
-        group_type: form.group_type,
-        description: form.description,
-        marketing: form.marketing,
-        usage_text: form.usage_text,
-        composition: form.composition,
-        image_url: form.image_url,
-      })
-      .eq('id', product.id);
+    const payload = {
+      name: form.name,
+      price: Number(form.price),
+      category: form.category,
+      group_type: form.group_type,
+      description: form.description,
+      marketing: form.marketing,
+      usage_text: form.usage_text,
+      composition: form.composition,
+      image_url: form.image_url,
+    };
+
+    const { error } = isCreating
+      ? await supabase.from('products').insert({ ...payload, visible: true })
+      : await supabase.from('products').update(payload).eq('id', product.id);
 
     setSaving(false);
 
@@ -3298,15 +3335,23 @@ const AdminEditForm = ({ product, onClose, onSaved }: { product: any; onClose: (
         style={{ background: '#fff', borderRadius: 8, padding: 24, width: 480, maxHeight: '90vh', overflowY: 'auto', fontFamily: 'sans-serif' }}
         onClick={e => e.stopPropagation()}
       >
-        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 20 }}>Редактировать товар</h2>
-
-        {form.image_url && (
-          <img src={form.image_url} alt="" style={{ width: '100%', height: 160, objectFit: 'cover', borderRadius: 4, marginBottom: 14, background: '#f0f0f0' }} />
-        )}
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 20 }}>
+          {isCreating ? 'Новый товар' : 'Редактировать товар'}
+        </h2>
 
         <div style={fieldWrap}>
-          <label style={labelStyle}>Ссылка на фото</label>
-          <input style={inputStyle} value={form.image_url} onChange={e => handleChange('image_url', e.target.value)} />
+          <label style={labelStyle}>Фото</label>
+          {form.image_url && (
+            <img src={form.image_url} alt="" style={{ width: '100%', height: 160, objectFit: 'cover', borderRadius: 4, marginBottom: 8, background: '#f0f0f0' }} />
+          )}
+          <input
+            type="file"
+            accept="image/*"
+            onChange={handleFileSelect}
+            disabled={uploading}
+            style={{ fontSize: 13 }}
+          />
+          {uploading && <p style={{ fontSize: 12, color: '#888', marginTop: 4 }}>Загружаем фото...</p>}
         </div>
 
         <div style={fieldWrap}>
@@ -3366,10 +3411,10 @@ const AdminEditForm = ({ product, onClose, onSaved }: { product: any; onClose: (
           </button>
           <button
             onClick={handleSave}
-            disabled={saving}
+            disabled={saving || uploading}
             style={{ flex: 1, padding: 10, background: '#5C6B5E', color: '#fff', border: 'none', borderRadius: 4, cursor: 'pointer', fontSize: 14 }}
           >
-            {saving ? 'Сохраняем...' : 'Сохранить'}
+            {saving ? 'Сохраняем...' : isCreating ? 'Создать' : 'Сохранить'}
           </button>
         </div>
       </div>

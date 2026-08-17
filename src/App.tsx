@@ -3118,6 +3118,7 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
   const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  const [editingProduct, setEditingProduct] = useState<any | null>(null);
 
   const loadProducts = async () => {
     setLoading(true);
@@ -3204,10 +3205,174 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
                 />
                 {p.visible ? 'Показывается' : 'Скрыт'}
               </label>
+              <button
+                onClick={() => setEditingProduct(p)}
+                style={{ padding: '6px 12px', fontSize: 13, background: '#5C6B5E', color: '#fff', border: 'none', borderRadius: 4, cursor: 'pointer', whiteSpace: 'nowrap' }}
+              >
+                Редактировать
+              </button>
             </div>
           ))}
         </div>
       )}
+
+      {editingProduct && (
+        <AdminEditForm
+          product={editingProduct}
+          onClose={() => setEditingProduct(null)}
+          onSaved={() => {
+            setEditingProduct(null);
+            loadProducts();
+          }}
+        />
+      )}
+    </div>
+  );
+};
+
+// ─────────────────────────────────────────────
+// ADMIN — форма редактирования товара
+// ─────────────────────────────────────────────
+
+const CATEGORY_OPTIONS = ['Аксессуары', 'Дополнительно', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Наборы'];
+
+const AdminEditForm = ({ product, onClose, onSaved }: { product: any; onClose: () => void; onSaved: () => void }) => {
+  const [form, setForm] = useState({
+    name: product.name || '',
+    price: product.price || 0,
+    category: product.category || CATEGORY_OPTIONS[0],
+    group_type: product.group_type || 'mine',
+    description: product.description || '',
+    marketing: product.marketing || '',
+    usage_text: product.usage_text || '',
+    composition: product.composition || '',
+    image_url: product.image_url || '',
+  });
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState('');
+
+  const handleChange = (field: string, value: string | number) => {
+    setForm(prev => ({ ...prev, [field]: value }));
+  };
+
+  const handleSave = async () => {
+    setSaving(true);
+    setSaveError('');
+
+    const { error } = await supabase
+      .from('products')
+      .update({
+        name: form.name,
+        price: Number(form.price),
+        category: form.category,
+        group_type: form.group_type,
+        description: form.description,
+        marketing: form.marketing,
+        usage_text: form.usage_text,
+        composition: form.composition,
+        image_url: form.image_url,
+      })
+      .eq('id', product.id);
+
+    setSaving(false);
+
+    if (error) {
+      setSaveError('Не удалось сохранить: ' + error.message);
+    } else {
+      onSaved();
+    }
+  };
+
+  const inputStyle: React.CSSProperties = {
+    width: '100%', padding: 8, border: '1px solid #ccc', borderRadius: 4, boxSizing: 'border-box', fontSize: 14, fontFamily: 'inherit',
+  };
+  const labelStyle: React.CSSProperties = { display: 'block', marginBottom: 4, fontSize: 13, fontWeight: 500, color: '#444' };
+  const fieldWrap: React.CSSProperties = { marginBottom: 14 };
+
+  return (
+    <div
+      style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100, padding: 16 }}
+      onClick={onClose}
+    >
+      <div
+        style={{ background: '#fff', borderRadius: 8, padding: 24, width: 480, maxHeight: '90vh', overflowY: 'auto', fontFamily: 'sans-serif' }}
+        onClick={e => e.stopPropagation()}
+      >
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginBottom: 20 }}>Редактировать товар</h2>
+
+        {form.image_url && (
+          <img src={form.image_url} alt="" style={{ width: '100%', height: 160, objectFit: 'cover', borderRadius: 4, marginBottom: 14, background: '#f0f0f0' }} />
+        )}
+
+        <div style={fieldWrap}>
+          <label style={labelStyle}>Ссылка на фото</label>
+          <input style={inputStyle} value={form.image_url} onChange={e => handleChange('image_url', e.target.value)} />
+        </div>
+
+        <div style={fieldWrap}>
+          <label style={labelStyle}>Название</label>
+          <input style={inputStyle} value={form.name} onChange={e => handleChange('name', e.target.value)} />
+        </div>
+
+        <div style={{ display: 'flex', gap: 12, marginBottom: 14 }}>
+          <div style={{ flex: 1 }}>
+            <label style={labelStyle}>Цена (₽)</label>
+            <input type="number" style={inputStyle} value={form.price} onChange={e => handleChange('price', e.target.value)} />
+          </div>
+          <div style={{ flex: 1 }}>
+            <label style={labelStyle}>Группа</label>
+            <select style={inputStyle} value={form.group_type} onChange={e => handleChange('group_type', e.target.value)}>
+              <option value="mine">Своя косметика</option>
+              <option value="others">Другие бренды</option>
+            </select>
+          </div>
+        </div>
+
+        <div style={fieldWrap}>
+          <label style={labelStyle}>Категория</label>
+          <select style={inputStyle} value={form.category} onChange={e => handleChange('category', e.target.value)}>
+            {CATEGORY_OPTIONS.map(cat => <option key={cat} value={cat}>{cat}</option>)}
+          </select>
+        </div>
+
+        <div style={fieldWrap}>
+          <label style={labelStyle}>Короткое описание (на карточке)</label>
+          <input style={inputStyle} value={form.description} onChange={e => handleChange('description', e.target.value)} />
+        </div>
+
+        <div style={fieldWrap}>
+          <label style={labelStyle}>Развёрнутое описание (в карточке товара)</label>
+          <textarea style={{ ...inputStyle, minHeight: 60 }} value={form.marketing} onChange={e => handleChange('marketing', e.target.value)} />
+        </div>
+
+        <div style={fieldWrap}>
+          <label style={labelStyle}>Способ применения</label>
+          <textarea style={{ ...inputStyle, minHeight: 60 }} value={form.usage_text} onChange={e => handleChange('usage_text', e.target.value)} />
+        </div>
+
+        <div style={fieldWrap}>
+          <label style={labelStyle}>Состав</label>
+          <textarea style={{ ...inputStyle, minHeight: 60 }} value={form.composition} onChange={e => handleChange('composition', e.target.value)} />
+        </div>
+
+        {saveError && <p style={{ color: 'red', fontSize: 13, marginBottom: 12 }}>{saveError}</p>}
+
+        <div style={{ display: 'flex', gap: 8, marginTop: 20 }}>
+          <button
+            onClick={onClose}
+            style={{ flex: 1, padding: 10, background: '#eee', border: 'none', borderRadius: 4, cursor: 'pointer', fontSize: 14 }}
+          >
+            Отмена
+          </button>
+          <button
+            onClick={handleSave}
+            disabled={saving}
+            style={{ flex: 1, padding: 10, background: '#5C6B5E', color: '#fff', border: 'none', borderRadius: 4, cursor: 'pointer', fontSize: 14 }}
+          >
+            {saving ? 'Сохраняем...' : 'Сохранить'}
+          </button>
+        </div>
+      </div>
     </div>
   );
 };

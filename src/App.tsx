@@ -3156,8 +3156,11 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
     }
   };
 
-  return (
-    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
+    return (
+    <div style={{ minHeight: '100vh', fontFamily: 'sans-serif', display: 'flex', justifyContent: 'center' }}>
+    <div style={{ width: '100%', maxWidth: 1000, padding: 24, boxSizing: 'border-box' }}>
+
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24, flexWrap: 'wrap', gap: 12 }}>
         <div>
           <h1 style={{ fontSize: 22, fontWeight: 600, margin: 0 }}>Товары</h1>
           <p style={{ fontSize: 13, color: '#888', margin: '4px 0 0' }}>{session.user.email}</p>
@@ -3176,6 +3179,7 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
             Выйти
           </button>
         </div>
+      </div>
 
       {loading && <p>Загрузка...</p>}
       {error && <p style={{ color: 'red' }}>{error}</p>}
@@ -3233,6 +3237,8 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
           }}
         />
       )}
+
+    </div>
     </div>
   );
 };

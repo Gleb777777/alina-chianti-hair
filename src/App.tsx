@@ -3176,7 +3176,6 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
             Выйти
           </button>
         </div>
-      </div>
 
       {loading && <p>Загрузка...</p>}
       {error && <p style={{ color: 'red' }}>{error}</p>}

@@ -201,42 +201,44 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
 
       {!loading && !error && (
         <div style={{ border: '1px solid #e5e5e5', borderRadius: 6, overflow: 'hidden' }}>
-          {products.map((p, i) => (
+                    {products.map((p, i) => (
             <div
               key={p.id}
+              className="admin-product-row"
               style={{
-                display: 'flex',
-                alignItems: 'center',
-                gap: 12,
                 padding: 12,
                 borderBottom: i < products.length - 1 ? '1px solid #eee' : 'none',
                 background: p.visible ? '#fff' : '#fafafa',
                 opacity: p.visible ? 1 : 0.55,
               }}
             >
-              <img
-                src={p.image_url}
-                alt={p.name}
-                style={{ width: 48, height: 48, objectFit: 'cover', borderRadius: 4, flexShrink: 0, background: '#f0f0f0' }}
-              />
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontWeight: 500, fontSize: 14 }}>{p.name}</div>
-                <div style={{ fontSize: 12, color: '#888' }}>{p.category} · {p.price}₽ · {p.group_type === 'mine' ? 'Своя косметика' : 'Другие бренды'}</div>
-              </div>
-              <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, cursor: 'pointer', whiteSpace: 'nowrap' }}>
-                <input
-                  type="checkbox"
-                  checked={p.visible}
-                  onChange={() => toggleVisible(p.id, p.visible)}
+              <div className="admin-product-info">
+                <img
+                  src={p.image_url}
+                  alt={p.name}
+                  style={{ width: 48, height: 48, objectFit: 'cover', borderRadius: 4, flexShrink: 0, background: '#f0f0f0' }}
                 />
-                {p.visible ? 'Показывается' : 'Скрыт'}
-              </label>
-              <button
-                onClick={() => setFormTarget(p)}
-                style={{ padding: '6px 12px', fontSize: 13, background: '#5C6B5E', color: '#fff', border: 'none', borderRadius: 4, cursor: 'pointer', whiteSpace: 'nowrap' }}
-              >
-                Редактировать
-              </button>
+                <div style={{ minWidth: 0 }}>
+                  <div style={{ fontWeight: 500, fontSize: 14 }}>{p.name}</div>
+                  <div style={{ fontSize: 12, color: '#888' }}>{p.category} · {p.price}₽ · {p.group_type === 'mine' ? 'Своя косметика' : 'Другие бренды'}</div>
+                </div>
+              </div>
+              <div className="admin-product-controls">
+                <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, cursor: 'pointer', whiteSpace: 'nowrap' }}>
+                  <input
+                    type="checkbox"
+                    checked={p.visible}
+                    onChange={() => toggleVisible(p.id, p.visible)}
+                  />
+                  {p.visible ? 'Показывается' : 'Скрыт'}
+                </label>
+                <button
+                  onClick={() => setFormTarget(p)}
+                  style={{ padding: '6px 12px', fontSize: 13, background: '#5C6B5E', color: '#fff', border: 'none', borderRadius: 4, cursor: 'pointer', whiteSpace: 'nowrap' }}
+                >
+                  Редактировать
+                </button>
+              </div>
             </div>
           ))}
         </div>

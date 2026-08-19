@@ -137,8 +137,42 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
     }
   };
 
-  return (
+      return (
     <div style={{ minHeight: '100vh', fontFamily: 'sans-serif', display: 'flex', justifyContent: 'center' }}>
+    <style>{`
+      .admin-product-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+      .admin-product-info {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      .admin-product-controls {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        flex-shrink: 0;
+      }
+      @media (max-width: 520px) {
+        .admin-product-row {
+          flex-wrap: wrap;
+          align-items: flex-start;
+        }
+        .admin-product-info {
+          flex-basis: 100%;
+        }
+        .admin-product-controls {
+          flex-basis: 100%;
+          justify-content: space-between;
+          padding-left: 60px;
+        }
+      }
+    `}</style>
     <div style={{ width: '100%', maxWidth: 1000, padding: 24, boxSizing: 'border-box' }}>
 
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24, flexWrap: 'wrap', gap: 12 }}>

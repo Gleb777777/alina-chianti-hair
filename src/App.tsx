@@ -2217,8 +2217,8 @@ const ProductModal = ({
               className="w-full h-full object-cover"
             />
           </div>
-          <div className="p-5 pb-32">
-            <ProductModalContent 
+                    <div className="p-5 pb-6">
+            <ProductModalContent
               product={product}
               marketingText={marketingText}
               usageText={usageText}

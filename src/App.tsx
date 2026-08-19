@@ -2730,76 +2730,13 @@ const Testimonials = () => {
 </section>
   );
 };
-// ─────────────────────────────────────────────
-// BOOKING MODAL (Встроено напрямую, чтобы избежать ошибок импорта)
-// ─────────────────────────────────────────────
-const BookingModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => void }) => {
-  const [isLoading, setIsLoading] = useState(true);
 
-  useEffect(() => {
-    if (isOpen) {
-      setIsLoading(true);
-      document.body.style.overflow = 'hidden'; // Блокируем скролл фона
-    } else {
-      document.body.style.overflow = 'unset';
-    }
-    return () => {
-      document.body.style.overflow = 'unset';
-    };
-  }, [isOpen]);
-
-  if (!isOpen) return null;
-
-  return (
-    <div 
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm"
-      onClick={onClose}
-    >
-      <div 
-        className="relative bg-white rounded-3xl w-full max-w-4xl max-h-[90vh] overflow-hidden shadow-2xl animate-modal-slide-up"
-        onClick={(e) => e.stopPropagation()}
-        style={{ height: '85vh' }}
-      >
-        {/* Кнопка закрытия */}
-        <button 
-          onClick={onClose}
-          className="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 backdrop-blur-sm hover:bg-gray-100 flex items-center justify-center transition-all duration-300 hover:scale-110 hover:rotate-90 shadow-md"
-        >
-          <X className="w-5 h-5 text-gray-600" />
-        </button>
-
-        {/* Заголовок */}
-        <div className="bg-[#5C6B5E] text-white p-6 text-center">
-          <h2 className="text-2xl font-bold font-serif">Онлайн-запись</h2>
-          <p className="text-white/80 text-sm mt-1">Выберите услугу и удобное время</p>
-        </div>
-
-        {/* Индикатор загрузки */}
-        {isLoading && (
-          <div className="absolute inset-0 flex items-center justify-center bg-white/80 z-5">
-            <div className="animate-spin rounded-full h-12 w-12 border-4 border-[#5C6B5E] border-t-transparent" />
-          </div>
-        )}
-
-        {/* iframe с DIKIDI */}
-        <iframe
-          src="https://dikidi.net/#widget=213542"
-          className="w-full h-full border-0"
-          title="DIKIDI Booking"
-          onLoad={() => setIsLoading(false)}
-          style={{ minHeight: '600px' }}
-        />
-      </div>
-    </div>
-  );
-};
 // ─────────────────────────────────────────────
 // CONTACT
 // ─────────────────────────────────────────────
 
 const Contact = () => {
   const { ref, inView } = useInView(0.1);
-  const [isModalOpen, setIsModalOpen] = useState(false); // State для модалки
   
   const items = [
     { icon: MapPin, label: 'Адрес', content: 'мкр. Сходня, ул. Овражная, вл. 22, 2-ой этаж' },
@@ -2843,23 +2780,7 @@ const Contact = () => {
           </div>
         </div>
         
-        {/* КНОПКА ОТКРЫТИЯ МОДАЛКИ */}
-        <div className="text-center mt-12">
-          <button
-  onClick={() => window.open('https://dikidi.net/#widget=213542', '_blank')}
-  className="inline-flex items-center gap-3 px-8 py-4 rounded-full text-white font-bold text-lg shadow-lg hover:shadow-xl transition-all duration-300 hover:scale-105 active:scale-95"
-  style={{ backgroundColor: '#5C6B5E' }}
->
-  <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
-  </svg>
-  Записаться онлайн
-</button>
-        </div>
-      </div>
       
-      {/* МОДАЛЬНОЕ ОКНО */}
-      <BookingModal isOpen={isModalOpen} onClose={() => setIsModalOpen(false)} />
     </section>
   );
 };

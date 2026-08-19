@@ -2907,9 +2907,84 @@ const Footer = ({ onOpenPrivacy }: { onOpenPrivacy: () => void }) => (
 );
 
 // ─────────────────────────────────────────────
+// PROMO BANNER
+// ─────────────────────────────────────────────
+
+const PromoBanner = () => {
+  const [banner, setBanner] = useState<{ title: string; description: string; link_url: string; link_label: string } | null>(null);
+  const [visible, setVisible] = useState(false);
+  const [dismissed, setDismissed] = useState(false);
+
+  useEffect(() => {
+    const load = async () => {
+      const { data, error } = await supabase
+        .from('promo_banner')
+        .select('*')
+        .eq('id', 1)
+        .single();
+
+      if (!error && data && data.enabled) {
+        setBanner(data);
+        setTimeout(() => setVisible(true), 1800);
+      }
+    };
+    load();
+  }, []);
+
+  if (!banner || dismissed) return null;
+
+  const handleClick = () => {
+    if (banner.link_url.startsWith('#')) {
+      const el = document.querySelector(banner.link_url);
+      el?.scrollIntoView({ behavior: 'smooth' });
+    } else {
+      window.open(banner.link_url, '_blank');
+    }
+  };
+
+  return (
+    <div
+      className="fixed z-40 top-24 right-4 md:right-8 w-[calc(100%-2rem)] sm:w-80"
+      style={{
+        opacity: visible ? 1 : 0,
+        transform: visible ? 'translateY(0)' : 'translateY(-20px)',
+        transition: 'opacity 0.5s ease, transform 0.5s ease',
+        pointerEvents: visible ? 'auto' : 'none',
+      }}
+    >
+      <div className="relative bg-white rounded-2xl shadow-xl border border-gray-100 p-5 pr-9">
+        <button
+          onClick={() => setDismissed(true)}
+          className="absolute top-3 right-3 w-6 h-6 rounded-full hover:bg-gray-100 flex items-center justify-center transition-colors"
+          aria-label="Закрыть"
+        >
+          <X className="w-4 h-4 text-gray-400" />
+        </button>
+        <h4 className="font-serif text-base font-semibold text-gray-800 mb-1.5 leading-tight">
+          {banner.title}
+        </h4>
+        <p className="text-gray-500 text-sm leading-relaxed mb-3">
+          {banner.description}
+        </p>
+        <button
+          onClick={handleClick}
+          className="inline-flex items-center gap-1.5 text-sm font-medium transition-colors duration-200"
+          style={{ color: '#5C6B5E' }}
+        >
+          {banner.link_label || 'Смотреть'}
+          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M5 12h14M12 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  );
+};
+
+// ─────────────────────────────────────────────
 // APP
 // ─────────────────────────────────────────────
-const PulsatingButton = ({ 
+const PulsatingButton = ({
   text, 
   href, 
   pulseColor = '#5C6B5E',
@@ -2952,8 +3027,9 @@ function App() {
     <CartProvider>
       <style>{globalStyles}</style>
       {loading && <Preloader onFinish={() => setLoading(false)} />}
-      <div className="bg-white min-h-screen font-sans">
+            <div className="bg-white min-h-screen font-sans">
         <Header />
+        <PromoBanner />
         <main>
           <Hero ready={!loading} />
           <About />

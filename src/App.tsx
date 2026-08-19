@@ -2949,7 +2949,7 @@ const PromoBanner = ({ ready }: { ready: boolean }) => {
     }
   };
 
-  return (
+    return (
     <div
       className="fixed z-40 top-24 right-4 md:right-8 w-[calc(100%-2rem)] sm:w-80"
       style={{
@@ -2959,30 +2959,56 @@ const PromoBanner = ({ ready }: { ready: boolean }) => {
         pointerEvents: visible ? 'auto' : 'none',
       }}
     >
-      <div className="relative bg-white rounded-2xl shadow-xl border border-gray-100 p-5 pr-9">
-        <button
-          onClick={() => setDismissed(true)}
-          className="absolute top-3 right-3 w-6 h-6 rounded-full hover:bg-gray-100 flex items-center justify-center transition-colors"
-          aria-label="Закрыть"
-        >
-          <X className="w-4 h-4 text-gray-400" />
-        </button>
-        <h4 className="font-serif text-base font-semibold text-gray-800 mb-1.5 leading-tight">
-          {banner.title}
-        </h4>
-        <p className="text-gray-500 text-sm leading-relaxed mb-3">
-          {banner.description}
-        </p>
-        <button
-          onClick={handleClick}
-          className="inline-flex items-center gap-1.5 text-sm font-medium transition-colors duration-200"
-          style={{ color: '#5C6B5E' }}
-        >
-          {banner.link_label || 'Смотреть'}
-          <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-            <path d="M5 12h14M12 5l7 7-7 7" />
-          </svg>
-        </button>
+      <div
+        className="relative bg-white rounded-2xl overflow-hidden border-2 transition-shadow duration-300"
+        style={{
+          borderColor: '#e4e9e5',
+          boxShadow: '0 12px 32px rgba(92,107,94,0.16)',
+        }}
+      >
+        {/* Тонкая акцентная полоска сверху */}
+        <div className="h-1" style={{ backgroundColor: '#5C6B5E' }} />
+
+        <div className="p-5 pr-9">
+          <button
+            onClick={() => setDismissed(true)}
+            className="absolute top-4 right-3 w-6 h-6 rounded-full hover:bg-gray-100 flex items-center justify-center transition-colors"
+            aria-label="Закрыть"
+          >
+            <X className="w-4 h-4 text-gray-400" />
+          </button>
+
+          <div className="flex items-start gap-3 mb-3">
+            <div
+              className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-base"
+              style={{ backgroundColor: 'rgba(92,107,94,0.1)' }}
+            >
+              ✨
+            </div>
+            <div>
+              <h4 className="font-serif text-base font-semibold text-gray-800 leading-tight">
+                {banner.title}
+              </h4>
+            </div>
+          </div>
+
+          <p className="text-gray-500 text-sm leading-relaxed mb-4 pl-[3px]">
+            {banner.description}
+          </p>
+
+          <button
+            onClick={handleClick}
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-white text-sm font-medium transition-all duration-200 hover:shadow-md active:scale-95"
+            style={{ backgroundColor: '#5C6B5E' }}
+            onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#4A5A4D')}
+            onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#5C6B5E')}
+          >
+            {banner.link_label || 'Смотреть'}
+            <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+              <path d="M5 12h14M12 5l7 7-7 7" />
+            </svg>
+          </button>
+        </div>
       </div>
     </div>
   );

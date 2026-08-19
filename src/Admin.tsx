@@ -2,9 +2,28 @@ import { useState, useEffect } from 'react';
 import { supabase } from './lib/supabase';
 
 // ─────────────────────────────────────────────
+// ПРОМО-БАННЕР — константы
+// ─────────────────────────────────────────────
+const PROMO_PRESETS = [
+  { id: 'sale', title: 'Акция дня', description: 'Сегодня 2 по цене 1 — успейте забрать выгодное предложение' },
+  { id: 'new', title: 'У нас пополнение!', description: 'Загляните — появился новый товар' },
+  { id: 'discount', title: 'Скидка', description: 'Ограниченное предложение, не упустите' },
+  { id: 'booking', title: 'Осталось немного мест', description: 'Успейте записаться на удобное время' },
+  { id: 'color', title: 'Новый цвет уже в продаже', description: 'Посмотрите нашу свежую линейку окрашивания' },
+];
+
+const PROMO_LINK_OPTIONS = [
+  { label: 'Услуги', value: '#services' },
+  { label: 'Портфолио', value: '#portfolio' },
+  { label: 'Продукция', value: '#products' },
+  { label: 'Отзывы', value: '#testimonials' },
+  { label: 'Контакты', value: '#contact' },
+  { label: 'Своя ссылка', value: 'custom' },
+];
+
+// ─────────────────────────────────────────────
 // ADMIN — вход
 // ─────────────────────────────────────────────
-
 const AdminPage = () => {
   const [session, setSession] = useState<any>(null);
   const [checkingSession, setCheckingSession] = useState(true);
@@ -90,7 +109,167 @@ const AdminPage = () => {
     );
   }
 
-  return <AdminProductList session={session} onLogout={handleLogout} />;
+    return <AdminProductList session={session} onLogout={handleLogout} />;
+};
+
+// ─────────────────────────────────────────────
+// ADMIN — промо-уведомление
+// ─────────────────────────────────────────────
+
+const AdminPromoSection = () => {
+  const [banner, setBanner] = useState<any>(null);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [customLink, setCustomLink] = useState(false);
+
+  useEffect(() => {
+    const load = async () => {
+      const { data } = await supabase.from('promo_banner').select('*').eq('id', 1).single();
+      if (data) {
+        setBanner(data);
+        setCustomLink(!PROMO_LINK_OPTIONS.some(o => o.value === data.link_url));
+      }
+      setLoading(false);
+    };
+    load();
+  }, []);
+
+  const handleChange = (field: string, value: string | boolean) => {
+    setBanner((prev: any) => ({ ...prev, [field]: value }));
+  };
+
+  const applyPreset = (preset: typeof PROMO_PRESETS[0]) => {
+    setBanner((prev: any) => ({
+      ...prev,
+      preset_id: preset.id,
+      title: preset.title,
+      description: preset.description,
+    }));
+  };
+
+  const handleSave = async (enabledOverride?: boolean) => {
+    if (!banner) return;
+    setSaving(true);
+    const payload = {
+      enabled: enabledOverride !== undefined ? enabledOverride : banner.enabled,
+      title: banner.title,
+      description: banner.description,
+      link_url: banner.link_url,
+      link_label: banner.link_label,
+      preset_id: banner.preset_id,
+    };
+    const { error } = await supabase.from('promo_banner').update(payload).eq('id', 1);
+    if (!error) setBanner((prev: any) => ({ ...prev, ...payload }));
+    setSaving(false);
+  };
+
+  if (loading || !banner) return <p style={{ fontSize: 13, color: '#888' }}>Загрузка...</p>;
+
+  const inputStyle: React.CSSProperties = {
+    width: '100%', padding: 8, border: '1px solid #ccc', borderRadius: 4, boxSizing: 'border-box', fontSize: 14, fontFamily: 'inherit',
+  };
+  const labelStyle: React.CSSProperties = { display: 'block', marginBottom: 4, fontSize: 13, fontWeight: 500, color: '#444' };
+
+  return (
+    <div style={{ border: '1px solid #e5e5e5', borderRadius: 8, padding: 20, marginBottom: 32 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 16, flexWrap: 'wrap', gap: 12 }}>
+        <h2 style={{ fontSize: 18, fontWeight: 600, margin: 0 }}>Промо-уведомление</h2>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer' }}>
+          <input
+            type="checkbox"
+            checked={banner.enabled}
+            onChange={e => { handleChange('enabled', e.target.checked); handleSave(e.target.checked); }}
+          />
+          <span style={{ fontSize: 14, fontWeight: 500 }}>{banner.enabled ? 'Включено' : 'Выключено'}</span>
+        </label>
+      </div>
+
+      <div style={{ marginBottom: 16 }}>
+        <label style={labelStyle}>Готовые шаблоны</label>
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
+          {PROMO_PRESETS.map(preset => (
+            <button
+              key={preset.id}
+              onClick={() => applyPreset(preset)}
+              style={{
+                padding: '6px 12px', fontSize: 13, borderRadius: 20, cursor: 'pointer',
+                border: banner.preset_id === preset.id ? '1px solid #5C6B5E' : '1px solid #ddd',
+                background: banner.preset_id === preset.id ? 'rgba(92,107,94,0.1)' : '#fff',
+                color: banner.preset_id === preset.id ? '#5C6B5E' : '#555',
+              }}
+            >
+              {preset.title}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div style={{ marginBottom: 14 }}>
+        <label style={labelStyle}>Заголовок</label>
+        <input style={inputStyle} value={banner.title} onChange={e => handleChange('title', e.target.value)} />
+      </div>
+
+      <div style={{ marginBottom: 14 }}>
+        <label style={labelStyle}>Описание</label>
+        <textarea style={{ ...inputStyle, minHeight: 60 }} value={banner.description} onChange={e => handleChange('description', e.target.value)} />
+      </div>
+
+      <div style={{ display: 'flex', gap: 12, marginBottom: 14, flexWrap: 'wrap' }}>
+        <div style={{ flex: 1, minWidth: 180 }}>
+          <label style={labelStyle}>Ссылка ведёт на</label>
+          <select
+            style={inputStyle}
+            value={customLink ? 'custom' : banner.link_url}
+            onChange={e => {
+              if (e.target.value === 'custom') {
+                setCustomLink(true);
+              } else {
+                setCustomLink(false);
+                handleChange('link_url', e.target.value);
+              }
+            }}
+          >
+            {PROMO_LINK_OPTIONS.map(opt => <option key={opt.value} value={opt.value}>{opt.label}</option>)}
+          </select>
+          {customLink && (
+            <input
+              style={{ ...inputStyle, marginTop: 8 }}
+              placeholder="https://..."
+              value={banner.link_url}
+              onChange={e => handleChange('link_url', e.target.value)}
+            />
+          )}
+        </div>
+        <div style={{ flex: 1, minWidth: 140 }}>
+          <label style={labelStyle}>Текст кнопки</label>
+          <input style={inputStyle} value={banner.link_label} onChange={e => handleChange('link_label', e.target.value)} />
+        </div>
+      </div>
+
+      <div style={{ marginBottom: 16 }}>
+        <label style={labelStyle}>Превью</label>
+        <div style={{ maxWidth: 320, background: '#fff', borderRadius: 16, boxShadow: '0 8px 24px rgba(0,0,0,0.12)', border: '1px solid #f0f0f0', padding: 16 }}>
+          <div style={{ fontFamily: 'Georgia, serif', fontWeight: 600, fontSize: 15, color: '#1f2937', marginBottom: 6 }}>
+            {banner.title || 'Заголовок уведомления'}
+          </div>
+          <div style={{ fontSize: 13, color: '#6b7280', marginBottom: 10, lineHeight: 1.5 }}>
+            {banner.description || 'Текст описания появится здесь'}
+          </div>
+          <div style={{ fontSize: 13, fontWeight: 500, color: '#5C6B5E' }}>
+            {banner.link_label || 'Смотреть'} →
+          </div>
+        </div>
+      </div>
+
+      <button
+        onClick={() => handleSave()}
+        disabled={saving}
+        style={{ padding: '10px 20px', background: '#5C6B5E', color: '#fff', border: 'none', borderRadius: 4, cursor: 'pointer', fontSize: 14 }}
+      >
+        {saving ? 'Сохраняем...' : 'Сохранить'}
+      </button>
+    </div>
+  );
 };
 
 // ─────────────────────────────────────────────
@@ -195,6 +374,8 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
           </button>
         </div>
       </div>
+
+      <AdminPromoSection />
 
       {loading && <p>Загрузка...</p>}
       {error && <p style={{ color: 'red' }}>{error}</p>}

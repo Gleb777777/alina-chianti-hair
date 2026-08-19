@@ -2910,11 +2910,12 @@ const Footer = ({ onOpenPrivacy }: { onOpenPrivacy: () => void }) => (
 // PROMO BANNER
 // ─────────────────────────────────────────────
 
-const PromoBanner = () => {
+const PromoBanner = ({ ready }: { ready: boolean }) => {
   const [banner, setBanner] = useState<{ title: string; description: string; link_url: string; link_label: string } | null>(null);
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
+  // Загружаем данные баннера сразу — это не анимация, а просто запрос
   useEffect(() => {
     const load = async () => {
       const { data, error } = await supabase
@@ -2925,11 +2926,17 @@ const PromoBanner = () => {
 
       if (!error && data && data.enabled) {
         setBanner(data);
-        setTimeout(() => setVisible(true), 1800);
       }
     };
     load();
   }, []);
+
+  // А вот сам "вылет" запускаем только после того, как прелоадер закончил показ
+  useEffect(() => {
+    if (!ready || !banner) return;
+    const t = setTimeout(() => setVisible(true), 900);
+    return () => clearTimeout(t);
+  }, [ready, banner]);
 
   if (!banner || dismissed) return null;
 
@@ -3027,9 +3034,9 @@ function App() {
     <CartProvider>
       <style>{globalStyles}</style>
       {loading && <Preloader onFinish={() => setLoading(false)} />}
-            <div className="bg-white min-h-screen font-sans">
+                  <div className="bg-white min-h-screen font-sans">
         <Header />
-        <PromoBanner />
+        <PromoBanner ready={!loading} />
         <main>
           <Hero ready={!loading} />
           <About />

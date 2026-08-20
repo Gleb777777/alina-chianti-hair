@@ -1261,10 +1261,10 @@ const portfolioRows = {
   ],
 
   care: [
-    { src: '', label: '' },
-    { src: '', label: '' },
-    { src: '', label: '' },
-    { src: '', label: '' },
+    { src: '/images/uno.jpg', label: '' },
+    { src: '/images/dos.jpg', label: '' },
+    { src: '/images/tres.jpg', label: '' },
+    { src: '/images/quatro.jpg', label: '' },
   ],
 };
 // Данные о продуктах по категориям

@@ -11,6 +11,11 @@ import {
   Droplet,
   FlaskConical,
   Tag,
+  Gift,
+  Sparkles,
+  Percent,
+  CalendarClock,
+  Palette,
 } from 'lucide-react';
 import { supabase } from './lib/supabase';
 import AdminPage from './Admin';
@@ -2910,8 +2915,18 @@ const Footer = ({ onOpenPrivacy }: { onOpenPrivacy: () => void }) => (
 // PROMO BANNER
 // ─────────────────────────────────────────────
 
+// Иконка бейджа зависит от выбранного в админке шаблона — единый стиль с остальными
+// иконками сайта (outline, акцентный цвет), но своя форма под каждый тип уведомления
+const PROMO_ICONS: Record<string, React.ComponentType<{ className?: string; style?: React.CSSProperties; strokeWidth?: number }>> = {
+  sale: Gift,
+  new: Sparkles,
+  discount: Percent,
+  booking: CalendarClock,
+  color: Palette,
+};
+
 const PromoBanner = ({ ready }: { ready: boolean }) => {
-  const [banner, setBanner] = useState<{ title: string; description: string; link_url: string; link_label: string } | null>(null);
+  const [banner, setBanner] = useState<{ title: string; description: string; link_url: string; link_label: string; preset_id?: string | null } | null>(null);
   const [visible, setVisible] = useState(false);
   const [dismissed, setDismissed] = useState(false);
 
@@ -2954,8 +2969,8 @@ const PromoBanner = ({ ready }: { ready: boolean }) => {
       className="fixed z-40 top-24 right-4 md:right-8 w-[calc(100%-2rem)] sm:w-80"
       style={{
         opacity: visible ? 1 : 0,
-        transform: visible ? 'translateY(0)' : 'translateY(-20px)',
-        transition: 'opacity 0.5s ease, transform 0.5s ease',
+        transform: visible ? 'translateY(0)' : 'translateY(-24px)',
+        transition: 'opacity 1.2s cubic-bezier(0.16,1,0.3,1), transform 1.2s cubic-bezier(0.16,1,0.3,1)',
         pointerEvents: visible ? 'auto' : 'none',
       }}
     >
@@ -2978,13 +2993,18 @@ const PromoBanner = ({ ready }: { ready: boolean }) => {
             <X className="w-4 h-4 text-gray-400" />
           </button>
 
-          <div className="flex items-start gap-3 mb-3">
-            <div
-              className="w-9 h-9 rounded-full flex items-center justify-center shrink-0 text-base"
-              style={{ backgroundColor: 'rgba(92,107,94,0.1)' }}
-            >
-              ✨
-            </div>
+                    <div className="flex items-start gap-3 mb-3">
+            {(() => {
+              const BadgeIcon = (banner.preset_id && PROMO_ICONS[banner.preset_id]) || Sparkles;
+              return (
+                <div
+                  className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
+                  style={{ backgroundColor: 'rgba(92,107,94,0.1)' }}
+                >
+                  <BadgeIcon className="w-4.5 h-4.5" style={{ color: '#5C6B5E' }} strokeWidth={1.7} />
+                </div>
+              );
+            })()}
             <div>
               <h4 className="font-serif text-base font-semibold text-gray-800 leading-tight">
                 {banner.title}

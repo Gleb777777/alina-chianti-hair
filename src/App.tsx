@@ -974,11 +974,6 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId, demoIndex 
                   <p className="text-white font-semibold text-sm">{img.label}</p>
                 </div>
               )}
-                className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
-                style={{
-                  transition: 'opacity 0.3s ease',
-                  opacity: isHovered ? 1 : 0
-                }}
               >
                 <div className="absolute bottom-0 left-0 right-0 p-4">
                   <p className="text-white font-semibold text-sm">{img.label}</p>

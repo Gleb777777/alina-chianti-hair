@@ -11,11 +11,7 @@ import {
   Droplet,
   FlaskConical,
   Tag,
-  Gift,
   Sparkles,
-  Percent,
-  CalendarClock,
-  Palette,
 } from 'lucide-react';
 import { supabase } from './lib/supabase';
 import AdminPage from './Admin';
@@ -2917,14 +2913,6 @@ const Footer = ({ onOpenPrivacy }: { onOpenPrivacy: () => void }) => (
 
 // Иконка бейджа зависит от выбранного в админке шаблона — единый стиль с остальными
 // иконками сайта (outline, акцентный цвет), но своя форма под каждый тип уведомления
-const PROMO_ICONS: Record<string, React.ComponentType<{ className?: string; style?: React.CSSProperties; strokeWidth?: number }>> = {
-  sale: Gift,
-  new: Sparkles,
-  discount: Percent,
-  booking: CalendarClock,
-  color: Palette,
-};
-
 const PromoBanner = ({ ready }: { ready: boolean }) => {
   const [banner, setBanner] = useState<{ title: string; description: string; link_url: string; link_label: string; preset_id?: string | null } | null>(null);
   const [visible, setVisible] = useState(false);
@@ -2947,9 +2935,9 @@ const PromoBanner = ({ ready }: { ready: boolean }) => {
   }, []);
 
   // А вот сам "вылет" запускаем только после того, как прелоадер закончил показ
-  useEffect(() => {
+    useEffect(() => {
     if (!ready || !banner) return;
-    const t = setTimeout(() => setVisible(true), 900);
+    const t = setTimeout(() => setVisible(true), 2400);
     return () => clearTimeout(t);
   }, [ready, banner]);
 
@@ -2993,18 +2981,13 @@ const PromoBanner = ({ ready }: { ready: boolean }) => {
             <X className="w-4 h-4 text-gray-400" />
           </button>
 
-                    <div className="flex items-start gap-3 mb-3">
-            {(() => {
-              const BadgeIcon = (banner.preset_id && PROMO_ICONS[banner.preset_id]) || Sparkles;
-              return (
-                <div
-                  className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-                  style={{ backgroundColor: 'rgba(92,107,94,0.1)' }}
-                >
-                  <BadgeIcon className="w-4.5 h-4.5" style={{ color: '#5C6B5E' }} strokeWidth={1.7} />
-                </div>
-              );
-            })()}
+                              <div className="flex items-start gap-3 mb-3">
+            <div
+              className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
+              style={{ backgroundColor: 'rgba(92,107,94,0.1)' }}
+            >
+              <Sparkles className="w-4.5 h-4.5" style={{ color: '#5C6B5E' }} strokeWidth={1.7} />
+            </div>
             <div>
               <h4 className="font-serif text-base font-semibold text-gray-800 leading-tight">
                 {banner.title}

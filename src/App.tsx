@@ -2142,7 +2142,7 @@ const Portfolio = () => {
       images: portfolioRows.care,
       title: 'Уход за волосами',
       sectionId: 'hair-care',
-      filters: ['Все', 'Уход'],
+      filters: ['Все', 'Уход за волосами'],
       // Подсвечиваем ПОСЛЕДНЮЮ карточку
       demoIndex: Math.max(0, portfolioRows.care.length - 1),
     },

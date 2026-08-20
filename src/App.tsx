@@ -920,7 +920,7 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId, demoIndex 
                 transition: `opacity 0.6s ease ${groupDelay + i * 0.3}s, transform 0.6s ease ${groupDelay + i * 0.3}s`
               }}
             >
-              >
+              
   {img.src ? (
     <>
       <img

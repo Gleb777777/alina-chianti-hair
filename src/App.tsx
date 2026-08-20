@@ -1254,10 +1254,10 @@ const portfolioRows = {
   ],
 
   blond: [
-    { src: '', label: '' },
-    { src: '', label: '' },
-    { src: '', label: '' },
-    { src: '', label: '' },
+    { src: '/images/odin.jpg', label: '' },
+    { src: '/images/dva.jpg', label: '' },
+    { src: '/images/tri.jpg', label: '' },
+    { src: '/images/chet.jpg', label: '' },
   ],
 
   care: [

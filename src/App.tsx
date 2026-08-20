@@ -519,7 +519,7 @@ const ServiceCard = ({
   return (
     <div
       onClick={scrollToPortfolio}
-      className="relative bg-white rounded-2xl p-7 border-2 hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden"
+      className="relative bg-white rounded-2xl p-7 border-2 hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden flex flex-col h-full"
       style={{
         borderColor: hovered ? 'transparent' : '#d4dde6',
         boxShadow: hovered ? '0 12px 40px rgba(92,107,94,0.13)' : '0 4px 15px rgba(0,0,0,0.05)',
@@ -559,7 +559,7 @@ const ServiceCard = ({
 
       <service.icon className="w-8 h-8 mb-5 relative z-10" style={{ color: '#5C6B5E' }} />
       <h3 className="font-serif text-xl font-semibold text-gray-800 mb-2 relative z-10 pr-8">{service.title}</h3>
-      <div className="mt-4 pt-4 border-t border-gray-100 relative z-10">
+      <div className="mt-auto pt-4 border-t border-gray-100 relative z-10">
         <button
           onClick={(e) => { e.stopPropagation(); handleBooking(); }}
           className="text-sm text-gray-400 font-medium transition-colors duration-200 hover:text-[#5C6B5E]"

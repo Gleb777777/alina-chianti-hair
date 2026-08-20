@@ -504,15 +504,15 @@ const ServiceCard = ({
 
   return (
     <div
-      onClick={onOpen}
-      className="relative bg-white rounded-2xl p-7 border-2 hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden flex flex-col h-full"
-      style={{
-        borderColor: hovered ? 'transparent' : '#d4dde6',
-        boxShadow: hovered ? '0 12px 40px rgba(92,107,94,0.13)' : '0 4px 15px rgba(0,0,0,0.05)',
-      }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
+  onClick={onOpen}
+  className="relative bg-white rounded-2xl p-6 border-2 hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden flex flex-col h-full"
+  style={{
+    borderColor: hovered ? 'transparent' : '#d4dde6',
+    boxShadow: hovered ? '0 12px 40px rgba(92,107,94,0.13)' : '0 4px 15px rgba(0,0,0,0.05)',
+  }}
+  onMouseEnter={() => setHovered(true)}
+  onMouseLeave={() => setHovered(false)}
+>
       {hovered && (
         <div className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none" style={{ zIndex: 0 }}>
           <div
@@ -542,7 +542,7 @@ const ServiceCard = ({
         <ArrowUpRight className="w-4 h-4" strokeWidth={2} />
       </div>
 
-      <service.icon className="w-8 h-8 mb-5 relative z-10" style={{ color: '#5C6B5E' }} />
+      <service.icon className="w-8 h-8 mb-4 relative z-10" style={{ color: '#5C6B5E' }} />
       <h3 className="font-serif text-xl font-semibold text-gray-800 mb-2 relative z-10 pr-8">{service.title}</h3>
       <div className="mt-auto pt-4 border-t border-gray-100 relative z-10">
         <button
@@ -1214,7 +1214,7 @@ const services = [
     portfolioId: 'male-haircuts',
   },
   {
-    title: 'Женское окрашивание',
+    title: 'Окрашивание',
     icon: DropletIcon,
     image: '/images/services/coloring.jpg',
     tagline: 'Цвет, который бережёт волосы.',

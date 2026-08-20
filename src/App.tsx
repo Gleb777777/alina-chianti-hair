@@ -12,6 +12,7 @@ import {
   FlaskConical,
   Tag,
   Sparkles,
+  ArrowUpRight,
 } from 'lucide-react';
 import { supabase } from './lib/supabase';
 import AdminPage from './Admin';
@@ -79,6 +80,7 @@ const globalStyles = `
     75%  { transform: scale(1.1) rotate(-2deg); }
     100% { transform: scale(1) rotate(0deg); }
   }
+  @keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
 `;
 
 
@@ -485,11 +487,12 @@ const BorderBeam = ({ size = 80, duration = 3, colorFrom = '#5C6B5E', colorTo = 
 // ─────────────────────────────────────────────
 
 const ServiceCard = ({
-  service, index, inView,
+  service, index, inView, onOpen,
 }: {
-  service: { title: string; price: string; icon: React.ComponentType<{ className?: string }> };
+  service: { title: string; icon: React.ComponentType<{ className?: string }> };
   index: number;
   inView: boolean;
+  onOpen: () => void;
 }) => {
   const [hovered, setHovered] = useState(false);
 
@@ -500,21 +503,18 @@ const ServiceCard = ({
   };
 
   const scrollToPortfolio = () => {
-  const sectionId = service.title === 'Женская стрижка' ? 'female-haircuts' :
-                    service.title === 'Мужская стрижка' ? 'male-haircuts' :
-                    'coloring';
-  
-  const element = document.getElementById(sectionId);
-  if (element) {
-    const elementPosition = element.getBoundingClientRect().top;
-    const offsetPosition = elementPosition + window.pageYOffset - (window.innerHeight / 2) + (element.offsetHeight / 2);
-    
-    window.scrollTo({
-      top: offsetPosition,
-      behavior: 'smooth'
-    });
-  }
-};
+    const sectionId = service.title === 'Женская стрижка' ? 'female-haircuts' :
+                      service.title === 'Мужская стрижка' ? 'male-haircuts' :
+                      service.title === 'Женское окрашивание' ? 'coloring' :
+                      'hair-care';
+
+    const element = document.getElementById(sectionId);
+    if (element) {
+      const elementPosition = element.getBoundingClientRect().top;
+      const offsetPosition = elementPosition + window.pageYOffset - (window.innerHeight / 2) + (element.offsetHeight / 2);
+      window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
+    }
+  };
 
   return (
     <div
@@ -544,18 +544,134 @@ const ServiceCard = ({
           />
         </div>
       )}
+
+      <button
+        onClick={(e) => { e.stopPropagation(); onOpen(); }}
+        aria-label={`Подробнее: ${service.title}`}
+        className="absolute top-5 right-5 z-10 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300"
+        style={{
+          backgroundColor: hovered ? '#5C6B5E' : 'rgba(92,107,94,0.08)',
+          color: hovered ? '#fff' : '#5C6B5E',
+        }}
+      >
+        <ArrowUpRight className="w-4 h-4" strokeWidth={2} />
+      </button>
+
       <service.icon className="w-8 h-8 mb-5 relative z-10" style={{ color: '#5C6B5E' }} />
-      <h3 className="font-serif text-xl font-semibold text-gray-800 mb-2 relative z-10">{service.title}</h3>
+      <h3 className="font-serif text-xl font-semibold text-gray-800 mb-2 relative z-10 pr-8">{service.title}</h3>
       <div className="mt-4 pt-4 border-t border-gray-100 relative z-10">
         <button
-          onClick={(e) => {
-            e.stopPropagation();
-            handleBooking();
-          }}
+          onClick={(e) => { e.stopPropagation(); handleBooking(); }}
           className="text-sm text-gray-400 font-medium transition-colors duration-200 hover:text-[#5C6B5E]"
         >
           Записаться →
         </button>
+      </div>
+    </div>
+  );
+};
+
+const ServiceModal = ({ service, onClose }: {
+  service: { title: string; icon: React.ComponentType<{ className?: string }>; image: string; tagline: string; description: string; portfolioId: string };
+  onClose: () => void;
+}) => {
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = 'unset'; };
+  }, []);
+
+  const handleBooking = () => {
+    openTelegram(`Приветствую! 👋\nХочу записаться к вам на услугу: ${service.title}\nПодскажите, пожалуйста, стоимость и ближайшее свободное время`);
+  };
+
+  const handleSeeWork = () => {
+    onClose();
+    setTimeout(() => {
+      const el = document.getElementById(service.portfolioId);
+      if (el) {
+        const pos = el.getBoundingClientRect().top + window.pageYOffset - (window.innerHeight / 2) + (el.offsetHeight / 2);
+        window.scrollTo({ top: pos, behavior: 'smooth' });
+      }
+    }, 250);
+  };
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={onClose}>
+      <div
+        className="relative bg-white rounded-3xl overflow-hidden shadow-2xl animate-modal-slide-up w-full max-h-[88vh] overflow-y-auto"
+        style={{ maxWidth: 900 }}
+        onClick={e => e.stopPropagation()}
+      >
+        <div className="md:flex md:min-h-[540px]">
+          <div className="md:w-[48%] shrink-0 relative bg-gray-100 h-64 md:h-auto">
+            {service.image ? (
+              <img src={service.image} alt={service.title} className="w-full h-full object-cover" />
+            ) : (
+              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 border-2 border-dashed border-gray-300 m-3 rounded-2xl">
+                <service.icon className="w-10 h-10" style={{ color: '#c4ccc0' }} />
+                <p className="text-xs text-gray-400 px-6 text-center">Фото работы — вставьте своё</p>
+              </div>
+            )}
+          </div>
+
+          <div className="relative p-8 md:p-10 md:w-[52%] flex flex-col justify-center">
+            <button
+              onClick={onClose}
+              className="absolute top-5 right-5 z-20 w-9 h-9 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center transition-all duration-300 hover:rotate-90 shadow-sm border border-gray-100"
+            >
+              <X className="w-4 h-4 text-gray-500" />
+            </button>
+
+            <div className="flex items-center gap-2 mb-6" style={{ opacity: 0, animation: 'fade-up 0.5s ease forwards' }}>
+              <span className="w-9 h-9 rounded-full flex items-center justify-center shrink-0" style={{ backgroundColor: 'rgba(92,107,94,0.08)' }}>
+                <service.icon className="w-4 h-4" style={{ color: '#5C6B5E' }} />
+              </span>
+              <span className="text-xs font-semibold tracking-[0.15em] text-gray-400 uppercase">Услуга</span>
+            </div>
+
+            <h3
+              className="font-serif text-3xl md:text-[2.6rem] font-bold text-gray-800 mb-5 leading-[1.15]"
+              style={{ opacity: 0, animation: 'fade-up 0.5s ease forwards', animationDelay: '90ms' }}
+            >
+              {service.title}
+            </h3>
+
+            <p
+              className="font-serif text-lg md:text-xl font-semibold text-gray-700 mb-4 leading-snug"
+              style={{ opacity: 0, animation: 'fade-up 0.5s ease forwards', animationDelay: '180ms' }}
+            >
+              {service.tagline}
+            </p>
+
+            <p
+              className="text-gray-500 leading-relaxed mb-8"
+              style={{ opacity: 0, animation: 'fade-up 0.5s ease forwards', animationDelay: '260ms' }}
+            >
+              {service.description}
+            </p>
+
+            <div className="flex flex-wrap gap-3" style={{ opacity: 0, animation: 'fade-up 0.5s ease forwards', animationDelay: '360ms' }}>
+              <button
+                onClick={handleSeeWork}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full border-2 font-medium text-sm transition-all duration-300"
+                style={{ borderColor: '#d4dde6', color: '#4b5563' }}
+                onMouseEnter={e => { e.currentTarget.style.borderColor = '#5C6B5E'; e.currentTarget.style.color = '#5C6B5E'; }}
+                onMouseLeave={e => { e.currentTarget.style.borderColor = '#d4dde6'; e.currentTarget.style.color = '#4b5563'; }}
+              >
+                Смотреть работы →
+              </button>
+              <button
+                onClick={handleBooking}
+                className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-white font-medium text-sm transition-all duration-200 hover:shadow-lg active:scale-95"
+                style={{ backgroundColor: '#5C6B5E' }}
+                onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#4A5A4D')}
+                onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#5C6B5E')}
+              >
+                Записаться →
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -1089,47 +1205,39 @@ const Preloader = ({ onFinish }: { onFinish: () => void }) => {
 // ─────────────────────────────────────────────
 
 const services = [
-  { title: 'Женская стрижка', price: '1500₽', icon: ScissorsIcon },
-  { title: 'Мужская стрижка', price: '1500₽', icon: ScissorsIcon },
-  { title: 'Окрашивание',     price: '4000₽', icon: DropletIcon },
+  {
+    title: 'Женская стрижка',
+    icon: ScissorsIcon,
+    image: '',
+    tagline: 'Форма, которая работает на вас.',
+    description: 'Подберу длину, форму и объём с учётом черт лица, структуры волос и вашего привычного образа жизни.',
+    portfolioId: 'female-haircuts',
+  },
+  {
+    title: 'Мужская стрижка',
+    icon: ScissorsIcon,
+    image: '',
+    tagline: 'Чёткая форма без лишних усилий.',
+    description: 'Классика, фейд или контурная стрижка бороды — аккуратные переходы, которые держат форму до следующего визита.',
+    portfolioId: 'male-haircuts',
+  },
+  {
+    title: 'Женское окрашивание',
+    icon: DropletIcon,
+    image: '',
+    tagline: 'Цвет, который бережёт волосы.',
+    description: 'От тонирования до кардинальной смены цвета — подбираю оттенок под тон кожи и работаю щадящими составами.',
+    portfolioId: 'coloring',
+  },
+  {
+    title: 'Уход за волосами',
+    icon: HeartIcon,
+    image: '',
+    tagline: 'Возвращаю волосам жизнь.',
+    description: 'Восстановительные процедуры для волос, уставших от окрашивания и укладок — блеск и мягкость заметны с первого раза.',
+    portfolioId: 'hair-care',
+  },
 ];
-
-const portfolioRows = {
-  female: [
-    { src: '/images/5555.jpg', label: '' },
-    { src: '/images/6666.jpg', label: '' },
-    { src: '/images/7777.jpg', label: '' },
-    { src: '/images/8888.jpg', label: '' },
-  ],
-
-  male: [
-    { src: '/images/4str.jpg', label: '' },
-    { src: '/images/photo_2026-07-02_23-24-40.jpg', label: '' },
-    { src: '/images/3str.jpg', label: '' },
-    { src: '/images/111.jpg', label: '' },
-  ],
-
-  color: [
-    { src: '/б.jpg', label: '' },
-    { src: '/5.jpg', label: '' },
-    { src: '/images/4.jpg', label: '' },
-    { src: '/images/6.jpg', label: '' },
-  ],
-
-  blond: [
-    { src: '', label: '' },
-    { src: '', label: '' },
-    { src: '', label: '' },
-    { src: '', label: '' },
-  ],
-
-  care: [
-    { src: '', label: '' },
-    { src: '', label: '' },
-    { src: '', label: '' },
-    { src: '', label: '' },
-  ],
-};
 // Данные о продуктах по категориям
 const productCategoryInfo: Record<string, { usage: string; composition: string; marketing: string }> = {
   'Аксессуары': {
@@ -1974,74 +2082,31 @@ const About = () => {
 
 const Services = () => {
   const { ref, inView } = useInView(0.15);
-  
+  const [selectedService, setSelectedService] = useState<typeof services[0] | null>(null);
+
   return (
     <section id="services" className="py-24 md:py-36 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="text-center mb-16">
           <SectionHeading text="Мои услуги" className="text-4xl md:text-5xl" />
         </div>
-        <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
+        <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-6xl mx-auto">
           {services.map((s, i) => (
             <div
               key={i}
               style={{
                 opacity: inView ? 1 : 0,
                 transform: inView ? 'translateY(0)' : 'translateY(40px)',
-                transition: `opacity 1.2s ease ${i * 0.8}s, transform 0.7s ease ${i * 0.8}s`
+                transition: `opacity 1.2s ease ${i * 0.6}s, transform 0.7s ease ${i * 0.6}s`
               }}
             >
-              <ServiceCard service={s} index={i} inView={inView} />
+              <ServiceCard service={s} index={i} inView={inView} onOpen={() => setSelectedService(s)} />
             </div>
           ))}
         </div>
       </div>
+      {selectedService && <ServiceModal service={selectedService} onClose={() => setSelectedService(null)} />}
     </section>
-  );
-};
-const ReasonCard = ({ text, index, inView }: { text: string; index: number; inView: boolean }) => {
-  const [hovered, setHovered] = useState(false);
-  return (
-    <div
-      className="relative bg-white rounded-2xl p-7 border-2 hover:-translate-y-1 transition-all duration-300 cursor-default overflow-hidden"
-      style={{
-        borderColor: hovered ? 'transparent' : '#c8d4dd',
-        boxShadow: hovered ? '0 12px 40px rgba(92,107,94,0.13)' : '',
-        opacity: inView ? 1 : 0,
-        transform: inView ? (hovered ? 'translateY(-4px)' : 'translateY(0)') : 'translateY(20px)',
-        transition: `opacity 0.6s ease ${index * 0.5}s, transform 0.6s ease ${index * 0.5}s, box-shadow 0.3s ease, border-color 0.3s ease`,
-      }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
-      {hovered && (
-        <div className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none" style={{ zIndex: 0 }}>
-          <div
-            className="absolute"
-            style={{
-              inset: 0,
-              borderRadius: 'inherit',
-              background: `conic-gradient(from var(--beam-angle), transparent 0%, transparent 85%, #5C6B5E 90%, #8A9B8C 95%, transparent 100%)`,
-              WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-              WebkitMaskComposite: 'xor',
-              maskComposite: 'exclude',
-              padding: '1.5px',
-              animation: 'beam-rotate 4s linear infinite',
-            }}
-          />
-        </div>
-      )}
-      <div
-  className="w-10 h-10 rounded-full flex items-center justify-center mb-5 relative z-10 transition-all duration-300"
-  style={{ backgroundColor: hovered ? '#5C6B5E' : 'rgba(92,107,94,0.08)' }}
->
-  <Check
-    className="w-5 h-5 transition-all duration-300"
-    style={{ color: hovered ? '#fff' : '#5C6B5E', transform: hovered ? 'scale(1.1)' : 'scale(1)' }}
-  />
-</div>
-      <p className="text-gray-600 leading-relaxed relative z-10">{text}</p>
-    </div>
   );
 };
 // ─────────────────────────────────────────────

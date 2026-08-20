@@ -505,7 +505,7 @@ const ServiceCard = ({
   return (
     <div
       onClick={onOpen}
-      className="relative bg-white rounded-2xl p-7 border-2 hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden flex flex-col h-full"
+      className="relative bg-white rounded-2xl p-6 border-2 hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden flex flex-col h-full"
       style={{
         borderColor: hovered ? 'transparent' : '#d4dde6',
         boxShadow: hovered ? '0 12px 40px rgba(92,107,94,0.13)' : '0 4px 15px rgba(0,0,0,0.05)',
@@ -533,21 +533,21 @@ const ServiceCard = ({
 
       <div
         aria-hidden="true"
-        className="absolute top-5 right-5 z-10 w-10 h-10 rounded-full flex items-center justify-center transition-all duration-300"
+        className="absolute top-5 right-5 z-10 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300"
         style={{
           backgroundColor: hovered ? '#5C6B5E' : 'rgba(92,107,94,0.08)',
           color: hovered ? '#fff' : '#5C6B5E',
         }}
       >
-        <ArrowUpRight className="w-[18px] h-[18px]" strokeWidth={2} />
+        <ArrowUpRight className="w-4 h-4" strokeWidth={2} />
       </div>
 
-      <service.icon className="w-9 h-9 mb-5 relative z-10" style={{ color: '#5C6B5E' }} />
-      <h3 className="font-serif text-2xl font-semibold text-gray-800 mb-2.5 relative z-10 pr-8">{service.title}</h3>
+      <service.icon className="w-8 h-8 mb-4 relative z-10" style={{ color: '#5C6B5E' }} />
+      <h3 className="font-serif text-xl font-semibold text-gray-800 mb-2 relative z-10 pr-8">{service.title}</h3>
       <div className="mt-auto pt-4 border-t border-gray-100 relative z-10">
         <button
           onClick={(e) => { e.stopPropagation(); handleBooking(); }}
-          className="text-base text-gray-400 font-medium transition-colors duration-200 hover:text-[#5C6B5E]"
+          className="text-sm text-gray-400 font-medium transition-colors duration-200 hover:text-[#5C6B5E]"
         >
           Записаться →
         </button>

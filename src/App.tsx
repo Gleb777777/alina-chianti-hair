@@ -485,13 +485,17 @@ const ServiceModal = ({
   onClose,
 }: {
   service: {
-    title: string;
-    image: string;
-    headline: string;
-    description: string;
-  };
+  title: string;
+  price: string;
+  icon: React.ComponentType<{ className?: string }>;
+  image: string;
+  headline: string;
+  description: string;
+};
   onClose: () => void;
 }) => {
+  const Icon = service.icon;
+
   useEffect(() => {
     document.body.style.overflow = 'hidden';
 
@@ -589,7 +593,7 @@ const ServiceModal = ({
           <div className="p-7 sm:p-9 flex flex-col justify-center">
             <div className="flex items-center gap-3 mb-5">
               <div className="w-10 h-10 rounded-full bg-[#f1f4f1] flex items-center justify-center text-[#5C6B5E]">
-                <service.icon className="w-5 h-5" />
+                <Icon className="w-5 h-5" />
               </div>
 
               <span className="text-xs uppercase tracking-[0.16em] text-gray-400">

@@ -298,6 +298,23 @@ const CombIcon = ({ className }: { className?: string }) => (
 </svg>
 );
 
+const HairCareIcon = ({ className = '' }: { className?: string }) => (
+  <svg
+    className={className}
+    viewBox="0 0 24 24"
+    fill="none"
+    xmlns="http://www.w3.org/2000/svg"
+    stroke="currentColor"
+    strokeWidth="1.5"
+    strokeLinecap="round"
+    strokeLinejoin="round"
+  >
+    <path d="M12 3C12 3 6.5 9.2 6.5 14.2C6.5 17.4 8.9 20 12 20C15.1 20 17.5 17.4 17.5 14.2C17.5 9.2 12 3 12 3Z" />
+    <path d="M12 9.5C10.8 11 10.2 12.5 10.2 14" />
+    <path d="M12 12.5C13.1 11.7 14 10.8 14.5 9.7" />
+  </svg>
+);
+
 const RazorIcon = ({ className }: { className?: string }) => (
 <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
 <path d="M7 3h10v4h-10z" />
@@ -1309,7 +1326,7 @@ description:
 {
 title: 'Уход за волосами',
 price: '',
-icon: CombIcon,
+icon: HairCareIcon,
 image: '',
 headline: 'Красивые волосы начинаются с ухода.',
 description:

@@ -2962,47 +2962,51 @@ const PromoBanner = ({ ready }: { ready: boolean }) => {
         pointerEvents: visible ? 'auto' : 'none',
       }}
     >
-      <div
-        className="relative bg-white rounded-2xl overflow-hidden border-2 transition-shadow duration-300"
+            <div
+        className="relative bg-white/95 backdrop-blur-md rounded-3xl overflow-hidden transition-shadow duration-300"
         style={{
-          borderColor: '#e4e9e5',
-          boxShadow: '0 12px 32px rgba(92,107,94,0.16)',
+          boxShadow: '0 20px 50px -8px rgba(92,107,94,0.35), 0 4px 16px rgba(0,0,0,0.06)',
         }}
       >
-        {/* Тонкая акцентная полоска сверху */}
-        <div className="h-1" style={{ backgroundColor: '#5C6B5E' }} />
+        {/* Мягкое свечение сверху вместо жёсткой полоски */}
+        <div
+          className="absolute top-0 left-0 right-0 h-24 pointer-events-none"
+          style={{
+            background: 'radial-gradient(ellipse 200px 60px at 30% 0%, rgba(92,107,94,0.12), transparent 70%)',
+          }}
+        />
 
-        <div className="p-5 pr-9">
+        <div className="relative p-6 pr-10">
           <button
             onClick={() => setDismissed(true)}
-            className="absolute top-4 right-3 w-6 h-6 rounded-full hover:bg-gray-100 flex items-center justify-center transition-colors"
+            className="absolute top-4 right-4 w-7 h-7 rounded-full hover:bg-gray-100 flex items-center justify-center transition-colors"
             aria-label="Закрыть"
           >
             <X className="w-4 h-4 text-gray-400" />
           </button>
 
-                              <div className="flex items-start gap-3 mb-3">
-            <div
-              className="w-9 h-9 rounded-full flex items-center justify-center shrink-0"
-              style={{ backgroundColor: 'rgba(92,107,94,0.1)' }}
-            >
-              <Sparkles className="w-4.5 h-4.5" style={{ color: '#5C6B5E' }} strokeWidth={1.7} />
-            </div>
-            <div>
-              <h4 className="font-serif text-base font-semibold text-gray-800 leading-tight">
-                {banner.title}
-              </h4>
-            </div>
+          <div
+            className="w-11 h-11 rounded-2xl flex items-center justify-center mb-4"
+            style={{
+              background: 'linear-gradient(135deg, rgba(92,107,94,0.14), rgba(92,107,94,0.06))',
+              boxShadow: 'inset 0 0 0 1px rgba(92,107,94,0.12)',
+            }}
+          >
+            <Sparkles className="w-5 h-5" style={{ color: '#5C6B5E' }} strokeWidth={1.7} />
           </div>
 
-          <p className="text-gray-500 text-sm leading-relaxed mb-4 pl-[3px]">
+          <h4 className="font-serif text-lg font-semibold text-gray-800 leading-snug mb-2">
+            {banner.title}
+          </h4>
+
+          <p className="text-gray-500 text-sm leading-relaxed mb-5">
             {banner.description}
           </p>
 
           <button
             onClick={handleClick}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-white text-sm font-medium transition-all duration-200 hover:shadow-md active:scale-95"
-            style={{ backgroundColor: '#5C6B5E' }}
+            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-white text-sm font-medium transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 active:scale-95"
+            style={{ backgroundColor: '#5C6B5E', boxShadow: '0 4px 14px rgba(92,107,94,0.3)' }}
             onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#4A5A4D')}
             onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#5C6B5E')}
           >

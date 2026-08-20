@@ -1103,10 +1103,10 @@ const portfolioRows = {
   ],
 
   male: [
-    { src: '/images/photo_2026-07-02_23-24-36.jpg', label: '' },
+    { src: '/images/1str.jpg', label: '' },
     { src: '/images/photo_2026-07-02_23-24-40.jpg', label: '' },
-    { src: '/images/g.jpg', label: '' },
-    { src: '/images/h.jpg', label: '' },
+    { src: '/images/3str.jpg', label: '' },
+    { src: '/images/4str.jpg', label: '' },
   ],
 
   color: [

@@ -868,10 +868,17 @@ const StackedSection = ({ testimonials, inView }: { testimonials: { text: string
 // SOCIAL BUTTON
 // ─────────────────────────────────────────────
 
-const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId, demoIndex = 0 }: { 
-  images: { src: string; label: string }[]; 
-  title: string; 
-  inView: boolean; 
+const ImageRow = ({
+  images,
+  title,
+  inView,
+  groupDelay = 0,
+  sectionId,
+  demoIndex = 0
+}: {
+  images: { src: string; label: string }[];
+  title: string;
+  inView: boolean;
   groupDelay?: number;
   sectionId?: string;
   demoIndex?: number;
@@ -879,131 +886,155 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId, demoIndex 
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [visibleImages, setVisibleImages] = useState<number[]>([]);
   const demoShownRef = useRef(false);
-  
-  // Анимация появления карточек + одноразовая демо-подсказка ("первая карточка сама выезжает")
+
   useEffect(() => {
     if (!inView) return;
 
     setVisibleImages([]);
+
     const startOffset = groupDelay * 1000;
+    const timers: ReturnType<typeof setTimeout>[] = [];
 
     images.forEach((_, index) => {
-      setTimeout(() => {
-        setVisibleImages(prev => [...prev, index]);
-      }, startOffset + index * 300); // 300ms задержка между карточками внутри ряда
+      const timer = setTimeout(() => {
+        setVisibleImages(prev =>
+          prev.includes(index) ? prev : [...prev, index]
+        );
+      }, startOffset + index * 300);
+
+      timers.push(timer);
     });
 
     if (!demoShownRef.current) {
-        demoShownRef.current = true;
-        const demoStart = startOffset + images.length * 300 + 500;
-        const demoOn = setTimeout(() => setHoveredIndex(demoIndex), demoStart);
-        const demoOff = setTimeout(() => setHoveredIndex(null), demoStart + 750);
-        return () => { clearTimeout(demoOn); clearTimeout(demoOff); };
-      }
-  }, [inView, images.length, groupDelay]);
-  
+      demoShownRef.current = true;
+
+      const demoStart = startOffset + images.length * 300 + 500;
+
+      const demoOn = setTimeout(() => {
+        setHoveredIndex(demoIndex);
+      }, demoStart);
+
+      const demoOff = setTimeout(() => {
+        setHoveredIndex(null);
+      }, demoStart + 750);
+
+      timers.push(demoOn, demoOff);
+    }
+
+    return () => {
+      timers.forEach(clearTimeout);
+    };
+  }, [inView, images.length, groupDelay, demoIndex]);
+
   return (
     <div className="mb-10" id={sectionId}>
-      <h3 className="font-serif text-lg font-semibold text-gray-700 mb-5 text-center">{title}</h3>
-      
-      {/* Мобильная версия — горизонтальный скролл, карточки увеличены */}
-<div className="md:hidden">
-  <div
-    className="flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory px-4"
-    style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-  >
-    {images.map((img, i) => (
-      <div
-        key={img.src || `placeholder-${i}`}
-        className="flex-shrink-0 w-72 h-96 rounded-2xl overflow-hidden shadow-lg snap-start"
-        style={{
-          opacity: inView ? 1 : 0,
-          transform: inView ? 'translateX(0)' : 'translateX(-50px)',
-          transition: `opacity 0.6s ease ${groupDelay + i * 0.3}s, transform 0.6s ease ${groupDelay + i * 0.3}s`
-        }}
-      >
-        {img.src ? (
-          <>
-            <img
-              src={img.src}
-              alt={img.label}
-              className="w-full h-full object-cover"
-            />
+      <h3 className="font-serif text-lg font-semibold text-gray-700 mb-5 text-center">
+        {title}
+      </h3>
 
-            {img.label && (
-              <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
-                <p className="text-white font-semibold text-sm">
-                  {img.label}
-                </p>
-              </div>
-            )}
-          </>
-        ) : (
-          <div className="w-full h-full bg-white border border-gray-200 flex items-center justify-center">
-            <span className="text-gray-300 text-xs tracking-wide">
-              Фото
-            </span>
-          </div>
-        )}
+      {/* МОБИЛЬНАЯ ВЕРСИЯ */}
+      <div className="md:hidden">
+        <div
+          className="flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory px-4"
+          style={{
+            scrollbarWidth: 'none',
+            msOverflowStyle: 'none'
+          }}
+        >
+          {images.map((img, i) => (
+            <div
+              key={img.src || `placeholder-mobile-${i}`}
+              className="relative flex-shrink-0 w-72 h-96 rounded-2xl overflow-hidden shadow-lg snap-start"
+              style={{
+                opacity: inView ? 1 : 0,
+                transform: inView
+                  ? 'translateX(0)'
+                  : 'translateX(-50px)',
+                transition: `opacity 0.6s ease ${groupDelay + i * 0.3}s, transform 0.6s ease ${groupDelay + i * 0.3}s`
+              }}
+            >
+              {img.src ? (
+                <img
+                  src={img.src}
+                  alt={img.label}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full bg-white border border-gray-200 flex items-center justify-center">
+                  <span className="text-gray-300 text-xs tracking-wide">
+                    Фото
+                  </span>
+                </div>
+              )}
+
+              {img.label && (
+                <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
+                  <p className="text-white font-semibold text-sm">
+                    {img.label}
+                  </p>
+                </div>
+              )}
+            </div>
+          ))}
+        </div>
       </div>
-    ))}
-  </div>
-</div>
-      
-      {/* Десктопная версия — карусель, карточки крупнее и с меньшим нахлёстом */}
+
+      {/* ДЕСКТОПНАЯ ВЕРСИЯ */}
       <div className="hidden md:block relative h-80 w-full">
         {images.map((img, i) => {
-  const isHovered = hoveredIndex === i;
-  const offset = (i - (images.length - 1) / 2) * 145;
-  const isVisible = visibleImages.includes(i);
-  
-  return (
-    <div
-      key={img.src}
-      className="absolute w-64 h-80 rounded-2xl overflow-hidden shadow-xl cursor-pointer"
-      style={{
-        left: '50%',
-        top: 0,
-        transform: `translateX(calc(-50% + ${offset}px)) translateY(${isHovered ? -14 : 0}px) scale(${isHovered ? 1.1 : 1}) rotate(${isHovered ? 0 : (i % 2 === 0 ? -4 : 4)}deg)`,
-        zIndex: isHovered ? 20 : i + 1,
-        opacity: isVisible ? 1 : 0,
-        transition: `transform 0.5s ease-out, box-shadow 0.3s ease, opacity 0.6s ease`,
-      }}
+          const isHovered = hoveredIndex === i;
+          const offset = (i - (images.length - 1) / 2) * 145;
+          const isVisible = visibleImages.includes(i);
+
+          return (
+            <div
+              key={img.src || `placeholder-desktop-${i}`}
+              className="absolute w-64 h-80 rounded-2xl overflow-hidden shadow-xl cursor-pointer relative"
+              style={{
+                left: '50%',
+                top: 0,
+                transform: `translateX(calc(-50% + ${offset}px)) translateY(${isHovered ? -14 : 0}px) scale(${isHovered ? 1.1 : 1}) rotate(${isHovered ? 0 : (i % 2 === 0 ? -4 : 4)}deg)`,
+                zIndex: isHovered ? 20 : i + 1,
+                opacity: isVisible ? 1 : 0,
+                transition:
+                  'transform 0.5s ease-out, box-shadow 0.3s ease, opacity 0.6s ease'
+              }}
               onMouseEnter={() => setHoveredIndex(i)}
               onMouseLeave={() => setHoveredIndex(null)}
             >
               {img.src ? (
-  <img
-    src={img.src}
-    alt={img.label}
-    className="w-full h-full object-cover"
-    style={{
-      transition: 'transform 0.5s ease',
-      transform: isHovered ? 'scale(1.08)' : 'scale(1)'
-    }}
-  />
-) : (
-  <div className="w-full h-full bg-white border border-gray-200 flex items-center justify-center">
-    <span className="text-gray-300 text-xs tracking-wide">
-      Фото
-    </span>
-  </div>
-)}
-                style={{ 
-                  transition: 'transform 0.5s ease',
-                  transform: isHovered ? 'scale(1.08)' : 'scale(1)' 
-                }}
-              <div 
-                className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
-                style={{ 
-                  transition: 'opacity 0.3s ease',
-                  opacity: isHovered ? 1 : 0 
-                }}
-              >
-                <div className="absolute bottom-0 left-0 right-0 p-4">
-                  <p className="text-white font-semibold text-sm">{img.label}</p>
+                <img
+                  src={img.src}
+                  alt={img.label}
+                  className="w-full h-full object-cover"
+                  style={{
+                    transition: 'transform 0.5s ease',
+                    transform: isHovered ? 'scale(1.08)' : 'scale(1)'
+                  }}
+                />
+              ) : (
+                <div className="w-full h-full bg-white border border-gray-200 flex items-center justify-center">
+                  <span className="text-gray-300 text-xs tracking-wide">
+                    Фото
+                  </span>
                 </div>
-              </div>
+              )}
+
+              {img.label && (
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
+                  style={{
+                    transition: 'opacity 0.3s ease',
+                    opacity: isHovered ? 1 : 0
+                  }}
+                >
+                  <div className="absolute bottom-0 left-0 right-0 p-4">
+                    <p className="text-white font-semibold text-sm">
+                      {img.label}
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
           );
         })}

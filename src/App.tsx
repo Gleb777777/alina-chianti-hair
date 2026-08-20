@@ -575,6 +575,8 @@ const ServiceModal = ({ service, onClose }: {
   service: { title: string; icon: React.ComponentType<{ className?: string }>; image: string; tagline: string; description: string; portfolioId: string };
   onClose: () => void;
 }) => {
+  const [imgFailed, setImgFailed] = useState(false);
+
   useEffect(() => {
     document.body.style.overflow = 'hidden';
     return () => { document.body.style.overflow = 'unset'; };
@@ -604,12 +606,17 @@ const ServiceModal = ({ service, onClose }: {
       >
         <div className="md:flex md:min-h-[540px]">
           <div className="md:w-[48%] shrink-0 relative bg-gray-100 h-64 md:h-auto">
-            {service.image ? (
-              <img src={service.image} alt={service.title} className="w-full h-full object-cover" />
-            ) : (
-              <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 border-2 border-dashed border-gray-300 m-3 rounded-2xl">
+            {!imgFailed && (
+              <img
+                src={service.image}
+                alt={service.title}
+                className="w-full h-full object-cover"
+                onError={() => setImgFailed(true)}
+              />
+            )}
+            {imgFailed && (
+              <div className="absolute inset-0 flex items-center justify-center">
                 <service.icon className="w-10 h-10" style={{ color: '#c4ccc0' }} />
-                <p className="text-xs text-gray-400 px-6 text-center">Фото работы — вставьте своё</p>
               </div>
             )}
           </div>
@@ -1208,7 +1215,7 @@ const services = [
   {
     title: 'Женская стрижка',
     icon: ScissorsIcon,
-    image: '',
+    image: '/images/services/female-haircut.jpg',
     tagline: 'Форма, которая работает на вас.',
     description: 'Подберу длину, форму и объём с учётом черт лица, структуры волос и вашего привычного образа жизни.',
     portfolioId: 'female-haircuts',
@@ -1216,7 +1223,7 @@ const services = [
   {
     title: 'Мужская стрижка',
     icon: ScissorsIcon,
-    image: '',
+    image: '/images/services/male-haircut.jpg',
     tagline: 'Чёткая форма без лишних усилий.',
     description: 'Классика, фейд или контурная стрижка бороды — аккуратные переходы, которые держат форму до следующего визита.',
     portfolioId: 'male-haircuts',
@@ -1224,7 +1231,7 @@ const services = [
   {
     title: 'Женское окрашивание',
     icon: DropletIcon,
-    image: '',
+    image: '/images/services/coloring.jpg',
     tagline: 'Цвет, который бережёт волосы.',
     description: 'От тонирования до кардинальной смены цвета — подбираю оттенок под тон кожи и работаю щадящими составами.',
     portfolioId: 'coloring',
@@ -1232,7 +1239,7 @@ const services = [
   {
     title: 'Уход за волосами',
     icon: HeartIcon,
-    image: '',
+    image: '/images/services/hair-care.jpg',
     tagline: 'Возвращаю волосам жизнь.',
     description: 'Восстановительные процедуры для волос, уставших от окрашивания и укладок — блеск и мягкость заметны с первого раза.',
     portfolioId: 'hair-care',

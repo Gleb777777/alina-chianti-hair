@@ -907,44 +907,48 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId, demoIndex 
       <h3 className="font-serif text-lg font-semibold text-gray-700 mb-5 text-center">{title}</h3>
       
       {/* Мобильная версия — горизонтальный скролл, карточки увеличены */}
-      <div className="md:hidden">
-        <div className="flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory px-4"
-          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}>
-          {images.map((img, i) => (
-            <div
-              key={img.src}
-              className="flex-shrink-0 w-72 h-96 rounded-2xl overflow-hidden shadow-lg snap-start"
-              style={{
-                opacity: inView ? 1 : 0,
-                transform: inView ? 'translateX(0)' : 'translateX(-50px)',
-                transition: `opacity 0.6s ease ${groupDelay + i * 0.3}s, transform 0.6s ease ${groupDelay + i * 0.3}s`
-              }}
-            >
-              
-  {img.src ? (
-    <>
-      <img
-        src={img.src}
-        alt={img.label}
-        className="w-full h-full object-cover"
-      />
-      {img.label && (
-        <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
-          <p className="text-white font-semibold text-sm">{img.label}</p>
-        </div>
-      )}
-    </>
-  ) : (
-    <div className="w-full h-full bg-white border border-gray-200 flex items-center justify-center">
-      <span className="text-gray-300 text-xs tracking-wide">
-        Фото
-      </span>
-    </div>
-  )}
-</div>
-          ))}
-        </div>
+<div className="md:hidden">
+  <div
+    className="flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory px-4"
+    style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+  >
+    {images.map((img, i) => (
+      <div
+        key={img.src || `placeholder-${i}`}
+        className="flex-shrink-0 w-72 h-96 rounded-2xl overflow-hidden shadow-lg snap-start"
+        style={{
+          opacity: inView ? 1 : 0,
+          transform: inView ? 'translateX(0)' : 'translateX(-50px)',
+          transition: `opacity 0.6s ease ${groupDelay + i * 0.3}s, transform 0.6s ease ${groupDelay + i * 0.3}s`
+        }}
+      >
+        {img.src ? (
+          <>
+            <img
+              src={img.src}
+              alt={img.label}
+              className="w-full h-full object-cover"
+            />
+
+            {img.label && (
+              <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
+                <p className="text-white font-semibold text-sm">
+                  {img.label}
+                </p>
+              </div>
+            )}
+          </>
+        ) : (
+          <div className="w-full h-full bg-white border border-gray-200 flex items-center justify-center">
+            <span className="text-gray-300 text-xs tracking-wide">
+              Фото
+            </span>
+          </div>
+        )}
       </div>
+    ))}
+  </div>
+</div>
       
       {/* Десктопная версия — карусель, карточки крупнее и с меньшим нахлёстом */}
       <div className="hidden md:block relative h-80 w-full">

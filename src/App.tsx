@@ -2138,38 +2138,16 @@ onMouseLeave={e => { if (filter !== f) { (e.currentTarget as HTMLButtonElement).
   />
 )}
 
-{(filter === 'Все' || filter === 'Окрашивания') && (
-  <ImageRow
-    images={portfolioRows.color}
-    title="Окрашивания"
-    inView={inView}
-    groupDelay={5.6}
-    sectionId="coloring"
-    demoIndex={1}
-  />
-)}
-
-{filter === 'Все' && (
-  <ImageRow
-    images={portfolioRows.blond}
-    title="Окрашивание в блонд"
-    inView={inView}
-    groupDelay={8.4}
-    sectionId="blond"
-    demoIndex={1}
-  />
-)}
-
-{filter === 'Все' && (
-  <ImageRow
-    images={portfolioRows.care}
-    title="Уход за волосами"
-    inView={inView}
-    groupDelay={11.2}
-    sectionId="hair-care"
-    demoIndex={1}
-  />
-)}
+{(filter === 'Все' || filter === 'Окрашивание') && (
+  <>
+    <ImageRow
+      images={portfolioRows.color}
+      title="Окрашивание"
+      inView={inView}
+      groupDelay={5.6}
+      sectionId="coloring"
+      demoIndex={1}
+    />
 
     <ImageRow
       images={portfolioRows.blond}

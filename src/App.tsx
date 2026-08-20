@@ -2954,13 +2954,16 @@ const PromoBanner = ({ ready }: { ready: boolean }) => {
 
     return (
     <div
-      className="fixed z-40 top-24 right-4 md:right-8 w-[calc(100%-2rem)] sm:w-80"
-      style={{
-        opacity: visible ? 1 : 0,
-        transform: visible ? 'translateY(0)' : 'translateY(-24px)',
-        transition: 'opacity 1.2s cubic-bezier(0.16,1,0.3,1), transform 1.2s cubic-bezier(0.16,1,0.3,1)',
-        pointerEvents: visible ? 'auto' : 'none',
-      }}
+  className="fixed z-40 right-3 bottom-4 w-[calc(100%-1.5rem)] sm:w-80 md:top-24 md:bottom-auto md:right-8 md:w-80"
+  style={{
+    opacity: visible ? 1 : 0,
+    transform: visible
+      ? 'translateY(0)'
+      : 'translateY(32px)',
+    transition: 'opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1)',
+    pointerEvents: visible ? 'auto' : 'none',
+  }}
+>
     >
             <div
         className="relative bg-white/95 backdrop-blur-md rounded-3xl overflow-hidden transition-shadow duration-300"
@@ -2976,7 +2979,7 @@ const PromoBanner = ({ ready }: { ready: boolean }) => {
           }}
         />
 
-        <div className="relative p-6 pr-10">
+        <div className="relative p-4 pr-9 sm:p-5 sm:pr-10 md:p-6 md:pr-10">
           <button
             onClick={() => setDismissed(true)}
             className="absolute top-4 right-4 w-7 h-7 rounded-full hover:bg-gray-100 flex items-center justify-center transition-colors"
@@ -2986,7 +2989,7 @@ const PromoBanner = ({ ready }: { ready: boolean }) => {
           </button>
 
           <div
-            className="w-11 h-11 rounded-2xl flex items-center justify-center mb-4"
+              className="w-9 h-9 sm:w-10 sm:h-10 md:w-11 md:h-11 rounded-xl md:rounded-2xl flex items-center justify-center mb-2.5 md:mb-4"
             style={{
               background: 'linear-gradient(135deg, rgba(92,107,94,0.14), rgba(92,107,94,0.06))',
               boxShadow: 'inset 0 0 0 1px rgba(92,107,94,0.12)',
@@ -2995,17 +2998,17 @@ const PromoBanner = ({ ready }: { ready: boolean }) => {
             <Sparkles className="w-5 h-5" style={{ color: '#5C6B5E' }} strokeWidth={1.7} />
           </div>
 
-          <h4 className="font-serif text-lg font-semibold text-gray-800 leading-snug mb-2">
+          <h4 className="font-serif text-base sm:text-lg font-semibold text-gray-800 leading-snug mb-1.5 md:mb-2">
             {banner.title}
           </h4>
 
-          <p className="text-gray-500 text-sm leading-relaxed mb-5">
+          <p className="text-gray-500 text-xs sm:text-sm leading-relaxed mb-3 md:mb-5">
             {banner.description}
           </p>
 
           <button
             onClick={handleClick}
-            className="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-full text-white text-sm font-medium transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 active:scale-95"
+            className="inline-flex items-center gap-1.5 px-4 py-2 sm:px-5 sm:py-2.5 rounded-full text-white text-xs sm:text-sm font-medium transition-all duration-200 hover:shadow-lg hover:-translate-y-0.5 active:scale-95"
             style={{ backgroundColor: '#5C6B5E', boxShadow: '0 4px 14px rgba(92,107,94,0.3)' }}
             onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#4A5A4D')}
             onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#5C6B5E')}

@@ -1247,10 +1247,10 @@ const portfolioRows = {
   ],
 
   color: [
-    { src: '/б.jpg', label: '' },
-    { src: '/5.jpg', label: '' },
-    { src: '/images/4.jpg', label: '' },
-    { src: '/images/6.jpg', label: '' },
+    { src: '/images/a1.jpg', label: '' },
+    { src: '/images/b2.jpg', label: '' },
+    { src: '/images/c3.jpg', label: '' },
+    { src: '/images/d4.jpg', label: '' },
   ],
 
   blond: [

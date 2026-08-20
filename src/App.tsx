@@ -1236,7 +1236,7 @@ const portfolioRows = {
     { src: '/images/5555.jpg', label: '' },
     { src: '/images/b.jpg', label: '' },
     { src: '/images/c.jpg', label: '' },
-    { src: '/images/d.jpg', label: '' },
+    { src: '/images/dd.jpg', label: '' },
   ],
 
   male: [

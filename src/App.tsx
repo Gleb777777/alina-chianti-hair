@@ -1048,13 +1048,13 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId, demoIndex 
       <div className="hidden md:block relative h-80 w-full">
         {images.map((img, i) => {
           const isHovered = hoveredIndex === i;
-          const offset = (i - (images.length - 1) / 2) * 145;
+          const offset = (i - (images.length - 1) / 2) * 185;
           const isVisible = visibleImages.includes(i);
           
           return (
             <div
               key={img.src}
-              className="absolute w-64 h-80 rounded-2xl overflow-hidden shadow-xl cursor-pointer"
+              className="absolute w-64 h-80 rounded-2xl overflow-hidden cursor-pointer"
               style={{
                 left: '50%',
                 top: 0,
@@ -1062,6 +1062,13 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId, demoIndex 
                 zIndex: isHovered ? 20 : i + 1,
                 opacity: isVisible ? 1 : 0,
                 transition: `transform 0.5s ease-out, box-shadow 0.3s ease, opacity 0.6s ease`,
+                left: '50%',
+  top: 0,
+  transform: `translateX(calc(-50% + ${offset}px)) translateY(${isHovered ? -14 : 0}px) scale(${isHovered ? 1.1 : 1}) rotate(${isHovered ? 0 : (i % 2 === 0 ? -4 : 4)}deg)`,
+  zIndex: isHovered ? 20 : i + 1,
+  opacity: isVisible ? 1 : 0,
+  boxShadow: isHovered ? '0 20px 40px rgba(0,0,0,0.25)' : '0 6px 16px rgba(0,0,0,0.12)',
+  transition: `transform 0.5s ease-out, box-shadow 0.3s ease, opacity 0.6s ease`,
               }}
               onMouseEnter={() => setHoveredIndex(i)}
               onMouseLeave={() => setHoveredIndex(null)}

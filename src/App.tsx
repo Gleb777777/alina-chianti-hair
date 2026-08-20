@@ -502,23 +502,9 @@ const ServiceCard = ({
 Подскажите, пожалуйста, стоимость и ближайшее свободное время`);
   };
 
-  const scrollToPortfolio = () => {
-    const sectionId = service.title === 'Женская стрижка' ? 'female-haircuts' :
-                      service.title === 'Мужская стрижка' ? 'male-haircuts' :
-                      service.title === 'Женское окрашивание' ? 'coloring' :
-                      'hair-care';
-
-    const element = document.getElementById(sectionId);
-    if (element) {
-      const elementPosition = element.getBoundingClientRect().top;
-      const offsetPosition = elementPosition + window.pageYOffset - (window.innerHeight / 2) + (element.offsetHeight / 2);
-      window.scrollTo({ top: offsetPosition, behavior: 'smooth' });
-    }
-  };
-
   return (
     <div
-      onClick={scrollToPortfolio}
+      onClick={onOpen}
       className="relative bg-white rounded-2xl p-7 border-2 hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden flex flex-col h-full"
       style={{
         borderColor: hovered ? 'transparent' : '#d4dde6',
@@ -545,9 +531,8 @@ const ServiceCard = ({
         </div>
       )}
 
-      <button
-        onClick={(e) => { e.stopPropagation(); onOpen(); }}
-        aria-label={`Подробнее: ${service.title}`}
+      <div
+        aria-hidden="true"
         className="absolute top-5 right-5 z-10 w-9 h-9 rounded-full flex items-center justify-center transition-all duration-300"
         style={{
           backgroundColor: hovered ? '#5C6B5E' : 'rgba(92,107,94,0.08)',
@@ -555,7 +540,7 @@ const ServiceCard = ({
         }}
       >
         <ArrowUpRight className="w-4 h-4" strokeWidth={2} />
-      </button>
+      </div>
 
       <service.icon className="w-8 h-8 mb-5 relative z-10" style={{ color: '#5C6B5E' }} />
       <h3 className="font-serif text-xl font-semibold text-gray-800 mb-2 relative z-10 pr-8">{service.title}</h3>

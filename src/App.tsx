@@ -958,16 +958,22 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId, demoIndex 
               onMouseEnter={() => setHoveredIndex(i)}
               onMouseLeave={() => setHoveredIndex(null)}
             >
-              <img
-                src={img.src}
-                alt={img.label}
-                className="w-full h-full object-cover"
-                style={{
-                  transition: 'transform 0.5s ease',
-                  transform: isHovered ? 'scale(1.08)' : 'scale(1)'
-                }}
-              />
-              <div
+                            {img.src ? (
+                <img
+                  src={img.src}
+                  alt={img.label || title}
+                  className="w-full h-full object-cover"
+                />
+              ) : (
+                <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200">
+                  <span className="text-gray-400 text-4xl opacity-40">🖼️</span>
+                </div>
+              )}
+              {img.label && (
+                <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
+                  <p className="text-white font-semibold text-sm">{img.label}</p>
+                </div>
+              )}
                 className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
                 style={{
                   transition: 'opacity 0.3s ease',
@@ -2098,6 +2104,58 @@ const Portfolio = () => {
   const [filter, setFilter] = useState('Все');
   const { ref, inView } = useInView(0.1);
   const filters = ['Все', 'Стрижки', 'Окрашивание', 'Уход'];
+
+  // Единый источник правды по всем группам портфолио — задержка анимации
+  // считается не абсолютно (для показа всех сразу), а по порядку среди
+  // ВИДИМЫХ СЕЙЧАС групп, иначе при фильтре на одну категорию она всё равно
+  // ждёт свою "старую" задержку, как будто ничего не происходит
+  const allPortfolioGroups = [
+    {
+      key: 'female',
+      images: portfolioRows.female,
+      title: 'Женские стрижки',
+      sectionId: 'female-haircuts',
+      filters: ['Все', 'Стрижки'],
+      demoIndex: 1,
+    },
+    {
+      key: 'male',
+      images: portfolioRows.male,
+      title: 'Мужские стрижки',
+      sectionId: 'male-haircuts',
+      filters: ['Все', 'Стрижки'],
+      demoIndex: 2,
+    },
+    {
+      key: 'color',
+      images: portfolioRows.color,
+      title: 'Окрашивание',
+      sectionId: 'coloring',
+      filters: ['Все', 'Окрашивание'],
+      demoIndex: 1,
+    },
+    {
+      key: 'blond',
+      images: portfolioRows.blond,
+      title: 'Окрашивание в блонд',
+      sectionId: 'blond',
+      filters: ['Все', 'Окрашивание'],
+      // Подсвечиваем ПРЕДПОСЛЕДНЮЮ карточку
+      demoIndex: Math.max(0, portfolioRows.blond.length - 2),
+    },
+    {
+      key: 'care',
+      images: portfolioRows.care,
+      title: 'Уход за волосами',
+      sectionId: 'hair-care',
+      filters: ['Все', 'Уход'],
+      // Подсвечиваем ПОСЛЕДНЮЮ карточку
+      demoIndex: Math.max(0, portfolioRows.care.length - 1),
+    },
+  ];
+
+  const visiblePortfolioGroups = allPortfolioGroups.filter(g => g.filters.includes(filter));
+
   return (
     <section id="portfolio" className="py-24 md:py-36 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2115,62 +2173,19 @@ onMouseLeave={e => { if (filter !== f) { (e.currentTarget as HTMLButtonElement).
             </button>
           ))}
         </div>
-        <div ref={ref} className="space-y-12">
-  {(filter === 'Все' || filter === 'Стрижки') && (
-  <ImageRow
-    images={portfolioRows.female}
-    title="Женские стрижки"
-    inView={inView}
-    groupDelay={0}
-    sectionId="female-haircuts"
-    demoIndex={1}
-  />
-)}
-
-{(filter === 'Все' || filter === 'Стрижки') && (
-  <ImageRow
-    images={portfolioRows.male}
-    title="Мужские стрижки"
-    inView={inView}
-    groupDelay={2.8}
-    sectionId="male-haircuts"
-    demoIndex={2}
-  />
-)}
-
-{(filter === 'Все' || filter === 'Окрашивание') && (
-  <>
-    <ImageRow
-      images={portfolioRows.color}
-      title="Окрашивание"
-      inView={inView}
-      groupDelay={5.6}
-      sectionId="coloring"
-      demoIndex={1}
-    />
-
-    <ImageRow
-      images={portfolioRows.blond}
-      title="Окрашивание в блонд"
-      inView={inView}
-      groupDelay={8.4}
-      sectionId="blond"
-      demoIndex={1}
-    />
-  </>
-)}
-
-{(filter === 'Все' || filter === 'Уход за волосами') && (
-  <ImageRow
-    images={portfolioRows.care}
-    title="Уход за волосами"
-    inView={inView}
-    groupDelay={11.2}
-    sectionId="hair-care"
-    demoIndex={1}
-  />
-)}
-</div>
+                <div ref={ref} className="space-y-12">
+          {visiblePortfolioGroups.map((group, idx) => (
+            <ImageRow
+              key={group.key}
+              images={group.images}
+              title={group.title}
+              inView={inView}
+              groupDelay={idx * 2.8}
+              sectionId={group.sectionId}
+              demoIndex={group.demoIndex}
+            />
+          ))}
+        </div>
         <p className="text-center mt-10 text-gray-400 text-sm">
           Больше работ в Instagram{' '}
           <a href="https://instagram.com/alina_chianti" target="_blank" rel="noopener noreferrer"

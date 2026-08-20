@@ -480,16 +480,188 @@ const BorderBeam = ({ size = 80, duration = 3, colorFrom = '#5C6B5E', colorTo = 
   </div>
 );
 
+const ServiceModal = ({
+  service,
+  onClose,
+}: {
+  service: {
+    title: string;
+    image: string;
+    headline: string;
+    description: string;
+  };
+  onClose: () => void;
+}) => {
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+
+    return () => {
+      document.body.style.overflow = '';
+    };
+  }, []);
+
+  const scrollToPortfolio = () => {
+    const sectionId =
+      service.title === 'Женская стрижка'
+        ? 'female-haircuts'
+        : service.title === 'Мужская стрижка'
+        ? 'male-haircuts'
+        : service.title === 'Уход за волосами'
+        ? 'hair-care'
+        : 'coloring';
+
+    onClose();
+
+    setTimeout(() => {
+      const element = document.getElementById(sectionId);
+
+      if (element) {
+        const elementPosition = element.getBoundingClientRect().top;
+        const offsetPosition =
+          elementPosition +
+          window.pageYOffset -
+          window.innerHeight / 2 +
+          element.offsetHeight / 2;
+
+        window.scrollTo({
+          top: offsetPosition,
+          behavior: 'smooth',
+        });
+      }
+    }, 250);
+  };
+
+  return (
+    <div
+      className="fixed inset-0 z-[100] flex items-center justify-center px-4 sm:px-6"
+      onClick={onClose}
+    >
+      {/* Лёгкое затемнение */}
+      <div className="absolute inset-0 bg-black/10 backdrop-blur-[3px]" />
+
+      {/* Окно */}
+      <div
+        className="relative w-full max-w-2xl bg-white rounded-3xl overflow-hidden shadow-2xl"
+        onClick={(e) => e.stopPropagation()}
+        style={{
+          animation: 'service-modal-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) forwards',
+        }}
+      >
+        {/* Кнопка закрытия */}
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 z-20 w-9 h-9 rounded-full bg-white/90 backdrop-blur flex items-center justify-center text-gray-500 hover:text-gray-800 hover:bg-white transition-all duration-200 shadow-sm"
+          aria-label="Закрыть"
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="1.6"
+            strokeLinecap="round"
+          >
+            <path d="M6 6l12 12" />
+            <path d="M18 6L6 18" />
+          </svg>
+        </button>
+
+        <div className="grid md:grid-cols-[0.9fr_1.1fr]">
+          {/* Фотография */}
+          <div className="h-64 md:h-full min-h-[300px] bg-gray-100 overflow-hidden">
+            {service.image ? (
+              <img
+                src={service.image}
+                alt={service.title}
+                className="w-full h-full object-cover"
+              />
+            ) : (
+              <div className="w-full h-full flex items-center justify-center">
+                <span className="text-gray-300 text-sm tracking-wide">
+                  Фото скоро появится
+                </span>
+              </div>
+            )}
+          </div>
+
+          {/* Текст */}
+          <div className="p-7 sm:p-9 flex flex-col justify-center">
+            <div className="flex items-center gap-3 mb-5">
+              <div className="w-10 h-10 rounded-full bg-[#f1f4f1] flex items-center justify-center text-[#5C6B5E]">
+                <service.icon className="w-5 h-5" />
+              </div>
+
+              <span className="text-xs uppercase tracking-[0.16em] text-gray-400">
+                Услуга
+              </span>
+            </div>
+
+            <h3 className="font-serif text-3xl sm:text-4xl font-semibold text-gray-800 leading-tight mb-4">
+              {service.title}
+            </h3>
+
+            <div className="w-12 h-px bg-[#5C6B5E]/30 mb-5" />
+
+            <h4 className="font-serif text-xl font-semibold text-gray-700 mb-3">
+              {service.headline}
+            </h4>
+
+            <p className="text-sm sm:text-base text-gray-500 leading-relaxed mb-7">
+              {service.description}
+            </p>
+
+            <div className="flex flex-col sm:flex-row gap-3">
+              <button
+                onClick={scrollToPortfolio}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full border border-gray-200 text-sm font-medium text-gray-600 hover:border-[#5C6B5E] hover:text-[#5C6B5E] transition-all duration-300"
+              >
+                Смотреть работы
+                <span>→</span>
+              </button>
+
+              <button
+                onClick={() => {
+                  openTelegram(`Приветствую! 👋
+Хочу записаться к вам на услугу: ${service.title}
+Подскажите, пожалуйста, стоимость и ближайшее свободное время`);
+
+                  onClose();
+                }}
+                className="inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full bg-[#5C6B5E] text-white text-sm font-medium hover:bg-[#4A5A4D] hover:shadow-lg transition-all duration-300"
+              >
+                Записаться
+                <span>→</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 // ─────────────────────────────────────────────
 // SERVICE CARD  (Border Beam on hover)
 // ─────────────────────────────────────────────
 
 const ServiceCard = ({
-  service, index, inView,
+  service,
+  index,
+  inView,
+  onOpen,
 }: {
-  service: { title: string; price: string; icon: React.ComponentType<{ className?: string }> };
+  service: {
+    title: string;
+    price: string;
+    icon: React.ComponentType<{ className?: string }>;
+    image: string;
+    headline: string;
+    description: string;
+  };
   index: number;
   inView: boolean;
+  onOpen: () => void;
 }) => {
   const [hovered, setHovered] = useState(false);
 
@@ -499,43 +671,33 @@ const ServiceCard = ({
 Подскажите, пожалуйста, стоимость и ближайшее свободное время`);
   };
 
-  const scrollToPortfolio = () => {
-  const sectionId = service.title === 'Женская стрижка' ? 'female-haircuts' :
-                    service.title === 'Мужская стрижка' ? 'male-haircuts' :
-                    'coloring';
-  
-  const element = document.getElementById(sectionId);
-  if (element) {
-    const elementPosition = element.getBoundingClientRect().top;
-    const offsetPosition = elementPosition + window.pageYOffset - (window.innerHeight / 2) + (element.offsetHeight / 2);
-    
-    window.scrollTo({
-      top: offsetPosition,
-      behavior: 'smooth'
-    });
-  }
-};
-
   return (
     <div
-      onClick={scrollToPortfolio}
+      onClick={onOpen}
       className="relative bg-white rounded-2xl p-7 border-2 hover:-translate-y-1 transition-all duration-300 cursor-pointer overflow-hidden"
       style={{
         borderColor: hovered ? 'transparent' : '#d4dde6',
-        boxShadow: hovered ? '0 12px 40px rgba(92,107,94,0.13)' : '0 4px 15px rgba(0,0,0,0.05)',
+        boxShadow: hovered
+          ? '0 12px 40px rgba(92,107,94,0.13)'
+          : '0 4px 15px rgba(0,0,0,0.05)',
       }}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
       {hovered && (
-        <div className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none" style={{ zIndex: 0 }}>
+        <div
+          className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none"
+          style={{ zIndex: 0 }}
+        >
           <div
             className="absolute"
             style={{
               inset: 0,
               borderRadius: 'inherit',
-              background: `conic-gradient(from var(--beam-angle), transparent 0%, transparent 85%, #5C6B5E 90%, #8A9B8C 95%, transparent 100%)`,
-              WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+              background:
+                'conic-gradient(from var(--beam-angle), transparent 0%, transparent 85%, #5C6B5E 90%, #8A9B8C 95%, transparent 100%)',
+              WebkitMask:
+                'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
               WebkitMaskComposite: 'xor',
               maskComposite: 'exclude',
               padding: '1.5px',
@@ -544,8 +706,42 @@ const ServiceCard = ({
           />
         </div>
       )}
-      <service.icon className="w-8 h-8 mb-5 relative z-10" style={{ color: '#5C6B5E' }} />
-      <h3 className="font-serif text-xl font-semibold text-gray-800 mb-2 relative z-10">{service.title}</h3>
+
+      {/* Иконка */}
+      <service.icon
+        className="w-8 h-8 mb-5 relative z-10"
+        style={{ color: '#5C6B5E' }}
+      />
+
+      {/* Стрелка раскрытия */}
+      <button
+        onClick={(e) => {
+          e.stopPropagation();
+          onOpen();
+        }}
+        className="absolute top-6 right-6 z-10 w-9 h-9 rounded-full border border-gray-200 flex items-center justify-center text-gray-400 hover:text-[#5C6B5E] hover:border-[#5C6B5E]/40 hover:bg-[#f5f7f5] transition-all duration-300 group"
+        aria-label={`Подробнее: ${service.title}`}
+      >
+        <svg
+          className="w-4 h-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.6"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+        >
+          <path d="M7 17L17 7" />
+          <path d="M9 7h8v8" />
+        </svg>
+      </button>
+
+      {/* Название */}
+      <h3 className="font-serif text-xl font-semibold text-gray-800 mb-2 relative z-10">
+        {service.title}
+      </h3>
+
+      {/* Запись */}
       <div className="mt-4 pt-4 border-t border-gray-100 relative z-10">
         <button
           onClick={(e) => {
@@ -1089,9 +1285,42 @@ const Preloader = ({ onFinish }: { onFinish: () => void }) => {
 // ─────────────────────────────────────────────
 
 const services = [
-  { title: 'Женская стрижка', price: '1500₽', icon: ScissorsIcon },
-  { title: 'Мужская стрижка', price: '1500₽', icon: ScissorsIcon },
-  { title: 'Окрашивание',     price: '4000₽', icon: DropletIcon },
+  {
+    title: 'Женская стрижка',
+    price: '1500₽',
+    icon: ScissorsIcon,
+    image: '/images/5555.jpg',
+    headline: 'Форма, которая работает на вас.',
+    description:
+      'Подберу длину, форму и объём с учётом черт лица, структуры волос и вашего привычного образа жизни.'
+  },
+  {
+    title: 'Мужская стрижка',
+    price: '1500₽',
+    icon: ScissorsIcon,
+    image: '/images/photo_2026-07-02_23-24-36.jpg',
+    headline: 'Чёткая форма. Ничего лишнего.',
+    description:
+      'Подберём стрижку под форму лица, структуру волос и ваш стиль — от аккуратной классики до более выразительного образа.'
+  },
+  {
+    title: 'Окрашивание',
+    price: '4000₽',
+    icon: DropletIcon,
+    image: '/б.jpg',
+    headline: 'Цвет, который выглядит вашим.',
+    description:
+      'Подберём оттенок и технику, которые подчеркнут внешность и сохранят красивый, естественный вид волос.'
+  },
+  {
+    title: 'Уход за волосами',
+    price: '',
+    icon: CombIcon,
+    image: '',
+    headline: 'Красивые волосы начинаются с ухода.',
+    description:
+      'Разберём состояние волос, определим, чего им не хватает, и подберём уход, который действительно нужен именно вашим волосам.'
+  },
 ];
 
 const portfolioRows = {
@@ -1974,74 +2203,52 @@ const About = () => {
 
 const Services = () => {
   const { ref, inView } = useInView(0.15);
-  
+  const [selectedService, setSelectedService] = useState<typeof services[number] | null>(null);
+
   return (
     <section id="services" className="py-24 md:py-36 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
         <div className="text-center mb-16">
-          <SectionHeading text="Мои услуги" className="text-4xl md:text-5xl" />
+          <SectionHeading
+            text="Мои услуги"
+            className="text-4xl md:text-5xl"
+          />
         </div>
-        <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 max-w-5xl mx-auto">
+
+        <div
+          ref={ref}
+          className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 max-w-6xl mx-auto"
+        >
           {services.map((s, i) => (
             <div
-              key={i}
+              key={s.title}
               style={{
                 opacity: inView ? 1 : 0,
-                transform: inView ? 'translateY(0)' : 'translateY(40px)',
-                transition: `opacity 1.2s ease ${i * 0.8}s, transform 0.7s ease ${i * 0.8}s`
+                transform: inView
+                  ? 'translateY(0)'
+                  : 'translateY(40px)',
+                transition: `opacity 1.2s ease ${i * 0.8}s, transform 0.7s ease ${i * 0.8}s`,
               }}
             >
-              <ServiceCard service={s} index={i} inView={inView} />
+              <ServiceCard
+                service={s}
+                index={i}
+                inView={inView}
+                onOpen={() => setSelectedService(s)}
+              />
             </div>
           ))}
         </div>
       </div>
-    </section>
-  );
-};
-const ReasonCard = ({ text, index, inView }: { text: string; index: number; inView: boolean }) => {
-  const [hovered, setHovered] = useState(false);
-  return (
-    <div
-      className="relative bg-white rounded-2xl p-7 border-2 hover:-translate-y-1 transition-all duration-300 cursor-default overflow-hidden"
-      style={{
-        borderColor: hovered ? 'transparent' : '#c8d4dd',
-        boxShadow: hovered ? '0 12px 40px rgba(92,107,94,0.13)' : '',
-        opacity: inView ? 1 : 0,
-        transform: inView ? (hovered ? 'translateY(-4px)' : 'translateY(0)') : 'translateY(20px)',
-        transition: `opacity 0.6s ease ${index * 0.5}s, transform 0.6s ease ${index * 0.5}s, box-shadow 0.3s ease, border-color 0.3s ease`,
-      }}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
-      {hovered && (
-        <div className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none" style={{ zIndex: 0 }}>
-          <div
-            className="absolute"
-            style={{
-              inset: 0,
-              borderRadius: 'inherit',
-              background: `conic-gradient(from var(--beam-angle), transparent 0%, transparent 85%, #5C6B5E 90%, #8A9B8C 95%, transparent 100%)`,
-              WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
-              WebkitMaskComposite: 'xor',
-              maskComposite: 'exclude',
-              padding: '1.5px',
-              animation: 'beam-rotate 4s linear infinite',
-            }}
-          />
-        </div>
+
+      {selectedService && (
+        <ServiceModal
+          service={selectedService}
+          onClose={() => setSelectedService(null)}
+        />
       )}
-      <div
-  className="w-10 h-10 rounded-full flex items-center justify-center mb-5 relative z-10 transition-all duration-300"
-  style={{ backgroundColor: hovered ? '#5C6B5E' : 'rgba(92,107,94,0.08)' }}
->
-  <Check
-    className="w-5 h-5 transition-all duration-300"
-    style={{ color: hovered ? '#fff' : '#5C6B5E', transform: hovered ? 'scale(1.1)' : 'scale(1)' }}
-  />
-</div>
-      <p className="text-gray-600 leading-relaxed relative z-10">{text}</p>
-    </div>
+    </section>
   );
 };
 // ─────────────────────────────────────────────

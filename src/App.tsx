@@ -920,11 +920,28 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId, demoIndex 
                 transition: `opacity 0.6s ease ${groupDelay + i * 0.3}s, transform 0.6s ease ${groupDelay + i * 0.3}s`
               }}
             >
-              <img src={img.src} alt={img.label} className="w-full h-full object-cover" />
-              <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
-                <p className="text-white font-semibold text-sm">{img.label}</p>
-              </div>
-            </div>
+              >
+  {img.src ? (
+    <>
+      <img
+        src={img.src}
+        alt={img.label}
+        className="w-full h-full object-cover"
+      />
+      {img.label && (
+        <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
+          <p className="text-white font-semibold text-sm">{img.label}</p>
+        </div>
+      )}
+    </>
+  ) : (
+    <div className="w-full h-full bg-white border border-gray-200 flex items-center justify-center">
+      <span className="text-gray-300 text-xs tracking-wide">
+        Фото
+      </span>
+    </div>
+  )}
+</div>
           ))}
         </div>
       </div>
@@ -951,10 +968,23 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId, demoIndex 
               onMouseEnter={() => setHoveredIndex(i)}
               onMouseLeave={() => setHoveredIndex(null)}
             >
-              <img
-                src={img.src}
-                alt={img.label}
-                className="w-full h-full object-cover"
+              {img.src ? (
+  <img
+    src={img.src}
+    alt={img.label}
+    className="w-full h-full object-cover"
+    style={{
+      transition: 'transform 0.5s ease',
+      transform: isHovered ? 'scale(1.08)' : 'scale(1)'
+    }}
+  />
+) : (
+  <div className="w-full h-full bg-white border border-gray-200 flex items-center justify-center">
+    <span className="text-gray-300 text-xs tracking-wide">
+      Фото
+    </span>
+  </div>
+)}
                 style={{ 
                   transition: 'transform 0.5s ease',
                   transform: isHovered ? 'scale(1.08)' : 'scale(1)' 
@@ -1089,22 +1119,38 @@ const services = [
 
 const portfolioRows = {
   female: [
-    { src: '/images/5555.jpg'},
-    { src: '/images/6666.jpg'},
-    { src: '/images/7777.jpg'},
-    { src: '/images/8888.jpg'},
+    { src: '/images/5555.jpg', label: '' },
+    { src: '/images/6666.jpg', label: '' },
+    { src: '/images/7777.jpg', label: '' },
+    { src: '/images/8888.jpg', label: '' },
   ],
+
   male: [
-    { src: '/images/photo_2026-07-02_23-24-36.jpg'},
-    { src: '/images/photo_2026-07-02_23-24-40.jpg'},
-    { src: '/images/g.jpg'},
-    { src: '/images/h.jpg'},
+    { src: '/images/photo_2026-07-02_23-24-36.jpg', label: '' },
+    { src: '/images/photo_2026-07-02_23-24-40.jpg', label: '' },
+    { src: '/images/g.jpg', label: '' },
+    { src: '/images/h.jpg', label: '' },
   ],
+
   color: [
-    { src: '/б.jpg'},
-    { src: '/5.jpg'},
-    { src: '/images/4.jpg'},
-    { src: '/images/6.jpg'},
+    { src: '/б.jpg', label: '' },
+    { src: '/5.jpg', label: '' },
+    { src: '/images/4.jpg', label: '' },
+    { src: '/images/6.jpg', label: '' },
+  ],
+
+  blond: [
+    { src: '', label: '' },
+    { src: '', label: '' },
+    { src: '', label: '' },
+    { src: '', label: '' },
+  ],
+
+  care: [
+    { src: '', label: '' },
+    { src: '', label: '' },
+    { src: '', label: '' },
+    { src: '', label: '' },
   ],
 };
 // Данные о продуктах по категориям
@@ -2074,7 +2120,7 @@ const WhyMe = () => {
 const Portfolio = () => {
   const [filter, setFilter] = useState('Все');
   const { ref, inView } = useInView(0.1);
-  const filters = ['Все', 'Стрижки', 'Окрашивания'];
+  const filters = ['Все', 'Стрижки', 'Окрашивание', 'Уход'];
   return (
     <section id="portfolio" className="py-24 md:py-36 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2094,14 +2140,59 @@ onMouseLeave={e => { if (filter !== f) { (e.currentTarget as HTMLButtonElement).
         </div>
         <div ref={ref} className="space-y-12">
   {(filter === 'Все' || filter === 'Стрижки') && (
-    <ImageRow images={portfolioRows.female} title="Женские стрижки" inView={inView} groupDelay={0} sectionId="female-haircuts" demoIndex={1} />
-  )}
-  {(filter === 'Все' || filter === 'Стрижки') && (
-    <ImageRow images={portfolioRows.male} title="Мужские стрижки" inView={inView} groupDelay={2.8} sectionId="male-haircuts" demoIndex={2} />
-  )}
-  {(filter === 'Все' || filter === 'Окрашивания') && (
-    <ImageRow images={portfolioRows.color} title="Окрашивания" inView={inView} groupDelay={5.6} sectionId="coloring" demoIndex={1} />
-  )}
+  <ImageRow
+    images={portfolioRows.female}
+    title="Женские стрижки"
+    inView={inView}
+    groupDelay={0}
+    sectionId="female-haircuts"
+    demoIndex={1}
+  />
+)}
+
+{(filter === 'Все' || filter === 'Стрижки') && (
+  <ImageRow
+    images={portfolioRows.male}
+    title="Мужские стрижки"
+    inView={inView}
+    groupDelay={2.8}
+    sectionId="male-haircuts"
+    demoIndex={2}
+  />
+)}
+
+{(filter === 'Все' || filter === 'Окрашивание') && (
+  <>
+    <ImageRow
+      images={portfolioRows.color}
+      title="Окрашивание"
+      inView={inView}
+      groupDelay={5.6}
+      sectionId="coloring"
+      demoIndex={1}
+    />
+
+    <ImageRow
+      images={portfolioRows.blond}
+      title="Окрашивание в блонд"
+      inView={inView}
+      groupDelay={8.4}
+      sectionId="blond"
+      demoIndex={1}
+    />
+  </>
+)}
+
+{(filter === 'Все' || filter === 'Уход') && (
+  <ImageRow
+    images={portfolioRows.care}
+    title="Уход за волосами"
+    inView={inView}
+    groupDelay={11.2}
+    sectionId="hair-care"
+    demoIndex={1}
+  />
+)}
 </div>
         <p className="text-center mt-10 text-gray-400 text-sm">
           Больше работ в Instagram{' '}

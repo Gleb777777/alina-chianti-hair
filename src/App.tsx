@@ -1264,7 +1264,7 @@ const portfolioRows = {
   care: [
     { src: '/images/uno.jpg', label: '' },
     { src: '/images/dos.jpg', label: '' },
-    { src: '/images/tres.jpg', label: '' },
+    { src: '/images/IMG_4813.jpg', label: '' },
     { src: '/images/quatro.jpg', label: '' },
   ],
 };

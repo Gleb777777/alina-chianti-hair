@@ -2160,7 +2160,7 @@ onMouseLeave={e => { if (filter !== f) { (e.currentTarget as HTMLButtonElement).
   </>
 )}
 
-{(filter === 'Все' || filter === 'Уход') && (
+{(filter === 'Все' || filter === 'Уход за волосами') && (
   <ImageRow
     images={portfolioRows.care}
     title="Уход за волосами"

@@ -2956,15 +2956,12 @@ const PromoBanner = ({ ready }: { ready: boolean }) => {
     <div
   className="fixed z-40 right-3 bottom-4 w-[calc(100%-1.5rem)] sm:w-80 md:top-24 md:bottom-auto md:right-8 md:w-80"
   style={{
-    opacity: visible ? 1 : 0,
-    transform: visible
-      ? 'translateY(0)'
-      : 'translateY(32px)',
-    transition: 'opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1)',
-    pointerEvents: visible ? 'auto' : 'none',
-  }}
+  opacity: visible ? 1 : 0,
+  transform: visible ? 'translateY(0)' : 'translateY(32px)',
+  transition: 'opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1)',
+  pointerEvents: visible ? 'auto' : 'none',
+}}
 >
-    >
             <div
         className="relative bg-white/95 backdrop-blur-md rounded-3xl overflow-hidden transition-shadow duration-300"
         style={{

@@ -993,7 +993,6 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId, demoIndex 
                   transition: 'transform 0.5s ease',
                   transform: isHovered ? 'scale(1.08)' : 'scale(1)' 
                 }}
-              />
               <div 
                 className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
                 style={{ 

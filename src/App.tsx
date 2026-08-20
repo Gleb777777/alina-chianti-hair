@@ -958,22 +958,21 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId, demoIndex 
               onMouseEnter={() => setHoveredIndex(i)}
               onMouseLeave={() => setHoveredIndex(null)}
             >
-                            {img.src ? (
-                <img
-                  src={img.src}
-                  alt={img.label || title}
-                  className="w-full h-full object-cover"
-                />
-              ) : (
-                <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-gray-100 to-gray-200">
-                  <span className="text-gray-400 text-4xl opacity-40">🖼️</span>
-                </div>
-              )}
-              {img.label && (
-                <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
-                  <p className="text-white font-semibold text-sm">{img.label}</p>
-                </div>
-              )}
+              <img
+                src={img.src}
+                alt={img.label}
+                className="w-full h-full object-cover"
+                style={{
+                  transition: 'transform 0.5s ease',
+                  transform: isHovered ? 'scale(1.08)' : 'scale(1)'
+                }}
+              />
+              <div
+                className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent"
+                style={{
+                  transition: 'opacity 0.3s ease',
+                  opacity: isHovered ? 1 : 0
+                }}
               >
                 <div className="absolute bottom-0 left-0 right-0 p-4">
                   <p className="text-white font-semibold text-sm">{img.label}</p>

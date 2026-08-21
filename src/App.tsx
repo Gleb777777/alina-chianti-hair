@@ -1206,7 +1206,7 @@ const services = [
   {
     title: 'Уход за волосами',
     icon: HeartIcon,
-    image: '/images/services/hair-care.jpg',
+    image: '/images/quatro.jpg',
     tagline: 'Второе дыхание для уставших волос.',
     description: 'Восстановительные процедуры для волос после окрашивания, термоукладок и городской суеты — блеск и мягкость чувствуются уже после первого сеанса.',
     portfolioId: 'hair-care',

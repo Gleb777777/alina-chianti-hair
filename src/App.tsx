@@ -571,16 +571,6 @@ const ServiceModal = ({ service, onClose }: {
     openTelegram(`Приветствую! 👋\nХочу записаться к вам на услугу: ${service.title}\nПодскажите, пожалуйста, стоимость и ближайшее свободное время`);
   };
 
-  const handleSeeWork = () => {
-    onClose();
-    setTimeout(() => {
-      const el = document.getElementById(service.portfolioId);
-      if (el) {
-        const pos = el.getBoundingClientRect().top + window.pageYOffset - (window.innerHeight / 2) + (el.offsetHeight / 2);
-        window.scrollTo({ top: pos, behavior: 'smooth' });
-      }
-    }, 250);
-  };
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={onClose}>
@@ -642,26 +632,17 @@ const ServiceModal = ({ service, onClose }: {
               {service.description}
             </p>
 
-            <div className="flex flex-wrap gap-3" style={{ opacity: 0, animation: 'fade-up 0.5s ease forwards', animationDelay: '360ms' }}>
-              <button
-                onClick={handleSeeWork}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full border-2 font-medium text-sm transition-all duration-300"
-                style={{ borderColor: '#d4dde6', color: '#4b5563' }}
-                onMouseEnter={e => { e.currentTarget.style.borderColor = '#5C6B5E'; e.currentTarget.style.color = '#5C6B5E'; }}
-                onMouseLeave={e => { e.currentTarget.style.borderColor = '#d4dde6'; e.currentTarget.style.color = '#4b5563'; }}
-              >
-                Смотреть работы →
-              </button>
-              <button
-                onClick={handleBooking}
-                className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-white font-medium text-sm transition-all duration-200 hover:shadow-lg active:scale-95"
-                style={{ backgroundColor: '#5C6B5E' }}
-                onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#4A5A4D')}
-                onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#5C6B5E')}
-              >
-                Записаться →
-              </button>
-            </div>
+            <div style={{ opacity: 0, animation: 'fade-up 0.5s ease forwards', animationDelay: '360ms' }}>
+  <button
+    onClick={handleBooking}
+    className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-white font-medium text-sm transition-all duration-200 hover:shadow-lg active:scale-95"
+    style={{ backgroundColor: '#5C6B5E' }}
+    onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#4A5A4D')}
+    onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#5C6B5E')}
+  >
+    Записаться →
+  </button>
+</div>
           </div>
         </div>
       </div>
@@ -1202,32 +1183,32 @@ const services = [
     title: 'Женская стрижка',
     icon: ScissorsIcon,
     image: '/images/services/female-haircut.jpg',
-    tagline: 'Форма, которая работает на вас.',
-    description: 'Подберу длину, форму и объём с учётом черт лица, структуры волос и вашего привычного образа жизни.',
+    tagline: 'Форма, которая живёт вместе с вами.',
+    description: 'Учитываю форму лица, густоту и структуру волос, чтобы стрижка не просто хорошо смотрелась в кресле, а легко укладывалась дома и держала форму месяцами.',
     portfolioId: 'female-haircuts',
   },
   {
     title: 'Мужская стрижка',
     icon: ScissorsIcon,
     image: '/images/services/male-haircut.jpg',
-    tagline: 'Чёткая форма без лишних усилий.',
-    description: 'Классика, фейд или контурная стрижка бороды — аккуратные переходы, которые держат форму до следующего визита.',
+    tagline: 'Точность в каждой линии.',
+    description: 'Классика, фейд или строгий минимализм — работаю машинкой и ножницами так, чтобы контур оставался чётким, а форма не теряла вид между визитами.',
     portfolioId: 'male-haircuts',
   },
   {
     title: 'Окрашивание',
     icon: DropletIcon,
     image: '/images/services/coloring.jpg',
-    tagline: 'Цвет, который бережёт волосы.',
-    description: 'От тонирования до кардинальной смены цвета — подбираю оттенок под тон кожи и работаю щадящими составами.',
+    tagline: 'Цвет без компромиссов для волос.',
+    description: 'От деликатного тонирования до смелой смены образа — подбираю оттенок под тон кожи и работаю щадящими составами, чтобы результат радовал не только в день окрашивания.',
     portfolioId: 'coloring',
   },
   {
     title: 'Уход за волосами',
     icon: HeartIcon,
     image: '/images/services/hair-care.jpg',
-    tagline: 'Возвращаю волосам жизнь.',
-    description: 'Восстановительные процедуры для волос, уставших от окрашивания и укладок — блеск и мягкость заметны с первого раза.',
+    tagline: 'Второе дыхание для уставших волос.',
+    description: 'Восстановительные процедуры для волос после окрашивания, термоукладок и городской суеты — блеск и мягкость чувствуются уже после первого сеанса.',
     portfolioId: 'hair-care',
   },
 ];

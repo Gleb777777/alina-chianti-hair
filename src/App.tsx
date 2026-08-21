@@ -1215,7 +1215,7 @@ const services = [
 
 const portfolioRows = {
   female: [
-    { src: '/images/93 copy.jpg', label: '' },
+    { src: '/images/93.jpg', label: '' },
     { src: '/images/b.jpg', label: '' },
     { src: '/images/c.jpg', label: '' },
     { src: '/images/dd.jpg', label: '' },

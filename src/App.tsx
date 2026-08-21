@@ -1232,7 +1232,7 @@ const portfolioRows = {
     { src: '/images/a1.jpg', label: '' },
     { src: '/images/b2.jpg', label: '' },
     { src: '/images/02.jpg', label: '' },
-    { src: '/images/d4.jpg', label: '' },
+    { src: '/images/70 copy.jpg', label: '' },
   ],
 
   blond: [

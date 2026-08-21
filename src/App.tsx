@@ -1198,7 +1198,7 @@ const services = [
   {
     title: 'Окрашивание',
     icon: DropletIcon,
-    image: '/images/services/coloring.jpg',
+    image: '/images/d4.jpg',
     tagline: 'Цвет без компромиссов для волос.',
     description: 'От деликатного тонирования до смелой смены образа — подбираю оттенок под тон кожи и работаю щадящими составами, чтобы результат радовал не только в день окрашивания.',
     portfolioId: 'coloring',

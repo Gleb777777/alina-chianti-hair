@@ -1190,7 +1190,7 @@ const services = [
   {
     title: 'Мужская стрижка',
     icon: ScissorsIcon,
-    image: '/images/services/male-haircut.jpg',
+    image: '/images/111.jpg',
     tagline: 'Точность в каждой линии.',
     description: 'Классика, фейд или строгий минимализм — работаю машинкой и ножницами так, чтобы контур оставался чётким, а форма не теряла вид между визитами.',
     portfolioId: 'male-haircuts',

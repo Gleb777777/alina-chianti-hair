@@ -1182,7 +1182,7 @@ const services = [
   {
     title: 'Женская стрижка',
     icon: ScissorsIcon,
-    image: '/images/services/91.jpg',
+    image: '/images/91.jpg',
     tagline: 'Форма, которая живёт вместе с вами.',
     description: 'Учитываю форму лица, густоту и структуру волос, чтобы стрижка не просто хорошо смотрелась в кресле, а легко укладывалась дома и держала форму месяцами.',
     portfolioId: 'female-haircuts',

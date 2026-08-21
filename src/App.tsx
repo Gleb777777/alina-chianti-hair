@@ -1215,14 +1215,14 @@ const services = [
 
 const portfolioRows = {
   female: [
-    { src: '/images/5555.jpg', label: '' },
+    { src: '/images/93 copy.jpg', label: '' },
     { src: '/images/b.jpg', label: '' },
     { src: '/images/c.jpg', label: '' },
     { src: '/images/dd.jpg', label: '' },
   ],
 
   male: [
-    { src: '/images/93 copy.jpg', label: '' },
+    { src: '/images/4str.jpg', label: '' },
     { src: '/images/photo_2026-07-02_23-24-40.jpg', label: '' },
     { src: '/images/3str.jpg', label: '' },
     { src: '/images/111.jpg', label: '' },

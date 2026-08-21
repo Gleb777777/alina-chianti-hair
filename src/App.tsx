@@ -1231,7 +1231,7 @@ const portfolioRows = {
   color: [
     { src: '/images/a1.jpg', label: '' },
     { src: '/images/b2.jpg', label: '' },
-    { src: '/images/c3.jpg', label: '' },
+    { src: '/images/58.jpg', label: '' },
     { src: '/images/d4.jpg', label: '' },
   ],
 

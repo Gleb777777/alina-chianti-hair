@@ -1398,7 +1398,7 @@ const fallbackProducts = [
 { id: 9038, name: 'Маска с эффектом салонного ухода', price: '0₽', category: 'Маски и бальзамы', groupType: 'mine', description: 'Питательная восстанавливающая маска на основе масел и кератина', image: '/images/4227 copy.JPG' },
 { id: 9039, name: 'Шёлковый крем для волос', price: '0₽', category: 'Масла и уход', groupType: 'mine', description: 'Несмываемый крем для гладкости и увлажнения', image: '/images/4229 copy.JPG' },
 { id: 9040, name: 'Бальзам для волос', price: '0₽', category: 'Маски и бальзамы', groupType: 'mine', description: 'Кондиционирующий бальзам для всех типов волос', image: '/images/4228.JPG' },
-{ id: 9041, name: 'НейроФлора Защитный спрей', price: '0₽', category: 'Спреи и стайлинг', groupType: 'mine', description: 'Спрей комплексной защиты, облегчает расчёсывание', image: '/images/4230 copy.JPG' },
+{ id: 9041, name: 'НейроФлора Защитный спрей', price: '0₽', category: 'Спреи и стайлинг', groupType: 'mine', description: 'Спрей комплексной защиты, облегчает расчёсывание', image: '/images/4230.JPG' },
 { id: 9042, name: 'Мыло ручной работы', price: '0₽', category: 'Дополнительно', groupType: 'mine', description: 'Натуральное мыло ручной работы в фирменной упаковке', image: '/images/4235.JPG' },
 ];
 

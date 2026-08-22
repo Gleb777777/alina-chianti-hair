@@ -137,25 +137,6 @@ const AdminPromoSection = () => {
   const handleChange = (field: string, value: string | boolean) => {
     setBanner((prev: any) => ({ ...prev, [field]: value }));
   };
-  const toggleBenefit = (benefit: string) => {
-  setForm(prev => ({
-    ...prev,
-    benefits: prev.benefits.includes(benefit)
-      ? prev.benefits.filter(b => b !== benefit)
-      : [...prev.benefits, benefit],
-  }));
-};
-
-const addCustomBenefit = () => {
-  const trimmed = customBenefit.trim();
-  if (!trimmed || form.benefits.includes(trimmed)) return;
-  setForm(prev => ({ ...prev, benefits: [...prev.benefits, trimmed] }));
-  setCustomBenefit('');
-};
-
-const removeBenefit = (benefit: string) => {
-  setForm(prev => ({ ...prev, benefits: prev.benefits.filter(b => b !== benefit) }));
-};
 
   const applyPreset = (preset: typeof PROMO_PRESETS[0]) => {
     setBanner((prev: any) => ({
@@ -564,6 +545,26 @@ const [customBenefit, setCustomBenefit] = useState('');
 
   const handleChange = (field: string, value: string | number) => {
     setForm(prev => ({ ...prev, [field]: value }));
+  };
+
+  const toggleBenefit = (benefit: string) => {
+    setForm(prev => ({
+      ...prev,
+      benefits: prev.benefits.includes(benefit)
+        ? prev.benefits.filter(b => b !== benefit)
+        : [...prev.benefits, benefit],
+    }));
+  };
+
+  const addCustomBenefit = () => {
+    const trimmed = customBenefit.trim();
+    if (!trimmed || form.benefits.includes(trimmed)) return;
+    setForm(prev => ({ ...prev, benefits: [...prev.benefits, trimmed] }));
+    setCustomBenefit('');
+  };
+
+  const removeBenefit = (benefit: string) => {
+    setForm(prev => ({ ...prev, benefits: prev.benefits.filter(b => b !== benefit) }));
   };
 
   const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {

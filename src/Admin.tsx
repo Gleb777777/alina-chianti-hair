@@ -137,6 +137,25 @@ const AdminPromoSection = () => {
   const handleChange = (field: string, value: string | boolean) => {
     setBanner((prev: any) => ({ ...prev, [field]: value }));
   };
+  const toggleBenefit = (benefit: string) => {
+  setForm(prev => ({
+    ...prev,
+    benefits: prev.benefits.includes(benefit)
+      ? prev.benefits.filter(b => b !== benefit)
+      : [...prev.benefits, benefit],
+  }));
+};
+
+const addCustomBenefit = () => {
+  const trimmed = customBenefit.trim();
+  if (!trimmed || form.benefits.includes(trimmed)) return;
+  setForm(prev => ({ ...prev, benefits: [...prev.benefits, trimmed] }));
+  setCustomBenefit('');
+};
+
+const removeBenefit = (benefit: string) => {
+  setForm(prev => ({ ...prev, benefits: prev.benefits.filter(b => b !== benefit) }));
+};
 
   const applyPreset = (preset: typeof PROMO_PRESETS[0]) => {
     setBanner((prev: any) => ({
@@ -490,21 +509,55 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
 // ─────────────────────────────────────────────
 
 const CATEGORY_OPTIONS = ['Аксессуары', 'Дополнительно', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Наборы'];
+const BENEFIT_OPTIONS = [
+  'Профессиональное качество',
+  'Бережный уход за волосами',
+  'Рекомендовано мастером',
+  'Подходит для всех типов волос',
+  'Без сульфатов',
+  'Без парабенов',
+  'Без силиконов',
+  'Гипоаллергенный состав',
+  'Натуральные компоненты',
+  'Не утяжеляет волосы',
+  'Быстро впитывается',
+  'Длительный эффект',
+  'Заметный результат с первого применения',
+  'Защита от термического воздействия',
+  'Защита цвета окрашенных волос',
+  'Восстанавливает повреждённые волосы',
+  'Придаёт объём у корней',
+  'Придаёт блеск',
+  'Устраняет пушистость',
+  'Облегчает расчёсывание',
+  'Подходит для ежедневного использования',
+  'Экономичный расход',
+  'Компактный формат для путешествий',
+  'Ручная работа',
+  'Ограниченная партия',
+  'Проверено временем',
+  'Подарочная упаковка',
+  'Веганский состав',
+  'Не тестируется на животных',
+  'Дерматологически протестировано',
+];
 
 const AdminEditForm = ({ product, onClose, onSaved }: { product: any | null; onClose: () => void; onSaved: () => void }) => {
   const isCreating = !product?.id;
 
   const [form, setForm] = useState({
-    name: product?.name || '',
-    price: product?.price || 0,
-    category: product?.category || CATEGORY_OPTIONS[0],
-    group_type: product?.group_type || 'mine',
-    description: product?.description || '',
-    marketing: product?.marketing || '',
-    usage_text: product?.usage_text || '',
-    composition: product?.composition || '',
-    image_url: product?.image_url || '',
-  });
+  name: product?.name || '',
+  price: product?.price || 0,
+  category: product?.category || CATEGORY_OPTIONS[0],
+  group_type: product?.group_type || 'mine',
+  description: product?.description || '',
+  marketing: product?.marketing || '',
+  usage_text: product?.usage_text || '',
+  composition: product?.composition || '',
+  image_url: product?.image_url || '',
+  benefits: product?.benefits || [] as string[],
+});
+const [customBenefit, setCustomBenefit] = useState('');
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [saveError, setSaveError] = useState('');
@@ -543,16 +596,17 @@ const AdminEditForm = ({ product, onClose, onSaved }: { product: any | null; onC
     setSaveError('');
 
     const payload = {
-      name: form.name,
-      price: Number(form.price),
-      category: form.category,
-      group_type: form.group_type,
-      description: form.description,
-      marketing: form.marketing,
-      usage_text: form.usage_text,
-      composition: form.composition,
-      image_url: form.image_url,
-    };
+  name: form.name,
+  price: Number(form.price),
+  category: form.category,
+  group_type: form.group_type,
+  description: form.description,
+  marketing: form.marketing,
+  usage_text: form.usage_text,
+  composition: form.composition,
+  image_url: form.image_url,
+  benefits: form.benefits,
+};
 
     const { error } = isCreating
       ? await supabase.from('products').insert({ ...payload, visible: true })
@@ -646,6 +700,72 @@ const AdminEditForm = ({ product, onClose, onSaved }: { product: any | null; onC
           <label style={labelStyle}>Состав</label>
           <textarea style={{ ...inputStyle, minHeight: 60 }} value={form.composition} onChange={e => handleChange('composition', e.target.value)} />
         </div>
+
+        <div style={fieldWrap}>
+  <label style={labelStyle}>Преимущества</label>
+
+  {/* Выбранные — показываем сверху как теги с крестиком */}
+  {form.benefits.length > 0 && (
+    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 10 }}>
+      {form.benefits.map(b => (
+        <span
+          key={b}
+          style={{
+            display: 'inline-flex', alignItems: 'center', gap: 6,
+            padding: '5px 10px', fontSize: 12, borderRadius: 20,
+            background: 'rgba(92,107,94,0.1)', color: '#5C6B5E', border: '1px solid #5C6B5E',
+          }}
+        >
+          {b}
+          <button
+            onClick={() => removeBenefit(b)}
+            style={{ background: 'none', border: 'none', color: '#5C6B5E', cursor: 'pointer', fontSize: 14, lineHeight: 1, padding: 0 }}
+          >
+            ×
+          </button>
+        </span>
+      ))}
+    </div>
+  )}
+
+  {/* Готовые варианты — клик добавляет/убирает */}
+  <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6, marginBottom: 10, maxHeight: 160, overflowY: 'auto', padding: 4, border: '1px solid #eee', borderRadius: 4 }}>
+    {BENEFIT_OPTIONS.map(opt => {
+      const selected = form.benefits.includes(opt);
+      return (
+        <button
+          key={opt}
+          onClick={() => toggleBenefit(opt)}
+          style={{
+            padding: '5px 10px', fontSize: 12, borderRadius: 20, cursor: 'pointer',
+            border: selected ? '1px solid #5C6B5E' : '1px solid #ddd',
+            background: selected ? '#5C6B5E' : '#fff',
+            color: selected ? '#fff' : '#555',
+          }}
+        >
+          {opt}
+        </button>
+      );
+    })}
+  </div>
+
+  {/* Своё преимущество */}
+  <div style={{ display: 'flex', gap: 8 }}>
+    <input
+      style={{ ...inputStyle, flex: 1 }}
+      placeholder="Своё преимущество..."
+      value={customBenefit}
+      onChange={e => setCustomBenefit(e.target.value)}
+      onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); addCustomBenefit(); } }}
+    />
+    <button
+      onClick={addCustomBenefit}
+      style={{ padding: '8px 16px', fontSize: 13, background: '#5C6B5E', color: '#fff', border: 'none', borderRadius: 4, cursor: 'pointer', whiteSpace: 'nowrap' }}
+    >
+      Добавить
+    </button>
+  </div>
+</div>
 
         {saveError && <p style={{ color: 'red', fontSize: 13, marginBottom: 12 }}>{saveError}</p>}
 

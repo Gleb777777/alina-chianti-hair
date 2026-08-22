@@ -1400,6 +1400,7 @@ const fallbackProducts = [
 { id: 9040, name: 'НейроФлора Защитный спрей', price: '0₽', category: 'Спреи и стайлинг', groupType: 'mine', description: 'Спрей комплексной защиты, облегчает расчёсывание', image: '/images/4230.JPG' },
 { id: 9041, name: 'Шёлковый крем для волос', price: '0₽', category: 'Масла и уход', groupType: 'mine', description: 'Несмываемый крем для гладкости и увлажнения', image: '/images/4229.JPG' },
 { id: 9042, name: 'Бальзам для волос', price: '0₽', category: 'Маски и бальзамы', groupType: 'mine', description: 'Кондиционирующий бальзам для всех типов волос', image: '/images/4228.JPG' },
+];
 
 // ─────────────────────────────────────────────
 // BEZIER TIMELINE  — matches reference photo exactly:

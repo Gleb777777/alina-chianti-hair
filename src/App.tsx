@@ -1394,13 +1394,12 @@ const fallbackProducts = [
   { id: 36, name: 'Духи', price: '850₽', category: 'Дополнительно', description: 'Лёгкий аромат для завершения образа', image: '/images/dyxi.jpg' },
   
   // НОВЫЕ ТОВАРЫ
-{ id: 9037, name: 'Маска для объёма волос', price: '0₽', category: 'Маски и бальзамы', groupType: 'others', description: 'Терапевтическая формула для тонких и ослабленных волос', image: '/images/4226.JPG' },
-{ id: 9038, name: 'Маска с эффектом салонного ухода', price: '0₽', category: 'Маски и бальзамы', groupType: 'others', description: 'Питательная восстанавливающая маска на основе масел и кератина', image: '/images/4227.JPG' },
+{ id: 9037, name: 'Маска для объёма волос', price: '0₽', category: 'Маски и бальзамы', groupType: 'mine', description: 'Терапевтическая формула для тонких и ослабленных волос', image: '/images/4226.JPG' },
+{ id: 9038, name: 'Маска с эффектом салонного ухода', price: '0₽', category: 'Маски и бальзамы', groupType: 'mine', description: 'Питательная восстанавливающая маска на основе масел и кератина', image: '/images/4227.JPG' },
 { id: 9039, name: 'Мыло ручной работы', price: '0₽', category: 'Дополнительно', groupType: 'mine', description: 'Натуральное мыло ручной работы в фирменной упаковке', image: '/images/4231.JPG' },
-{ id: 9040, name: 'НейроФлора Защитный спрей', price: '0₽', category: 'Спреи и стайлинг', groupType: 'others', description: 'Спрей комплексной защиты, облегчает расчёсывание', image: '/images/4230.JPG' },
-{ id: 9041, name: 'Шёлковый крем для волос', price: '0₽', category: 'Масла и уход', groupType: 'others', description: 'Несмываемый крем для гладкости и увлажнения', image: '/images/4229.JPG' },
-{ id: 9042, name: 'Бальзам для волос', price: '0₽', category: 'Маски и бальзамы', groupType: 'others', description: 'Кондиционирующий бальзам для всех типов волос', image: '/images/4228.JPG' },
-];
+{ id: 9040, name: 'НейроФлора Защитный спрей', price: '0₽', category: 'Спреи и стайлинг', groupType: 'mine', description: 'Спрей комплексной защиты, облегчает расчёсывание', image: '/images/4230.JPG' },
+{ id: 9041, name: 'Шёлковый крем для волос', price: '0₽', category: 'Масла и уход', groupType: 'mine', description: 'Несмываемый крем для гладкости и увлажнения', image: '/images/4229.JPG' },
+{ id: 9042, name: 'Бальзам для волос', price: '0₽', category: 'Маски и бальзамы', groupType: 'mine', description: 'Кондиционирующий бальзам для всех типов волос', image: '/images/4228.JPG' },
 
 // ─────────────────────────────────────────────
 // BEZIER TIMELINE  — matches reference photo exactly:
@@ -2715,7 +2714,7 @@ const Products = () => {
   const otherProducts = products.filter(p => p.groupType === 'others');
   
   // Подкатегории для "Моя косметика"
-  const myCategories = ['Все', 'Аксессуары', 'Дополнительно'];
+const myCategories = ['Все', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Аксессуары', 'Дополнительно'];
   
   // Подкатегории для "Другие бренды"
   const otherCategories = ['Все', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Наборы'];

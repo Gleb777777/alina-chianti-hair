@@ -1364,12 +1364,12 @@ const fallbackProducts = [
   { id: 36, name: 'Духи', price: '850₽', category: 'Дополнительно', description: 'Лёгкий аромат для завершения образа', image: '/images/dyxi.jpg' },
 ];
 // НОВЫЕ ТОВАРЫ
-{ id: 37, name: 'Маска для объёма волос', price: '0₽', category: 'Маски и бальзамы', description: 'Терапевтическая формула для тонких и ослабленных волос', image: '/images/products/maska-obyem-jar.jpg' },
-{ id: 38, name: 'Маска с эффектом салонного ухода', price: '0₽', category: 'Маски и бальзамы', description: 'Питательная восстанавливающая маска на основе масел и кератина', image: '/images/products/maska-salon.jpg' },
-{ id: 39, name: 'Мыло ручной работы', price: '0₽', category: 'Дополнительно', description: 'Натуральное мыло ручной работы в фирменной упаковке', image: '/images/products/milo-ruchnoe.jpg' },
-{ id: 40, name: 'НейроФлора Защитный спрей', price: '0₽', category: 'Спреи и стайлинг', description: 'Спрей комплексной защиты, облегчает расчёсывание', image: '/images/products/neyroflora-sprey.jpg' },
-{ id: 41, name: 'Шёлковый крем для волос', price: '0₽', category: 'Масла и уход', description: 'Несмываемый крем для гладкости и увлажнения', image: '/images/products/shelkovyi-krem.jpg' },
-{ id: 42, name: 'Бальзам для волос', price: '0₽', category: 'Маски и бальзамы', description: 'Кондиционирующий бальзам для всех типов волос', image: '/images/products/balzam-novyi.jpg' },
+{ id: 37, name: 'Маска для объёма волос', price: '0₽', category: 'Маски и бальзамы', description: 'Терапевтическая формула для тонких и ослабленных волос', image: '/images/4226.JPG' },
+{ id: 38, name: 'Маска с эффектом салонного ухода', price: '0₽', category: 'Маски и бальзамы', description: 'Питательная восстанавливающая маска на основе масел и кератина', image: '/images/4227.JPG' },
+{ id: 39, name: 'Мыло ручной работы', price: '0₽', category: 'Дополнительно', description: 'Натуральное мыло ручной работы в фирменной упаковке', image: '/images/4231.JPG' },
+{ id: 40, name: 'НейроФлора Защитный спрей', price: '0₽', category: 'Спреи и стайлинг', description: 'Спрей комплексной защиты, облегчает расчёсывание', image: '/images/4230.JPG' },
+{ id: 41, name: 'Шёлковый крем для волос', price: '0₽', category: 'Масла и уход', description: 'Несмываемый крем для гладкости и увлажнения', image: '/images/4229.JPG' },
+{ id: 42, name: 'Бальзам для волос', price: '0₽', category: 'Маски и бальзамы', description: 'Кондиционирующий бальзам для всех типов волос', image: '/images/4228.JPG' },
 
 // ─────────────────────────────────────────────
 // BEZIER TIMELINE  — matches reference photo exactly:

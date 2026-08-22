@@ -273,6 +273,86 @@ const AdminPromoSection = () => {
 };
 
 // ─────────────────────────────────────────────
+// ADMIN — секция товаров одной группы (Моя косметика / Другие бренды)
+// ─────────────────────────────────────────────
+
+const ProductGroupSection = ({
+  title,
+  groupType,
+  products,
+  onToggleVisible,
+  onEdit,
+  onAdd,
+}: {
+  title: string;
+  groupType: 'mine' | 'others';
+  products: any[];
+  onToggleVisible: (id: number, visible: boolean) => void;
+  onEdit: (p: any) => void;
+  onAdd: (groupType: 'mine' | 'others') => void;
+}) => (
+  <div style={{ marginBottom: 32 }}>
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
+      <h2 style={{ fontSize: 17, fontWeight: 600, margin: 0 }}>
+        {title}{' '}
+        <span style={{ color: '#999', fontWeight: 400, fontSize: 14 }}>({products.length})</span>
+      </h2>
+      <button
+        onClick={() => onAdd(groupType)}
+        style={{ padding: '6px 14px', fontSize: 13, background: '#5C6B5E', color: '#fff', border: 'none', borderRadius: 4, cursor: 'pointer' }}
+      >
+        + Добавить товар
+      </button>
+    </div>
+
+    {products.length === 0 ? (
+      <p style={{ color: '#999', fontSize: 13, padding: '12px 0' }}>Пока нет товаров в этой категории</p>
+    ) : (
+      <div style={{ border: '1px solid #e5e5e5', borderRadius: 6, overflow: 'hidden' }}>
+        {products.map((p, i) => (
+          <div
+            key={p.id}
+            style={{
+              display: 'flex',
+              alignItems: 'center',
+              gap: 12,
+              padding: 12,
+              borderBottom: i < products.length - 1 ? '1px solid #eee' : 'none',
+              background: p.visible ? '#fff' : '#fafafa',
+              opacity: p.visible ? 1 : 0.55,
+            }}
+          >
+            <img
+              src={p.image_url}
+              alt={p.name}
+              style={{ width: 48, height: 48, objectFit: 'cover', borderRadius: 4, flexShrink: 0, background: '#f0f0f0' }}
+            />
+            <div style={{ flex: 1, minWidth: 0 }}>
+              <div style={{ fontWeight: 500, fontSize: 14 }}>{p.name}</div>
+              <div style={{ fontSize: 12, color: '#888' }}>{p.category} · {p.price}₽</div>
+            </div>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, cursor: 'pointer', whiteSpace: 'nowrap' }}>
+              <input
+                type="checkbox"
+                checked={p.visible}
+                onChange={() => onToggleVisible(p.id, p.visible)}
+              />
+              {p.visible ? 'Показывается' : 'Скрыт'}
+            </label>
+            <button
+              onClick={() => onEdit(p)}
+              style={{ padding: '6px 12px', fontSize: 13, background: '#5C6B5E', color: '#fff', border: 'none', borderRadius: 4, cursor: 'pointer', whiteSpace: 'nowrap' }}
+            >
+              Редактировать
+            </button>
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+);
+
+// ─────────────────────────────────────────────
 // ADMIN — список товаров
 // ─────────────────────────────────────────────
 
@@ -280,6 +360,7 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
   const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
+  // null — форма закрыта; объект с id — редактирование; объект без id (только group_type) — создание нового
   const [formTarget, setFormTarget] = useState<any>(null);
 
   const loadProducts = async () => {
@@ -316,118 +397,53 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
     }
   };
 
-      return (
+  const myProducts = products.filter(p => p.group_type === 'mine');
+  const otherProducts = products.filter(p => p.group_type === 'others');
+
+  return (
     <div style={{ minHeight: '100vh', fontFamily: 'sans-serif', display: 'flex', justifyContent: 'center' }}>
-    <style>{`
-      .admin-product-row {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-      .admin-product-info {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        flex: 1 1 auto;
-        min-width: 0;
-      }
-      .admin-product-controls {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-        flex-shrink: 0;
-      }
-      @media (max-width: 520px) {
-        .admin-product-row {
-          flex-wrap: wrap;
-          align-items: flex-start;
-        }
-        .admin-product-info {
-          flex-basis: 100%;
-        }
-        .admin-product-controls {
-          flex-basis: 100%;
-          justify-content: space-between;
-          padding-left: 60px;
-        }
-      }
-    `}</style>
     <div style={{ width: '100%', maxWidth: 1000, padding: 24, boxSizing: 'border-box' }}>
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24, flexWrap: 'wrap', gap: 12 }}>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 28, flexWrap: 'wrap', gap: 12 }}>
         <div>
           <h1 style={{ fontSize: 22, fontWeight: 600, margin: 0 }}>Товары</h1>
           <p style={{ fontSize: 13, color: '#888', margin: '4px 0 0' }}>{session.user.email}</p>
         </div>
-        <div style={{ display: 'flex', gap: 8 }}>
-          <button
-            onClick={() => setFormTarget('new')}
-            style={{ padding: '8px 16px', background: '#5C6B5E', color: '#fff', border: 'none', borderRadius: 4, cursor: 'pointer' }}
-          >
-            + Добавить товар
-          </button>
-          <button
-            onClick={onLogout}
-            style={{ padding: '8px 16px', background: '#eee', border: 'none', borderRadius: 4, cursor: 'pointer' }}
-          >
-            Выйти
-          </button>
-        </div>
+        <button
+          onClick={onLogout}
+          style={{ padding: '8px 16px', background: '#eee', border: 'none', borderRadius: 4, cursor: 'pointer' }}
+        >
+          Выйти
+        </button>
       </div>
-
-      <AdminPromoSection />
 
       {loading && <p>Загрузка...</p>}
       {error && <p style={{ color: 'red' }}>{error}</p>}
 
       {!loading && !error && (
-        <div style={{ border: '1px solid #e5e5e5', borderRadius: 6, overflow: 'hidden' }}>
-                    {products.map((p, i) => (
-            <div
-              key={p.id}
-              className="admin-product-row"
-              style={{
-                padding: 12,
-                borderBottom: i < products.length - 1 ? '1px solid #eee' : 'none',
-                background: p.visible ? '#fff' : '#fafafa',
-                opacity: p.visible ? 1 : 0.55,
-              }}
-            >
-              <div className="admin-product-info">
-                <img
-                  src={p.image_url}
-                  alt={p.name}
-                  style={{ width: 48, height: 48, objectFit: 'cover', borderRadius: 4, flexShrink: 0, background: '#f0f0f0' }}
-                />
-                <div style={{ minWidth: 0 }}>
-                  <div style={{ fontWeight: 500, fontSize: 14 }}>{p.name}</div>
-                  <div style={{ fontSize: 12, color: '#888' }}>{p.category} · {p.price}₽ · {p.group_type === 'mine' ? 'Своя косметика' : 'Другие бренды'}</div>
-                </div>
-              </div>
-              <div className="admin-product-controls">
-                <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, cursor: 'pointer', whiteSpace: 'nowrap' }}>
-                  <input
-                    type="checkbox"
-                    checked={p.visible}
-                    onChange={() => toggleVisible(p.id, p.visible)}
-                  />
-                  {p.visible ? 'Показывается' : 'Скрыт'}
-                </label>
-                <button
-                  onClick={() => setFormTarget(p)}
-                  style={{ padding: '6px 12px', fontSize: 13, background: '#5C6B5E', color: '#fff', border: 'none', borderRadius: 4, cursor: 'pointer', whiteSpace: 'nowrap' }}
-                >
-                  Редактировать
-                </button>
-              </div>
-            </div>
-          ))}
-        </div>
+        <>
+          <ProductGroupSection
+            title="Моя косметика"
+            groupType="mine"
+            products={myProducts}
+            onToggleVisible={toggleVisible}
+            onEdit={(p) => setFormTarget(p)}
+            onAdd={(groupType) => setFormTarget({ group_type: groupType })}
+          />
+          <ProductGroupSection
+            title="Другие бренды"
+            groupType="others"
+            products={otherProducts}
+            onToggleVisible={toggleVisible}
+            onEdit={(p) => setFormTarget(p)}
+            onAdd={(groupType) => setFormTarget({ group_type: groupType })}
+          />
+        </>
       )}
 
       {formTarget && (
         <AdminEditForm
-          product={formTarget === 'new' ? null : formTarget}
+          product={formTarget}
           onClose={() => setFormTarget(null)}
           onSaved={() => {
             setFormTarget(null);
@@ -448,7 +464,7 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
 const CATEGORY_OPTIONS = ['Аксессуары', 'Дополнительно', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Наборы'];
 
 const AdminEditForm = ({ product, onClose, onSaved }: { product: any | null; onClose: () => void; onSaved: () => void }) => {
-  const isCreating = !product;
+  const isCreating = !product?.id;
 
   const [form, setForm] = useState({
     name: product?.name || '',

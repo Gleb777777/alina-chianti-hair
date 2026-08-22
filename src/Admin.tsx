@@ -283,6 +283,7 @@ const ProductGroupSection = ({
   onToggleVisible,
   onEdit,
   onAdd,
+  onDelete,
 }: {
   title: string;
   groupType: 'mine' | 'others';
@@ -290,6 +291,7 @@ const ProductGroupSection = ({
   onToggleVisible: (id: number, visible: boolean) => void;
   onEdit: (p: any) => void;
   onAdd: (groupType: 'mine' | 'others') => void;
+  onDelete: (id: number, name: string) => void;
 }) => (
   <div style={{ marginBottom: 32 }}>
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
@@ -339,11 +341,17 @@ const ProductGroupSection = ({
               />
               {p.visible ? 'Показывается' : 'Скрыт'}
             </label>
-            <button
+                        <button
               onClick={() => onEdit(p)}
               style={{ padding: '6px 12px', fontSize: 13, background: '#5C6B5E', color: '#fff', border: 'none', borderRadius: 4, cursor: 'pointer', whiteSpace: 'nowrap' }}
             >
               Редактировать
+            </button>
+            <button
+              onClick={() => onDelete(p.id, p.name)}
+              style={{ padding: '6px 12px', fontSize: 13, background: '#fff', color: '#dc2626', border: '1px solid #dc2626', borderRadius: 4, cursor: 'pointer', whiteSpace: 'nowrap' }}
+            >
+              Удалить
             </button>
           </div>
         ))}
@@ -362,6 +370,24 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
   const [error, setError] = useState('');
   // null — форма закрыта; объект с id — редактирование; объект без id (только group_type) — создание нового
   const [formTarget, setFormTarget] = useState<any>(null);
+
+  const deleteProduct = async (id: number, name: string) => {
+  const confirmed = window.confirm(`Удалить товар «${name}»? Это действие нельзя отменить.`);
+  if (!confirmed) return;
+
+  const prevProducts = products;
+  setProducts(prev => prev.filter(p => p.id !== id));
+
+  const { error } = await supabase
+    .from('products')
+    .delete()
+    .eq('id', id);
+
+  if (error) {
+    alert('Не удалось удалить товар: ' + error.message);
+    setProducts(prevProducts);
+  }
+};
 
   const loadProducts = async () => {
     setLoading(true);
@@ -423,21 +449,23 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
       {!loading && !error && (
         <>
           <ProductGroupSection
-            title="Моя косметика"
-            groupType="mine"
-            products={myProducts}
-            onToggleVisible={toggleVisible}
-            onEdit={(p) => setFormTarget(p)}
-            onAdd={(groupType) => setFormTarget({ group_type: groupType })}
-          />
-          <ProductGroupSection
-            title="Другие бренды"
-            groupType="others"
-            products={otherProducts}
-            onToggleVisible={toggleVisible}
-            onEdit={(p) => setFormTarget(p)}
-            onAdd={(groupType) => setFormTarget({ group_type: groupType })}
-          />
+  title="Моя косметика"
+  groupType="mine"
+  products={myProducts}
+  onToggleVisible={toggleVisible}
+  onEdit={(p) => setFormTarget(p)}
+  onAdd={(groupType) => setFormTarget({ group_type: groupType })}
+  onDelete={deleteProduct}
+/>
+<ProductGroupSection
+  title="Другие бренды"
+  groupType="others"
+  products={otherProducts}
+  onToggleVisible={toggleVisible}
+  onEdit={(p) => setFormTarget(p)}
+  onAdd={(groupType) => setFormTarget({ group_type: groupType })}
+  onDelete={deleteProduct}
+/>
         </>
       )}
 

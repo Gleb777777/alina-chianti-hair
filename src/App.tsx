@@ -2636,8 +2636,9 @@ const ProductModalContent = ({
               {v.label}
             </button>
           ))}
-        </div>
-    )}
+            </div>
+          </div>
+        )}
 
     <div className="mt-6">
       <div className="flex flex-col gap-4">

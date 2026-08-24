@@ -653,7 +653,7 @@ const ServiceModal = ({ service, onClose }: {
 // 3D TILT CARD
 // ─────────────────────────────────────────────
 const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
-  product: { id: number; name: string; description: string; price: string; category: string; image?: string };
+  product: { id: number; name: string; description: string; price: string; category: string; image?: string; volumes?: { label: string; price: number }[] };
   index: number;
   inView: boolean;
   animKey?: number;
@@ -661,6 +661,8 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
 }) => {
   const { addToCart, cart, updateQuantity } = useCart();
   const [hovered, setHovered] = useState(false);
+
+  const hasVolumes = !!product.volumes && product.volumes.length > 1;
   
   const cartItem = cart.find(item => item.id === product.id);
   const isInCart = !!cartItem;
@@ -668,12 +670,20 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.stopPropagation();
+    if (hasVolumes) {
+      onOpen?.();
+      return;
+    }
     if (isInCart) {
       updateQuantity(product.id, quantity + 1);
     } else {
       addToCart({ id: product.id, name: product.name, price: product.price, image: product.image });
     }
   };
+
+  const displayPrice = hasVolumes
+    ? `от ${Math.min(...product.volumes!.map(v => v.price))}₽`
+    : product.price;
 
   const handleRemoveFromCart = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -728,10 +738,10 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
         <h3 className="font-serif text-lg md:text-xl font-semibold text-gray-800 mb-2 leading-tight">{product.name}</h3>
         <p className="text-gray-500 text-sm leading-relaxed mb-4">{product.description}</p>
         
-        <div className="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
-          <span className="font-mono text-xl md:text-2xl font-bold" style={{ color: '#5C6B5E' }}>{product.price}</span>
+                <div className="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
+          <span className="font-mono text-xl md:text-2xl font-bold" style={{ color: '#5C6B5E' }}>{displayPrice}</span>
           
-          {isInCart ? (
+          {isInCart && !hasVolumes ? (
             <div className="flex items-center gap-2">
               <button
                 onClick={handleRemoveFromCart}
@@ -759,10 +769,10 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
               onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#4A5A4D')}
               onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#5C6B5E')}
             >
-              <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
               </svg>
-              В корзину
+              {hasVolumes ? 'Выбрать объём' : 'В корзину'}
             </button>
           )}
         </div>
@@ -1394,12 +1404,12 @@ const fallbackProducts = [
   { id: 36, name: 'Духи', price: '850₽', category: 'Дополнительно', description: 'Лёгкий аромат для завершения образа', image: '/images/dyxi.jpg' },
   
   // НОВЫЕ ТОВАРЫ
-  { id: 9037, name: 'Маска для объёма волос', price: '1950₽', category: 'Маски и бальзамы', groupType: 'mine', description: 'Уплотняет и увеличивает объём ослабленных волос', image: '/images/4226.JPG' },
-  { id: 9038, name: 'Маска с эффектом салонного ухода', price: '2100₽', category: 'Маски и бальзамы', groupType: 'mine', description: 'Восстанавливающая маска для повреждённых и пористых волос', image: '/images/4227.JPG' },
-  { id: 9039, name: 'Шёлковый крем для волос', price: '1700₽', category: 'Масла и уход', groupType: 'mine', description: 'Несмываемый крем для гладкости и лёгкого расчёсывания', image: '/images/4229.JPG' },
-  { id: 9040, name: 'Бальзам для волос', price: '2200₽', category: 'Маски и бальзамы', groupType: 'mine', description: 'Кондиционирующий бальзам для блеска и гладкости волос', image: '/images/4228.JPG' },
-  { id: 9041, name: 'НейроФлора Защитный спрей', price: '2200₽', category: 'Спреи и стайлинг', groupType: 'mine', description: 'Защитный спрей, облегчающий расчёсывание', image: '/images/4230.JPG' },
-  { id: 9042, name: 'Мыло ручной работы', price: '3600₽', category: 'Дополнительно', groupType: 'mine', description: 'Натуральное мыло ручной работы', image: '/images/4235.JPG' },
+ { id: 9037, name: 'Маска для объёма волос', price: '1950₽', category: 'Маски и бальзамы', groupType: 'mine', description: 'Уплотняет и увеличивает объём ослабленных волос', image: '/images/4226.JPG', volumes: [{ label: '150мл', price: 1950 }] },
+{ id: 9038, name: 'Маска с эффектом салонного ухода', price: '2100₽', category: 'Маски и бальзамы', groupType: 'mine', description: 'Восстанавливающая маска для повреждённых и пористых волос', image: '/images/4227.JPG', volumes: [{ label: '150мл', price: 2100 }, { label: '250мл', price: 3300 }, { label: '500мл (под заказ)', price: 5000 }] },
+{ id: 9039, name: 'Шёлковый крем для волос', price: '1700₽', category: 'Масла и уход', groupType: 'mine', description: 'Несмываемый крем для гладкости и лёгкого расчёсывания', image: '/images/4229.JPG', volumes: [{ label: '50мл', price: 1700 }, { label: '100мл', price: 3200 }] },
+{ id: 9040, name: 'Бальзам для волос', price: '2200₽', category: 'Маски и бальзамы', groupType: 'mine', description: 'Кондиционирующий бальзам для блеска и гладкости волос', image: '/images/4228.JPG', volumes: [{ label: '200мл', price: 2200 }, { label: '250мл', price: 2800 }, { label: '500мл (под заказ)', price: 4700 }] },
+{ id: 9041, name: 'НейроФлора Защитный спрей', price: '2200₽', category: 'Спреи и стайлинг', groupType: 'mine', description: 'Защитный спрей, облегчающий расчёсывание', image: '/images/4230.JPG', volumes: [{ label: '150мл', price: 2200 }] },
+{ id: 9042, name: 'Мыло ручной работы', price: '3600₽', category: 'Дополнительно', groupType: 'mine', description: 'Натуральное мыло ручной работы', image: '/images/4235.JPG' },
 ]
 
 // ─────────────────────────────────────────────
@@ -2375,6 +2385,8 @@ const ProductModal = ({
     composition: false,
     benefits: false
   });
+
+  const [selectedVolumeIndex, setSelectedVolumeIndex] = useState(0);
   
   // Блокируем скролл фона при открытии модалки
   useEffect(() => {
@@ -2394,10 +2406,16 @@ const ProductModal = ({
   }, []);
 
   const marketingText = product.marketing || productOverrides[product.id]?.marketing || productCategoryInfo[product.category]?.marketing || productCategoryInfo['Аксессуары'].marketing;
-const usageText = product.usage || productOverrides[product.id]?.usage || productCategoryInfo[product.category]?.usage || productCategoryInfo['Аксессуары'].usage;
-const compositionText = product.composition || productOverrides[product.id]?.composition || productCategoryInfo[product.category]?.composition || productCategoryInfo['Аксессуары'].composition;
+  const usageText = product.usage || productOverrides[product.id]?.usage || productCategoryInfo[product.category]?.usage || productCategoryInfo['Аксессуары'].usage;
+  const compositionText = product.composition || productOverrides[product.id]?.composition || productCategoryInfo[product.category]?.composition || productCategoryInfo['Аксессуары'].composition;
+
+  const volumes = product.volumes;
+  const selectedVolume = volumes ? volumes[selectedVolumeIndex] : null;
+  const effectivePrice = selectedVolume ? `${selectedVolume.price}₽` : product.price;
+  const cartItemId = selectedVolume ? product.id * 100 + selectedVolumeIndex : product.id;
+  const cartItemName = selectedVolume ? `${product.name}, ${selectedVolume.label}` : product.name;
   
-  const cartItem = cart.find(item => item.id === product.id);
+  const cartItem = cart.find(item => item.id === cartItemId);
   const isInCart = !!cartItem;
   const quantity = cartItem?.quantity || 0;
 
@@ -2432,7 +2450,7 @@ const compositionText = product.composition || productOverrides[product.id]?.com
           </div>
           {/* Правая часть — контент (50%) */}
           <div className="w-1/2 p-6 lg:p-8">
-            <ProductModalContent 
+                        <ProductModalContent 
               product={product}
               marketingText={marketingText}
               usageText={usageText}
@@ -2443,6 +2461,12 @@ const compositionText = product.composition || productOverrides[product.id]?.com
               addToCart={addToCart}
               updateQuantity={updateQuantity}
               onClose={onClose}
+              volumes={volumes}
+              selectedVolumeIndex={selectedVolumeIndex}
+              setSelectedVolumeIndex={setSelectedVolumeIndex}
+              effectivePrice={effectivePrice}
+              cartItemId={cartItemId}
+              cartItemName={cartItemName}
             />
           </div>
         </div>
@@ -2479,7 +2503,8 @@ const compositionText = product.composition || productOverrides[product.id]?.com
 // Компонент контента (убрали лишние параметры)
 const ProductModalContent = ({ 
   product, marketingText, usageText, compositionText,
-  isInCart, quantity, blockVisible, addToCart, updateQuantity, onClose
+  isInCart, quantity, blockVisible, addToCart, updateQuantity, onClose,
+  volumes, selectedVolumeIndex, setSelectedVolumeIndex, effectivePrice, cartItemId, cartItemName
 }: {
   product: typeof fallbackProducts[0];
   marketingText: string;
@@ -2491,6 +2516,12 @@ const ProductModalContent = ({
   addToCart: (p: { id: number; name: string; price: string; image?: string }) => void;
   updateQuantity: (id: number, qty: number) => void;
   onClose: () => void;
+  volumes?: { label: string; price: number }[];
+  selectedVolumeIndex: number;
+  setSelectedVolumeIndex: (i: number) => void;
+  effectivePrice: string;
+  cartItemId: number;
+  cartItemName: string;
 }) => (
   <>
     <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700 mb-4">
@@ -2556,7 +2587,8 @@ const ProductModalContent = ({
       <p className="text-gray-600 text-sm leading-relaxed">{compositionText}</p>
     </div>
 
-    <div 
+        <div 
+          <div 
       className="mb-6 transition-all duration-700"
       style={{ 
         opacity: blockVisible.benefits ? 1 : 0,
@@ -2582,12 +2614,32 @@ const ProductModalContent = ({
       </ul>
     </div>
 
+    {volumes && volumes.length > 1 && (
+      <div className="mb-6">
+        <h4 className="font-semibold text-gray-800 mb-3 text-sm">Объём:</h4>
+        <div className="flex flex-wrap gap-2">
+          {volumes.map((v, i) => (
+            <button
+              key={v.label}
+              onClick={() => setSelectedVolumeIndex(i)}
+              className="px-4 py-2 rounded-full text-sm font-medium border-2 transition-all duration-200"
+              style={selectedVolumeIndex === i
+                ? { backgroundColor: '#5C6B5E', borderColor: '#5C6B5E', color: '#fff' }
+                : { backgroundColor: '#fff', borderColor: '#d4dde6', color: '#4b5563' }}
+            >
+              {v.label} — {v.price}₽
+            </button>
+          ))}
+        </div>
+      </div>
+    )}
+
     <div className="mt-6">
       <div className="flex flex-col gap-4">
         <div>
           <p className="text-gray-500 text-sm mb-1">Цена:</p>
           <p className="font-mono text-3xl lg:text-4xl font-bold" style={{ color: '#5C6B5E' }}>
-            {product.price}
+            {effectivePrice}
           </p>
         </div>
         
@@ -2596,9 +2648,9 @@ const ProductModalContent = ({
             <button
               onClick={() => {
                 if (quantity > 1) {
-                  updateQuantity(product.id, quantity - 1);
+                  updateQuantity(cartItemId, quantity - 1);
                 } else {
-                  updateQuantity(product.id, 0);
+                  updateQuantity(cartItemId, 0);
                 }
               }}
               className="w-12 h-12 rounded-full border-2 border-[#5C6B5E] text-[#5C6B5E] flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg active:scale-95"
@@ -2609,7 +2661,7 @@ const ProductModalContent = ({
               {quantity}
             </span>
             <button
-              onClick={() => updateQuantity(product.id, quantity + 1)}
+              onClick={() => updateQuantity(cartItemId, quantity + 1)}
               className="w-12 h-12 rounded-full bg-[#5C6B5E] text-white flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg active:scale-95"
             >
               +
@@ -2620,9 +2672,9 @@ const ProductModalContent = ({
             <button
               onClick={() => {
                 addToCart({ 
-                  id: product.id, 
-                  name: product.name, 
-                  price: product.price, 
+                  id: cartItemId, 
+                  name: cartItemName, 
+                  price: effectivePrice, 
                   image: product.image 
                 });
               }}
@@ -2639,7 +2691,7 @@ const ProductModalContent = ({
               onClick={() => {
                 openTelegram(`Здравствуйте! 👋 
 Хочу заказать товар:
-${product.name} — ${product.price}
+${cartItemName} — ${effectivePrice}
 Подскажите, есть ли в наличии и как можно получить?`);
                 onClose();
               }}

@@ -88,19 +88,39 @@ const globalStyles = `
 // CART CONTEXT
 // ─────────────────────────────────────────────
 
+interface ProductVariant {
+  volume: string;
+  price: string;
+}
+
+interface Product {
+  id: number;
+  name: string;
+  description: string;
+  price: string;
+  category: string;
+  image?: string;
+  groupType?: string;
+  marketing?: string;
+  usage?: string;
+  composition?: string;
+  variants?: ProductVariant[];
+}
+
 interface CartItem {
   id: number;
   name: string;
   price: string;
   image?: string;
   quantity: number;
+  volume?: string;
 }
 
 interface CartContextType {
   cart: CartItem[];
-  addToCart: (product: { id: number; name: string; price: string; image?: string }) => void;
-  removeFromCart: (id: number) => void;
-  updateQuantity: (id: number, quantity: number) => void;
+  addToCart: (product: { id: number; name: string; price: string; image?: string; volume?: string }) => void;
+  removeFromCart: (id: number, volume?: string, price?: string) => void;
+  updateQuantity: (id: number, quantity: number, volume?: string, price?: string) => void;
   clearCart: () => void;
   cartCount: number;
   cartTotal: number;
@@ -128,28 +148,55 @@ const CartProvider = ({ children }: { children: React.ReactNode }) => {
     localStorage.setItem('cart', JSON.stringify(cart));
   }, [cart]);
 
-  const addToCart = (product: { id: number; name: string; price: string; image?: string }) => {
+  const addToCart = (product: { id: number; name: string; price: string; image?: string; volume?: string }) => {
     setCart(prev => {
-      const existing = prev.find(item => item.id === product.id);
+      const existing = prev.find(
+        item =>
+          item.id === product.id &&
+          item.volume === product.volume &&
+          item.price === product.price
+      );
+
       if (existing) {
         return prev.map(item =>
-          item.id === product.id ? { ...item, quantity: item.quantity + 1 } : item
+          item.id === product.id &&
+          item.volume === product.volume &&
+          item.price === product.price
+            ? { ...item, quantity: item.quantity + 1 }
+            : item
         );
       }
+
       return [...prev, { ...product, quantity: 1 }];
     });
   };
 
-  const removeFromCart = (id: number) => {
-    setCart(prev => prev.filter(item => item.id !== id));
+  const removeFromCart = (id: number, volume?: string, price?: string) => {
+    setCart(prev =>
+      prev.filter(item => {
+        if (item.id !== id) return true;
+        if (volume !== undefined && item.volume !== volume) return true;
+        if (price !== undefined && item.price !== price) return true;
+        return false;
+      })
+    );
   };
 
-  const updateQuantity = (id: number, quantity: number) => {
+  const updateQuantity = (id: number, quantity: number, volume?: string, price?: string) => {
     if (quantity <= 0) {
-      removeFromCart(id);
+      removeFromCart(id, volume, price);
       return;
     }
-    setCart(prev => prev.map(item => item.id === id ? { ...item, quantity } : item));
+
+    setCart(prev =>
+      prev.map(item =>
+        item.id === id &&
+        (volume === undefined || item.volume === volume) &&
+        (price === undefined || item.price === price)
+          ? { ...item, quantity }
+          : item
+      )
+    );
   };
 
   const clearCart = () => setCart([]);
@@ -653,7 +700,7 @@ const ServiceModal = ({ service, onClose }: {
 // 3D TILT CARD
 // ─────────────────────────────────────────────
 const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
-  product: { id: number; name: string; description: string; price: string; category: string; image?: string };
+  product: Product;
   index: number;
   inView: boolean;
   animKey?: number;
@@ -661,27 +708,59 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
 }) => {
   const { addToCart, cart, updateQuantity } = useCart();
   const [hovered, setHovered] = useState(false);
-  
-  const cartItem = cart.find(item => item.id === product.id);
+
+  const hasVolumeChoice = !!product.variants && product.variants.length > 1;
+  const defaultVariant = product.variants?.[0];
+  const currentCardPrice = defaultVariant?.price || product.price;
+  const canPurchase = !!currentCardPrice;
+  const displayPrice = hasVolumeChoice
+    ? `от ${currentCardPrice}`
+    : currentCardPrice || 'Цена уточняется';
+
+  const cartItem = cart.find(item =>
+    item.id === product.id &&
+    (!defaultVariant || item.volume === defaultVariant.volume)
+  );
   const isInCart = !!cartItem;
   const quantity = cartItem?.quantity || 0;
 
   const handleAddToCart = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (isInCart) {
-      updateQuantity(product.id, quantity + 1);
-    } else {
-      addToCart({ id: product.id, name: product.name, price: product.price, image: product.image });
+
+    if (!canPurchase) {
+      onOpen?.();
+      return;
     }
+
+    if (hasVolumeChoice) {
+      onOpen?.();
+      return;
+    }
+
+    if (isInCart) {
+      updateQuantity(product.id, quantity + 1, cartItem?.volume, cartItem?.price);
+      return;
+    }
+
+    addToCart({
+      id: product.id,
+      name: product.name,
+      price: defaultVariant?.price || product.price,
+      volume: defaultVariant?.volume,
+      image: product.image
+    });
   };
 
   const handleRemoveFromCart = (e: React.MouseEvent) => {
     e.stopPropagation();
-    if (quantity > 1) {
-      updateQuantity(product.id, quantity - 1);
-    } else {
-      updateQuantity(product.id, 0);
-    }
+    if (!cartItem) return;
+
+    updateQuantity(
+      product.id,
+      quantity > 1 ? quantity - 1 : 0,
+      cartItem.volume,
+      cartItem.price
+    );
   };
 
   return (
@@ -709,7 +788,7 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
             (e.target as HTMLImageElement).parentElement?.appendChild(placeholder);
           }}
         />
-        
+
         <div className="absolute bottom-3 right-3 flex items-center gap-2 z-10">
           <button
             onClick={(e) => { e.stopPropagation(); onOpen?.(); }}
@@ -727,11 +806,21 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
       <div className="p-5 md:p-6 flex flex-col flex-1">
         <h3 className="font-serif text-lg md:text-xl font-semibold text-gray-800 mb-2 leading-tight">{product.name}</h3>
         <p className="text-gray-500 text-sm leading-relaxed mb-4">{product.description}</p>
-        
+
         <div className="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
-          <span className="font-mono text-xl md:text-2xl font-bold" style={{ color: '#5C6B5E' }}>{product.price}</span>
-          
-          {isInCart ? (
+          <span className="font-mono text-xl md:text-2xl font-bold" style={{ color: '#5C6B5E' }}>{displayPrice}</span>
+
+          {hasVolumeChoice ? (
+            <button
+              onClick={handleAddToCart}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-white text-sm font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
+              style={{ backgroundColor: '#5C6B5E' }}
+              onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#4A5A4D')}
+              onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#5C6B5E')}
+            >
+              Выбрать объём
+            </button>
+          ) : isInCart ? (
             <div className="flex items-center gap-2">
               <button
                 onClick={handleRemoveFromCart}
@@ -751,6 +840,13 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
                 +
               </button>
             </div>
+          ) : !canPurchase ? (
+            <button
+              onClick={(e) => { e.stopPropagation(); onOpen?.(); }}
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-gray-500 text-sm font-medium border border-gray-200 bg-gray-50 transition-all duration-200 hover:bg-white"
+            >
+              Цена уточняется
+            </button>
           ) : (
             <button
               onClick={handleAddToCart}
@@ -1313,35 +1409,30 @@ const productOverrides: Record<number, { marketing?: string; usage?: string; com
     composition: 'Cyclopentasiloxane, Dimethiconol, Argania Spinosa Kernel Oil, Macadamia Ternifolia Seed Oil, Linum Usitatissimum Seed Oil, Tocopherol, Parfum.',
   },
   9037: {
-  marketing: 'Терапевтическая формула для тонких, ослабленных и редких волос — протеины проникают в структуру волоса и на кожу головы, снимают статику и работают с накопительным эффектом при регулярном использовании.',
-  usage: 'Нанести на влажные отжатые волосы от корней до кончиков, выдержать несколько минут, смыть тёплой водой.',
-  composition: 'Дистиллированная вода, BTMS50, гидролизованные протеины сои, кондиционирующий эмульгатор, сквалан оливковый, гидролизованный кератин, витамины С и Е, pH 6.',
-},
-9038: {
-  marketing: 'Питательная восстанавливающая маска на основе масел, протеинов, кератина и других натуральных компонентов — оживляет волосы уже после первого применения.',
-  usage: 'Нанесите на вымытые отжатые волосы, оставьте на 20–30 минут — подходит для любого типа волос. По истечении времени смойте тёплой водой.',
-  composition: 'Дистиллированная вода, эмульгатор растительного происхождения, цетеариловый спирт, протеины пшеницы, протеины шёлка, церамиды, D-пантенол, масла.',
-},
-9039: {
-  marketing: 'Натуральное мыло ручной работы в фирменной упаковке студии — приятный уходовый акцент и красивый жест на подарок.',
-  usage: 'Используйте как обычное мыло для рук или тела. Храните в сухом месте между использованиями.',
-  composition: 'Натуральная мыльная основа, ароматические масла. Точный состав уточняйте у мастера.',
-},
-9040: {
-  marketing: 'НейроФлора — формула на основе комплекса ухаживающих компонентов для облегчения расчёсывания и комплексной защиты волос. Делает волосы гладкими и послушными.',
-  usage: 'Взболтать перед использованием, распылить на волосы, приступить к укладке.',
-  composition: 'Дистиллированная вода, церамиды CLR, БТМС-50, протеины, цетеариловый спирт, эмульгатор, консервант, молочная кислота, масло арганы, CO2 ламинарии, витамины.',
-},
-9041: {
-  marketing: 'Несмываемый крем мгновенно преображает волосы — снимает статику, облегчает расчёсывание, увлажняет сухие и повреждённые волосы, уплотняет структуру. Подходит для кудрявых волос.',
-  usage: 'Небольшое количество крема растереть в ладонях и нанести на волосы по всей длине, приступить к укладке.',
-  composition: 'Гидролат иланг-иланг, эластин, диметикон, протеины шёлка, лецитин, консервант.',
-},
-9042: {
-  marketing: 'Кондиционирующий бальзам для всех типов волос — используется после шампуня, отлично увлажняет и облегчает расчёсывание.',
-  usage: 'Нанести на влажные волосы после шампуня, выдержать 2–5 минут, тщательно смыть.',
-  composition: 'Дистиллированная вода, эмульгатор растительного происхождения, глицерин, масло ши, протеины пшеницы, ароматическое масло.',
-},
+    marketing: 'Терапевтическая формула для тонких, ослабленных и редких волос. Интенсивно увлажняет, заметно уплотняет и утолщает волосы от корней до кончиков. Тонизирует кожу головы, снимает статику и обладает накопительным эффектом.',
+    usage: 'Нанести на влажные отжатые волосы от корней до концов. Выдержать 10 минут. Смыть тёплой водой.',
+    composition: 'Дистиллированная вода, BTMS50, гидролизованные протеины сои, цетеариловый спирт, каприлик, глицерин, Д-пантенол, гидролизованные протеины пшеницы, гидролизованные протеины шелка, кондиционирующий эмульгатор, сквалан оливковый, гидролизованный кератин, молочная кислота, парфюмерная композиция, эуксил, сверхкритические экстракты зверобоя, ромашки, календулы, липы, витамины С и Е. pH 6. Объём: 150 мл.',
+  },
+  9038: {
+    marketing: 'Мягко очищает волосы и кожу головы, эффективно помогает при различных проблемах кожи головы. Подходит мужчинам, женщинам и детям с 3 лет.',
+    usage: 'Обильно смочить волосы и кожу головы. Вспенить шампунь в руках, распределить пену по корням и помассировать кожу головы. Остатки растянуть по длине. При необходимости добавить ещё. Выдержать 2–3 минуты и тщательно смыть.',
+    composition: 'SCS (кокосульфат натрия), SCI (кокоил изотионат натрия), гидролат иланг-иланг, цетеариловый спирт, гидролизованный кератин, Д-пантенол, масло моной де таити, кокосовое масло, масло манговых косточек, масло жожоба, масло ши, масло какао, молочная кислота, ароматическое масло, витамин Е, экстракт розмарина. pH 5,5. Объём: 90 г.',
+  },
+  9039: {
+    marketing: 'Бережно очищает и разглаживает волосы, сохраняет необходимый уровень влаги и возвращает волосам упругость, лёгкость и объём. Подходит для жирной, воспалённой и раздражённой кожи головы.',
+    usage: 'Обильно смочить волосы и кожу головы водой. Вспенить шампунь в руках, распределить пену у корней и мягко помассировать кожу головы. Стянуть пену по длине и оставить на 2–3 минуты. Тщательно смыть.',
+    composition: 'Кокосульфат натрия, кокоил изотионат натрия, кокамедопропил бетаин, BTMS50, масло бабасу, гидролизованные протеины сои, гидролизованный коллаген, гидролизованный кератин, сквалан оливковый, цетеариловый спирт, стеариновая кислота, Д-пантенол, молочная кислота, глицерин, парфюмерная композиция, сверхкритические экстракты зверобоя, ромашки, календулы, липы, витамин Е. pH 6. Объём: 90 г.',
+  },
+  9040: {
+    marketing: 'НейроФлора — защитный спрей для комплексного ухода за волосами. Помогает защищать, питать и облегчать расчёсывание, делая волосы гладкими, сильными и послушными.',
+    usage: 'Способ применения в присланном описании не указан.',
+    composition: 'Дистиллированная вода, комплекс церамидов CLR, BTMS-50, протеины пшеницы, сквалан оливковый, диметикон, цетеариловый спирт, НУФ/Продью 500, протеины шёлка, парфюмерная отдушка, эуксил, молочная кислота, Амисол Трио (МЛК), фитостеролы горчицы, масло арганы, CO₂ ламинарии, витамин Е. pH 4,5. Объём: 150 мл.',
+  },
+  9041: {
+    marketing: 'Подходит для всех типов волос. Используется после шампуня для кондиционирования, блеска и гладкости. Хорошо увлажняет и делает волосы ухоженными и рассыпчатыми без потери объёма.',
+    usage: 'Использовать каждый раз после шампуня для кондиционирования волос.',
+    composition: 'В присланном описании состав не указан.',
+  },
   
 };
 const fallbackProducts = [
@@ -1393,13 +1484,71 @@ const fallbackProducts = [
   { id: 35, name: 'Мыло', price: '3600₽', category: 'Дополнительно', description: 'Натуральное мыло ручной работы', image: '/images/milo.jpg' },
   { id: 36, name: 'Духи', price: '850₽', category: 'Дополнительно', description: 'Лёгкий аромат для завершения образа', image: '/images/dyxi.jpg' },
   
-  // НОВЫЕ ТОВАРЫ
-{ id: 9037, name: 'Маска для объёма волос', price: '0₽', category: 'Маски и бальзамы', groupType: 'mine', description: 'Терапевтическая формула для тонких и ослабленных волос', image: '/images/4226.JPG' },
-{ id: 9038, name: 'Маска с эффектом салонного ухода', price: '0₽', category: 'Маски и бальзамы', groupType: 'mine', description: 'Питательная восстанавливающая маска на основе масел и кератина', image: '/images/4227.JPG' },
-{ id: 9039, name: 'Шёлковый крем для волос', price: '0₽', category: 'Масла и уход', groupType: 'mine', description: 'Несмываемый крем для гладкости и увлажнения волос', image: '/images/4229.JPG' },
-{ id: 9040, name: 'Бальзам для волос', price: '0₽', category: 'Маски и бальзамы', groupType: 'mine', description: 'Кондиционирующий бальзам для всех типов волос', image: '/images/4228.JPG' },
-{ id: 9041, name: 'НейроФлора Защитный спрей', price: '0₽', category: 'Спреи и стайлинг', groupType: 'mine', description: 'Спрей комплексной защиты, облегчающий расчёсывание', image: '/images/4230.JPG' },
-{ id: 9042, name: 'Мыло ручной работы', price: '0₽', category: 'Дополнительно', groupType: 'mine', description: 'Натуральное мыло ручной работы', image: '/images/4235.JPG' },
+  // НОВЫЕ ТОВАРЫ — МОЯ КОСМЕТИКА
+  {
+    id: 9037,
+    name: 'Маска для объёма волос',
+    price: '1950₽',
+    category: 'Маски и бальзамы',
+    groupType: 'mine',
+    description: 'Для тонких, ослабленных и редких волос: увлажняет, уплотняет и придаёт объём.',
+    image: '/images/4226.JPG',
+    marketing: productOverrides[9037].marketing,
+    usage: productOverrides[9037].usage,
+    composition: productOverrides[9037].composition,
+    variants: [{ volume: '150 мл', price: '1950₽' }],
+  },
+  {
+    id: 9038,
+    name: 'Шампунь универсальный для всех типов волос',
+    price: '1900₽',
+    category: 'Шампуни',
+    groupType: 'mine',
+    description: 'Мягко очищает волосы и кожу головы. Подходит мужчинам, женщинам и детям от 3 лет.',
+    image: '/images/4227.JPG',
+    marketing: productOverrides[9038].marketing,
+    usage: productOverrides[9038].usage,
+    composition: productOverrides[9038].composition,
+    variants: [{ volume: '90 г', price: '1900₽' }],
+  },
+  {
+    id: 9039,
+    name: 'Терапевтический шампунь для объёма и густоты',
+    price: '1800₽',
+    category: 'Шампуни',
+    groupType: 'mine',
+    description: 'Деликатный уход для тонких и ослабленных волос, а также жирной и раздражённой кожи головы.',
+    image: '/images/4229.JPG',
+    marketing: productOverrides[9039].marketing,
+    usage: productOverrides[9039].usage,
+    composition: productOverrides[9039].composition,
+    variants: [{ volume: '90 г', price: '1800₽' }],
+  },
+  {
+    id: 9040,
+    name: 'НейроФлора — защитный спрей',
+    price: '2200₽',
+    category: 'Спреи и стайлинг',
+    groupType: 'mine',
+    description: 'Комплексная защита, питание и лёгкое расчёсывание. Делает волосы гладкими и послушными.',
+    image: '/images/4230.JPG',
+    marketing: productOverrides[9040].marketing,
+    usage: productOverrides[9040].usage,
+    composition: productOverrides[9040].composition,
+    variants: [{ volume: '150 мл', price: '2200₽' }],
+  },
+  {
+    id: 9041,
+    name: 'Бальзам для волос',
+    price: '',
+    category: 'Маски и бальзамы',
+    groupType: 'mine',
+    description: 'Для всех типов волос: увлажняет, кондиционирует, добавляет блеск и гладкость без потери объёма.',
+    image: '/images/4228.JPG',
+    marketing: productOverrides[9041].marketing,
+    usage: productOverrides[9041].usage,
+    composition: productOverrides[9041].composition,
+  },
 ];
 
 // ─────────────────────────────────────────────
@@ -1615,7 +1764,10 @@ const CartModal = ({ onClose }: { onClose: () => void }) => {
   
   const handleOrder = () => {
     if (cart.length === 0) return;
-    const itemsList = cart.map(item => `• ${item.name} × ${item.quantity} = ${item.price}`).join('\n');
+    const itemsList = cart.map(item => {
+      const volumeText = item.volume ? ` — ${item.volume}` : '';
+      return `• ${item.name}${volumeText} × ${item.quantity} = ${item.price}`;
+    }).join('\n');
     const message = `Здравствуйте! 👋\nХочу заказать:\n\n${itemsList}\n\nИтого: ${cartTotal}₽\nПодскажите, пожалуйста, как можно получить?`;
     openTelegram(message);
   };
@@ -1655,29 +1807,32 @@ const CartModal = ({ onClose }: { onClose: () => void }) => {
           ) : (
             <div className="space-y-4">
               {cart.map(item => (
-                <div key={item.id} className="flex gap-4 p-3 rounded-2xl bg-gray-50 hover:bg-gray-100 transition-colors">
+                <div key={`${item.id}-${item.volume || 'default'}-${item.price}`} className="flex gap-4 p-3 rounded-2xl bg-gray-50 hover:bg-gray-100 transition-colors">
                   {item.image && (
                     <img src={item.image} alt={item.name} className="w-20 h-20 rounded-xl object-cover shrink-0" />
                   )}
                   <div className="flex-1 min-w-0">
-                    <h4 className="font-medium text-gray-800 text-sm mb-1 truncate">{item.name}</h4>
+                    <h4 className="font-medium text-gray-800 text-sm mb-1">{item.name}</h4>
+                    {item.volume && (
+                      <p className="text-gray-500 text-xs mb-1">Объём: {item.volume}</p>
+                    )}
                     <p className="font-mono font-bold text-sm" style={{ color: '#5C6B5E' }}>{item.price}</p>
                     <div className="flex items-center gap-2 mt-2">
                       <button 
-                        onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                        onClick={() => updateQuantity(item.id, item.quantity - 1, item.volume, item.price)}
                         className="w-7 h-7 rounded-full bg-white border border-gray-200 hover:bg-gray-50 flex items-center justify-center text-gray-600"
                       >
                         −
                       </button>
                       <span className="text-sm font-medium w-6 text-center">{item.quantity}</span>
                       <button 
-                        onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                        onClick={() => updateQuantity(item.id, item.quantity + 1, item.volume, item.price)}
                         className="w-7 h-7 rounded-full bg-white border border-gray-200 hover:bg-gray-50 flex items-center justify-center text-gray-600"
                       >
                         +
                       </button>
                       <button 
-                        onClick={() => removeFromCart(item.id)}
+                        onClick={() => removeFromCart(item.id, item.volume, item.price)}
                         className="ml-auto text-gray-400 hover:text-red-500 transition-colors"
                       >
                         <X className="w-4 h-4" />
@@ -2364,17 +2519,21 @@ const ProductModal = ({
   addToCart, 
   updateQuantity 
 }: { 
-  product: typeof fallbackProducts[0];
+  product: Product;
   onClose: () => void;
   cart: CartItem[];
-  addToCart: (p: { id: number; name: string; price: string; image?: string }) => void;
-  updateQuantity: (id: number, qty: number) => void;
+  addToCart: (p: { id: number; name: string; price: string; image?: string; volume?: string }) => void;
+  updateQuantity: (id: number, qty: number, volume?: string, price?: string) => void;
 }) => {
   const [blockVisible, setBlockVisible] = useState({
     usage: false,
     composition: false,
     benefits: false
   });
+
+  const [selectedVariant, setSelectedVariant] = useState<ProductVariant | null>(
+    product.variants?.[0] || null
+  );
   
   // Блокируем скролл фона при открытии модалки
   useEffect(() => {
@@ -2397,7 +2556,13 @@ const ProductModal = ({
   const usageText = product.usage || productCategoryInfo[product.category]?.usage || productCategoryInfo['Аксессуары'].usage;
   const compositionText = product.composition || productCategoryInfo[product.category]?.composition || productCategoryInfo['Аксессуары'].composition;
   
-  const cartItem = cart.find(item => item.id === product.id);
+  const currentPrice = selectedVariant?.price || product.price;
+  const currentVolume = selectedVariant?.volume;
+  const cartItem = cart.find(item =>
+    item.id === product.id &&
+    (currentVolume === undefined || item.volume === currentVolume) &&
+    item.price === currentPrice
+  );
   const isInCart = !!cartItem;
   const quantity = cartItem?.quantity || 0;
 
@@ -2440,6 +2605,11 @@ const ProductModal = ({
               isInCart={isInCart}
               quantity={quantity}
               blockVisible={blockVisible}
+              selectedVariant={selectedVariant}
+              setSelectedVariant={setSelectedVariant}
+              currentPrice={currentPrice}
+              currentVolume={currentVolume}
+              cartItem={cartItem}
               addToCart={addToCart}
               updateQuantity={updateQuantity}
               onClose={onClose}
@@ -2456,7 +2626,7 @@ const ProductModal = ({
               className="w-full h-full object-cover"
             />
           </div>
-                    <div className="p-5 pb-6">
+          <div className="p-5 pb-6">
             <ProductModalContent
               product={product}
               marketingText={marketingText}
@@ -2465,6 +2635,11 @@ const ProductModal = ({
               isInCart={isInCart}
               quantity={quantity}
               blockVisible={blockVisible}
+              selectedVariant={selectedVariant}
+              setSelectedVariant={setSelectedVariant}
+              currentPrice={currentPrice}
+              currentVolume={currentVolume}
+              cartItem={cartItem}
               addToCart={addToCart}
               updateQuantity={updateQuantity}
               onClose={onClose}
@@ -2476,20 +2651,26 @@ const ProductModal = ({
   );
 };
 
-// Компонент контента (убрали лишние параметры)
+// Компонент контента
 const ProductModalContent = ({ 
   product, marketingText, usageText, compositionText,
-  isInCart, quantity, blockVisible, addToCart, updateQuantity, onClose
+  isInCart, quantity, blockVisible, selectedVariant, setSelectedVariant,
+  currentPrice, currentVolume, cartItem, addToCart, updateQuantity, onClose
 }: {
-  product: typeof fallbackProducts[0];
+  product: Product;
   marketingText: string;
   usageText: string;
   compositionText: string;
   isInCart: boolean;
   quantity: number;
   blockVisible: { usage: boolean; composition: boolean; benefits: boolean };
-  addToCart: (p: { id: number; name: string; price: string; image?: string }) => void;
-  updateQuantity: (id: number, qty: number) => void;
+  selectedVariant: ProductVariant | null;
+  setSelectedVariant: (variant: ProductVariant) => void;
+  currentPrice: string;
+  currentVolume?: string;
+  cartItem?: CartItem;
+  addToCart: (p: { id: number; name: string; price: string; image?: string; volume?: string }) => void;
+  updateQuantity: (id: number, qty: number, volume?: string, price?: string) => void;
   onClose: () => void;
 }) => (
   <>
@@ -2504,6 +2685,32 @@ const ProductModalContent = ({
     <p className="text-gray-700 text-base lg:text-lg leading-relaxed mb-6 italic">
       {marketingText}
     </p>
+
+    {product.variants && product.variants.length > 1 && (
+      <div className="mb-6">
+        <h4 className="font-semibold text-gray-800 mb-3">Объём:</h4>
+        <div className="flex flex-wrap gap-2">
+          {product.variants.map(variant => {
+            const isSelected = selectedVariant?.volume === variant.volume;
+            return (
+              <button
+                key={variant.volume}
+                type="button"
+                onClick={() => setSelectedVariant(variant)}
+                className="px-4 py-2.5 rounded-full text-sm font-medium border-2 transition-all duration-200"
+                style={{
+                  borderColor: isSelected ? '#5C6B5E' : '#e5e7eb',
+                  backgroundColor: isSelected ? '#5C6B5E' : '#fff',
+                  color: isSelected ? '#fff' : '#6b7280',
+                }}
+              >
+                {variant.volume}
+              </button>
+            );
+          })}
+        </div>
+      </div>
+    )}
 
     <div 
       className="group bg-blue-50/50 rounded-2xl p-5 mb-5 border border-blue-100 transition-all duration-700 hover:shadow-lg hover:-translate-y-1"
@@ -2523,7 +2730,7 @@ const ProductModalContent = ({
     >
       <h4 className="font-semibold text-gray-800 mb-2 flex items-center gap-2">
         <svg className="w-5 h-5 transition-transform duration-300 group-hover:scale-110 group-hover:rotate-12" style={{ color: '#5C6B5E' }} fill="none" stroke="currentColor" viewBox="0 0 24 24">
-          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5h2a2 2 0 002-2h2a2 2 0 002 2" />
         </svg>
         Способ применения
       </h4>
@@ -2585,9 +2792,9 @@ const ProductModalContent = ({
     <div className="mt-6">
       <div className="flex flex-col gap-4">
         <div>
-          <p className="text-gray-500 text-sm mb-1">Цена:</p>
+          <p className="text-gray-500 text-sm mb-1">{currentVolume ? `Цена за ${currentVolume}:` : 'Цена:'}</p>
           <p className="font-mono text-3xl lg:text-4xl font-bold" style={{ color: '#5C6B5E' }}>
-            {product.price}
+            {currentPrice}
           </p>
         </div>
         
@@ -2595,11 +2802,12 @@ const ProductModalContent = ({
           <div className="flex items-center justify-center gap-4">
             <button
               onClick={() => {
-                if (quantity > 1) {
-                  updateQuantity(product.id, quantity - 1);
-                } else {
-                  updateQuantity(product.id, 0);
-                }
+                updateQuantity(
+                  product.id,
+                  quantity - 1,
+                  cartItem?.volume,
+                  cartItem?.price
+                );
               }}
               className="w-12 h-12 rounded-full border-2 border-[#5C6B5E] text-[#5C6B5E] flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg active:scale-95"
             >
@@ -2609,7 +2817,12 @@ const ProductModalContent = ({
               {quantity}
             </span>
             <button
-              onClick={() => updateQuantity(product.id, quantity + 1)}
+              onClick={() => updateQuantity(
+                product.id,
+                quantity + 1,
+                cartItem?.volume,
+                cartItem?.price
+              )}
               className="w-12 h-12 rounded-full bg-[#5C6B5E] text-white flex items-center justify-center transition-all duration-300 hover:scale-110 hover:shadow-lg active:scale-95"
             >
               +
@@ -2622,7 +2835,8 @@ const ProductModalContent = ({
                 addToCart({ 
                   id: product.id, 
                   name: product.name, 
-                  price: product.price, 
+                  price: currentPrice, 
+                  volume: currentVolume,
                   image: product.image 
                 });
               }}
@@ -2637,9 +2851,10 @@ const ProductModalContent = ({
             </button>
             <button
               onClick={() => {
+                const volumeText = currentVolume ? ` — ${currentVolume}` : '';
                 openTelegram(`Здравствуйте! 👋 
 Хочу заказать товар:
-${product.name} — ${product.price}
+${product.name}${volumeText} — ${currentPrice}
 Подскажите, есть ли в наличии и как можно получить?`);
                 onClose();
               }}
@@ -2674,18 +2889,28 @@ const Products = () => {
       .order('id', { ascending: true });
 
     if (!error && data) {
-      const mapped = data.map(p => ({
-        id: p.id,
-        name: p.name,
-        price: `${p.price}₽`,
-        category: p.category,
-        description: p.description,
-        image: p.image_url,
-        groupType: p.group_type,
-        marketing: p.marketing,
-        usage: p.usage_text,
-        composition: p.composition,
-      }));
+      const mapped = data.map(p => {
+        const fallback = fallbackProducts.find(fp => fp.id === p.id);
+        const override = productOverrides[p.id];
+
+        return {
+          id: p.id,
+          name: p.name || fallback?.name || '',
+          price: p.price !== null && p.price !== undefined && p.price !== ''
+            ? `${p.price}₽`
+            : fallback?.price || '',
+          category: p.category || fallback?.category || '',
+          description: p.description || fallback?.description || '',
+          image: p.image_url || fallback?.image,
+          groupType: p.group_type || fallback?.groupType,
+          marketing: p.marketing || override?.marketing || fallback?.marketing,
+          usage: p.usage_text || override?.usage || fallback?.usage,
+          composition: p.composition || override?.composition || fallback?.composition,
+          variants: Array.isArray(p.variants)
+            ? p.variants
+            : fallback?.variants,
+        };
+      });
       // Товары из кода (fallbackProducts), которых нет в базе, добавляем к товарам из базы
       const dbIds = new Set(mapped.map(p => p.id));
       const codeOnly = fallbackProducts.filter(p => !dbIds.has(p.id));
@@ -2697,7 +2922,7 @@ const Products = () => {
   loadProducts();
 }, []);
 
-  const [selectedProduct, setSelectedProduct] = useState<typeof fallbackProducts[0] | null>(null);
+  const [selectedProduct, setSelectedProduct] = useState<Product | null>(null);
   const { cart, addToCart, updateQuantity } = useCart();
   const { ref, inView } = useInView(0.1);
   
@@ -2715,7 +2940,7 @@ const Products = () => {
   const otherProducts = products.filter(p => p.groupType === 'others');
   
   // Подкатегории для "Моя косметика"
-  const myCategories = ['Все', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Дополнительно'];
+  const myCategories = ['Все', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Дополнительно'];
   
   // Подкатегории для "Другие бренды"
   const otherCategories = ['Все', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Наборы'];

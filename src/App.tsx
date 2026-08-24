@@ -1410,6 +1410,7 @@ const fallbackProducts = [
   { id: 9040, name: 'Бальзам для волос', price: '2200₽', category: 'Маски и бальзамы', groupType: 'mine', description: 'Кондиционирующий бальзам для блеска и гладкости волос', image: '/images/4228.JPG' },
   { id: 9041, name: 'НейроФлора Защитный спрей', price: '2200₽', category: 'Спреи и стайлинг', groupType: 'mine', description: 'Защитный спрей, облегчающий расчёсывание', image: '/images/4230.JPG' },
   { id: 9042, name: 'Мыло ручной работы', price: '3600₽', category: 'Дополнительно', groupType: 'mine', description: 'Натуральное мыло ручной работы', image: '/images/4235.JPG' },
+]
 
 // ─────────────────────────────────────────────
 // BEZIER TIMELINE  — matches reference photo exactly:
@@ -1421,6 +1422,7 @@ const fallbackProducts = [
 interface TLStep {
   year: string; title: string; description: string;
   Icon: React.ComponentType<{ color?: string; size?: number }>;
+}
 
 const STEPS: TLStep[] = [
   { year: '2008', title: 'Первые шаги', description: 'Начала свой профессиональный путь в индустрии красоты и влюбилась в профессию', Icon: IconScissors },

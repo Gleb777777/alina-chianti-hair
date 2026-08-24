@@ -1342,7 +1342,6 @@ const productOverrides: Record<number, { marketing?: string; usage?: string; com
     usage: 'Используйте как обычное мыло для рук или тела. Храните в сухом месте между использованиями.',
     composition: 'Натуральная мыльная основа, ароматические масла. Точный состав уточняйте у мастера.',
   },
-  
 };
 const fallbackProducts = [
   // АКСЕССУАРЫ

@@ -1421,7 +1421,6 @@ const fallbackProducts = [
 interface TLStep {
   year: string; title: string; description: string;
   Icon: React.ComponentType<{ color?: string; size?: number }>;
-}
 
 const STEPS: TLStep[] = [
   { year: '2008', title: 'Первые шаги', description: 'Начала свой профессиональный путь в индустрии красоты и влюбилась в профессию', Icon: IconScissors },

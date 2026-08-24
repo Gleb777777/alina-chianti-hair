@@ -2588,7 +2588,6 @@ const ProductModalContent = ({
     </div>
 
         <div 
-          <div 
       className="mb-6 transition-all duration-700"
       style={{ 
         opacity: blockVisible.benefits ? 1 : 0,

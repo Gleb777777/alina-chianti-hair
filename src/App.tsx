@@ -681,9 +681,9 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
     }
   };
 
-  const displayPrice = hasVolumes
-    ? `от ${Math.min(...product.volumes!.map(v => v.price))}₽`
-    : product.price;
+  const minVolumePrice = hasVolumes
+    ? Math.min(...product.volumes!.map(v => v.price))
+    : null;
 
   const handleRemoveFromCart = (e: React.MouseEvent) => {
     e.stopPropagation();
@@ -738,8 +738,15 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
         <h3 className="font-serif text-lg md:text-xl font-semibold text-gray-800 mb-2 leading-tight">{product.name}</h3>
         <p className="text-gray-500 text-sm leading-relaxed mb-4">{product.description}</p>
         
-                <div className="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
-          <span className="font-mono text-xl md:text-2xl font-bold" style={{ color: '#5C6B5E' }}>{displayPrice}</span>
+                                <div className="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
+          <span className="flex items-baseline gap-1">
+            {hasVolumes && (
+              <span className="font-sans text-xs text-gray-400 font-normal">от</span>
+            )}
+            <span className="font-mono text-xl md:text-2xl font-bold" style={{ color: '#5C6B5E' }}>
+              {hasVolumes ? `${minVolumePrice}₽` : product.price}
+            </span>
+          </span>
           
           {isInCart && !hasVolumes ? (
             <div className="flex items-center gap-2">

@@ -2624,7 +2624,11 @@ const ProductModalContent = ({
       </ul>
     </div>
 
-              {volumes.map((v, i) => (
+                  {volumes && volumes.length > 1 && (
+      <div className="mb-6">
+        <h4 className="font-semibold text-gray-800 mb-3 text-sm">Объём:</h4>
+        <div className="flex flex-wrap gap-2">
+          {volumes.map((v, i) => (
             <button
               key={v.label}
               onClick={() => setSelectedVolumeIndex(i)}
@@ -2636,9 +2640,9 @@ const ProductModalContent = ({
               {v.label}
             </button>
           ))}
-            </div>
-          </div>
-        )}
+        </div>
+      </div>
+    )}
 
     <div className="mt-6">
       <div className="flex flex-col gap-4">

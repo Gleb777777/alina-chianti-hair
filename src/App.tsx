@@ -762,16 +762,20 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
               </button>
             </div>
           ) : (
-            <button
+                        <button
               onClick={handleAddToCart}
               className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full text-white text-sm font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
               style={{ backgroundColor: '#5C6B5E' }}
               onMouseEnter={e => (e.currentTarget.style.backgroundColor = '#4A5A4D')}
               onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#5C6B5E')}
             >
-                            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-              </svg>
+              {hasVolumes ? (
+                <FlaskConical className="w-4 h-4" strokeWidth={2} />
+              ) : (
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+              )}
               {hasVolumes ? 'Выбрать объём' : 'В корзину'}
             </button>
           )}
@@ -2613,11 +2617,7 @@ const ProductModalContent = ({
       </ul>
     </div>
 
-    {volumes && volumes.length > 1 && (
-      <div className="mb-6">
-        <h4 className="font-semibold text-gray-800 mb-3 text-sm">Объём:</h4>
-        <div className="flex flex-wrap gap-2">
-          {volumes.map((v, i) => (
+              {volumes.map((v, i) => (
             <button
               key={v.label}
               onClick={() => setSelectedVolumeIndex(i)}
@@ -2626,11 +2626,10 @@ const ProductModalContent = ({
                 ? { backgroundColor: '#5C6B5E', borderColor: '#5C6B5E', color: '#fff' }
                 : { backgroundColor: '#fff', borderColor: '#d4dde6', color: '#4b5563' }}
             >
-              {v.label} — {v.price}₽
+              {v.label}
             </button>
           ))}
         </div>
-      </div>
     )}
 
     <div className="mt-6">

@@ -1357,15 +1357,10 @@ const productOverrides: Record<number, { marketing?: string; usage?: string; com
   composition: 'Мыльная основа, ароматические масла и природные компоненты.',
 },
 9055: {
-    marketing: 'Удобная косметичка компактного размера — легко помещается в дорожную сумку или чемодан и держит все флаконы и баночки под рукой.',
-    usage: 'Используйте для хранения и переноски уходовых средств, кистей или аксессуаров. Протирайте влажной тканью при загрязнении.',
-    composition: 'Плотная водоотталкивающая ткань, металлическая молния, подкладка. Точный состав уточняйте у мастера.',
-  },
-  9056: {
-    marketing: 'Просторная косметичка с несколькими отделениями — вмещает полный набор средств для ухода за волосами и лицом, не занимая много места.',
-    usage: 'Используйте для хранения и переноски уходовых средств. Протирайте влажной тканью при загрязнении.',
-    composition: 'Плотная водоотталкивающая ткань, металлическая молния, подкладка. Точный состав уточняйте у мастера.',
-  },
+  marketing: 'Удобная косметичка для хранения и переноски уходовых средств — вместительная, но компактная, легко помещается в сумку или чемодан.',
+  usage: 'Используйте для хранения и переноски уходовых средств, кистей или аксессуаров. Протирайте влажной тканью при загрязнении.',
+  composition: 'Плотная водоотталкивающая ткань, металлическая молния, подкладка. Точный состав уточняйте у мастера.',
+},
 9043: {
   marketing: 'Продукт полностью преображает и восстанавливает волосы, повреждённые окрашиванием, химической завивкой, неблагоприятными факторами внешней среды и агрессивными компонентами шампуней и укладочных средств. Придаёт волосам силу и упругость, делает их послушными, эластичными, гладкими и блестящими.',
   usage: 'Нанесите небольшое количество масла, предварительно растерев его между ладонями, на чистые подсушенные полотенцем волосы от середины длины до кончиков. Не смывайте. Уложите волосы феном или высушите естественным путём.',
@@ -2432,7 +2427,7 @@ const ProductModal = ({
     benefits: false
   });
 
-  const [selectedVolumeIndex, setSelectedVolumeIndex] = useState(0);
+  const [selectedColorIndex, setSelectedColorIndex] = useState(0);
   
   // Блокируем скролл фона при открытии модалки
   useEffect(() => {
@@ -2455,12 +2450,21 @@ const ProductModal = ({
   const usageText = product.usage || productOverrides[product.id]?.usage || productCategoryInfo[product.category]?.usage || productCategoryInfo['Аксессуары'].usage;
   const compositionText = product.composition || productOverrides[product.id]?.composition || productCategoryInfo[product.category]?.composition || productCategoryInfo['Аксессуары'].composition;
 
-  const volumes = product.volumes;
-  const selectedVolume = volumes ? volumes[selectedVolumeIndex] : null;
-  const priceHasFromPrefix = !volumes && typeof product.price === 'string' && product.price.startsWith('от ');
+ const volumes = product.volumes;
+const colors = product.colors;
+
+const selectedVolume = volumes ? volumes[selectedVolumeIndex] : null;
+const selectedColor = colors ? colors[selectedColorIndex] : null;
+
+const displayImage = selectedColor ? selectedColor.image : product.image;
+
+const priceHasFromPrefix = !volumes && typeof product.price === 'string' && product.price.startsWith('от ');
+
 const effectivePrice = selectedVolume ? `${selectedVolume.price}₽` : (priceHasFromPrefix ? product.price.replace('от ', '') : product.price);
-  const cartItemId = selectedVolume ? product.id * 100 + selectedVolumeIndex : product.id;
-  const cartItemName = selectedVolume ? `${product.name}, ${selectedVolume.label}` : product.name;
+
+const cartItemId = product.id * 100 + (selectedVolume ? selectedVolumeIndex + 1 : 0) * 10 + (selectedColor ? selectedColorIndex + 1 : 0);
+
+const cartItemName = [product.name, selectedVolume?.label, selectedColor?.label].filter(Boolean).join(', ');
   
   const cartItem = cart.find(item => item.id === cartItemId);
   const isInCart = !!cartItem;
@@ -2489,11 +2493,11 @@ const effectivePrice = selectedVolume ? `${selectedVolume.price}₽` : (priceHas
         <div className="hidden md:flex w-full min-h-[600px]">
           {/* Левая часть — фото (50%) — sticky, остаётся на месте при скролле */}
           <div className="w-1/2 relative shrink-0 bg-gradient-to-br from-gray-100 to-gray-200 sticky top-0 self-start h-[90vh]">
-            <img 
-              src={product.image || '/images/placeholder.jpg'} 
-              alt={product.name}
-              className="w-full h-full object-cover"
-            />
+            <img
+  src={displayImage || product.image || '/images/placeholder.jpg'}
+  alt={product.name}
+  className="w-full h-full object-cover"
+/>
           </div>
           {/* Правая часть — контент (50%) */}
           <div className="w-1/2 p-6 lg:p-8">
@@ -2511,6 +2515,9 @@ const effectivePrice = selectedVolume ? `${selectedVolume.price}₽` : (priceHas
               volumes={volumes}
               selectedVolumeIndex={selectedVolumeIndex}
               setSelectedVolumeIndex={setSelectedVolumeIndex}
+              colors={colors}
+selectedColorIndex={selectedColorIndex}
+setSelectedColorIndex={setSelectedColorIndex}
               effectivePrice={effectivePrice}
               cartItemId={cartItemId}
               cartItemName={cartItemName}
@@ -2521,31 +2528,35 @@ const effectivePrice = selectedVolume ? `${selectedVolume.price}₽` : (priceHas
         {/* МОБИЛКА: вертикальный layout */}
         <div className="md:hidden">
           <div className="aspect-square overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200">
-            <img 
-              src={product.image || '/images/placeholder.jpg'} 
-              alt={product.name}
-              className="w-full h-full object-cover"
-            />
+            <img
+  src={displayImage || product.image || '/images/placeholder.jpg'}
+  alt={product.name}
+  className="w-full h-full object-cover"
+/>
           </div>
                     <div className="p-5 pb-6">
             <ProductModalContent
-              product={product}
-              marketingText={marketingText}
-              usageText={usageText}
-              compositionText={compositionText}
-              isInCart={isInCart}
-              quantity={quantity}
-              blockVisible={blockVisible}
-              addToCart={addToCart}
-              updateQuantity={updateQuantity}
-              onClose={onClose}
-              volumes={volumes}
-              selectedVolumeIndex={selectedVolumeIndex}
-              setSelectedVolumeIndex={setSelectedVolumeIndex}
-              effectivePrice={effectivePrice}
-              cartItemId={cartItemId}
-              cartItemName={cartItemName}
-            />
+  product={product}
+  marketingText={marketingText}
+  usageText={usageText}
+  compositionText={compositionText}
+  isInCart={isInCart}
+  quantity={quantity}
+  blockVisible={blockVisible}
+  addToCart={addToCart}
+  updateQuantity={updateQuantity}
+  onClose={onClose}
+  volumes={volumes}
+  selectedVolumeIndex={selectedVolumeIndex}
+  setSelectedVolumeIndex={setSelectedVolumeIndex}
+  effectivePrice={effectivePrice}
+  priceHasFromPrefix={priceHasFromPrefix}
+  cartItemId={cartItemId}
+  cartItemName={cartItemName}
+  colors={colors}
+  selectedColorIndex={selectedColorIndex}
+  setSelectedColorIndex={setSelectedColorIndex}
+/>
           </div>
         </div>
       </div>
@@ -2557,7 +2568,9 @@ const effectivePrice = selectedVolume ? `${selectedVolume.price}₽` : (priceHas
 const ProductModalContent = ({ 
   product, marketingText, usageText, compositionText,
   isInCart, quantity, blockVisible, addToCart, updateQuantity, onClose,
-  volumes, selectedVolumeIndex, setSelectedVolumeIndex, effectivePrice, cartItemId, cartItemName
+  volumes, selectedVolumeIndex, setSelectedVolumeIndex, effectivePrice,
+priceHasFromPrefix, cartItemId, cartItemName,
+colors, selectedColorIndex, setSelectedColorIndex
 }: {
   product: typeof fallbackProducts[0];
   marketingText: string;
@@ -2569,9 +2582,9 @@ const ProductModalContent = ({
   addToCart: (p: { id: number; name: string; price: string; image?: string }) => void;
   updateQuantity: (id: number, qty: number) => void;
   onClose: () => void;
-  volumes?: { label: string; price: number }[];
-  selectedVolumeIndex: number;
-  setSelectedVolumeIndex: (i: number) => void;
+  colors?: { label: string; image: string }[];
+selectedColorIndex: number;
+setSelectedColorIndex: (i: number) => void;
   effectivePrice: string;
   cartItemId: number;
   cartItemName: string;
@@ -2691,6 +2704,25 @@ const ProductModalContent = ({
         </div>
       </div>
     )}
+    {colors && colors.length > 1 && (
+  <div className="mb-6">
+    <h4 className="font-semibold text-gray-800 mb-3 text-sm">Цвет:</h4>
+    <div className="flex flex-wrap gap-2">
+      {colors.map((c, i) => (
+        <button
+          key={c.label}
+          onClick={() => setSelectedColorIndex(i)}
+          className="px-4 py-2 rounded-full text-sm font-medium border-2 transition-all duration-200"
+          style={selectedColorIndex === i
+            ? { backgroundColor: '#5C6B5E', borderColor: '#5C6B5E', color: '#fff' }
+            : { backgroundColor: '#fff', borderColor: '#d4dde6', color: '#4b5563' }}
+        >
+          {c.label}
+        </button>
+      ))}
+    </div>
+  </div>
+)}
 
     <div className="mt-6">
       <div className="flex flex-col gap-4">

@@ -2569,8 +2569,8 @@ const ProductModalContent = ({
   product, marketingText, usageText, compositionText,
   isInCart, quantity, blockVisible, addToCart, updateQuantity, onClose,
   volumes, selectedVolumeIndex, setSelectedVolumeIndex, effectivePrice,
-priceHasFromPrefix, cartItemId, cartItemName,
-colors, selectedColorIndex, setSelectedColorIndex
+  priceHasFromPrefix, cartItemId, cartItemName,
+  colors, selectedColorIndex, setSelectedColorIndex
 }: {
   product: typeof fallbackProducts[0];
   marketingText: string;

@@ -663,6 +663,8 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
   const [hovered, setHovered] = useState(false);
 
   const hasVolumes = !!product.volumes && product.volumes.length > 1;
+const priceHasFromPrefix = !hasVolumes && typeof product.price === 'string' && product.price.startsWith('от ');
+const priceWithoutPrefix = priceHasFromPrefix ? product.price.replace('от ', '') : product.price;
   
   const cartItem = cart.find(item => item.id === product.id);
   const isInCart = !!cartItem;
@@ -740,13 +742,13 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
         
                                 <div className="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
           <span className="flex items-baseline gap-1">
-            {hasVolumes && (
-              <span className="font-sans text-xs text-gray-400 font-normal">от</span>
-            )}
-            <span className="font-mono text-xl md:text-2xl font-bold" style={{ color: '#5C6B5E' }}>
-              {hasVolumes ? `${minVolumePrice}₽` : product.price}
-            </span>
-          </span>
+  {(hasVolumes || priceHasFromPrefix) && (
+    <span className="font-sans text-xs text-gray-400 font-normal">от</span>
+  )}
+  <span className="font-mono text-xl md:text-2xl font-bold" style={{ color: '#5C6B5E' }}>
+    {hasVolumes ? `${minVolumePrice}₽` : priceWithoutPrefix}
+  </span>
+</span>
           
           {isInCart && !hasVolumes ? (
             <div className="flex items-center gap-2">
@@ -2443,7 +2445,8 @@ const ProductModal = ({
 
   const volumes = product.volumes;
   const selectedVolume = volumes ? volumes[selectedVolumeIndex] : null;
-  const effectivePrice = selectedVolume ? `${selectedVolume.price}₽` : product.price;
+  const priceHasFromPrefix = !volumes && typeof product.price === 'string' && product.price.startsWith('от ');
+const effectivePrice = selectedVolume ? `${selectedVolume.price}₽` : (priceHasFromPrefix ? product.price.replace('от ', '') : product.price);
   const cartItemId = selectedVolume ? product.id * 100 + selectedVolumeIndex : product.id;
   const cartItemName = selectedVolume ? `${product.name}, ${selectedVolume.label}` : product.name;
   
@@ -2668,11 +2671,16 @@ const ProductModalContent = ({
     <div className="mt-6">
       <div className="flex flex-col gap-4">
         <div>
-          <p className="text-gray-500 text-sm mb-1">Цена:</p>
-          <p className="font-mono text-3xl lg:text-4xl font-bold" style={{ color: '#5C6B5E' }}>
-            {effectivePrice}
-          </p>
-        </div>
+  <p className="text-gray-500 text-sm mb-1">Цена:</p>
+  <p className="flex items-baseline gap-1.5">
+    {priceHasFromPrefix && (
+      <span className="font-sans text-base text-gray-400 font-normal">от</span>
+    )}
+    <span className="font-mono text-3xl lg:text-4xl font-bold" style={{ color: '#5C6B5E' }}>
+      {effectivePrice}
+    </span>
+  </p>
+</div>
         
         {isInCart ? (
           <div className="flex items-center justify-center gap-4">

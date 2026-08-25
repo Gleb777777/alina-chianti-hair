@@ -2589,10 +2589,6 @@ setSelectedColorIndex: (i: number) => void;
   cartItemId: number;
   cartItemName: string;
 }) => {
-  const priceHasFromPrefix =
-    !volumes &&
-    typeof product.price === 'string' &&
-    product.price.startsWith('от ');
 
   return (
   <>

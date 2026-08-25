@@ -1951,7 +1951,7 @@ const Hero = ({ ready }: { ready: boolean }) => {
 
   const backgroundImage = isMobile 
     ? '/images/photohero2.jpg'
-    : '/images/herro copy.jpg';
+    : '/images/herii.jpg';
 
   const heroColor = '#5C6B5E';
   const heroColorHover = '#4A5A4D';

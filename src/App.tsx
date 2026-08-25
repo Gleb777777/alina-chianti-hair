@@ -1311,15 +1311,6 @@ const productCategoryInfo: Record<string, { usage: string; composition: string; 
 
 // Индивидуальные переопределения для конкретных товаров (по id)
 const productOverrides: Record<number, { marketing?: string; usage?: string; composition?: string }> = {
-  1: {
-    marketing: 'Миниатюрная шёлковая резинка для тонких и средних волос. Не оставляет заломов и бережно фиксирует хвост или пучок.',
-    composition: '100% натуральный шёлк высшего сорта (Mulberry Silk), эластичная нить.',
-  },
-  4: {
-    marketing: 'Мягкое махровое полотенце в форме тюрбана. Впитывает влагу в 3 раза быстрее обычного полотенца, сокращая время сушки.',
-    usage: 'После мытья оберните волосы полотенцем, закрепите резинкой или пуговицей. Носите 10-15 минут, затем досушите естественным путём.',
-    composition: 'Микрофибра премиум-класса (80% полиэстер, 20% полиамид), мягкая резинка.',
-  },
   9: {
     marketing: 'Базовый шампунь для ежедневного применения. Деликатно очищает, сохраняя естественную защиту волос и кожи головы.',
     composition: 'Aqua, Sodium Cocoyl Isethionate, Cocamidopropyl Betaine, Glycerin, Aloe Barbadensis Leaf Juice, Panthenol, Parfum.',

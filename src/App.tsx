@@ -2527,6 +2527,12 @@ const effectivePrice = selectedVolume ? `${selectedVolume.price}₽` : (priceHas
               addToCart={addToCart}
               updateQuantity={updateQuantity}
               onClose={onClose}
+              volumes={volumes}
+              selectedVolumeIndex={selectedVolumeIndex}
+              setSelectedVolumeIndex={setSelectedVolumeIndex}
+              effectivePrice={effectivePrice}
+              cartItemId={cartItemId}
+              cartItemName={cartItemName}
             />
           </div>
         </div>
@@ -2557,7 +2563,13 @@ const ProductModalContent = ({
   effectivePrice: string;
   cartItemId: number;
   cartItemName: string;
-}) => (
+}) => {
+  const priceHasFromPrefix =
+    !volumes &&
+    typeof product.price === 'string' &&
+    product.price.startsWith('от ');
+
+  return (
   <>
     <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700 mb-4">
       {product.category}
@@ -2751,7 +2763,8 @@ ${cartItemName} — ${effectivePrice}
       </p>
     </div>
   </>
-);
+  );
+};
 const Products = () => {
   const [products, setProducts] = useState(fallbackProducts);
   const [loadingProducts, setLoadingProducts] = useState(true);

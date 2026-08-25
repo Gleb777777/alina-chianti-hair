@@ -1449,7 +1449,7 @@ const fallbackProducts = [
   { id: 9054, name: 'Подарочный сертификат', price: 'от 2000₽', category: 'Дополнительно', groupType: 'mine', description: 'Ключ к идеальному уходу — на любую сумму', image: '/images/4-13.jpg' },
 
   // НОВЫЕ ТОВАРЫ — другие бренды
-  { id: 9043, name: 'Moroccanoil Treatment Original', price: '2500₽', category: 'Масла и уход', groupType: 'others', description: 'Культовое масло для восстановления и блеска волос', image: '/images/4299.JPG', volumes: [{ label: '25мл', price: 2500 }, { label: '100мл', price: 4000 }] },
+  { id: 9043, name: 'Moroccanoil Treatment Original', price: '2500₽', category: 'Масла и уход', groupType: 'others', description: 'Культовое масло для восстановления и блеска волос', image: '/images/IMG_4299.JPG', volumes: [{ label: '25мл', price: 2500 }, { label: '100мл', price: 4000 }] },
   { id: 9044, name: 'Moroccanoil Moisture Repair Shampoo', price: '750₽', category: 'Шампуни', groupType: 'others', description: 'Восстанавливающий шампунь для повреждённых волос', image: '/images/4302.JPG' },
   { id: 9045, name: 'Moroccanoil Moisture Repair Conditioner', price: '750₽', category: 'Маски и бальзамы', groupType: 'others', description: 'Восстанавливающий кондиционер для повреждённых волос', image: '/images/4301.JPG' },
   { id: 9046, name: 'Moroccanoil Extra Volume Shampoo', price: '2800₽', category: 'Шампуни', groupType: 'others', description: 'Придаёт объём тонким и ослабленным волосам', image: '/images/4292.JPG' },

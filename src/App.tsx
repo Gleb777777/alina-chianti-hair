@@ -1450,16 +1450,16 @@ const fallbackProducts = [
 
   // НОВЫЕ ТОВАРЫ — другие бренды
   { id: 9043, name: 'Moroccanoil Treatment Original', price: '2500₽', category: 'Масла и уход', groupType: 'others', description: 'Культовое масло для восстановления и блеска волос', image: '/images/IMG_4299.JPG', volumes: [{ label: '25мл', price: 2500 }, { label: '100мл', price: 4000 }] },
-  { id: 9044, name: 'Moroccanoil Moisture Repair Shampoo', price: '750₽', category: 'Шампуни', groupType: 'others', description: 'Восстанавливающий шампунь для повреждённых волос', image: '/images/4302.JPG' },
-  { id: 9045, name: 'Moroccanoil Moisture Repair Conditioner', price: '750₽', category: 'Маски и бальзамы', groupType: 'others', description: 'Восстанавливающий кондиционер для повреждённых волос', image: '/images/4301.JPG' },
-  { id: 9046, name: 'Moroccanoil Extra Volume Shampoo', price: '2800₽', category: 'Шампуни', groupType: 'others', description: 'Придаёт объём тонким и ослабленным волосам', image: '/images/4292.JPG' },
-  { id: 9047, name: 'Moroccanoil Extra Volume Conditioner', price: '2800₽', category: 'Маски и бальзамы', groupType: 'others', description: 'Кондиционер для объёма и лёгкого расчёсывания', image: '/images/4293.JPG' },
-  { id: 9048, name: 'Moroccanoil Luminous Hairspray Strong', price: '1500₽', category: 'Спреи и стайлинг', groupType: 'others', description: 'Лак сильной фиксации без утяжеления и склеивания', image: '/images/4296.JPG', volumes: [{ label: '75мл', price: 1500 }, { label: '330мл', price: 2500 }] },
-  { id: 9049, name: 'Moroccanoil Dry Shampoo Light Tones', price: '1500₽', category: 'Спреи и стайлинг', groupType: 'others', description: 'Сухой шампунь для светлых волос', image: '/images/4297.JPG', volumes: [{ label: '65мл', price: 1500 }, { label: '205мл', price: 2500 }] },
-  { id: 9050, name: 'Moroccanoil Ultra-Light Treatment Mist', price: '2500₽', category: 'Масла и уход', groupType: 'others', description: 'Невесомый масло-спрей для блеска и лёгкости', image: '/images/4304.JPG', volumes: [{ label: '25мл', price: 2500 }, { label: '100мл', price: 4000 }] },
-  { id: 9051, name: 'Dr.Sorbie Treatment Anti-Aging Shampoo', price: '3500₽', category: 'Шампуни', groupType: 'others', description: 'Питательный шампунь для химически обработанных волос', image: '/images/4305.JPG' },
-  { id: 9052, name: 'Dr.Sorbie Volume Therapy Shampoo', price: '3500₽', category: 'Шампуни', groupType: 'others', description: 'Терапевтический шампунь для тонких и ослабленных волос', image: '/images/4306.JPG' },
-  { id: 9053, name: 'Davines Alchemic Conditioner (Tabacco)', price: '3500₽', category: 'Маски и бальзамы', groupType: 'others', description: 'Питает и сохраняет насыщенность оттенка окрашенных волос', image: '/images/4294.JPG' },
+  { id: 9044, name: 'Moroccanoil Moisture Repair Shampoo', price: '750₽', category: 'Шампуни', groupType: 'others', description: 'Восстанавливающий шампунь для повреждённых волос', image: '/images/IMG_4302.JPG' },
+  { id: 9045, name: 'Moroccanoil Moisture Repair Conditioner', price: '750₽', category: 'Маски и бальзамы', groupType: 'others', description: 'Восстанавливающий кондиционер для повреждённых волос', image: '/images/IMG_4301.JPG' },
+  { id: 9046, name: 'Moroccanoil Extra Volume Shampoo', price: '2800₽', category: 'Шампуни', groupType: 'others', description: 'Придаёт объём тонким и ослабленным волосам', image: '/images/IMG_4292.JPG' },
+  { id: 9047, name: 'Moroccanoil Extra Volume Conditioner', price: '2800₽', category: 'Маски и бальзамы', groupType: 'others', description: 'Кондиционер для объёма и лёгкого расчёсывания', image: '/images/IMG_4293.JPG' },
+  { id: 9048, name: 'Moroccanoil Luminous Hairspray Strong', price: '1500₽', category: 'Спреи и стайлинг', groupType: 'others', description: 'Лак сильной фиксации без утяжеления и склеивания', image: '/images/IMG_4296.JPG', volumes: [{ label: '75мл', price: 1500 }, { label: '330мл', price: 2500 }] },
+  { id: 9049, name: 'Moroccanoil Dry Shampoo Light Tones', price: '1500₽', category: 'Спреи и стайлинг', groupType: 'others', description: 'Сухой шампунь для светлых волос', image: '/images/IMG_4297.JPG', volumes: [{ label: '65мл', price: 1500 }, { label: '205мл', price: 2500 }] },
+  { id: 9050, name: 'Moroccanoil Ultra-Light Treatment Mist', price: '2500₽', category: 'Масла и уход', groupType: 'others', description: 'Невесомый масло-спрей для блеска и лёгкости', image: '/images/IMG_4304.JPG', volumes: [{ label: '25мл', price: 2500 }, { label: '100мл', price: 4000 }] },
+  { id: 9051, name: 'Dr.Sorbie Treatment Anti-Aging Shampoo', price: '3500₽', category: 'Шампуни', groupType: 'others', description: 'Питательный шампунь для химически обработанных волос', image: '/images/IMG_4305.JPG' },
+  { id: 9052, name: 'Dr.Sorbie Volume Therapy Shampoo', price: '3500₽', category: 'Шампуни', groupType: 'others', description: 'Терапевтический шампунь для тонких и ослабленных волос', image: '/images/IMG_4306.JPG' },
+  { id: 9053, name: 'Davines Alchemic Conditioner (Tabacco)', price: '3500₽', category: 'Маски и бальзамы', groupType: 'others', description: 'Питает и сохраняет насыщенность оттенка окрашенных волос', image: '/images/IMG_4294.JPG' },
 ];
 
 // ─────────────────────────────────────────────

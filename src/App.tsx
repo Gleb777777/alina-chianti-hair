@@ -1363,56 +1363,104 @@ const productOverrides: Record<number, { marketing?: string; usage?: string; com
   usage: 'Используйте как обычное мыло для рук или тела. Храните в сухом месте.',
   composition: 'Мыльная основа, ароматические масла и природные компоненты.',
 },
+9043: {
+  marketing: 'Продукт полностью преображает и восстанавливает волосы, повреждённые окрашиванием, химической завивкой, неблагоприятными факторами внешней среды и агрессивными компонентами шампуней и укладочных средств. Придаёт волосам силу и упругость, делает их послушными, эластичными, гладкими и блестящими.',
+  usage: 'Нанесите небольшое количество масла, предварительно растерев его между ладонями, на чистые подсушенные полотенцем волосы от середины длины до кончиков. Не смывайте. Уложите волосы феном или высушите естественным путём.',
+  composition: 'Cyclomethicone, Dimethicone, Argania Spinosa (Argan) Kernel Oil, Parfum, Linum Usitatissimum Seed Extract, CI 26100, CI 47000.',
+},
+9044: {
+  marketing: 'Восстанавливающий шампунь с высокоэффективной формулой нежно очищает и распутывает волосы, насыщая каждую прядь богатым антиоксидантами аргановым маслом, кератином, жирными кислотами и другими питательными веществами. Идеально подходит для волос, повреждённых окрашиванием, химическим воздействием и горячей укладкой.',
+  usage: 'Нанесите на влажные волосы, вспеньте, оставьте на 1–2 минуты и тщательно смойте.',
+  composition: 'Hydrolyzed Vegetable Protein PG-Propyl Silanetriol, Argania Spinosa Kernel Oil, Persea Gratissima Oil, Silk Amino Acid, Keratin Amino Acid, Hydrolyzed Keratin, Rosmarinus Officinalis Leaf Extract, Panthenol, Polyquaternium-10, Polyquaternium-7.',
+},
+9045: {
+  marketing: 'Восстанавливающий кондиционер для волос, повреждённых окрашиванием, химическим воздействием и горячей укладкой. Бережно распутывает, оживляет и питает волосы, делая их послушными и сильными благодаря аргановому маслу, кератину и жирным кислотам.',
+  usage: 'После шампуня отожмите волосы от лишней влаги и нанесите кондиционер от середины длины до кончиков. Оставьте на 1–2 минуты, затем тщательно смойте.',
+  composition: 'Behentrimonium Chloride, Stearamidopropyl Dimethylamine, Argania Spinosa Kernel Oil, Simmondsia Chinensis Seed Oil, Persea Gratissima Oil, Keratin Amino Acid, Hydrolyzed Keratin, Panthenol, Polyquaternium-37.',
+},
+9046: {
+  marketing: 'Уникальная формула серии Extra Volume насыщена антиоксидантами, маслом арганы и экстрактом почек липы, что обеспечивает естественный объём волос и делает их плотнее без утяжеления. Тонкие и ослабленные волосы приобретают здоровый вид, становятся послушными, упругими и блестящими.',
+  usage: 'Нанесите на влажные волосы, вспеньте, смойте тёплой водой.',
+  composition: 'Cocamidopropyl Hydroxysultaine, Cocamidopropyl Betaine, Argania Spinosa Kernel Oil, Tilia Tomentosa Bud Extract, Tocopherol, Chondrus Crispus Extract, Laminaria Saccharina Extract.',
+},
+9047: {
+  marketing: 'Кондиционер для ослабленных, тонких и безжизненных волос. Распутывает после мытья, снижает риск повреждений при расчёсывании и укладке, предупреждает статику и пушение, питает и делает пряди плотнее и упругими — причёска дольше сохраняет пышность.',
+  usage: 'Слегка отожмите волосы, нанесите кондиционер по всей длине от корней, оставьте на 1–2 минуты, тщательно смойте.',
+  composition: 'Dimethicone, Cetearyl Alcohol, Behentrimonium Chloride, Argania Spinosa Kernel Oil, Nasturtium Officinale Leaf Extract, Rosmarinus Officinalis Leaf Extract, Tilia Tomentosa Bud Extract, Glycerin.',
+},
+9048: {
+  marketing: 'Состав легко покрывает каждый волос, обволакивает и быстро фиксируется, не утяжеляя и не склеивая волосы. Подходит для сложных укладок, требующих стойкости и защиты от влажности, нейтрализует статику и снижает пушение и спутывание. Формула обогащена аргановым маслом.',
+  usage: 'Круговыми движениями распылите лак с расстояния 25 см.',
+  composition: 'VA/Crotonates/Vinyl Neodecanoate Copolymer, Argania Spinosa Kernel Oil.',
+},
+9049: {
+  marketing: 'Формула на основе рисовой пудры и натурального масла арганы впитывает излишек кожного сала, легко удаляется расчёской, сохраняя естественную пышность и лёгкость волос. Питает, защищает от сухости и термических повреждений, не оставляет липкости или пудрового налёта.',
+  usage: 'Встряхните флакон, распылите с расстояния 15–20 см от корней, дайте высохнуть и вмассируйте в кожу головы, затем расчешите волосы.',
+  composition: 'Oryza Sativa Starch, Disiloxane, Argania Spinosa Oil, PVP, Magnesium Stearate.',
+},
+9050: {
+  marketing: 'Культовое масло Moroccanoil Treatment в формате невесомого спрея. Лёгкая текстура быстро впитывается, разглаживает волосы и придаёт естественный блеск, защищает от сухости, ломкости и вредного воздействия окружающей среды, облегчая расчёсывание и укладку.',
+  usage: 'На влажные волосы — распылите от середины длины до кончиков как основу перед сушкой. На сухие волосы — распылите от середины длины до кончиков для стойкого блеска.',
+  composition: 'Isododecane, Trisiloxane, Dimethicone, Parfum, Argania Spinosa Kernel Oil, Rosmarinus Officinalis Leaf Extract, Tocopherol.',
+},
+9051: {
+  marketing: 'Питательный шампунь на основе натуральных ингредиентов бережно и деликатно очищает волосы, а антиоксидантные компоненты глубоко защищают волосы и кожу головы. Максимально сохраняет цвет после окрашивания. Идеально подходит для длинных, седых и пористых волос, а также сухой кожи головы.',
+  usage: 'Нанесите на влажные волосы, вспеньте и оставьте на 1–2 минуты, затем тщательно смойте. При необходимости повторите.',
+  composition: 'Decyl Glucoside, Sodium Lauroyl Sarcosinate, Glycerin, Hydrolyzed Silk, Panthenol, Cocamidopropyl Betaine, Hydrolyzed Keratin, Tocopheryl Acetate, Squalane.',
+},
+9052: {
+  marketing: 'Терапевтический шампунь на основе натуральных компонентов создан специально для тонких, ослабленных, редких и лишённых объёма волос, повреждённых горячей укладкой или частыми окрашиваниями. Питает и увлажняет, не утяжеляя волосы, формирует термозащитное покрытие и сохраняет объём даже при высокой влажности.',
+  usage: 'Массирующими круговыми движениями распределите шампунь по коже головы до образования пены, выдержите 2–3 минуты, смойте тёплой водой.',
+  composition: 'Aqua, Sodium Lauroyl Sarcosinate, Squalane, Glycerin, Panthenol, Hydrolyzed Collagen, Hydrolyzed Keratin, Cocamidopropyl Betaine, Hydrolyzed Soy Protein.',
+},
+9053: {
+  marketing: 'Ультрапитательный восстанавливающий кондиционер для натуральных и окрашенных волос надолго сохраняет насыщенность и яркость оттенка, одновременно обеспечивая первоклассный уход, сбалансированное увлажнение и питание за счёт витаминно-минерального комплекса и молочных протеинов.',
+  usage: 'Нанесите небольшое количество на влажные волосы, равномерно распределите от корней до кончиков, оставьте на 5–10 минут, смойте водой.',
+  composition: 'Aqua, Cetearyl Alcohol, Glycerin, Cetyl Alcohol, Cetrimonium Chloride, Simmondsia Chinensis Seed Oil, Tocopherol, Parfum.',
+},
+9054: {
+  marketing: 'Подарочный сертификат студии красоты — ключ к идеальному уходу для того, кто вам дорог. Можно потратить на любую услугу или продукцию студии.',
+  usage: 'Сертификат передаётся получателю лично или в подарочной упаковке. Для использования необходима предварительная запись.',
+  composition: 'Номинал определяется отправителем, минимальная сумма — 2000₽.',
+},
   
 };
 const fallbackProducts = [
-  // АКСЕССУАРЫ
-  { id: 1, name: 'Шёлковая резиночка (маленькая)', price: '700₽', category: 'Аксессуары', description: 'Нежная шёлковая резинка для бережной фиксации волос', image: '/images/mal.jpg' },
-  { id: 2, name: 'Шёлковая резиночка (средняя)', price: '1200₽', category: 'Аксессуары', description: 'Средний размер для хвостов и пучков', image: '/images/sred.jpg' },
-  { id: 3, name: 'Шёлковая резиночка (большая)', price: '2500₽', category: 'Аксессуары', description: 'Большой размер для густых волос', image: '/images/bolsh.jpg' },
-  { id: 4, name: 'Полотенце-тюрбан', price: '2200₽', category: 'Аксессуары', description: 'Мягкое полотенце для быстрой сушки волос', image: '/images/tyrban.jpg' },
-  { id: 5, name: 'Полотенце-тюрбан с резинкой', price: '2800₽', category: 'Аксессуары', description: 'Удобная фиксация без дополнительных зажимов', image: '/images/tyrbanrez.jpg' },
-  { id: 6, name: 'Лента для тюрбана', price: '800₽', category: 'Аксессуары', description: 'Декоративная лента для украшения тюрбана', image: '/images/lenta.webp' },
-  { id: 7, name: 'Косметичка', price: '2200₽', category: 'Аксессуары', description: 'Стильная косметичка для хранения средств',image: '/images/kosm.jpg'}, 
-  { id: 8, name: 'Браслетик ручной работы', price: '2200₽', category: 'Аксессуары', description: 'Натуральные камни для энергии и гармонии',image: '/images/brasletik.jpg' },
-  
-  // ШАМПУНИ
-  { id: 9, name: 'Шампунь', price: '1900₽', category: 'Шампуни', description: 'Бережное очищение для ежедневного использования', image: '/images/sh.webp' },
-  { id: 10, name: 'Шампунь для объёма', price: '1800₽', category: 'Шампуни', description: 'Придаёт волосам лёгкость и прикорневой объём', image: '/images/morocan.jpg' },
-  { id: 11, name: 'Сухой шампунь для блонд (200мл)', price: '2500₽', category: 'Шампуни', description: 'Освежает волосы без воды, идеален для блонда', image: '/images/43.webp' },
-  { id: 12, name: 'Сухой шампунь для блонд (65мл)', price: '1500₽', category: 'Шампуни', description: 'Компактный формат для сумочки', image: '/images/blond.webp' },
-  { id: 13, name: 'Терапевтический шампунь', price: '3500₽', category: 'Шампуни', description: 'Лечебный уход для проблемных волос', image: '/images/terrip.webp' },
-  { id: 14, name: 'Оттеночный шампунь + маска (шоколад)', price: '7000₽', category: 'Шампуни', description: 'Придаёт волосам глубокий шоколадный оттенок', image: '/images/maska.jpg'},
-  
-  // МАСКИ И БАЛЬЗАМЫ
-  { id: 15, name: 'Маска (150мл)', price: '2100₽', category: 'Маски и бальзамы', description: 'Глубокое питание и восстановление волос' , image: '/images/150.jpg'},
-  { id: 16, name: 'Маска (250мл)', price: '3300₽', category: 'Маски и бальзамы', description: 'Увеличенный объём для длительного использования', image: '/images/mask.jpg' },
-  { id: 17, name: 'Маска для объёма (150мл)', price: '1950₽', category: 'Маски и бальзамы', description: 'Придаёт волосам пышность и лёгкость', image: '/images/obem.webp' },
-  { id: 18, name: 'Бальзам (200мл)', price: '2200₽', category: 'Маски и бальзамы', description: 'Кондиционирование и мягкость после мытья', image: '/images/balzam.jpg'},
-  { id: 19, name: 'Бальзам (250мл)', price: '2800₽', category: 'Маски и бальзамы', description: 'Увеличенный объём для длительного использования', image: '/images/balzam1.jpg'},
-  
-  // СПРЕИ И СТАЙЛИНГ
-  { id: 20, name: 'Спрей (150мл)', price: '2200₽', category: 'Спреи и стайлинг', description: 'Увлажнение и лёгкое расчёсывание', image: '/images/sprei.webp' },
-  { id: 21, name: 'Несмываемый кондиционер-спрей (50мл)', price: '1600₽', category: 'Спреи и стайлинг', description: 'Компактный формат для увлажнения в течение дня', image: '/images/kondic.jpg'},
-  { id: 22, name: 'Спрей для локонов', price: '4900₽', category: 'Спреи и стайлинг', description: 'Подчёркивает и фиксирует естественные локоны', image: '/images/lokonii.jpg' },
-  { id: 23, name: 'Лак для волос', price: '2500₽', category: 'Спреи и стайлинг', description: 'Надёжная фиксация укладки', image: '/images/lll.webp' },
-  { id: 24, name: 'Лосьон', price: '2200₽', category: 'Спреи и стайлинг', description: 'Уход за кожей головы и волосами', image: '/images/l.jpg'},
-  
-  // МАСЛА И УХОД
-  { id: 27, name: 'Масло для всех типов (100мл)', price: '3500₽', category: 'Масла и уход', description: 'Универсальное масло для блеска и питания', image: '/images/maslo.jpg'},
-  { id: 28, name: 'Масло для всех типов (25мл)', price: '1900₽', category: 'Масла и уход', description: 'Мини-формат для знакомства с продуктом', image: '/images/25.webp'},
-  { id: 29, name: 'Мист-масло (25мл)', price: '2500₽', category: 'Масла и уход', description: 'Лёгкое масло-спрей для мгновенного блеска' , image: '/images/mist.jpg'},
-  { id: 30, name: 'Крем (50мл)', price: '1700₽', category: 'Масла и уход', description: 'Питательный крем для волос' , image: '/images/krem1.jpg' },
-  { id: 31, name: 'Крем (100мл)', price: '3200₽', category: 'Масла и уход', description: 'Увеличенный объём для длительного использования' , image: '/images/krem.jpg' },
-  
-  // НАБОРЫ
-  { id: 32, name: 'Шампунь + кондиционер для объёма', price: '4900₽', category: 'Наборы', description: 'Готовый набор для прикорневого объёма', image: '/images/shkond.webp'},
-  { id: 33, name: 'Набор с косметичкой', price: '4000₽', category: 'Наборы', description: 'Уходовые средства в стильной косметичке', image: '/images/nabor.jpg' },
-  { id: 34, name: 'Travel формат', price: '750₽', category: 'Наборы', description: 'Мини-версия средства для путешествий' , image: '/images/travel.webp' },
-  
-  // ДОПОЛНИТЕЛЬНО
-  { id: 35, name: 'Мыло', price: '3600₽', category: 'Дополнительно', description: 'Натуральное мыло ручной работы', image: '/images/milo.jpg' },
-  { id: 36, name: 'Духи', price: '850₽', category: 'Дополнительно', description: 'Лёгкий аромат для завершения образа', image: '/images/dyxi.jpg' },
+  // АКСЕССУАРЫ (моя косметика)
+  { id: 1, name: 'Шёлковая резиночка (маленькая)', price: '700₽', category: 'Аксессуары', groupType: 'mine', description: 'Нежная шёлковая резинка для бережной фиксации волос', image: '/images/mal.jpg' },
+  { id: 2, name: 'Шёлковая резиночка (средняя)', price: '1200₽', category: 'Аксессуары', groupType: 'mine', description: 'Средний размер для хвостов и пучков', image: '/images/sred.jpg' },
+  { id: 3, name: 'Шёлковая резиночка (большая)', price: '2500₽', category: 'Аксессуары', groupType: 'mine', description: 'Большой размер для густых волос', image: '/images/bolsh.jpg' },
+  { id: 4, name: 'Полотенце-тюрбан', price: '2200₽', category: 'Аксессуары', groupType: 'mine', description: 'Мягкое полотенце для быстрой сушки волос', image: '/images/tyrban.jpg' },
+  { id: 5, name: 'Полотенце-тюрбан с резинкой', price: '2800₽', category: 'Аксессуары', groupType: 'mine', description: 'Удобная фиксация без дополнительных зажимов', image: '/images/tyrbanrez.jpg' },
+  { id: 6, name: 'Лента для тюрбана', price: '800₽', category: 'Аксессуары', groupType: 'mine', description: 'Декоративная лента для украшения тюрбана', image: '/images/lenta.webp' },
+  { id: 7, name: 'Косметичка', price: '2200₽', category: 'Аксессуары', groupType: 'mine', description: 'Стильная косметичка для хранения средств', image: '/images/kosm.jpg' },
+  { id: 8, name: 'Браслетик ручной работы', price: '2200₽', category: 'Аксессуары', groupType: 'mine', description: 'Натуральные камни для энергии и гармонии', image: '/images/brasletik.jpg' },
+
+  // ДОПОЛНИТЕЛЬНО (моя косметика)
+  { id: 36, name: 'Духи', price: '850₽', category: 'Дополнительно', groupType: 'mine', description: 'Лёгкий аромат для завершения образа', image: '/images/dyxi.jpg' },
+
+  // НОВЫЕ ТОВАРЫ — моя косметика (уже добавлено ранее)
+  { id: 9037, name: 'Маска для объёма волос', price: '1950₽', category: 'Маски и бальзамы', groupType: 'mine', description: 'Уплотняет тонкие пряди и увеличивает объём ослабленных волос', image: '/images/4226.JPG', volumes: [{ label: '150мл', price: 1950 }] },
+  { id: 9038, name: 'Маска с эффектом салонного ухода', price: '2100₽', category: 'Маски и бальзамы', groupType: 'mine', description: 'Восстанавливает повреждённую и пористую структуру прядей', image: '/images/4227.JPG', volumes: [{ label: '150мл', price: 2100 }, { label: '250мл', price: 3300 }, { label: '500мл (под заказ)', price: 5000 }] },
+  { id: 9039, name: 'Шёлковый крем для волос', price: '1700₽', category: 'Масла и уход', groupType: 'mine', description: 'Несмываемая формула для гладкости волос', image: '/images/4229.JPG', volumes: [{ label: '50мл', price: 1700 }, { label: '100мл', price: 3200 }] },
+  { id: 9040, name: 'Бальзам для волос', price: '2200₽', category: 'Маски и бальзамы', groupType: 'mine', description: 'Создаёт ухоженный вид без потери объёма', image: '/images/4228.JPG', volumes: [{ label: '200мл', price: 2200 }, { label: '250мл', price: 2800 }, { label: '500мл (под заказ)', price: 4700 }] },
+  { id: 9041, name: 'НейроФлора Защитный спрей', price: '2200₽', category: 'Спреи и стайлинг', groupType: 'mine', description: 'Питает волосы и облегчает укладку', image: '/images/4230.JPG', volumes: [{ label: '150мл', price: 2200 }] },
+  { id: 9042, name: 'Мыло ручной работы', price: '3600₽', category: 'Дополнительно', groupType: 'mine', description: 'Натуральное мыло в фирменной упаковке', image: '/images/4235.JPG' },
+  { id: 9054, name: 'Подарочный сертификат', price: 'от 2000₽', category: 'Дополнительно', groupType: 'mine', description: 'Ключ к идеальному уходу — на любую сумму', image: '/images/4-13.jpg' },
+
+  // НОВЫЕ ТОВАРЫ — другие бренды
+  { id: 9043, name: 'Moroccanoil Treatment Original', price: '2500₽', category: 'Масла и уход', groupType: 'others', description: 'Культовое масло для восстановления и блеска волос', image: '/images/4299.JPG', volumes: [{ label: '25мл', price: 2500 }, { label: '100мл', price: 4000 }] },
+  { id: 9044, name: 'Moroccanoil Moisture Repair Shampoo', price: '750₽', category: 'Шампуни', groupType: 'others', description: 'Восстанавливающий шампунь для повреждённых волос', image: '/images/4302.JPG' },
+  { id: 9045, name: 'Moroccanoil Moisture Repair Conditioner', price: '750₽', category: 'Маски и бальзамы', groupType: 'others', description: 'Восстанавливающий кондиционер для повреждённых волос', image: '/images/4301.JPG' },
+  { id: 9046, name: 'Moroccanoil Extra Volume Shampoo', price: '2800₽', category: 'Шампуни', groupType: 'others', description: 'Придаёт объём тонким и ослабленным волосам', image: '/images/4292.JPG' },
+  { id: 9047, name: 'Moroccanoil Extra Volume Conditioner', price: '2800₽', category: 'Маски и бальзамы', groupType: 'others', description: 'Кондиционер для объёма и лёгкого расчёсывания', image: '/images/4293.JPG' },
+  { id: 9048, name: 'Moroccanoil Luminous Hairspray Strong', price: '1500₽', category: 'Спреи и стайлинг', groupType: 'others', description: 'Лак сильной фиксации без утяжеления и склеивания', image: '/images/4296.JPG', volumes: [{ label: '75мл', price: 1500 }, { label: '330мл', price: 2500 }] },
+  { id: 9049, name: 'Moroccanoil Dry Shampoo Light Tones', price: '1500₽', category: 'Спреи и стайлинг', groupType: 'others', description: 'Сухой шампунь для светлых волос', image: '/images/4297.JPG', volumes: [{ label: '65мл', price: 1500 }, { label: '205мл', price: 2500 }] },
+  { id: 9050, name: 'Moroccanoil Ultra-Light Treatment Mist', price: '2500₽', category: 'Масла и уход', groupType: 'others', description: 'Невесомый масло-спрей для блеска и лёгкости', image: '/images/4304.JPG', volumes: [{ label: '25мл', price: 2500 }, { label: '100мл', price: 4000 }] },
+  { id: 9051, name: 'Dr.Sorbie Treatment Anti-Aging Shampoo', price: '3500₽', category: 'Шампуни', groupType: 'others', description: 'Питательный шампунь для химически обработанных волос', image: '/images/4305.JPG' },
+  { id: 9052, name: 'Dr.Sorbie Volume Therapy Shampoo', price: '3500₽', category: 'Шампуни', groupType: 'others', description: 'Терапевтический шампунь для тонких и ослабленных волос', image: '/images/4306.JPG' },
+  { id: 9053, name: 'Davines Alchemic Conditioner (Tabacco)', price: '3500₽', category: 'Маски и бальзамы', groupType: 'others', description: 'Питает и сохраняет насыщенность оттенка окрашенных волос', image: '/images/4294.JPG' },
+];
   
   // НОВЫЕ ТОВАРЫ
  { id: 9037, name: 'Маска для объёма волос', price: '1950₽', category: 'Маски и бальзамы', groupType: 'mine', description: 'Уплотняет тонкие пряди и увеличивает объём ослабленных волос', image: '/images/4226.JPG', volumes: [{ label: '150мл', price: 1950 }] },

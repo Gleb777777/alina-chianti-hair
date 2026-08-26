@@ -2518,9 +2518,10 @@ const cartItemName = [product.name, selectedVolume?.label, selectedColor?.label]
               colors={colors}
 selectedColorIndex={selectedColorIndex}
 setSelectedColorIndex={setSelectedColorIndex}
-              effectivePrice={effectivePrice}
-              cartItemId={cartItemId}
-              cartItemName={cartItemName}
+priceHasFromPrefix={priceHasFromPrefix}
+effectivePrice={effectivePrice}
+cartItemId={cartItemId}
+cartItemName={cartItemName}
             />
           </div>
         </div>

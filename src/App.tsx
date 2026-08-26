@@ -2863,10 +2863,10 @@ const Products = () => {
       .order('id', { ascending: true });
 
     if (!error && data) {
-      const mapped = data.map(p => ({
+            const mapped = data.map(p => ({
         id: p.id,
         name: p.name,
-        price: `${p.price}₽`,
+        price: p.price_prefix ? `от ${p.price}₽` : `${p.price}₽`,
         category: p.category,
         description: p.description,
         image: p.image_url,
@@ -2874,8 +2874,11 @@ const Products = () => {
         marketing: p.marketing,
         usage: p.usage_text,
         composition: p.composition,
+        volumes: p.volumes || undefined,
+        colors: p.colors || undefined,
       }));
-      // Товары из кода (fallbackProducts), которых нет в базе, добавляем к товарам из базы
+      // Товары из кода (fallbackProducts), которых нет в базе, добавляем к товарам из базы —
+      // страховка на случай, если что-то ещё не перенесено
       const dbIds = new Set(mapped.map(p => p.id));
       const codeOnly = fallbackProducts.filter(p => !dbIds.has(p.id));
       setProducts([...mapped, ...codeOnly]);

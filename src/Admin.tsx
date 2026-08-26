@@ -368,8 +368,16 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
   const [products, setProducts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  // null — форма закрыта; объект с id — редактирование; объект без id (только group_type) — создание нового
   const [formTarget, setFormTarget] = useState<any>(null);
+  const [search, setSearch] = useState('');
+
+  // Список категорий, реально встречающихся в базе — используется в форме товара,
+  // чтобы не хардкодить категории в коде (пункт 5)
+  const existingCategories = Array.from(new Set(products.map(p => p.category))).sort();
+
+  const filteredProducts = products.filter(p =>
+    p.name.toLowerCase().includes(search.toLowerCase())
+  );
 
   const deleteProduct = async (id: number, name: string) => {
   const confirmed = window.confirm(`Удалить товар «${name}»? Это действие нельзя отменить.`);
@@ -409,7 +417,7 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
     loadProducts();
   }, []);
 
-  const toggleVisible = async (id: number, currentVisible: boolean) => {
+    const toggleVisible = async (id: number, currentVisible: boolean) => {
     setProducts(prev => prev.map(p => p.id === id ? { ...p, visible: !currentVisible } : p));
 
     const { error } = await supabase
@@ -419,6 +427,20 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
 
     if (error) {
       alert('Не удалось изменить видимость: ' + error.message);
+      loadProducts();
+    }
+  };
+
+  const toggleInStock = async (id: number, currentInStock: boolean) => {
+    setProducts(prev => prev.map(p => p.id === id ? { ...p, in_stock: !currentInStock } : p));
+
+    const { error } = await supabase
+      .from('products')
+      .update({ in_stock: !currentInStock })
+      .eq('id', id);
+
+    if (error) {
+      alert('Не удалось изменить наличие: ' + error.message);
       loadProducts();
     }
   };

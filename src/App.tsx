@@ -2427,7 +2427,8 @@ const ProductModal = ({
     benefits: false
   });
 
-  const [selectedColorIndex, setSelectedColorIndex] = useState(0);
+  const [selectedVolumeIndex, setSelectedVolumeIndex] = useState(0);
+const [selectedColorIndex, setSelectedColorIndex] = useState(0);
   
   // Блокируем скролл фона при открытии модалки
   useEffect(() => {

@@ -649,11 +649,24 @@ const ServiceModal = ({ service, onClose }: {
     </div>
   );
 };
+
+const COLOR_HEX_MAP: Record<string, string> = {
+  'чёрная': '#1a1a1a', 'черная': '#1a1a1a',
+  'бежевая': '#d9c7a7',
+  'белая': '#ffffff',
+  'коричневая': '#6b4423',
+  'красная': '#c0392b',
+  'зелёная': '#5C6B5E', 'зеленая': '#5C6B5E',
+  'синяя': '#2c3e70',
+  'розовая': '#e8b4c0',
+  'серая': '#9ca3af',
+};
+const getColorHex = (label: string) => COLOR_HEX_MAP[label.toLowerCase()] || '#ccc';
 // ─────────────────────────────────────────────
 // 3D TILT CARD
 // ─────────────────────────────────────────────
 const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
-  product: { id: number; name: string; description: string; price: string; category: string; image?: string; volumes?: { label: string; price: number }[] };
+  product: { id: number; name: string; description: string; price: string; category: string; image?: string; volumes?: { label: string; price: number }[]; colors?: { label: string; image: string }[] };
   index: number;
   inView: boolean;
   animKey?: number;
@@ -663,6 +676,7 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
   const [hovered, setHovered] = useState(false);
 
   const hasVolumes = !!product.volumes && product.volumes.length > 1;
+  const hasColors = !!product.colors && product.colors.length > 1;
 const priceHasFromPrefix = !hasVolumes && typeof product.price === 'string' && product.price.startsWith('от ');
 const priceWithoutPrefix = priceHasFromPrefix ? product.price.replace('от ', '') : product.price;
   
@@ -671,12 +685,12 @@ const priceWithoutPrefix = priceHasFromPrefix ? product.price.replace('от ', '
   const quantity = cartItem?.quantity || 0;
 
   const handleAddToCart = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    if (hasVolumes) {
-      onOpen?.();
-      return;
-    }
-    if (isInCart) {
+  e.stopPropagation();
+  if (hasVolumes || hasColors) {
+    onOpen?.();
+    return;
+  }
+  if (isInCart) {
       updateQuantity(product.id, quantity + 1);
     } else {
       addToCart({ id: product.id, name: product.name, price: product.price, image: product.image });
@@ -739,7 +753,20 @@ const priceWithoutPrefix = priceHasFromPrefix ? product.price.replace('от ', '
       <div className="p-5 md:p-6 flex flex-col flex-1">
         <h3 className="font-serif text-lg md:text-xl font-semibold text-gray-800 mb-2 leading-tight">{product.name}</h3>
         <p className="text-gray-500 text-sm leading-relaxed mb-4">{product.description}</p>
-        
+
+{hasColors && (
+  <div className="flex items-center gap-1.5 mb-4">
+    {product.colors!.map((c) => (
+      <span
+        key={c.label}
+        title={c.label}
+        className="w-4 h-4 rounded-full border-2 border-white shadow-sm ring-1 ring-gray-200"
+        style={{ backgroundColor: getColorHex(c.label) }}
+      />
+    ))}
+  </div>
+)}
+
                                 <div className="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
           <span className="flex items-baseline gap-1">
   {(hasVolumes || priceHasFromPrefix) && (
@@ -750,7 +777,7 @@ const priceWithoutPrefix = priceHasFromPrefix ? product.price.replace('от ', '
   </span>
 </span>
           
-          {isInCart && !hasVolumes ? (
+          {isInCart && !hasVolumes && !hasColors ? (
             <div className="flex items-center gap-2">
               <button
                 onClick={handleRemoveFromCart}
@@ -779,13 +806,18 @@ const priceWithoutPrefix = priceHasFromPrefix ? product.price.replace('от ', '
               onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#5C6B5E')}
             >
               {hasVolumes ? (
-                <FlaskConical className="w-4 h-4" strokeWidth={2} />
-              ) : (
-                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-                </svg>
-              )}
-              {hasVolumes ? 'Выбрать объём' : 'В корзину'}
+  <FlaskConical className="w-4 h-4" strokeWidth={2} />
+) : hasColors ? (
+  <span className="flex -space-x-1">
+    <span className="w-3 h-3 rounded-full border border-white" style={{ backgroundColor: getColorHex(product.colors![0].label) }} />
+    <span className="w-3 h-3 rounded-full border border-white" style={{ backgroundColor: getColorHex(product.colors![1].label) }} />
+  </span>
+) : (
+  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+  </svg>
+)}
+{hasVolumes ? 'Выбрать объём' : hasColors ? 'Выбрать цвет' : 'В корзину'}
             </button>
           )}
         </div>
@@ -2710,11 +2742,18 @@ setSelectedColorIndex: (i: number) => void;
         <button
           key={c.label}
           onClick={() => setSelectedColorIndex(i)}
-          className="px-4 py-2 rounded-full text-sm font-medium border-2 transition-all duration-200"
+          className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium border-2 transition-all duration-200"
           style={selectedColorIndex === i
             ? { backgroundColor: '#5C6B5E', borderColor: '#5C6B5E', color: '#fff' }
             : { backgroundColor: '#fff', borderColor: '#d4dde6', color: '#4b5563' }}
         >
+          <span
+            className="w-4 h-4 rounded-full border"
+            style={{
+              backgroundColor: getColorHex(c.label),
+              borderColor: selectedColorIndex === i ? 'rgba(255,255,255,0.6)' : '#d4dde6',
+            }}
+          />
           {c.label}
         </button>
       ))}

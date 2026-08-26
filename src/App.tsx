@@ -1481,7 +1481,7 @@ const fallbackProducts = [
   { id: 9051, name: 'Dr.Sorbie Treatment Anti-Aging Shampoo', price: '3500₽', category: 'Шампуни', groupType: 'others', description: 'Питательный шампунь для химически обработанных волос', image: '/images/IMG_4305.JPG' },
   { id: 9052, name: 'Dr.Sorbie Volume Therapy Shampoo', price: '3500₽', category: 'Шампуни', groupType: 'others', description: 'Терапевтический шампунь для тонких и ослабленных волос', image: '/images/IMG_4306.JPG' },
   { id: 9053, name: 'Davines Alchemic Conditioner (Tabacco)', price: '3500₽', category: 'Маски и бальзамы', groupType: 'others', description: 'Питает и сохраняет насыщенность оттенка окрашенных волос', image: '/images/IMG_4294.JPG' },
-{ id: 9055, name: 'Косметичка', price: '2000₽', category: 'Аксессуары', groupType: 'others', description: 'Стильная косметичка для хранения уходовых средств', image: '/images/IMG_4310.JPG', colors: [{ label: 'Чёрная', image: '/images/IMG_4310.JPG' }, { label: 'Бежевая', image: '/images/IMG_4311.JPG' }] },
+{ id: 9055, name: 'Косметичка', price: '2000₽', category: 'Аксессуары', groupType: 'others', description: 'Стильная косметичка для хранения уходовых средств', image: '/images/IMG_4310.JPG', colors: [{ label: 'Серая', image: '/images/IMG_4310.JPG' }, { label: 'Бежевая', image: '/images/IMG_4311.JPG' }] },
 
 ];
 

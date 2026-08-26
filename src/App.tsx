@@ -1389,9 +1389,9 @@ const productOverrides: Record<number, { marketing?: string; usage?: string; com
   composition: 'Мыльная основа, ароматические масла и природные компоненты.',
 },
 9055: {
-  marketing: 'Удобная косметичка для хранения и переноски уходовых средств — вместительная, но компактная, легко помещается в сумку или чемодан.',
+  marketing: 'Косметички ручной работы — отшиты на маленьком семейном производстве из качественной ткани с универсальным размером. Идеально для путешествий.',
   usage: 'Используйте для хранения и переноски уходовых средств, кистей или аксессуаров. Протирайте влажной тканью при загрязнении.',
-  composition: 'Плотная водоотталкивающая ткань, металлическая молния, подкладка. Точный состав уточняйте у мастера.',
+  composition: 'Точный состав зависит от выбранного цвета — см. ниже.',
 },
 9043: {
   marketing: 'Продукт полностью преображает и восстанавливает волосы, повреждённые окрашиванием, химической завивкой, неблагоприятными факторами внешней среды и агрессивными компонентами шампуней и укладочных средств. Придаёт волосам силу и упругость, делает их послушными, эластичными, гладкими и блестящими.',
@@ -1481,7 +1481,10 @@ const fallbackProducts = [
   { id: 9051, name: 'Dr.Sorbie Treatment Anti-Aging Shampoo', price: '3500₽', category: 'Шампуни', groupType: 'others', description: 'Питательный шампунь для химически обработанных волос', image: '/images/IMG_4305.JPG' },
   { id: 9052, name: 'Dr.Sorbie Volume Therapy Shampoo', price: '3500₽', category: 'Шампуни', groupType: 'others', description: 'Терапевтический шампунь для тонких и ослабленных волос', image: '/images/IMG_4306.JPG' },
   { id: 9053, name: 'Davines Alchemic Conditioner (Tabacco)', price: '3500₽', category: 'Маски и бальзамы', groupType: 'others', description: 'Питает и сохраняет насыщенность оттенка окрашенных волос', image: '/images/IMG_4294.JPG' },
-{ id: 9055, name: 'Косметичка', price: '2000₽', category: 'Аксессуары', groupType: 'others', description: 'Стильная косметичка для хранения уходовых средств', image: '/images/IMG_4310.JPG', colors: [{ label: 'Серая', image: '/images/IMG_4310.JPG' }, { label: 'Бежевая', image: '/images/IMG_4311.JPG' }] },
+{ id: 9055, name: 'Косметичка ручной работы', price: '2200₽', category: 'Аксессуары', groupType: 'others', description: 'Отшита на семейном производстве, идеальна для путешествий', image: '/images/IMG_4310.JPG', colors: [
+  { label: 'Серая', image: '/images/IMG_4310.JPG', composition: 'Из гобелена с подкладкой из хлопка, на молнии.' },
+  { label: 'Бежевая', image: '/images/IMG_4311.JPG', composition: 'Из рогожки с подкладкой из хлопка, на молнии.' },
+] },
 
 ];
 
@@ -2483,13 +2486,14 @@ const [selectedColorIndex, setSelectedColorIndex] = useState(0);
   const usageText = product.usage || productOverrides[product.id]?.usage || productCategoryInfo[product.category]?.usage || productCategoryInfo['Аксессуары'].usage;
   const compositionText = product.composition || productOverrides[product.id]?.composition || productCategoryInfo[product.category]?.composition || productCategoryInfo['Аксессуары'].composition;
 
- const volumes = product.volumes;
+  const volumes = product.volumes;
 const colors = product.colors;
 
 const selectedVolume = volumes ? volumes[selectedVolumeIndex] : null;
 const selectedColor = colors ? colors[selectedColorIndex] : null;
 
 const displayImage = selectedColor ? selectedColor.image : product.image;
+const effectiveCompositionText = (selectedColor as any)?.composition || compositionText;
 
 const priceHasFromPrefix = !volumes && typeof product.price === 'string' && product.price.startsWith('от ');
 
@@ -2535,10 +2539,10 @@ const cartItemName = [product.name, selectedVolume?.label, selectedColor?.label]
           {/* Правая часть — контент (50%) */}
           <div className="w-1/2 p-6 lg:p-8">
                         <ProductModalContent 
-              product={product}
+                            product={product}
               marketingText={marketingText}
               usageText={usageText}
-              compositionText={compositionText}
+              compositionText={effectiveCompositionText}
               isInCart={isInCart}
               quantity={quantity}
               blockVisible={blockVisible}
@@ -2570,10 +2574,10 @@ cartItemName={cartItemName}
           </div>
                     <div className="p-5 pb-6">
             <ProductModalContent
-  product={product}
-  marketingText={marketingText}
-  usageText={usageText}
-  compositionText={compositionText}
+                product={product}
+              marketingText={marketingText}
+              usageText={usageText}
+              compositionText={effectiveCompositionText}
   isInCart={isInCart}
   quantity={quantity}
   blockVisible={blockVisible}

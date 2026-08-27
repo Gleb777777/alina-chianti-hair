@@ -435,6 +435,33 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
       loadProducts();
     }
   };
+        const toggleVisible = async (id: number, currentVisible: boolean) => {
+    setProducts(prev => prev.map(p => p.id === id ? { ...p, visible: !currentVisible } : p));
+
+    const { error } = await supabase
+      .from('products')
+      .update({ visible: !currentVisible })
+      .eq('id', id);
+
+    if (error) {
+      alert('Не удалось изменить видимость: ' + error.message);
+      loadProducts();
+    }
+  };
+
+  const toggleInStock = async (id: number, currentInStock: boolean) => {
+    setProducts(prev => prev.map(p => p.id === id ? { ...p, in_stock: !currentInStock } : p));
+
+    const { error } = await supabase
+      .from('products')
+      .update({ in_stock: !currentInStock })
+      .eq('id', id);
+
+    if (error) {
+      alert('Не удалось изменить наличие: ' + error.message);
+      loadProducts();
+    }
+  };
 
 
       const searchedProducts = products.filter(p =>

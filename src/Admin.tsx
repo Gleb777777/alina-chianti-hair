@@ -785,11 +785,18 @@ const [customBenefit, setCustomBenefit] = useState('');
           <input style={inputStyle} value={form.name} onChange={e => handleChange('name', e.target.value)} />
         </div>
 
-        <div style={{ display: 'flex', gap: 12, marginBottom: 14 }}>
+                <div style={{ display: 'flex', gap: 12, marginBottom: 14 }}>
           <div style={{ flex: 1 }}>
             <label style={labelStyle}>Цена (₽)</label>
             <input type="number" style={inputStyle} value={form.price} onChange={e => handleChange('price', e.target.value)} />
           </div>
+          <div style={{ flex: 1 }}>
+            <label style={labelStyle}>Старая цена (₽, для скидки)</label>
+            <input type="number" placeholder="—" style={inputStyle} value={form.old_price} onChange={e => handleChange('old_price', e.target.value)} />
+          </div>
+        </div>
+
+        <div style={{ display: 'flex', gap: 12, marginBottom: 14 }}>
           <div style={{ flex: 1 }}>
             <label style={labelStyle}>Группа</label>
             <select style={inputStyle} value={form.group_type} onChange={e => handleChange('group_type', e.target.value)}>
@@ -797,6 +804,24 @@ const [customBenefit, setCustomBenefit] = useState('');
               <option value="others">Другие бренды</option>
             </select>
           </div>
+          <div style={{ flex: 1 }}>
+            <label style={labelStyle}>Категория</label>
+            <select style={inputStyle} value={form.category} onChange={e => handleChange('category', e.target.value)}>
+              {CATEGORY_OPTIONS.map(cat => <option key={cat} value={cat}>{cat}</option>)}
+            </select>
+          </div>
+        </div>
+
+        <div style={fieldWrap}>
+          <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 13, fontWeight: 500, color: '#444' }}>
+            <input
+              type="checkbox"
+              checked={form.in_stock}
+              onChange={e => handleChange('in_stock', e.target.checked)}
+            />
+            В наличии
+          </label>
+        </div>
         </div>
 
         <div style={fieldWrap}>

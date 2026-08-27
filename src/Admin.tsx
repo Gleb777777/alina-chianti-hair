@@ -445,8 +445,11 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
     }
   };
 
-  const myProducts = products.filter(p => p.group_type === 'mine');
-  const otherProducts = products.filter(p => p.group_type === 'others');
+    const searchedProducts = products.filter(p =>
+    p.name.toLowerCase().includes(search.toLowerCase())
+  );
+  const myProducts = searchedProducts.filter(p => p.group_type === 'mine');
+  const otherProducts = searchedProducts.filter(p => p.group_type === 'others');
 
   return (
     <div style={{ minHeight: '100vh', fontFamily: 'sans-serif', display: 'flex', justifyContent: 'center' }}>
@@ -465,11 +468,18 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
         </button>
       </div>
 
-      {loading && <p>Загрузка...</p>}
+            {loading && <p>Загрузка...</p>}
       {error && <p style={{ color: 'red' }}>{error}</p>}
 
       {!loading && !error && (
         <>
+          <input
+            type="text"
+            placeholder="Поиск товара по названию..."
+            value={search}
+            onChange={e => setSearch(e.target.value)}
+            style={{ width: '100%', padding: 10, border: '1px solid #ccc', borderRadius: 4, marginBottom: 24, fontSize: 14, boxSizing: 'border-box' }}
+          />
           <ProductGroupSection
   title="Моя косметика"
   groupType="mine"

@@ -3013,11 +3013,11 @@ const Products = () => {
             </button>
             
             <div className="grid grid-cols-2 gap-3 mb-5 md:flex md:flex-wrap md:gap-2">
-  {myCategories.map(cat => {
+  {otherCategories.map(cat => {
     const isWide =
       cat === 'Все' ||
       cat === 'Масла и уход' ||
-      cat === 'Дополнительно';
+      cat === 'Косметички';
 
     return (
       <button
@@ -3025,8 +3025,8 @@ const Products = () => {
         onClick={() => setActiveCategory(cat)}
         className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
           isWide
-            ? 'col-span-2 md:col-span-1'
-            : 'col-span-1'
+            ? 'col-span-2 w-full md:col-span-1 md:w-auto'
+            : 'col-span-1 justify-self-start'
         }`}
         style={activeCategory === cat
           ? { backgroundColor: '#5C6B5E', color: '#fff', boxShadow: '0 4px 14px rgba(92,107,94,0.3)' }
@@ -3089,8 +3089,8 @@ const Products = () => {
         onClick={() => setActiveCategory(cat)}
         className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
           isWide
-            ? 'col-span-2 md:col-span-1'
-            : 'col-span-1'
+            ? 'col-span-2 w-full md:col-span-1 md:w-auto'
+            : 'col-span-1 justify-self-start'
         }`}
         style={activeCategory === cat
           ? { backgroundColor: '#5C6B5E', color: '#fff', boxShadow: '0 4px 14px rgba(92,107,94,0.3)' }

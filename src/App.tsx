@@ -2702,21 +2702,21 @@ setSelectedColorIndex: (i: number) => void;
         transition: 'opacity 0.6s ease, transform 0.6s ease'
       }}
     >
-      <h4 className="font-semibold text-gray-800 mb-3">Преимущества:</h4>
-      <ul className="space-y-2">
-        <li className="flex items-start gap-2 text-gray-600 group cursor-default">
+      {Array.isArray(product.benefits) && product.benefits.length > 0 && (
+  <>
+    <h4 className="font-semibold text-gray-800 mb-3">Преимущества:</h4>
+    <ul className="space-y-2">
+      {product.benefits.map((benefit, index) => (
+        <li key={`${benefit}-${index}`} className="flex items-start gap-2 text-gray-600 group cursor-default">
           <Check className="w-5 h-5 text-[#5C6B5E] shrink-0 mt-0.5 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
-          <span className="text-sm transition-colors duration-300 group-hover:text-gray-800">Профессиональное качество</span>
+          <span className="text-sm transition-colors duration-300 group-hover:text-gray-800">
+            {benefit}
+          </span>
         </li>
-        <li className="flex items-start gap-2 text-gray-600 group cursor-default">
-          <Check className="w-5 h-5 text-[#5C6B5E] shrink-0 mt-0.5 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
-          <span className="text-sm transition-colors duration-300 group-hover:text-gray-800">Бережный уход за волосами</span>
-        </li>
-        <li className="flex items-start gap-2 text-gray-600 group cursor-default">
-          <Check className="w-5 h-5 text-[#5C6B5E] shrink-0 mt-0.5 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
-          <span className="text-sm transition-colors duration-300 group-hover:text-gray-800">Рекомендовано мастером</span>
-        </li>
-      </ul>
+      ))}
+    </ul>
+  </>
+)}
     </div>
 
                   {volumes && volumes.length > 1 && (
@@ -2864,19 +2864,18 @@ const Products = () => {
 
     if (!error && data) {
             const mapped = data.map(p => ({
-        id: p.id,
-        name: p.name,
-        price: p.price_prefix ? `от ${p.price}₽` : `${p.price}₽`,
-        category: p.category,
-        description: p.description,
-        image: p.image_url,
-        groupType: p.group_type,
-        marketing: p.marketing,
-        usage: p.usage_text,
-        composition: p.composition,
-        volumes: p.volumes || undefined,
-        colors: p.colors || undefined,
-      }));
+  id: p.id,
+  name: p.name,
+  price: `${p.price}₽`,
+  category: p.category,
+  description: p.description,
+  image: p.image_url,
+  groupType: p.group_type,
+  marketing: p.marketing,
+  usage: p.usage_text,
+  composition: p.composition,
+  benefits: Array.isArray(p.benefits) ? p.benefits : [],
+}));
       // Товары из кода (fallbackProducts), которых нет в базе, добавляем к товарам из базы —
       // страховка на случай, если что-то ещё не перенесено
       const dbIds = new Set(mapped.map(p => p.id));

@@ -1051,6 +1051,8 @@ const [customBenefit, setCustomBenefit] = useState('');
             {saving ? 'Сохраняем...' : isCreating ? 'Создать' : 'Сохранить'}
           </button>
         </div>
+      </div>
+    </div>
       
   );
 };

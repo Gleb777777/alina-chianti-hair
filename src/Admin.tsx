@@ -281,6 +281,7 @@ const ProductGroupSection = ({
   groupType,
   products,
   onToggleVisible,
+  onToggleInStock,
   onEdit,
   onAdd,
   onDelete,
@@ -289,6 +290,7 @@ const ProductGroupSection = ({
   groupType: 'mine' | 'others';
   products: any[];
   onToggleVisible: (id: number, visible: boolean) => void;
+  onToggleInStock: (id: number, inStock: boolean) => void;
   onEdit: (p: any) => void;
   onAdd: (groupType: 'mine' | 'others') => void;
   onDelete: (id: number, name: string) => void;
@@ -329,9 +331,12 @@ const ProductGroupSection = ({
               alt={p.name}
               style={{ width: 48, height: 48, objectFit: 'cover', borderRadius: 4, flexShrink: 0, background: '#f0f0f0' }}
             />
-            <div style={{ flex: 1, minWidth: 0 }}>
+                        <div style={{ flex: 1, minWidth: 0 }}>
               <div style={{ fontWeight: 500, fontSize: 14 }}>{p.name}</div>
-              <div style={{ fontSize: 12, color: '#888' }}>{p.category} · {p.price}₽</div>
+              <div style={{ fontSize: 12, color: '#888' }}>
+                {p.category} · {p.price}₽
+                {p.old_price && <span style={{ textDecoration: 'line-through', marginLeft: 4 }}>{p.old_price}₽</span>}
+              </div>
             </div>
             <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, cursor: 'pointer', whiteSpace: 'nowrap' }}>
               <input
@@ -340,6 +345,14 @@ const ProductGroupSection = ({
                 onChange={() => onToggleVisible(p.id, p.visible)}
               />
               {p.visible ? 'Показывается' : 'Скрыт'}
+            </label>
+            <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, cursor: 'pointer', whiteSpace: 'nowrap' }}>
+              <input
+                type="checkbox"
+                checked={p.in_stock !== false}
+                onChange={() => onToggleInStock(p.id, p.in_stock !== false)}
+              />
+              {p.in_stock !== false ? 'В наличии' : 'Нет в наличии'}
             </label>
                         <button
               onClick={() => onEdit(p)}
@@ -417,7 +430,7 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
     loadProducts();
   }, []);
 
-    const toggleVisible = async (id: number, currentVisible: boolean) => {
+      const toggleVisible = async (id: number, currentVisible: boolean) => {
     setProducts(prev => prev.map(p => p.id === id ? { ...p, visible: !currentVisible } : p));
 
     const { error } = await supabase
@@ -427,6 +440,20 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
 
     if (error) {
       alert('Не удалось изменить видимость: ' + error.message);
+      loadProducts();
+    }
+  };
+
+  const toggleInStock = async (id: number, currentInStock: boolean) => {
+    setProducts(prev => prev.map(p => p.id === id ? { ...p, in_stock: !currentInStock } : p));
+
+    const { error } = await supabase
+      .from('products')
+      .update({ in_stock: !currentInStock })
+      .eq('id', id);
+
+    if (error) {
+      alert('Не удалось изменить наличие: ' + error.message);
       loadProducts();
     }
   };
@@ -480,11 +507,12 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
             onChange={e => setSearch(e.target.value)}
             style={{ width: '100%', padding: 10, border: '1px solid #ccc', borderRadius: 4, marginBottom: 24, fontSize: 14, boxSizing: 'border-box' }}
           />
-          <ProductGroupSection
+                    <ProductGroupSection
   title="Моя косметика"
   groupType="mine"
   products={myProducts}
   onToggleVisible={toggleVisible}
+  onToggleInStock={toggleInStock}
   onEdit={(p) => setFormTarget(p)}
   onAdd={(groupType) => setFormTarget({ group_type: groupType })}
   onDelete={deleteProduct}
@@ -494,6 +522,7 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
   groupType="others"
   products={otherProducts}
   onToggleVisible={toggleVisible}
+  onToggleInStock={toggleInStock}
   onEdit={(p) => setFormTarget(p)}
   onAdd={(groupType) => setFormTarget({ group_type: groupType })}
   onDelete={deleteProduct}
@@ -617,9 +646,10 @@ const BENEFIT_OPTIONS = [
 const AdminEditForm = ({ product, onClose, onSaved }: { product: any | null; onClose: () => void; onSaved: () => void }) => {
   const isCreating = !product?.id;
 
-  const [form, setForm] = useState({
+    const [form, setForm] = useState({
   name: product?.name || '',
   price: product?.price || 0,
+  old_price: product?.old_price ?? '',
   category: product?.category || CATEGORY_OPTIONS[0],
   group_type: product?.group_type || 'mine',
   description: product?.description || '',
@@ -628,13 +658,14 @@ const AdminEditForm = ({ product, onClose, onSaved }: { product: any | null; onC
   composition: product?.composition || '',
   image_url: product?.image_url || '',
   benefits: product?.benefits || [] as string[],
+  in_stock: product?.in_stock ?? true,
 });
 const [customBenefit, setCustomBenefit] = useState('');
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
   const [saveError, setSaveError] = useState('');
 
-  const handleChange = (field: string, value: string | number) => {
+    const handleChange = (field: string, value: string | number | boolean) => {
     setForm(prev => ({ ...prev, [field]: value }));
   };
 
@@ -687,9 +718,10 @@ const [customBenefit, setCustomBenefit] = useState('');
     setSaving(true);
     setSaveError('');
 
-    const payload = {
+        const payload = {
   name: form.name,
   price: Number(form.price),
+  old_price: form.old_price === '' ? null : Number(form.old_price),
   category: form.category,
   group_type: form.group_type,
   description: form.description,
@@ -698,6 +730,7 @@ const [customBenefit, setCustomBenefit] = useState('');
   composition: form.composition,
   image_url: form.image_url,
   benefits: form.benefits,
+  in_stock: form.in_stock,
 };
 
     const { error } = isCreating

@@ -445,11 +445,15 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
   };
 
 
-    const searchedProducts = products.filter(p =>
+      const searchedProducts = products.filter(p =>
     p.name.toLowerCase().includes(search.toLowerCase())
   );
   const myProducts = searchedProducts.filter(p => p.group_type === 'mine');
   const otherProducts = searchedProducts.filter(p => p.group_type === 'others');
+
+  // Все категории, реально встречающиеся в товарах — используются как подсказки в форме,
+  // чтобы новую категорию можно было завести без правки кода
+  const existingCategories = Array.from(new Set(products.map(p => p.category))).sort();
 
   return (
     <div style={{ minHeight: '100vh', fontFamily: 'sans-serif', display: 'flex', justifyContent: 'center' }}>
@@ -503,9 +507,10 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
         </>
       )}
 
-      {formTarget && (
+            {formTarget && (
         <AdminEditForm
           product={formTarget}
+          existingCategories={existingCategories}
           onClose={() => setFormTarget(null)}
           onSaved={() => {
             setFormTarget(null);
@@ -616,7 +621,7 @@ const BENEFIT_OPTIONS = [
   'Дерматологически протестировано',
 ];
 
-const AdminEditForm = ({ product, onClose, onSaved }: { product: any | null; onClose: () => void; onSaved: () => void }) => {
+const AdminEditForm = ({ product, existingCategories, onClose, onSaved }: { product: any | null; existingCategories: string[]; onClose: () => void; onSaved: () => void }) => {
   const isCreating = !product?.id;
 
     const [form, setForm] = useState({
@@ -769,7 +774,7 @@ const [customBenefit, setCustomBenefit] = useState('');
           </div>
         </div>
 
-        <div style={{ display: 'flex', gap: 12, marginBottom: 14 }}>
+                <div style={{ display: 'flex', gap: 12, marginBottom: 14 }}>
           <div style={{ flex: 1 }}>
             <label style={labelStyle}>Группа</label>
             <select style={inputStyle} value={form.group_type} onChange={e => handleChange('group_type', e.target.value)}>
@@ -779,9 +784,18 @@ const [customBenefit, setCustomBenefit] = useState('');
           </div>
           <div style={{ flex: 1 }}>
             <label style={labelStyle}>Категория</label>
-            <select style={inputStyle} value={form.category} onChange={e => handleChange('category', e.target.value)}>
-              {CATEGORY_OPTIONS.map(cat => <option key={cat} value={cat}>{cat}</option>)}
-            </select>
+            <input
+              list="category-options"
+              style={inputStyle}
+              value={form.category}
+              onChange={e => handleChange('category', e.target.value)}
+              placeholder="Выберите или введите новую"
+            />
+            <datalist id="category-options">
+              {Array.from(new Set([...CATEGORY_OPTIONS, ...existingCategories])).map(cat => (
+                <option key={cat} value={cat} />
+              ))}
+            </datalist>
           </div>
         </div>
 

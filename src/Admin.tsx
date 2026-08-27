@@ -613,6 +613,9 @@ const BENEFIT_OPTIONS = [
   'Дерматологически протестировано',
 ];
 
+type VolumeRow = { label: string; price: number | string };
+type ColorRow = { label: string; image: string; composition?: string };
+
 const AdminEditForm = ({ product, existingCategories, onClose, onSaved }: { product: any | null; existingCategories: string[]; onClose: () => void; onSaved: () => void }) => {
   const isCreating = !product?.id;
 
@@ -630,9 +633,12 @@ const AdminEditForm = ({ product, existingCategories, onClose, onSaved }: { prod
   benefits: product?.benefits || [] as string[],
   in_stock: product?.in_stock ?? true,
 });
+const [volumes, setVolumes] = useState<VolumeRow[]>(product?.volumes || []);
+const [colors, setColors] = useState<ColorRow[]>(product?.colors || []);
 const [customBenefit, setCustomBenefit] = useState('');
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(false);
+  const [uploadingColorIndex, setUploadingColorIndex] = useState<number | null>(null);
   const [saveError, setSaveError] = useState('');
 
     const handleChange = (field: string, value: string | number | boolean) => {
@@ -659,13 +665,7 @@ const [customBenefit, setCustomBenefit] = useState('');
     setForm(prev => ({ ...prev, benefits: prev.benefits.filter(b => b !== benefit) }));
   };
 
-  const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
-
-    setUploading(true);
-    setSaveError('');
-
+    const uploadImage = async (file: File): Promise<string | null> => {
     const safeName = file.name.replace(/[^a-zA-Z0-9.\-_]/g, '');
     const path = `${Date.now()}-${Math.random().toString(36).slice(2)}-${safeName}`;
 
@@ -675,9 +675,45 @@ const [customBenefit, setCustomBenefit] = useState('');
 
     if (uploadError) {
       setSaveError('Не удалось загрузить фото: ' + uploadError.message);
-      setUploading(false);
-      return;
+      return null;
     }
+
+    const { data } = supabase.storage.from('product-images').getPublicUrl(path);
+    return data.publicUrl;
+  };
+
+  const handleFileSelect = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploading(true);
+    setSaveError('');
+    const url = await uploadImage(file);
+    if (url) handleChange('image_url', url);
+    setUploading(false);
+  };
+
+  // ── Объёмы ──
+  const addVolume = () => setVolumes(prev => [...prev, { label: '', price: '' }]);
+  const removeVolume = (i: number) => setVolumes(prev => prev.filter((_, idx) => idx !== i));
+  const updateVolume = (i: number, field: 'label' | 'price', value: string) => {
+    setVolumes(prev => prev.map((v, idx) => idx === i ? { ...v, [field]: value } : v));
+  };
+
+  // ── Цвета ──
+  const addColor = () => setColors(prev => [...prev, { label: '', image: '', composition: '' }]);
+  const removeColor = (i: number) => setColors(prev => prev.filter((_, idx) => idx !== i));
+  const updateColor = (i: number, field: 'label' | 'composition', value: string) => {
+    setColors(prev => prev.map((c, idx) => idx === i ? { ...c, [field]: value } : c));
+  };
+  const handleColorFileSelect = async (i: number, e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    setUploadingColorIndex(i);
+    setSaveError('');
+    const url = await uploadImage(file);
+    if (url) setColors(prev => prev.map((c, idx) => idx === i ? { ...c, image: url } : c));
+    setUploadingColorIndex(null);
+  };
 
     const { data } = supabase.storage.from('product-images').getPublicUrl(path);
     handleChange('image_url', data.publicUrl);
@@ -688,7 +724,15 @@ const [customBenefit, setCustomBenefit] = useState('');
     setSaving(true);
     setSaveError('');
 
-        const payload = {
+                const cleanVolumes = volumes
+      .filter(v => v.label.trim() && v.price !== '')
+      .map(v => ({ label: v.label.trim(), price: Number(v.price) }));
+
+    const cleanColors = colors
+      .filter(c => c.label.trim())
+      .map(c => ({ label: c.label.trim(), image: c.image, composition: c.composition?.trim() || undefined }));
+
+    const payload = {
   name: form.name,
   price: Number(form.price),
   old_price: form.old_price === '' ? null : Number(form.old_price),
@@ -701,6 +745,8 @@ const [customBenefit, setCustomBenefit] = useState('');
   image_url: form.image_url,
   benefits: form.benefits,
   in_stock: form.in_stock,
+  volumes: cleanVolumes.length > 0 ? cleanVolumes : null,
+  colors: cleanColors.length > 0 ? cleanColors : null,
 };
 
     const { error } = isCreating
@@ -825,9 +871,77 @@ const [customBenefit, setCustomBenefit] = useState('');
           <textarea style={{ ...inputStyle, minHeight: 60 }} value={form.usage_text} onChange={e => handleChange('usage_text', e.target.value)} />
         </div>
 
-        <div style={fieldWrap}>
+                <div style={fieldWrap}>
           <label style={labelStyle}>Состав</label>
           <textarea style={{ ...inputStyle, minHeight: 60 }} value={form.composition} onChange={e => handleChange('composition', e.target.value)} />
+        </div>
+
+        <div style={fieldWrap}>
+          <label style={labelStyle}>Варианты объёма (необязательно)</label>
+          {volumes.map((v, i) => (
+            <div key={i} style={{ display: 'flex', gap: 8, marginBottom: 8 }}>
+              <input
+                style={{ ...inputStyle, flex: 2 }}
+                placeholder="Например: 150мл"
+                value={v.label}
+                onChange={e => updateVolume(i, 'label', e.target.value)}
+              />
+              <input
+                type="number"
+                style={{ ...inputStyle, flex: 1 }}
+                placeholder="Цена"
+                value={v.price}
+                onChange={e => updateVolume(i, 'price', e.target.value)}
+              />
+              <button onClick={() => removeVolume(i)} style={{ padding: '6px 10px', fontSize: 12, background: '#eee', border: 'none', borderRadius: 4, cursor: 'pointer', color: '#c0392b' }}>✕</button>
+            </div>
+          ))}
+          <button onClick={addVolume} style={{ padding: '6px 10px', fontSize: 12, background: '#eee', border: 'none', borderRadius: 4, cursor: 'pointer' }}>+ Добавить объём</button>
+          {volumes.length > 0 && (
+            <p style={{ fontSize: 11, color: '#888', marginTop: 6 }}>
+              Если добавлен хотя бы один объём, на карточке товара появится кнопка «Выбрать объём» вместо обычной цены.
+            </p>
+          )}
+        </div>
+
+        <div style={fieldWrap}>
+          <label style={labelStyle}>Варианты цвета (необязательно)</label>
+          {colors.map((c, i) => (
+            <div key={i} style={{ border: '1px solid #eee', borderRadius: 6, padding: 10, marginBottom: 8 }}>
+              <div style={{ display: 'flex', gap: 8, marginBottom: 8 }}>
+                <input
+                  style={{ ...inputStyle, flex: 1 }}
+                  placeholder="Название цвета (напр. Серая)"
+                  value={c.label}
+                  onChange={e => updateColor(i, 'label', e.target.value)}
+                />
+                <button onClick={() => removeColor(i)} style={{ padding: '6px 10px', fontSize: 12, background: '#eee', border: 'none', borderRadius: 4, cursor: 'pointer', color: '#c0392b' }}>✕</button>
+              </div>
+              {c.image && (
+                <img src={c.image} alt="" style={{ width: '100%', height: 100, objectFit: 'cover', borderRadius: 4, marginBottom: 6, background: '#f0f0f0' }} />
+              )}
+              <input
+                type="file"
+                accept="image/*"
+                onChange={e => handleColorFileSelect(i, e)}
+                disabled={uploadingColorIndex === i}
+                style={{ fontSize: 12, marginBottom: 6 }}
+              />
+              {uploadingColorIndex === i && <p style={{ fontSize: 11, color: '#888', marginBottom: 6 }}>Загружаем фото...</p>}
+              <input
+                style={inputStyle}
+                placeholder="Состав для этого цвета (необязательно)"
+                value={c.composition || ''}
+                onChange={e => updateColor(i, 'composition', e.target.value)}
+              />
+            </div>
+          ))}
+          <button onClick={addColor} style={{ padding: '6px 10px', fontSize: 12, background: '#eee', border: 'none', borderRadius: 4, cursor: 'pointer' }}>+ Добавить цвет</button>
+          {colors.length > 0 && (
+            <p style={{ fontSize: 11, color: '#888', marginTop: 6 }}>
+              Если добавлен хотя бы один цвет, на карточке товара появится кнопка «Выбрать цвет».
+            </p>
+          )}
         </div>
 
         <div style={fieldWrap}>
@@ -905,9 +1019,9 @@ const [customBenefit, setCustomBenefit] = useState('');
           >
             Отмена
           </button>
-          <button
+                    <button
             onClick={handleSave}
-            disabled={saving || uploading}
+            disabled={saving || uploading || uploadingColorIndex !== null}
             style={{ flex: 1, padding: 10, background: '#5C6B5E', color: '#fff', border: 'none', borderRadius: 4, cursor: 'pointer', fontSize: 14 }}
           >
             {saving ? 'Сохраняем...' : isCreating ? 'Создать' : 'Сохранить'}

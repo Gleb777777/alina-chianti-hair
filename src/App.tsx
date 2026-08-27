@@ -3067,20 +3067,32 @@ const Products = () => {
             {openGroups.others && (
               <div className="px-6 pb-5 animate-slide-up">
                 {/* Подкатегории */}
-                <div className="flex flex-wrap gap-2 mb-5">
-                  {otherCategories.map(cat => (
-                    <button
-                      key={cat}
-                      onClick={() => setActiveCategory(cat)}
-                      className="px-4 py-2 rounded-full text-sm font-medium transition-all duration-300"
-                      style={activeCategory === cat
-                        ? { backgroundColor: '#5C6B5E', color: '#fff', boxShadow: '0 4px 14px rgba(92,107,94,0.3)' }
-                        : { backgroundColor: '#fff', color: '#6b7280', border: '1px solid #e5e7eb' }}
-                    >
-                      {cat}
-                    </button>
-                  ))}
-                </div>
+                <div className="grid grid-cols-2 gap-3 mb-5 md:flex md:flex-wrap md:gap-2">
+  {otherCategories.map(cat => (
+    <button
+      key={cat}
+      onClick={() => setActiveCategory(cat)}
+      className={`px-4 py-3 rounded-full text-sm md:text-base font-medium transition-all duration-300 ${
+        cat === 'Все' || cat === 'Косметички' ? 'col-span-2 md:col-span-auto' : ''
+      }`}
+      style={
+        activeCategory === cat
+          ? {
+              backgroundColor: '#5C6B5E',
+              color: '#fff',
+              boxShadow: '0 4px 14px rgba(92,107,94,0.3)',
+            }
+          : {
+              backgroundColor: '#fff',
+              color: '#6b7280',
+              border: '1px solid #e5e7eb',
+            }
+      }
+    >
+      {cat}
+    </button>
+  ))}
+</div>
                 
                 {/* Товары */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">

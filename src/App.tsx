@@ -3070,30 +3070,72 @@ const Products = () => {
             </button>
             {openGroups.others && (
             <div className="p-6 pt-0">
-              <div className="grid grid-cols-2 gap-3 mb-5 md:flex md:flex-wrap md:gap-2">
-  {otherCategories.map(cat => {
-    const isWide =
-      cat === 'Все' ||
-      cat === 'Масла и уход' ||
-      cat === 'Косметички';
+              <div className="mb-5 md:flex md:flex-wrap md:gap-2">
 
-    return (
-      <button
-        key={cat}
-        onClick={() => setActiveCategory(cat)}
-        className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-          isWide
-            ? 'col-span-2 w-full md:col-span-1 md:w-auto'
-            : 'col-span-1 justify-self-start w-auto'
-        }`}
-        style={activeCategory === cat
-          ? { backgroundColor: '#5C6B5E', color: '#fff', boxShadow: '0 4px 14px rgba(92,107,94,0.3)' }
-          : { backgroundColor: '#fff', color: '#6b7280', border: '1px solid #e5e7eb' }}
-      >
-        {cat}
-      </button>
-    );
-  })}
+  {/* Широкие кнопки */}
+  <div className="flex flex-col gap-3 md:flex-row md:contents">
+    {otherCategories
+      .filter(cat =>
+        cat === 'Все' ||
+        cat === 'Масла и уход' ||
+        cat === 'Косметички'
+      )
+      .map(cat => (
+        <button
+          key={cat}
+          onClick={() => setActiveCategory(cat)}
+          className="w-full md:w-auto px-4 py-2 rounded-full text-sm font-medium transition-all duration-300"
+          style={
+            activeCategory === cat
+              ? {
+                  backgroundColor: '#5C6B5E',
+                  color: '#fff',
+                  boxShadow: '0 4px 14px rgba(92,107,94,0.3)',
+                }
+              : {
+                  backgroundColor: '#fff',
+                  color: '#6b7280',
+                  border: '1px solid #e5e7eb',
+                }
+          }
+        >
+          {cat}
+        </button>
+      ))}
+  </div>
+
+  {/* Маленькие кнопки */}
+  <div className="flex flex-wrap gap-3 justify-center mt-3 md:mt-0">
+    {otherCategories
+      .filter(cat =>
+        cat !== 'Все' &&
+        cat !== 'Масла и уход' &&
+        cat !== 'Косметички'
+      )
+      .map(cat => (
+        <button
+          key={cat}
+          onClick={() => setActiveCategory(cat)}
+          className="px-4 py-2 rounded-full text-sm font-medium transition-all duration-300"
+          style={
+            activeCategory === cat
+              ? {
+                  backgroundColor: '#5C6B5E',
+                  color: '#fff',
+                  boxShadow: '0 4px 14px rgba(92,107,94,0.3)',
+                }
+              : {
+                  backgroundColor: '#fff',
+                  color: '#6b7280',
+                  border: '1px solid #e5e7eb',
+                }
+          }
+        >
+          {cat}
+        </button>
+      ))}
+  </div>
+
 </div>
                 {/* Товары */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">

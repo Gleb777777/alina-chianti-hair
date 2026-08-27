@@ -3002,19 +3002,30 @@ const Products = () => {
     const isWide =
       cat === 'Все' ||
       cat === 'Масла и уход' ||
-      cat === 'Косметички';
+      cat === 'Дополнительно';
+
     return (
       <button
         key={cat}
         onClick={() => setActiveCategory(cat)}
         className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
           isWide
-            ? 'col-span-2 w-full md:col-span-1 md:w-auto'
-            : 'col-span-1 justify-self-start'
+            ? 'col-span-2 w-full md:col-span-auto md:w-auto'
+            : 'col-span-1 w-full md:w-auto md:col-span-auto'
         }`}
-        style={activeCategory === cat
-          ? { backgroundColor: '#5C6B5E', color: '#fff', boxShadow: '0 4px 14px rgba(92,107,94,0.3)' }
-          : { backgroundColor: '#fff', color: '#6b7280', border: '1px solid #e5e7eb' }}
+        style={
+          activeCategory === cat
+            ? {
+                backgroundColor: '#5C6B5E',
+                color: '#fff',
+                boxShadow: '0 4px 14px rgba(92,107,94,0.3)',
+              }
+            : {
+                backgroundColor: '#fff',
+                color: '#6b7280',
+                border: '1px solid #e5e7eb',
+              }
+        }
       >
         {cat}
       </button>

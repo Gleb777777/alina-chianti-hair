@@ -649,24 +649,11 @@ const ServiceModal = ({ service, onClose }: {
     </div>
   );
 };
-
-const COLOR_HEX_MAP: Record<string, string> = {
-  'чёрная': '#1a1a1a', 'черная': '#1a1a1a',
-  'бежевая': '#d9c7a7',
-  'белая': '#ffffff',
-  'коричневая': '#6b4423',
-  'красная': '#c0392b',
-  'зелёная': '#5C6B5E', 'зеленая': '#5C6B5E',
-  'синяя': '#2c3e70',
-  'розовая': '#e8b4c0',
-  'серая': '#9ca3af',
-};
-const getColorHex = (label: string) => COLOR_HEX_MAP[label.toLowerCase()] || '#ccc';
 // ─────────────────────────────────────────────
 // 3D TILT CARD
 // ─────────────────────────────────────────────
 const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
-  product: { id: number; name: string; description: string; price: string; category: string; image?: string; volumes?: { label: string; price: number }[]; colors?: { label: string; image: string }[] };
+  product: { id: number; name: string; description: string; price: string; category: string; image?: string; volumes?: { label: string; price: number }[] };
   index: number;
   inView: boolean;
   animKey?: number;
@@ -676,7 +663,6 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
   const [hovered, setHovered] = useState(false);
 
   const hasVolumes = !!product.volumes && product.volumes.length > 1;
-  const hasColors = !!product.colors && product.colors.length > 1;
 const priceHasFromPrefix = !hasVolumes && typeof product.price === 'string' && product.price.startsWith('от ');
 const priceWithoutPrefix = priceHasFromPrefix ? product.price.replace('от ', '') : product.price;
   
@@ -685,12 +671,12 @@ const priceWithoutPrefix = priceHasFromPrefix ? product.price.replace('от ', '
   const quantity = cartItem?.quantity || 0;
 
   const handleAddToCart = (e: React.MouseEvent) => {
-  e.stopPropagation();
-  if (hasVolumes || hasColors) {
-    onOpen?.();
-    return;
-  }
-  if (isInCart) {
+    e.stopPropagation();
+    if (hasVolumes) {
+      onOpen?.();
+      return;
+    }
+    if (isInCart) {
       updateQuantity(product.id, quantity + 1);
     } else {
       addToCart({ id: product.id, name: product.name, price: product.price, image: product.image });
@@ -753,20 +739,7 @@ const priceWithoutPrefix = priceHasFromPrefix ? product.price.replace('от ', '
       <div className="p-5 md:p-6 flex flex-col flex-1">
         <h3 className="font-serif text-lg md:text-xl font-semibold text-gray-800 mb-2 leading-tight">{product.name}</h3>
         <p className="text-gray-500 text-sm leading-relaxed mb-4">{product.description}</p>
-
-{hasColors && (
-  <div className="flex items-center gap-1.5 mb-4">
-    {product.colors!.map((c) => (
-      <span
-        key={c.label}
-        title={c.label}
-        className="w-4 h-4 rounded-full border-2 border-white shadow-sm ring-1 ring-gray-200"
-        style={{ backgroundColor: getColorHex(c.label) }}
-      />
-    ))}
-  </div>
-)}
-
+        
                                 <div className="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
           <span className="flex items-baseline gap-1">
   {(hasVolumes || priceHasFromPrefix) && (
@@ -777,7 +750,7 @@ const priceWithoutPrefix = priceHasFromPrefix ? product.price.replace('от ', '
   </span>
 </span>
           
-          {isInCart && !hasVolumes && !hasColors ? (
+          {isInCart && !hasVolumes ? (
             <div className="flex items-center gap-2">
               <button
                 onClick={handleRemoveFromCart}
@@ -806,18 +779,13 @@ const priceWithoutPrefix = priceHasFromPrefix ? product.price.replace('от ', '
               onMouseLeave={e => (e.currentTarget.style.backgroundColor = '#5C6B5E')}
             >
               {hasVolumes ? (
-  <FlaskConical className="w-4 h-4" strokeWidth={2} />
-) : hasColors ? (
-  <span className="flex -space-x-1">
-    <span className="w-3 h-3 rounded-full border border-white" style={{ backgroundColor: getColorHex(product.colors![0].label) }} />
-    <span className="w-3 h-3 rounded-full border border-white" style={{ backgroundColor: getColorHex(product.colors![1].label) }} />
-  </span>
-) : (
-  <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
-  </svg>
-)}
-{hasVolumes ? 'Выбрать объём' : hasColors ? 'Выбрать цвет' : 'В корзину'}
+                <FlaskConical className="w-4 h-4" strokeWidth={2} />
+              ) : (
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                </svg>
+              )}
+              {hasVolumes ? 'Выбрать объём' : 'В корзину'}
             </button>
           )}
         </div>
@@ -1388,11 +1356,6 @@ const productOverrides: Record<number, { marketing?: string; usage?: string; com
   usage: 'Используйте как обычное мыло для рук или тела. Храните в сухом месте.',
   composition: 'Мыльная основа, ароматические масла и природные компоненты.',
 },
-9055: {
-  marketing: 'Косметички ручной работы — отшиты на маленьком семейном производстве из качественной ткани с универсальным размером. Идеально для путешествий.',
-  usage: 'Используйте для хранения и переноски уходовых средств, кистей или аксессуаров. Протирайте влажной тканью при загрязнении.',
-  composition: 'Точный состав зависит от выбранного цвета — см. ниже.',
-},
 9043: {
   marketing: 'Продукт полностью преображает и восстанавливает волосы, повреждённые окрашиванием, химической завивкой, неблагоприятными факторами внешней среды и агрессивными компонентами шампуней и укладочных средств. Придаёт волосам силу и упругость, делает их послушными, эластичными, гладкими и блестящими.',
   usage: 'Нанесите небольшое количество масла, предварительно растерев его между ладонями, на чистые подсушенные полотенцем волосы от середины длины до кончиков. Не смывайте. Уложите волосы феном или высушите естественным путём.',
@@ -1481,11 +1444,6 @@ const fallbackProducts = [
   { id: 9051, name: 'Dr.Sorbie Treatment Anti-Aging Shampoo', price: '3500₽', category: 'Шампуни', groupType: 'others', description: 'Питательный шампунь для химически обработанных волос', image: '/images/IMG_4305.JPG' },
   { id: 9052, name: 'Dr.Sorbie Volume Therapy Shampoo', price: '3500₽', category: 'Шампуни', groupType: 'others', description: 'Терапевтический шампунь для тонких и ослабленных волос', image: '/images/IMG_4306.JPG' },
   { id: 9053, name: 'Davines Alchemic Conditioner (Tabacco)', price: '3500₽', category: 'Маски и бальзамы', groupType: 'others', description: 'Питает и сохраняет насыщенность оттенка окрашенных волос', image: '/images/IMG_4294.JPG' },
-{ id: 9055, name: 'Косметичка ручной работы', price: '2200₽', category: 'Аксессуары', groupType: 'others', description: 'Отшита на семейном производстве, идеальна для путешествий', image: '/images/IMG_4310.JPG', colors: [
-  { label: 'Серая', image: '/images/IMG_4310.JPG', composition: 'Из гобелена с подкладкой из хлопка, на молнии.' },
-  { label: 'Бежевая', image: '/images/IMG_4311.JPG', composition: 'Из рогожки с подкладкой из хлопка, на молнии.' },
-] },
-
 ];
 
 // ─────────────────────────────────────────────
@@ -1993,7 +1951,7 @@ const Hero = ({ ready }: { ready: boolean }) => {
 
   const backgroundImage = isMobile 
     ? '/images/photohero2.jpg'
-    : '/images/herii.jpg';
+    : '/images/photohero1.jpg';
 
   const heroColor = '#5C6B5E';
   const heroColorHover = '#4A5A4D';
@@ -2439,6 +2397,11 @@ onMouseEnter={e => (e.currentTarget.style.color = '#4A5A4D')} onMouseLeave={e =>
     </section>
   );
 };
+// Тип товара для карточки: данные из Supabase могут содержать персональные преимущества.
+type ProductWithBenefits = typeof fallbackProducts[0] & {
+  benefits?: string[];
+};
+
 // ─────────────────────────────────────────────
 // PRODUCT MODAL COMPONENT
 // ─────────────────────────────────────────────
@@ -2450,7 +2413,7 @@ const ProductModal = ({
   addToCart, 
   updateQuantity 
 }: { 
-  product: typeof fallbackProducts[0];
+  product: ProductWithBenefits;
   onClose: () => void;
   cart: CartItem[];
   addToCart: (p: { id: number; name: string; price: string; image?: string }) => void;
@@ -2463,7 +2426,6 @@ const ProductModal = ({
   });
 
   const [selectedVolumeIndex, setSelectedVolumeIndex] = useState(0);
-const [selectedColorIndex, setSelectedColorIndex] = useState(0);
   
   // Блокируем скролл фона при открытии модалки
   useEffect(() => {
@@ -2487,21 +2449,11 @@ const [selectedColorIndex, setSelectedColorIndex] = useState(0);
   const compositionText = product.composition || productOverrides[product.id]?.composition || productCategoryInfo[product.category]?.composition || productCategoryInfo['Аксессуары'].composition;
 
   const volumes = product.volumes;
-const colors = product.colors;
-
-const selectedVolume = volumes ? volumes[selectedVolumeIndex] : null;
-const selectedColor = colors ? colors[selectedColorIndex] : null;
-
-const displayImage = selectedColor ? selectedColor.image : product.image;
-const effectiveCompositionText = (selectedColor as any)?.composition || compositionText;
-
-const priceHasFromPrefix = !volumes && typeof product.price === 'string' && product.price.startsWith('от ');
-
+  const selectedVolume = volumes ? volumes[selectedVolumeIndex] : null;
+  const priceHasFromPrefix = !volumes && typeof product.price === 'string' && product.price.startsWith('от ');
 const effectivePrice = selectedVolume ? `${selectedVolume.price}₽` : (priceHasFromPrefix ? product.price.replace('от ', '') : product.price);
-
-const cartItemId = product.id * 100 + (selectedVolume ? selectedVolumeIndex + 1 : 0) * 10 + (selectedColor ? selectedColorIndex + 1 : 0);
-
-const cartItemName = [product.name, selectedVolume?.label, selectedColor?.label].filter(Boolean).join(', ');
+  const cartItemId = selectedVolume ? product.id * 100 + selectedVolumeIndex : product.id;
+  const cartItemName = selectedVolume ? `${product.name}, ${selectedVolume.label}` : product.name;
   
   const cartItem = cart.find(item => item.id === cartItemId);
   const isInCart = !!cartItem;
@@ -2530,19 +2482,19 @@ const cartItemName = [product.name, selectedVolume?.label, selectedColor?.label]
         <div className="hidden md:flex w-full min-h-[600px]">
           {/* Левая часть — фото (50%) — sticky, остаётся на месте при скролле */}
           <div className="w-1/2 relative shrink-0 bg-gradient-to-br from-gray-100 to-gray-200 sticky top-0 self-start h-[90vh]">
-            <img
-  src={displayImage || product.image || '/images/placeholder.jpg'}
-  alt={product.name}
-  className="w-full h-full object-cover"
-/>
+            <img 
+              src={product.image || '/images/placeholder.jpg'} 
+              alt={product.name}
+              className="w-full h-full object-cover"
+            />
           </div>
           {/* Правая часть — контент (50%) */}
           <div className="w-1/2 p-6 lg:p-8">
                         <ProductModalContent 
-                            product={product}
+              product={product}
               marketingText={marketingText}
               usageText={usageText}
-              compositionText={effectiveCompositionText}
+              compositionText={compositionText}
               isInCart={isInCart}
               quantity={quantity}
               blockVisible={blockVisible}
@@ -2552,13 +2504,9 @@ const cartItemName = [product.name, selectedVolume?.label, selectedColor?.label]
               volumes={volumes}
               selectedVolumeIndex={selectedVolumeIndex}
               setSelectedVolumeIndex={setSelectedVolumeIndex}
-              colors={colors}
-selectedColorIndex={selectedColorIndex}
-setSelectedColorIndex={setSelectedColorIndex}
-priceHasFromPrefix={priceHasFromPrefix}
-effectivePrice={effectivePrice}
-cartItemId={cartItemId}
-cartItemName={cartItemName}
+              effectivePrice={effectivePrice}
+              cartItemId={cartItemId}
+              cartItemName={cartItemName}
             />
           </div>
         </div>
@@ -2566,35 +2514,25 @@ cartItemName={cartItemName}
         {/* МОБИЛКА: вертикальный layout */}
         <div className="md:hidden">
           <div className="aspect-square overflow-hidden bg-gradient-to-br from-gray-100 to-gray-200">
-            <img
-  src={displayImage || product.image || '/images/placeholder.jpg'}
-  alt={product.name}
-  className="w-full h-full object-cover"
-/>
+            <img 
+              src={product.image || '/images/placeholder.jpg'} 
+              alt={product.name}
+              className="w-full h-full object-cover"
+            />
           </div>
                     <div className="p-5 pb-6">
             <ProductModalContent
-                product={product}
+              product={product}
               marketingText={marketingText}
               usageText={usageText}
-              compositionText={effectiveCompositionText}
-  isInCart={isInCart}
-  quantity={quantity}
-  blockVisible={blockVisible}
-  addToCart={addToCart}
-  updateQuantity={updateQuantity}
-  onClose={onClose}
-  volumes={volumes}
-  selectedVolumeIndex={selectedVolumeIndex}
-  setSelectedVolumeIndex={setSelectedVolumeIndex}
-  effectivePrice={effectivePrice}
-  priceHasFromPrefix={priceHasFromPrefix}
-  cartItemId={cartItemId}
-  cartItemName={cartItemName}
-  colors={colors}
-  selectedColorIndex={selectedColorIndex}
-  setSelectedColorIndex={setSelectedColorIndex}
-/>
+              compositionText={compositionText}
+              isInCart={isInCart}
+              quantity={quantity}
+              blockVisible={blockVisible}
+              addToCart={addToCart}
+              updateQuantity={updateQuantity}
+              onClose={onClose}
+            />
           </div>
         </div>
       </div>
@@ -2606,11 +2544,9 @@ cartItemName={cartItemName}
 const ProductModalContent = ({ 
   product, marketingText, usageText, compositionText,
   isInCart, quantity, blockVisible, addToCart, updateQuantity, onClose,
-  volumes, selectedVolumeIndex, setSelectedVolumeIndex, effectivePrice,
-  priceHasFromPrefix, cartItemId, cartItemName,
-  colors, selectedColorIndex, setSelectedColorIndex
+  volumes, selectedVolumeIndex, setSelectedVolumeIndex, effectivePrice, cartItemId, cartItemName
 }: {
-  product: typeof fallbackProducts[0];
+  product: ProductWithBenefits;
   marketingText: string;
   usageText: string;
   compositionText: string;
@@ -2620,15 +2556,13 @@ const ProductModalContent = ({
   addToCart: (p: { id: number; name: string; price: string; image?: string }) => void;
   updateQuantity: (id: number, qty: number) => void;
   onClose: () => void;
-  colors?: { label: string; image: string }[];
-selectedColorIndex: number;
-setSelectedColorIndex: (i: number) => void;
+  volumes?: { label: string; price: number }[];
+  selectedVolumeIndex: number;
+  setSelectedVolumeIndex: (i: number) => void;
   effectivePrice: string;
   cartItemId: number;
   cartItemName: string;
-}) => {
-
-  return (
+}) => (
   <>
     <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700 mb-4">
       {product.category}
@@ -2702,21 +2636,21 @@ setSelectedColorIndex: (i: number) => void;
         transition: 'opacity 0.6s ease, transform 0.6s ease'
       }}
     >
-      <h4 className="font-semibold text-gray-800 mb-3">Преимущества:</h4>
-      <ul className="space-y-2">
-        <li className="flex items-start gap-2 text-gray-600 group cursor-default">
-          <Check className="w-5 h-5 text-[#5C6B5E] shrink-0 mt-0.5 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
-          <span className="text-sm transition-colors duration-300 group-hover:text-gray-800">Профессиональное качество</span>
-        </li>
-        <li className="flex items-start gap-2 text-gray-600 group cursor-default">
-          <Check className="w-5 h-5 text-[#5C6B5E] shrink-0 mt-0.5 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
-          <span className="text-sm transition-colors duration-300 group-hover:text-gray-800">Бережный уход за волосами</span>
-        </li>
-        <li className="flex items-start gap-2 text-gray-600 group cursor-default">
-          <Check className="w-5 h-5 text-[#5C6B5E] shrink-0 mt-0.5 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
-          <span className="text-sm transition-colors duration-300 group-hover:text-gray-800">Рекомендовано мастером</span>
-        </li>
-      </ul>
+      {Array.isArray(product.benefits) && product.benefits.length > 0 && (
+        <>
+          <h4 className="font-semibold text-gray-800 mb-3">Преимущества:</h4>
+          <ul className="space-y-2">
+            {product.benefits.map((benefit, index) => (
+              <li key={`${benefit}-${index}`} className="flex items-start gap-2 text-gray-600 group cursor-default">
+                <Check className="w-5 h-5 text-[#5C6B5E] shrink-0 mt-0.5 transition-transform duration-300 group-hover:-translate-y-1 group-hover:scale-110" />
+                <span className="text-sm transition-colors duration-300 group-hover:text-gray-800">
+                  {benefit}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </>
+      )}
     </div>
 
                   {volumes && volumes.length > 1 && (
@@ -2738,32 +2672,6 @@ setSelectedColorIndex: (i: number) => void;
         </div>
       </div>
     )}
-    {colors && colors.length > 1 && (
-  <div className="mb-6">
-    <h4 className="font-semibold text-gray-800 mb-3 text-sm">Цвет:</h4>
-    <div className="flex flex-wrap gap-2">
-      {colors.map((c, i) => (
-        <button
-          key={c.label}
-          onClick={() => setSelectedColorIndex(i)}
-          className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium border-2 transition-all duration-200"
-          style={selectedColorIndex === i
-            ? { backgroundColor: '#5C6B5E', borderColor: '#5C6B5E', color: '#fff' }
-            : { backgroundColor: '#fff', borderColor: '#d4dde6', color: '#4b5563' }}
-        >
-          <span
-            className="w-4 h-4 rounded-full border"
-            style={{
-              backgroundColor: getColorHex(c.label),
-              borderColor: selectedColorIndex === i ? 'rgba(255,255,255,0.6)' : '#d4dde6',
-            }}
-          />
-          {c.label}
-        </button>
-      ))}
-    </div>
-  </div>
-)}
 
     <div className="mt-6">
       <div className="flex flex-col gap-4">
@@ -2848,8 +2756,7 @@ ${cartItemName} — ${effectivePrice}
       </p>
     </div>
   </>
-  );
-};
+);
 const Products = () => {
   const [products, setProducts] = useState(fallbackProducts);
   const [loadingProducts, setLoadingProducts] = useState(true);
@@ -2863,10 +2770,10 @@ const Products = () => {
       .order('id', { ascending: true });
 
     if (!error && data) {
-            const mapped = data.map(p => ({
+      const mapped = data.map(p => ({
         id: p.id,
         name: p.name,
-        price: p.price_prefix ? `от ${p.price}₽` : `${p.price}₽`,
+        price: `${p.price}₽`,
         category: p.category,
         description: p.description,
         image: p.image_url,
@@ -2874,11 +2781,9 @@ const Products = () => {
         marketing: p.marketing,
         usage: p.usage_text,
         composition: p.composition,
-        volumes: p.volumes || undefined,
-        colors: p.colors || undefined,
+        benefits: Array.isArray(p.benefits) ? p.benefits : [],
       }));
-      // Товары из кода (fallbackProducts), которых нет в базе, добавляем к товарам из базы —
-      // страховка на случай, если что-то ещё не перенесено
+      // Товары из кода (fallbackProducts), которых нет в базе, добавляем к товарам из базы
       const dbIds = new Set(mapped.map(p => p.id));
       const codeOnly = fallbackProducts.filter(p => !dbIds.has(p.id));
       setProducts([...mapped, ...codeOnly]);

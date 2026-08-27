@@ -370,6 +370,7 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
   const [error, setError] = useState('');
   const [formTarget, setFormTarget] = useState<any>(null);
   const [search, setSearch] = useState('');
+  const [search, setSearch] = useState('');
 
   // Список категорий, реально встречающихся в базе — используется в форме товара,
   // чтобы не хардкодить категории в коде (пункт 5)

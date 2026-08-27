@@ -705,7 +705,7 @@ const [customBenefit, setCustomBenefit] = useState('');
   const updateColor = (i: number, field: 'label' | 'composition', value: string) => {
     setColors(prev => prev.map((c, idx) => idx === i ? { ...c, [field]: value } : c));
   };
-  const handleColorFileSelect = async (i: number, e: React.ChangeEvent<HTMLInputElement>) => {
+    const handleColorFileSelect = async (i: number, e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (!file) return;
     setUploadingColorIndex(i);
@@ -713,11 +713,6 @@ const [customBenefit, setCustomBenefit] = useState('');
     const url = await uploadImage(file);
     if (url) setColors(prev => prev.map((c, idx) => idx === i ? { ...c, image: url } : c));
     setUploadingColorIndex(null);
-  };
-
-    const { data } = supabase.storage.from('product-images').getPublicUrl(path);
-    handleChange('image_url', data.publicUrl);
-    setUploading(false);
   };
 
   const handleSave = async () => {

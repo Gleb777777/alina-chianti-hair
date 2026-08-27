@@ -1052,33 +1052,37 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId, demoIndex 
       </h3>
       
       {/* Мобильная версия — горизонтальный скролл, карточки увеличены */}
-      <div className="md:hidden">
-        <div
-          className="flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory px-4"
-          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-        >
-          {images.map((img, i) => (
-            <div
-              key={img.src}
-              className="flex-shrink-0 w-72 h-96 rounded-2xl overflow-hidden shadow-lg snap-start"
-              style={{
-                opacity: inView ? 1 : 0,
-                transform: inView ? 'translateX(0)' : 'translateX(-50px)',
-                transition: `opacity 0.6s ease ${groupDelay + i * 0.3}s, transform 0.6s ease ${groupDelay + i * 0.3}s`
-              }}
-            >
-              <img
-                src={img.src}
-                alt={img.label}
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
-                <p className="text-white font-semibold text-sm">{img.label}</p>
-              </div>
-            </div>
-          ))}
+      {/* Мобильная версия — горизонтальный скролл, карточки увеличены */}
+<div className="md:hidden">
+  <div
+    className="flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory px-4"
+    style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+  >
+    {images.map((img, i) => (
+      <div
+        key={img.src}
+        className="flex-shrink-0 w-72 h-96 rounded-2xl overflow-hidden shadow-lg snap-start"
+        style={{
+          opacity: inView ? 1 : 0,
+          transform: inView ? 'translateX(0)' : 'translateX(-50px)',
+          transition: `opacity 0.6s ease ${groupDelay + i * 0.3}s, transform 0.6s ease ${groupDelay + i * 0.3}s`
+        }}
+      >
+        <img
+          src={img.src}
+          alt={img.label}
+          loading="eager"
+          fetchPriority={i === 0 ? 'high' : 'auto'}
+          decoding="async"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
+          <p className="text-white font-semibold text-sm">{img.label}</p>
         </div>
       </div>
+    ))}
+  </div>
+</div>
       
       {/* Десктопная версия — карусель, карточки крупнее и с меньшим нахлёстом */}
       <div className="hidden md:block relative h-80 w-full">
@@ -3011,38 +3015,19 @@ const Products = () => {
             {openGroups.mine && (
               <div className="px-6 pb-5 animate-slide-up">
                 {/* Подкатегории */}
-                <div className="grid grid-cols-2 gap-3 mb-6 md:flex md:flex-wrap md:gap-2">
-  {myCategories.map((cat) => {
-    const isWide =
-      cat === 'Все' ||
-      cat === 'Масла и уход' ||
-      cat === 'Дополнительно';
-
-    return (
-      <button
-        key={cat}
-        onClick={() => setActiveCategory(cat)}
-        className={`px-5 py-3 rounded-full text-sm md:text-base font-medium transition-all duration-300 ${
-          isWide ? 'col-span-2 md:col-span-1' : 'col-span-1'
-        }`}
-        style={
-          activeCategory === cat
-            ? {
-                backgroundColor: '#5C6B5E',
-                color: '#fff',
-                boxShadow: '0 4px 14px rgba(92,107,94,0.22)',
-              }
-            : {
-                backgroundColor: '#fff',
-                color: '#6b7280',
-                border: '1px solid #e5e7eb',
-              }
-        }
-      >
-        {cat}
-      </button>
-    );
-  })}
+                <div className="flex flex-wrap gap-2 mb-5">
+  {otherCategories.map(cat => (
+    <button
+      key={cat}
+      onClick={() => setActiveCategory(cat)}
+      className="px-4 py-2 rounded-full text-sm font-medium transition-all duration-300"
+      style={activeCategory === cat
+        ? { backgroundColor: '#5C6B5E', color: '#fff', boxShadow: '0 4px 14px rgba(92,107,94,0.3)' }
+        : { backgroundColor: '#fff', color: '#6b7280', border: '1px solid #e5e7eb' }}
+    >
+      {cat}
+    </button>
+  ))}
 </div>
                 
                 {/* Товары */}
@@ -3086,27 +3071,15 @@ const Products = () => {
             {openGroups.others && (
               <div className="px-6 pb-5 animate-slide-up">
                 {/* Подкатегории */}
-                <div className="grid grid-cols-2 gap-3 mb-5 md:flex md:flex-wrap md:gap-2">
-  {otherCategories.map(cat => (
+                <div className="flex flex-wrap gap-2 mb-5">
+  {myCategories.map(cat => (
     <button
       key={cat}
       onClick={() => setActiveCategory(cat)}
-      className={`px-4 py-3 rounded-full text-sm md:text-base font-medium transition-all duration-300 ${
-        cat === 'Все' || cat === 'Косметички' ? 'col-span-2 md:col-span-auto' : ''
-      }`}
-      style={
-        activeCategory === cat
-          ? {
-              backgroundColor: '#5C6B5E',
-              color: '#fff',
-              boxShadow: '0 4px 14px rgba(92,107,94,0.3)',
-            }
-          : {
-              backgroundColor: '#fff',
-              color: '#6b7280',
-              border: '1px solid #e5e7eb',
-            }
-      }
+      className="px-4 py-2 rounded-full text-sm font-medium transition-all duration-300"
+      style={activeCategory === cat
+        ? { backgroundColor: '#5C6B5E', color: '#fff', boxShadow: '0 4px 14px rgba(92,107,94,0.3)' }
+        : { backgroundColor: '#fff', color: '#6b7280', border: '1px solid #e5e7eb' }}
     >
       {cat}
     </button>

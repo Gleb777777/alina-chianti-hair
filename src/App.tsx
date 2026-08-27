@@ -3011,31 +3011,38 @@ const Products = () => {
             {openGroups.mine && (
               <div className="px-6 pb-5 animate-slide-up">
                 {/* Подкатегории */}
-                <div className="grid grid-cols-2 gap-3 mb-5 md:flex md:flex-wrap md:gap-2">
-  {myCategories.map((cat) => (
-    <button
-      key={cat}
-      onClick={() => setActiveCategory(cat)}
-      className={`px-4 py-3 rounded-full text-sm md:text-base font-medium transition-all duration-300 ${
-        cat === 'Все' || cat === 'Дополнительно' ? 'col-span-2 md:col-span-auto' : ''
-      }`}
-      style={
-        activeCategory === cat
-          ? {
-              backgroundColor: '#5C6B5E',
-              color: '#fff',
-              boxShadow: '0 4px 14px rgba(92,107,94,0.3)',
-            }
-          : {
-              backgroundColor: '#fff',
-              color: '#6b7280',
-              border: '1px solid #e5e7eb',
-            }
-      }
-    >
-      {cat}
-    </button>
-  ))}
+                <div className="grid grid-cols-2 gap-3 mb-6 md:flex md:flex-wrap md:gap-2">
+  {myCategories.map((cat) => {
+    const isWide =
+      cat === 'Все' ||
+      cat === 'Масла и уход' ||
+      cat === 'Дополнительно';
+
+    return (
+      <button
+        key={cat}
+        onClick={() => setActiveCategory(cat)}
+        className={`px-5 py-3 rounded-full text-sm md:text-base font-medium transition-all duration-300 ${
+          isWide ? 'col-span-2 md:col-span-1' : 'col-span-1'
+        }`}
+        style={
+          activeCategory === cat
+            ? {
+                backgroundColor: '#5C6B5E',
+                color: '#fff',
+                boxShadow: '0 4px 14px rgba(92,107,94,0.22)',
+              }
+            : {
+                backgroundColor: '#fff',
+                color: '#6b7280',
+                border: '1px solid #e5e7eb',
+              }
+        }
+      >
+        {cat}
+      </button>
+    );
+  })}
 </div>
                 
                 {/* Товары */}

@@ -857,14 +857,7 @@ const [customBenefit, setCustomBenefit] = useState('');
             В наличии
           </label>
         </div>
-        </div>
 
-        <div style={fieldWrap}>
-          <label style={labelStyle}>Категория</label>
-          <select style={inputStyle} value={form.category} onChange={e => handleChange('category', e.target.value)}>
-            {CATEGORY_OPTIONS.map(cat => <option key={cat} value={cat}>{cat}</option>)}
-          </select>
-        </div>
 
         <div style={fieldWrap}>
           <label style={labelStyle}>Короткое описание (на карточке)</label>
@@ -884,6 +877,93 @@ const [customBenefit, setCustomBenefit] = useState('');
                 <div style={fieldWrap}>
           <label style={labelStyle}>Состав</label>
           <textarea style={{ ...inputStyle, minHeight: 60 }} value={form.composition} onChange={e => handleChange('composition', e.target.value)} />
+        </div>
+
+        <div style={fieldWrap}>
+          <label style={labelStyle}>Преимущества</label>
+          <div style={{
+            display: 'flex',
+            flexWrap: 'wrap',
+            gap: 7,
+            padding: 10,
+            border: '1px solid #e5e5e5',
+            borderRadius: 6,
+            background: '#fafafa',
+            maxHeight: 230,
+            overflowY: 'auto'
+          }}>
+            {BENEFIT_OPTIONS.map(benefit => {
+              const selected = form.benefits.includes(benefit);
+              return (
+                <button
+                  key={benefit}
+                  type="button"
+                  onClick={() => toggleBenefit(benefit)}
+                  style={{
+                    padding: '6px 10px',
+                    borderRadius: 999,
+                    border: selected ? '1px solid #5C6B5E' : '1px solid #d9d9d9',
+                    background: selected ? 'rgba(92,107,94,0.10)' : '#fff',
+                    color: selected ? '#5C6B5E' : '#555',
+                    fontSize: 12,
+                    cursor: 'pointer',
+                    lineHeight: 1.2
+                  }}
+                >
+                  {benefit}
+                </button>
+              );
+            })}
+          </div>
+
+          <div style={{ display: 'flex', gap: 8, marginTop: 8 }}>
+            <input
+              style={{ ...inputStyle, flex: 1 }}
+              placeholder="Своё преимущество"
+              value={customBenefit}
+              onChange={e => setCustomBenefit(e.target.value)}
+              onKeyDown={e => {
+                if (e.key === 'Enter') {
+                  e.preventDefault();
+                  addCustomBenefit();
+                }
+              }}
+            />
+            <button
+              type="button"
+              onClick={addCustomBenefit}
+              style={{ padding: '8px 12px', background: '#eee', border: 'none', borderRadius: 4, cursor: 'pointer', fontSize: 13 }}
+            >
+              + Добавить
+            </button>
+          </div>
+
+          {form.benefits.length > 0 && (
+            <div style={{ marginTop: 8, display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+              {form.benefits.map((benefit: string) => (
+                <button
+                  key={benefit}
+                  type="button"
+                  onClick={() => removeBenefit(benefit)}
+                  title="Удалить преимущество"
+                  style={{
+                    padding: '5px 9px',
+                    borderRadius: 999,
+                    border: '1px solid #5C6B5E',
+                    background: '#5C6B5E',
+                    color: '#fff',
+                    fontSize: 12,
+                    cursor: 'pointer'
+                  }}
+                >
+                  {benefit} ×
+                </button>
+              ))}
+            </div>
+          )}
+          <p style={{ fontSize: 11, color: '#888', marginTop: 6, marginBottom: 0 }}>
+            Нажмите на варианты выше, чтобы выбрать преимущества для этого товара.
+          </p>
         </div>
 
         <div style={fieldWrap}>

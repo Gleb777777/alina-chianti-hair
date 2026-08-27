@@ -382,15 +382,7 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [formTarget, setFormTarget] = useState<any>(null);
-  const [search, setSearch] = useState('');
-
-  // Список категорий, реально встречающихся в базе — используется в форме товара,
-  // чтобы не хардкодить категории в коде (пункт 5)
-  const existingCategories = Array.from(new Set(products.map(p => p.category))).sort();
-
-  const filteredProducts = products.filter(p =>
-    p.name.toLowerCase().includes(search.toLowerCase())
-  );
+    const [search, setSearch] = useState('');
 
   const deleteProduct = async (id: number, name: string) => {
   const confirmed = window.confirm(`Удалить товар «${name}»? Это действие нельзя отменить.`);

@@ -2864,7 +2864,6 @@ ${cartItemName} — ${effectivePrice}
 const Products = () => {
   const [products, setProducts] = useState(fallbackProducts);
   const [loadingProducts, setLoadingProducts] = useState(true);
-
   useEffect(() => {
   const loadProducts = async () => {
     const { data, error } = await supabase
@@ -2872,7 +2871,6 @@ const Products = () => {
       .select('*')
       .eq('visible', true)
       .order('id', { ascending: true });
-
     if (!error && data) {
             const mapped = data.map(p => ({
   id: p.id,
@@ -2895,53 +2893,42 @@ const Products = () => {
     }
     setLoadingProducts(false);
   };
-
   loadProducts();
 }, []);
-
   const [selectedProduct, setSelectedProduct] = useState<typeof fallbackProducts[0] | null>(null);
   const { cart, addToCart, updateQuantity } = useCart();
   const { ref, inView } = useInView(0.1);
-  
   // Состояние для аккордеонов
   const [openGroups, setOpenGroups] = useState({
   mine: false,
   others: false
 });
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
-  
   // Свои товары (аксессуары ручной работы) — теперь по полю groupType из базы
   const myProducts = products.filter(p => p.groupType === 'mine');
-  
   // Другие бренды (профессиональная косметика)
   const otherProducts = products.filter(p => p.groupType === 'others');
-  
   // Подкатегории для "Моя косметика"
   const myCategories = ['Все', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Дополнительно'];
-  
   // Подкатегории для "Другие бренды"
   const otherCategories = ['Все', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Косметички'];
-  
   // Фильтрация
   const getFilteredProducts = (group: 'mine' | 'others', category: string) => {
     const base = group === 'mine' ? myProducts : otherProducts;
     if (category === 'Все') return base;
     return base.filter(p => p.category === category);
   };
-
   const handleGroupToggle = (group: 'mine' | 'others') => {
   setOpenGroups(prev => ({
     ...prev,
     [group]: !prev[group]
   }));
-  
   // Сбрасываем категорию при открытии
   if (!openGroups[group]) {
     if (group === 'mine') setActiveCategory('Все');
     else setActiveCategory('Все');
   }
 };
-
   return (
     <section id="products" className="py-24 md:py-36 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2952,7 +2939,6 @@ const Products = () => {
             noWrap={true}
           />
         </div>
-
         {/* Бегущая строка */}
         <div className="relative mb-12 overflow-hidden">
           <div className="flex whitespace-nowrap">
@@ -2986,12 +2972,10 @@ const Products = () => {
           <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-gray-50 to-transparent pointer-events-none" />
 <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-gray-50 to-transparent pointer-events-none" />
         </div>
-
-        {/* Две большие плашки-аккордеоны */}
         {/* Две большие плашки-аккордеоны */}
 <div className="max-w-6xl mx-auto space-y-4 mb-12">
           {/* Моя косметика */}
-                    <div className="bg-white rounded-2xl border-2 overflow-hidden transition-all duration-300"
+          <div className="bg-white rounded-2xl border-2 overflow-hidden transition-all duration-300"
             style={{ borderColor: openGroups.mine ? '#5C6B5E' : '#d4dde6' }}>
             <button
               onClick={() => handleGroupToggle('mine')}
@@ -3011,14 +2995,14 @@ const Products = () => {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>
             </button>
-            
-            <div className="grid grid-cols-2 gap-3 mb-5 md:flex md:flex-wrap md:gap-2">
-  {otherCategories.map(cat => {
+            {openGroups.mine && (
+            <div className="p-6 pt-0">
+              <div className="grid grid-cols-2 gap-3 mb-5 md:flex md:flex-wrap md:gap-2">
+  {myCategories.map(cat => {
     const isWide =
       cat === 'Все' ||
       cat === 'Масла и уход' ||
       cat === 'Косметички';
-
     return (
       <button
         key={cat}
@@ -3037,7 +3021,6 @@ const Products = () => {
     );
   })}
 </div>
-                
                 {/* Товары */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
   {getFilteredProducts('mine', activeCategory || 'Все').map((product, i) => (
@@ -3050,12 +3033,11 @@ const Products = () => {
     />
   ))}
 </div>
-              </div>
+            </div>
             )}
           </div>
-
           {/* Другие бренды */}
-                    <div className="bg-white rounded-2xl border-2 overflow-hidden transition-all duration-300"
+          <div className="bg-white rounded-2xl border-2 overflow-hidden transition-all duration-300"
             style={{ borderColor: openGroups.others ? '#5C6B5E' : '#d4dde6' }}>
             <button
               onClick={() => handleGroupToggle('others')}
@@ -3075,14 +3057,14 @@ const Products = () => {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>
             </button>
-            
-            <div className="grid grid-cols-2 gap-3 mb-5 md:flex md:flex-wrap md:gap-2">
+            {openGroups.others && (
+            <div className="p-6 pt-0">
+              <div className="grid grid-cols-2 gap-3 mb-5 md:flex md:flex-wrap md:gap-2">
   {otherCategories.map(cat => {
     const isWide =
       cat === 'Все' ||
       cat === 'Масла и уход' ||
       cat === 'Косметички';
-
     return (
       <button
         key={cat}
@@ -3101,7 +3083,6 @@ const Products = () => {
     );
   })}
 </div>
-                
                 {/* Товары */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
   {getFilteredProducts('others', activeCategory || 'Все').map((product, i) => (
@@ -3114,10 +3095,10 @@ const Products = () => {
     />
   ))}
 </div>
-              </div>
+            </div>
             )}
           </div>
-
+        </div>
         <div className="text-center mt-12 md:mt-16">
           <p className="text-gray-500 text-sm md:text-base mb-6">
             Не нашли нужное? Напишите мне — помогу подобрать!
@@ -3141,7 +3122,6 @@ const Products = () => {
             Нажимая на кнопку, вы даете согласие на обработку персональных данных
           </p>
         </div>
-
       {selectedProduct && (
         <ProductModal 
           product={selectedProduct}

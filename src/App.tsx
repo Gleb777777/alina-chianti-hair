@@ -3504,17 +3504,28 @@ function App() {
   // Ждём загрузки главной фотографии Hero,
   // чтобы пользователь не видел белый фон до появления изображения
   useEffect(() => {
-    const heroImage = window.innerWidth < 768
-      ? '/images/photohero2.jpg'
-      : '/images/herii.jpg';
+  const startTime = Date.now();
 
-    const img = new Image();
+  const heroImage = window.innerWidth < 768
+    ? '/images/photohero2.jpg'
+    : '/images/herii.jpg';
 
-    img.onload = () => setLoading(false);
-    img.onerror = () => setLoading(false);
+  const img = new Image();
 
-    img.src = heroImage;
-  }, []);
+  const finishLoading = () => {
+    const elapsed = Date.now() - startTime;
+    const remaining = Math.max(0, 2000 - elapsed);
+
+    setTimeout(() => {
+      setLoading(false);
+    }, remaining);
+  };
+
+  img.onload = finishLoading;
+  img.onerror = finishLoading;
+
+  img.src = heroImage;
+}, []);
 
   // Если адрес /admin — показываем панель управления вместо обычного сайта
   if (window.location.pathname === '/admin') {

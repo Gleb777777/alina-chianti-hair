@@ -2999,9 +2999,10 @@ const Products = () => {
             <div className="p-6 pt-0">
               <div className="grid grid-cols-2 gap-3 mb-5 md:flex md:flex-wrap md:gap-2">
   {myCategories.map(cat => {
-        const isWide =
+    const isWide =
       cat === 'Все' ||
-      cat === 'Косметички';
+      cat === 'Масла и уход' ||
+      cat === 'Дополнительно';
 
     return (
       <button

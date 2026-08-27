@@ -3141,7 +3141,6 @@ const Products = () => {
             Нажимая на кнопку, вы даете согласие на обработку персональных данных
           </p>
         </div>
-      </div>
 
       {selectedProduct && (
         <ProductModal 

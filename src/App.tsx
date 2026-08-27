@@ -3117,7 +3117,6 @@ const Products = () => {
               </div>
             )}
           </div>
-        </div>
 
         <div className="text-center mt-12 md:mt-16">
           <p className="text-gray-500 text-sm md:text-base mb-6">

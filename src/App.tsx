@@ -1161,17 +1161,14 @@ const Preloader = ({ onFinish }: { onFinish: () => void }) => {
   const [leaving, setLeaving] = useState(false);
 
   useEffect(() => {
-    // Минимальное время показа, чтобы анимация всегда успевала доиграть красиво
-    const minTimer = setTimeout(() => setLeaving(true), 2600);
+  const minTimer = setTimeout(() => setLeaving(true), 1400);
+  const maxTimer = setTimeout(() => setLeaving(true), 6000);
 
-    // На случай медленной загрузки — не держим экран дольше 4с
-    const maxTimer = setTimeout(() => setLeaving(true), 5000);
-
-    return () => {
-      clearTimeout(minTimer);
-      clearTimeout(maxTimer);
-    };
-  }, []);
+  return () => {
+    clearTimeout(minTimer);
+    clearTimeout(maxTimer);
+  };
+}, []);
 
   useEffect(() => {
     if (!leaving) return;
@@ -1972,7 +1969,9 @@ const Header = () => {
 
 const Hero = ({ ready }: { ready: boolean }) => {
   const [scrollY, setScrollY] = useState(0);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== 'undefined' && window.innerWidth < 768
+  );
 
   useEffect(() => {
     const checkMobile = () => {
@@ -2000,13 +1999,21 @@ const Hero = ({ ready }: { ready: boolean }) => {
 
   return (
     <section className="relative min-h-screen flex overflow-hidden">
-      <div className="absolute inset-0 z-0 will-change-transform"
-  style={{ 
-    backgroundImage: `url('${backgroundImage}')`,
-    backgroundSize: 'cover', 
-    backgroundPosition: 'center', 
-    transform: `translateY(${scrollY * 0.3}px)` 
-  }}>
+      <div
+  className="absolute inset-0 z-0 will-change-transform overflow-hidden"
+  style={{
+    transform: `translateY(${scrollY * 0.3}px)`
+  }}
+>
+  <img
+    src={backgroundImage}
+    alt=""
+    fetchPriority="high"
+    loading="eager"
+    decoding="async"
+    className="absolute inset-0 w-full h-full object-cover"
+  />
+
   <div className="absolute inset-0 bg-gradient-to-r from-gray-50/98 via-gray-50/92 to-gray-50/50" />
   {/* Локальное затемнение именно под заголовком — усиливает контраст зелёных слов */}
   <div
@@ -3490,6 +3497,21 @@ function App() {
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [loading, setLoading] = useState(true);
 
+  // Ждём загрузки главной фотографии Hero,
+  // чтобы пользователь не видел белый фон до появления изображения
+  useEffect(() => {
+    const heroImage = window.innerWidth < 768
+      ? '/images/photohero2.jpg'
+      : '/images/herii.jpg';
+
+    const img = new Image();
+
+    img.onload = () => setLoading(false);
+    img.onerror = () => setLoading(false);
+
+    img.src = heroImage;
+  }, []);
+
   // Если адрес /admin — показываем панель управления вместо обычного сайта
   if (window.location.pathname === '/admin') {
     return <AdminPage />;
@@ -3498,10 +3520,15 @@ function App() {
   return (
     <CartProvider>
       <style>{globalStyles}</style>
-      {loading && <Preloader onFinish={() => setLoading(false)} />}
-                  <div className="bg-white min-h-screen font-sans">
+
+      {loading && (
+        <Preloader onFinish={() => setLoading(false)} />
+      )}
+
+      <div className="bg-white min-h-screen font-sans">
         <Header />
         <PromoBanner ready={!loading} />
+
         <main>
           <Hero ready={!loading} />
           <About />
@@ -3512,8 +3539,13 @@ function App() {
           <Testimonials />
           <Contact />
         </main>
+
         <Footer onOpenPrivacy={() => setPrivacyOpen(true)} />
-        <PrivacyModal isOpen={privacyOpen} onClose={() => setPrivacyOpen(false)} />
+
+        <PrivacyModal
+          isOpen={privacyOpen}
+          onClose={() => setPrivacyOpen(false)}
+        />
       </div>
     </CartProvider>
   );

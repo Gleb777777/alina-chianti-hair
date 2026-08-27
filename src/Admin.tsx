@@ -436,6 +436,20 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
     }
   };
   
+const toggleInStock = async (id: number, currentInStock: boolean) => {
+  setProducts(prev => prev.map(p => p.id === id ? { ...p, in_stock: !currentInStock } : p));
+
+  const { error } = await supabase
+    .from('products')
+    .update({ in_stock: !currentInStock })
+    .eq('id', id);
+
+  if (error) {
+    alert('Не удалось изменить наличие: ' + error.message);
+    loadProducts();
+  }
+};
+  
 
 
       const searchedProducts = products.filter(p =>

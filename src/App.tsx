@@ -3118,10 +3118,11 @@ const Products = () => {
 >
   Получить консультацию
 </button>
-          <p className="text-[10px] text-gray-400 text-center mt-3 max-w-xs mx-auto">
+                    <p className="text-[10px] text-gray-400 text-center mt-3 max-w-xs mx-auto">
             Нажимая на кнопку, вы даете согласие на обработку персональных данных
           </p>
         </div>
+      </div>
       {selectedProduct && (
         <ProductModal 
           product={selectedProduct}

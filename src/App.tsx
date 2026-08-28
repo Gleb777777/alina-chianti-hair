@@ -81,6 +81,21 @@ const globalStyles = `
     100% { transform: scale(1) rotate(0deg); }
   }
   @keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+  position: relative;
+  overscroll-behavior-x: none;
+}
+
+#root {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+* {
+  touch-action: pan-y;
+}
 `;
 
 
@@ -1161,18 +1176,30 @@ const RippleButton = ({ children, href, className = '', ...props }: { children: 
 // PRELOADER — кольцо роста
 // ─────────────────────────────────────────────
 
-const Preloader = ({ onFinish }: { onFinish: () => void }) => {
+const Preloader = ({ ready, onFinish }: { ready: boolean; onFinish: () => void }) => {
   const [leaving, setLeaving] = useState(false);
+  const [minTimeElapsed, setMinTimeElapsed] = useState(false);
 
   useEffect(() => {
-  const minTimer = setTimeout(() => setLeaving(true), 1400);
-  const maxTimer = setTimeout(() => setLeaving(true), 6000);
+  // Эстетический минимум — чтобы кольцо и логотип успели доиграть анимацию,
+  // даже если фото загрузилось мгновенно
+  const minTimer = setTimeout(() => setMinTimeElapsed(true), 1400);
+  // Аварийный потолок — если фото по какой-то причине никогда не загрузится,
+  // не держим пользователя перед белым экраном вечно
+  const maxTimer = setTimeout(() => setLeaving(true), 8000);
 
   return () => {
     clearTimeout(minTimer);
     clearTimeout(maxTimer);
   };
 }, []);
+
+  useEffect(() => {
+  // Уходим, только когда и фото реально готово, и прошёл минимум времени
+  if (ready && minTimeElapsed) {
+    setLeaving(true);
+  }
+}, [ready, minTimeElapsed]);
 
   useEffect(() => {
     if (!leaving) return;
@@ -3506,30 +3533,18 @@ backgroundColor = '#5C6B5E',
 function App() {
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [heroReady, setHeroReady] = useState(false);
 
-  // Ждём загрузки главной фотографии Hero,
-  // чтобы пользователь не видел белый фон до появления изображения
+  // Реально грузим главную фотографию Hero — прелоадер погаснет
+  // только когда она точно готова (см. Preloader.ready ниже)
   useEffect(() => {
-  const startTime = Date.now();
-
   const heroImage = window.innerWidth < 768
     ? '/images/photohero2.jpg'
     : '/images/herii.jpg';
 
   const img = new Image();
-
-  const finishLoading = () => {
-    const elapsed = Date.now() - startTime;
-    const remaining = Math.max(0, 2000 - elapsed);
-
-    setTimeout(() => {
-      setLoading(false);
-    }, remaining);
-  };
-
-  img.onload = finishLoading;
-  img.onerror = finishLoading;
-
+  img.onload = () => setHeroReady(true);
+  img.onerror = () => setHeroReady(true); // не блокируем сайт, если фото недоступно
   img.src = heroImage;
 }, []);
 
@@ -3542,8 +3557,8 @@ function App() {
     <CartProvider>
       <style>{globalStyles}</style>
 
-      {loading && (
-        <Preloader onFinish={() => setLoading(false)} />
+            {loading && (
+        <Preloader ready={heroReady} onFinish={() => setLoading(false)} />
       )}
 
       <div className="bg-white min-h-screen font-sans">

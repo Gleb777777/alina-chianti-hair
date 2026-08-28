@@ -96,6 +96,10 @@ const globalStyles = `
 * {
   touch-action: pan-y;
 }
+
+.hscroll-carousel {
+  touch-action: pan-x pan-y;
+}
 `;
 
 
@@ -1070,7 +1074,7 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId, demoIndex 
       {/* Мобильная версия — горизонтальный скролл, карточки увеличены */}
 <div className="md:hidden">
   <div
-    className="flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory px-4"
+    className="hscroll-carousel flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory px-4"
     style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
   >
     {images.map((img, i) => (

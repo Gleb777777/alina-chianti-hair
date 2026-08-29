@@ -1184,17 +1184,13 @@ const Preloader = ({ ready, onFinish }: { ready: boolean; onFinish: () => void }
   const [leaving, setLeaving] = useState(false);
   const [minTimeElapsed, setMinTimeElapsed] = useState(false);
 
-  useEffect(() => {
+    useEffect(() => {
   // Эстетический минимум — чтобы кольцо и логотип успели доиграть анимацию,
   // даже если фото загрузилось мгновенно
   const minTimer = setTimeout(() => setMinTimeElapsed(true), 1400);
-  // Аварийный потолок — если фото по какой-то причине никогда не загрузится,
-  // не держим пользователя перед белым экраном вечно
-  const maxTimer = setTimeout(() => setLeaving(true), 8000);
 
   return () => {
     clearTimeout(minTimer);
-    clearTimeout(maxTimer);
   };
 }, []);
 

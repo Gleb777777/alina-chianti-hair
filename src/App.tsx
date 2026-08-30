@@ -2899,7 +2899,7 @@ const Products = () => {
       .eq('visible', true)
       .order('id', { ascending: true });
     if (!error && data) {
-            const mapped = data.map(p => ({
+                        const mapped = data.map(p => ({
   id: p.id,
   name: p.name,
   price: `${p.price}₽`,
@@ -2911,6 +2911,8 @@ const Products = () => {
   usage: p.usage_text,
   composition: p.composition,
   benefits: Array.isArray(p.benefits) ? p.benefits : [],
+  volumes: Array.isArray(p.volumes) && p.volumes.length > 0 ? p.volumes : undefined,
+  colors: Array.isArray(p.colors) && p.colors.length > 0 ? p.colors : undefined,
 }));
       // Товары из кода (fallbackProducts), которых нет в базе, добавляем к товарам из базы —
       // страховка на случай, если что-то ещё не перенесено

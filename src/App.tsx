@@ -974,7 +974,7 @@ const StackedSection = ({ testimonials, inView }: { testimonials: { text: string
     <div
       ref={containerRef}
       className="relative"
-            style={{ minHeight: `calc(100vh + ${testimonials.length * 70}px)` }}
+            style={{ minHeight: `calc(100vh + ${testimonials.length * 35}px)` }}
     >
       {testimonials.map((t, i) => {
         const step = 0.85 / testimonials.length;
@@ -3210,7 +3210,7 @@ const Testimonials = () => {
     </div>
     <div ref={ref}><StackedSection testimonials={testimonials} inView={inView} /></div>
     
-    <div className="mt-12 text-center">
+    <div className="mt-4 text-center">
       <p className="text-gray-400 text-sm italic max-w-xl mx-auto">{'Ваши отзывы — это то, что вдохновляет меня становиться лучше каждый день. Спасибо за доверие!'}</p>
     </div>
   </div>

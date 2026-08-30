@@ -970,12 +970,8 @@ const StackedSection = ({ testimonials, inView }: { testimonials: { text: string
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
   
-    return (
-    <div
-      ref={containerRef}
-      className="relative"
-      style={{ minHeight: `${testimonials.length * 200 + 500}px` }}
-    >
+  return (
+    <div ref={containerRef} className="relative min-h-[600px] md:min-h-[500px]">
       {testimonials.map((t, i) => {
         const p = Math.max(0, Math.min(1, scrollProgress - i * 0.15));
         

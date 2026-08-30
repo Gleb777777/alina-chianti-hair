@@ -3352,7 +3352,7 @@ const Footer = ({ onOpenPrivacy }: { onOpenPrivacy: () => void }) => (
         </a>
 
         <p className="text-gray-400 text-sm mb-8 max-w-xs">
-          Студия красоты и авторская линия ухода за волосами
+          Студия красоты и авторская линия косметики
         </p>
 
         {/* Соцсети */}

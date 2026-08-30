@@ -1506,6 +1506,8 @@ const fallbackProducts = [
   { id: 9041, name: 'НейроФлора Защитный спрей', price: '2200₽', category: 'Спреи и стайлинг', groupType: 'mine', description: 'Питает волосы и облегчает укладку', image: '/images/4230.JPG', volumes: [{ label: '150мл', price: 2200 }] },
   { id: 9042, name: 'Мыло ручной работы', price: '3600₽', category: 'Дополнительно', groupType: 'mine', description: 'Натуральное мыло в фирменной упаковке', image: '/images/4235.JPG' },
   { id: 9054, name: 'Подарочный сертификат', price: 'от 2000₽', category: 'Дополнительно', groupType: 'mine', description: 'Ключ к идеальному уходу — на любую сумму', image: '/images/4-13.jpg' },
+  { id: 9055, name: 'Косметичка ручной работы (серая)', price: '2200₽', category: 'Аксессуары', groupType: 'mine', description: 'Отшита на семейном производстве, идеальна для путешествий', image: '/images/IMG_4310.JPG' },
+  { id: 9056, name: 'Косметичка ручной работы (бежевая)', price: '2200₽', category: 'Аксессуары', groupType: 'mine', description: 'Отшита на семейном производстве, идеальна для путешествий', image: '/images/IMG_4311.JPG' },
 
   // НОВЫЕ ТОВАРЫ — другие бренды
   { id: 9043, name: 'Moroccanoil Treatment Original', price: '2500₽', category: 'Масла и уход', groupType: 'others', description: 'Культовое масло для восстановления и блеска волос', image: '/images/IMG_4299.JPG', volumes: [{ label: '25мл', price: 2500 }, { label: '100мл', price: 4000 }] },
@@ -1519,8 +1521,6 @@ const fallbackProducts = [
   { id: 9051, name: 'Dr.Sorbie Treatment Anti-Aging Shampoo', price: '3500₽', category: 'Шампуни', groupType: 'others', description: 'Питательный шампунь для химически обработанных волос', image: '/images/IMG_4305.JPG' },
   { id: 9052, name: 'Dr.Sorbie Volume Therapy Shampoo', price: '3500₽', category: 'Шампуни', groupType: 'others', description: 'Терапевтический шампунь для тонких и ослабленных волос', image: '/images/IMG_4306.JPG' },
   { id: 9053, name: 'Davines Alchemic Conditioner (Tabacco)', price: '3500₽', category: 'Маски и бальзамы', groupType: 'others', description: 'Питает и сохраняет насыщенность оттенка окрашенных волос', image: '/images/IMG_4294.JPG' },
-{ id: 9055, name: 'Косметичка ручной работы (серая)', price: '2200₽', category: 'Аксессуары', groupType: 'mine', description: 'Отшита на семейном производстве, идеальна для путешествий', image: '/images/IMG_4310.JPG' },
-{ id: 9056, name: 'Косметичка ручной работы (бежевая)', price: '2200₽', category: 'Аксессуары', groupType: 'mine', description: 'Отшита на семейном производстве, идеальна для путешествий', image: '/images/IMG_4311.JPG' },
 
 ];
 

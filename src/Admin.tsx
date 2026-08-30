@@ -331,15 +331,16 @@ const ProductGroupSection = ({
             key={p.id}
             style={{
               display: 'flex',
+              flexWrap: 'wrap',
               alignItems: 'center',
-              gap: 12,
+              gap: 10,
               padding: 12,
               borderBottom: i < products.length - 1 ? '1px solid #eee' : 'none',
               background: p.visible ? '#fff' : '#fafafa',
               opacity: p.visible ? 1 : 0.55,
             }}
           >
-                        <div style={{ display: 'flex', flexDirection: 'column', gap: 2, flexShrink: 0 }}>
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 2, flexShrink: 0 }}>
               <button
                 onClick={() => onMove(p.id, 'up')}
                 disabled={i === 0}
@@ -355,46 +356,51 @@ const ProductGroupSection = ({
                 ▼
               </button>
             </div>
+
             <img
               src={p.image_url}
               alt={p.name}
               style={{ width: 48, height: 48, objectFit: 'cover', borderRadius: 4, flexShrink: 0, background: '#f0f0f0' }}
             />
-                        <div style={{ flex: 1, minWidth: 0 }}>
+
+            <div style={{ flex: '1 1 180px', minWidth: 140 }}>
               <div style={{ fontWeight: 500, fontSize: 14 }}>{p.name}</div>
               <div style={{ fontSize: 12, color: '#888' }}>
                 {p.category} · {p.price}₽
                 {p.old_price && <span style={{ textDecoration: 'line-through', marginLeft: 4 }}>{p.old_price}₽</span>}
               </div>
             </div>
-            <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, cursor: 'pointer', whiteSpace: 'nowrap' }}>
-              <input
-                type="checkbox"
-                checked={p.visible}
-                onChange={() => onToggleVisible(p.id, p.visible)}
-              />
-              {p.visible ? 'Показывается' : 'Скрыт'}
-            </label>
-            <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, cursor: 'pointer', whiteSpace: 'nowrap' }}>
-              <input
-                type="checkbox"
-                checked={p.in_stock !== false}
-                onChange={() => onToggleInStock(p.id, p.in_stock !== false)}
-              />
-              {p.in_stock !== false ? 'В наличии' : 'Нет в наличии'}
-            </label>
-                        <button
-              onClick={() => onEdit(p)}
-              style={{ padding: '6px 12px', fontSize: 13, background: '#5C6B5E', color: '#fff', border: 'none', borderRadius: 4, cursor: 'pointer', whiteSpace: 'nowrap' }}
-            >
-              Редактировать
-            </button>
-            <button
-              onClick={() => onDelete(p.id, p.name)}
-              style={{ padding: '6px 12px', fontSize: 13, background: '#fff', color: '#dc2626', border: '1px solid #dc2626', borderRadius: 4, cursor: 'pointer', whiteSpace: 'nowrap' }}
-            >
-              Удалить
-            </button>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, cursor: 'pointer', whiteSpace: 'nowrap' }}>
+                <input
+                  type="checkbox"
+                  checked={p.visible}
+                  onChange={() => onToggleVisible(p.id, p.visible)}
+                />
+                {p.visible ? 'Показывается' : 'Скрыт'}
+              </label>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, cursor: 'pointer', whiteSpace: 'nowrap' }}>
+                <input
+                  type="checkbox"
+                  checked={p.in_stock !== false}
+                  onChange={() => onToggleInStock(p.id, p.in_stock !== false)}
+                />
+                {p.in_stock !== false ? 'В наличии' : 'Нет в наличии'}
+              </label>
+              <button
+                onClick={() => onEdit(p)}
+                style={{ padding: '6px 12px', fontSize: 13, background: '#5C6B5E', color: '#fff', border: 'none', borderRadius: 4, cursor: 'pointer', whiteSpace: 'nowrap' }}
+              >
+                Редактировать
+              </button>
+              <button
+                onClick={() => onDelete(p.id, p.name)}
+                style={{ padding: '6px 12px', fontSize: 13, background: '#fff', color: '#dc2626', border: '1px solid #dc2626', borderRadius: 4, cursor: 'pointer', whiteSpace: 'nowrap' }}
+              >
+                Удалить
+              </button>
+            </div>
           </div>
         ))}
       </div>
@@ -463,16 +469,10 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
   const aOrder = a.sort_order ?? a.id;
   const bOrder = b.sort_order ?? b.id;
 
-  const [{ error: e1 }, { error: e2 }] = await Promise.all([
-    supabase.from('products').update({ sort_order: bOrder }).eq('id', a.id),
-    supabase.from('products').update({ sort_order: aOrder }).eq('id', b.id),
-  ]);
+  await supabase.from('products').update({ sort_order: bOrder }).eq('id', a.id);
+  await supabase.from('products').update({ sort_order: aOrder }).eq('id', b.id);
 
-  if (e1 || e2) {
-    alert('Не удалось изменить порядок');
-  }
-
-  loadProducts();
+  await loadProducts();
 };
 
       const toggleVisible = async (id: number, currentVisible: boolean) => {

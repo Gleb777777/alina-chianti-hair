@@ -1113,7 +1113,6 @@ const [customBenefit, setCustomBenefit] = useState('');
         </div>
       </div>
     </div>
-      
   );
 };
 

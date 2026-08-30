@@ -879,7 +879,7 @@ const [customBenefit, setCustomBenefit] = useState('');
           </div>
         </div>
 
-                <div style={{ display: 'flex', gap: 12, marginBottom: 14 }}>
+                                <div style={{ display: 'flex', gap: 12, marginBottom: 14 }}>
           <div style={{ flex: 1 }}>
             <label style={labelStyle}>Группа</label>
             <select style={inputStyle} value={form.group_type} onChange={e => handleChange('group_type', e.target.value)}>
@@ -888,24 +888,25 @@ const [customBenefit, setCustomBenefit] = useState('');
             </select>
           </div>
           <div style={{ flex: 1 }}>
-  <label style={labelStyle}>Категория</label>
-  <select
-    style={{ ...inputStyle, marginBottom: 6 }}
-    value={Array.from(new Set([...CATEGORY_OPTIONS, ...existingCategories])).includes(form.category) ? form.category : ''}
-    onChange={e => { if (e.target.value) handleChange('category', e.target.value); }}
-  >
-    <option value="">— выбрать из списка —</option>
-    {Array.from(new Set([...CATEGORY_OPTIONS, ...existingCategories])).map(cat => (
-      <option key={cat} value={cat}>{cat}</option>
-    ))}
-  </select>
-  <input
-    style={inputStyle}
-    value={form.category}
-    onChange={e => handleChange('category', e.target.value)}
-    placeholder="...или введите свою категорию"
-  />
-</div>
+            <label style={labelStyle}>Категория</label>
+            <select
+              style={{ ...inputStyle, marginBottom: 6 }}
+              value={Array.from(new Set([...CATEGORY_OPTIONS, ...existingCategories])).includes(form.category) ? form.category : ''}
+              onChange={e => { if (e.target.value) handleChange('category', e.target.value); }}
+            >
+              <option value="">— выбрать из списка —</option>
+              {Array.from(new Set([...CATEGORY_OPTIONS, ...existingCategories])).map(cat => (
+                <option key={cat} value={cat}>{cat}</option>
+              ))}
+            </select>
+            <input
+              style={inputStyle}
+              value={form.category}
+              onChange={e => handleChange('category', e.target.value)}
+              placeholder="...или введите свою категорию"
+            />
+          </div>
+        </div>
 
         <div style={fieldWrap}>
           <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 13, fontWeight: 500, color: '#444' }}>
@@ -1112,6 +1113,7 @@ const [customBenefit, setCustomBenefit] = useState('');
           </button>
         </div>
       </div>
+    </div>
   );
 };
 

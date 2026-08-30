@@ -296,6 +296,7 @@ const ProductGroupSection = ({
   onEdit,
   onAdd,
   onDelete,
+  onMove,
 }: {
   title: string;
   groupType: 'mine' | 'others';
@@ -305,6 +306,7 @@ const ProductGroupSection = ({
   onEdit: (p: any) => void;
   onAdd: (groupType: 'mine' | 'others') => void;
   onDelete: (id: number, name: string) => void;
+  onMove: (id: number, direction: 'up' | 'down') => void;
 }) => (
   <div style={{ marginBottom: 32 }}>
     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
@@ -337,6 +339,22 @@ const ProductGroupSection = ({
               opacity: p.visible ? 1 : 0.55,
             }}
           >
+                        <div style={{ display: 'flex', flexDirection: 'column', gap: 2, flexShrink: 0 }}>
+              <button
+                onClick={() => onMove(p.id, 'up')}
+                disabled={i === 0}
+                style={{ width: 22, height: 18, fontSize: 11, background: i === 0 ? '#f5f5f5' : '#eee', border: 'none', borderRadius: 3, cursor: i === 0 ? 'default' : 'pointer', color: i === 0 ? '#ccc' : '#555', lineHeight: 1 }}
+              >
+                ▲
+              </button>
+              <button
+                onClick={() => onMove(p.id, 'down')}
+                disabled={i === products.length - 1}
+                style={{ width: 22, height: 18, fontSize: 11, background: i === products.length - 1 ? '#f5f5f5' : '#eee', border: 'none', borderRadius: 3, cursor: i === products.length - 1 ? 'default' : 'pointer', color: i === products.length - 1 ? '#ccc' : '#555', lineHeight: 1 }}
+              >
+                ▼
+              </button>
+            </div>
             <img
               src={p.image_url}
               alt={p.name}
@@ -418,7 +436,7 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
     const { data, error } = await supabase
       .from('products')
       .select('*')
-      .order('id', { ascending: true });
+      .order('sort_order', { ascending: true });
 
     if (error) {
       setError('Не удалось загрузить товары: ' + error.message);
@@ -432,6 +450,32 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
   useEffect(() => {
     loadProducts();
   }, []);
+
+  const moveProduct = async (list: any[], id: number, direction: 'up' | 'down') => {
+  const idx = list.findIndex(p => p.id === id);
+  if (idx === -1) return;
+  const swapIdx = direction === 'up' ? idx - 1 : idx + 1;
+  if (swapIdx < 0 || swapIdx >= list.length) return;
+
+  const a = list[idx];
+  const b = list[swapIdx];
+
+  setProducts(prev => prev.map(p => {
+    if (p.id === a.id) return { ...p, sort_order: b.sort_order };
+    if (p.id === b.id) return { ...p, sort_order: a.sort_order };
+    return p;
+  }));
+
+  const [{ error: e1 }, { error: e2 }] = await Promise.all([
+    supabase.from('products').update({ sort_order: b.sort_order }).eq('id', a.id),
+    supabase.from('products').update({ sort_order: a.sort_order }).eq('id', b.id),
+  ]);
+
+  if (e1 || e2) {
+    alert('Не удалось изменить порядок');
+    loadProducts();
+  }
+};
 
       const toggleVisible = async (id: number, currentVisible: boolean) => {
     setProducts(prev => prev.map(p => p.id === id ? { ...p, visible: !currentVisible } : p));
@@ -510,6 +554,7 @@ const toggleInStock = async (id: number, currentInStock: boolean) => {
   products={myProducts}
   onToggleVisible={toggleVisible}
   onToggleInStock={toggleInStock}
+  onMove={(id, dir) => moveProduct(myProducts, id, dir)}
   onEdit={(p) => setFormTarget(p)}
   onAdd={(groupType) => setFormTarget({ group_type: groupType })}
   onDelete={deleteProduct}
@@ -519,6 +564,7 @@ const toggleInStock = async (id: number, currentInStock: boolean) => {
   groupType="others"
   products={otherProducts}
   onToggleVisible={toggleVisible}
+  onMove={(id, dir) => moveProduct(myProducts, id, dir)}
   onToggleInStock={toggleInStock}
   onEdit={(p) => setFormTarget(p)}
   onAdd={(groupType) => setFormTarget({ group_type: groupType })}

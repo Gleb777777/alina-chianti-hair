@@ -1291,7 +1291,7 @@ const services = [
     icon: HeartIcon,
     image: '/images/quatro copy.jpg',
     tagline: 'Второе дыхание для уставших волос.',
-    description: 'Результат, к которому хочется прикасаться. Процедура помогает восстановить мягкость, гладкость и естественный блеск, возвращая волосам живой и ухоженный вид. После процедуры волосы легче поддаются укладке, становятся мягкими на ощупь.',
+    description: 'Салонный уход необходим каждому. Включает в себя 3 ступени. Глубокое очищение кожи головы и полотна волос, увлажнение и восстановление. В результате вы получаете чистую кожу головы, напитанные блестящие, мягкие волосы. После процедуры волосы легче поддаются укладке и выглядят всегда ухоженно!',
     portfolioId: 'hair-care',
   },
 ];
@@ -3003,7 +3003,7 @@ const Products = () => {
         </div>
         {/* Две большие плашки-аккордеоны */}
 <div className="max-w-6xl mx-auto space-y-4 mb-12">
-          {/* Моя косметика */}
+          {/* Косметика и аксессуары Alina Chianti */}
           <div className="bg-white rounded-2xl border-2 overflow-hidden transition-all duration-300"
             style={{ borderColor: openGroups.mine ? '#5C6B5E' : '#d4dde6' }}>
             <button
@@ -3014,7 +3014,7 @@ const Products = () => {
                 <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: 'rgba(92,107,94,0.1)' }}>
   <FlaskConical className="w-5 h-5" style={{ color: '#5C6B5E' }} strokeWidth={1.7} />
 </div>
-<span className="font-serif text-xl font-semibold text-gray-800">Моя косметика</span>
+<span className="font-serif text-xl font-semibold text-gray-800">Косметика и аксессуары Alina Chianti</span>
               </div>
               <svg 
                 className="w-6 h-6 text-gray-400 transition-transform duration-300"

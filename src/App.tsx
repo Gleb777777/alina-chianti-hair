@@ -82,14 +82,14 @@ const globalStyles = `
   }
   @keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
   html, body {
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
   position: relative;
   overscroll-behavior-x: none;
 }
 
 #root {
-  overflow-x: hidden;
+  overflow-x: clip;
   max-width: 100%;
 }
 
@@ -970,10 +970,15 @@ const StackedSection = ({ testimonials, inView }: { testimonials: { text: string
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
   
-  return (
-    <div ref={containerRef} className="relative min-h-[600px] md:min-h-[500px]">
+    return (
+    <div
+      ref={containerRef}
+      className="relative"
+      style={{ minHeight: `calc(100vh + ${testimonials.length * 160}px)` }}
+    >
       {testimonials.map((t, i) => {
-        const p = Math.max(0, Math.min(1, scrollProgress - i * 0.15));
+        const step = 0.85 / testimonials.length;
+        const p = Math.max(0, Math.min(1, scrollProgress - i * step));
         
         // При скролле вниз: карточки наслаиваются сверху (z-index уменьшается)
         // При скролле вверх: карточки наслаиваются снизу (z-index увеличивается)

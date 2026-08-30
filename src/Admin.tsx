@@ -801,7 +801,7 @@ const [customBenefit, setCustomBenefit] = useState('');
       .filter(c => c.label.trim())
       .map(c => ({ label: c.label.trim(), image: c.image, composition: c.composition?.trim() || undefined }));
 
-    const payload = {
+        const payload = {
   name: form.name,
   price: Number(form.price),
   old_price: form.old_price === '' ? null : Number(form.old_price),
@@ -819,7 +819,7 @@ const [customBenefit, setCustomBenefit] = useState('');
 };
 
     const { error } = isCreating
-      ? await supabase.from('products').insert({ ...payload, visible: true })
+      ? await supabase.from('products').insert({ ...payload, visible: true, sort_order: Date.now() })
       : await supabase.from('products').update(payload).eq('id', product.id);
 
     setSaving(false);

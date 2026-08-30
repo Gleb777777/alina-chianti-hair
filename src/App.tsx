@@ -974,7 +974,7 @@ const StackedSection = ({ testimonials, inView }: { testimonials: { text: string
     <div
       ref={containerRef}
       className="relative"
-      style={{ minHeight: `calc(100vh + ${testimonials.length * 160}px)` }}
+            style={{ minHeight: `calc(100vh + ${testimonials.length * 70}px)` }}
     >
       {testimonials.map((t, i) => {
         const step = 0.85 / testimonials.length;

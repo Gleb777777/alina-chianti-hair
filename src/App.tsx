@@ -1500,6 +1500,7 @@ const productOverrides: Record<number, { marketing?: string; usage?: string; com
   usage: 'Используйте для хранения и переноски уходовых средств, кистей или аксессуаров. Протирайте влажной тканью при загрязнении.',
   composition: 'Из рогожки с подкладкой из хлопка, на молнии.',
 },
+},
   
 };
 const fallbackProducts = [

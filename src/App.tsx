@@ -81,6 +81,25 @@ const globalStyles = `
     100% { transform: scale(1) rotate(0deg); }
   }
   @keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+  html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+  position: relative;
+  overscroll-behavior-x: none;
+}
+
+#root {
+  overflow-x: hidden;
+  max-width: 100%;
+}
+
+* {
+  touch-action: pan-y;
+}
+
+.hscroll-carousel {
+  touch-action: pan-x pan-y;
+}
 `;
 
 
@@ -1052,33 +1071,37 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId, demoIndex 
       </h3>
       
       {/* Мобильная версия — горизонтальный скролл, карточки увеличены */}
-      <div className="md:hidden">
-        <div
-          className="flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory px-4"
-          style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
-        >
-          {images.map((img, i) => (
-            <div
-              key={img.src}
-              className="flex-shrink-0 w-72 h-96 rounded-2xl overflow-hidden shadow-lg snap-start"
-              style={{
-                opacity: inView ? 1 : 0,
-                transform: inView ? 'translateX(0)' : 'translateX(-50px)',
-                transition: `opacity 0.6s ease ${groupDelay + i * 0.3}s, transform 0.6s ease ${groupDelay + i * 0.3}s`
-              }}
-            >
-              <img
-                src={img.src}
-                alt={img.label}
-                className="w-full h-full object-cover"
-              />
-              <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
-                <p className="text-white font-semibold text-sm">{img.label}</p>
-              </div>
-            </div>
-          ))}
+      {/* Мобильная версия — горизонтальный скролл, карточки увеличены */}
+<div className="md:hidden">
+  <div
+    className="hscroll-carousel flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory px-4"
+    style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
+  >
+    {images.map((img, i) => (
+      <div
+        key={img.src}
+        className="flex-shrink-0 w-72 h-96 rounded-2xl overflow-hidden shadow-lg snap-start"
+        style={{
+          opacity: inView ? 1 : 0,
+          transform: inView ? 'translateX(0)' : 'translateX(-50px)',
+          transition: `opacity 0.6s ease ${groupDelay + i * 0.3}s, transform 0.6s ease ${groupDelay + i * 0.3}s`
+        }}
+      >
+        <img
+          src={img.src}
+          alt={img.label}
+          loading="eager"
+          fetchPriority={i === 0 ? 'high' : 'auto'}
+          decoding="async"
+          className="w-full h-full object-cover"
+        />
+        <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
+          <p className="text-white font-semibold text-sm">{img.label}</p>
         </div>
       </div>
+    ))}
+  </div>
+</div>
       
       {/* Десктопная версия — карусель, карточки крупнее и с меньшим нахлёстом */}
       <div className="hidden md:block relative h-80 w-full">
@@ -1157,21 +1180,26 @@ const RippleButton = ({ children, href, className = '', ...props }: { children: 
 // PRELOADER — кольцо роста
 // ─────────────────────────────────────────────
 
-const Preloader = ({ onFinish }: { onFinish: () => void }) => {
+const Preloader = ({ ready, onFinish }: { ready: boolean; onFinish: () => void }) => {
   const [leaving, setLeaving] = useState(false);
+  const [minTimeElapsed, setMinTimeElapsed] = useState(false);
+
+    useEffect(() => {
+  // Эстетический минимум — чтобы кольцо и логотип успели доиграть анимацию,
+  // даже если фото загрузилось мгновенно
+  const minTimer = setTimeout(() => setMinTimeElapsed(true), 1400);
+
+  return () => {
+    clearTimeout(minTimer);
+  };
+}, []);
 
   useEffect(() => {
-    // Минимальное время показа, чтобы анимация всегда успевала доиграть красиво
-    const minTimer = setTimeout(() => setLeaving(true), 2600);
-
-    // На случай медленной загрузки — не держим экран дольше 4с
-    const maxTimer = setTimeout(() => setLeaving(true), 5000);
-
-    return () => {
-      clearTimeout(minTimer);
-      clearTimeout(maxTimer);
-    };
-  }, []);
+  // Уходим, только когда и фото реально готово, и прошёл минимум времени
+  if (ready && minTimeElapsed) {
+    setLeaving(true);
+  }
+}, [ready, minTimeElapsed]);
 
   useEffect(() => {
     if (!leaving) return;
@@ -1972,7 +2000,9 @@ const Header = () => {
 
 const Hero = ({ ready }: { ready: boolean }) => {
   const [scrollY, setScrollY] = useState(0);
-  const [isMobile, setIsMobile] = useState(false);
+  const [isMobile, setIsMobile] = useState(
+    typeof window !== 'undefined' && window.innerWidth < 768
+  );
 
   useEffect(() => {
     const checkMobile = () => {
@@ -2000,13 +2030,21 @@ const Hero = ({ ready }: { ready: boolean }) => {
 
   return (
     <section className="relative min-h-screen flex overflow-hidden">
-      <div className="absolute inset-0 z-0 will-change-transform"
-  style={{ 
-    backgroundImage: `url('${backgroundImage}')`,
-    backgroundSize: 'cover', 
-    backgroundPosition: 'center', 
-    transform: `translateY(${scrollY * 0.3}px)` 
-  }}>
+      <div
+  className="absolute inset-0 z-0 will-change-transform overflow-hidden"
+  style={{
+    transform: `translateY(${scrollY * 0.3}px)`
+  }}
+>
+  <img
+    src={backgroundImage}
+    alt=""
+    fetchPriority="high"
+    loading="eager"
+    decoding="async"
+    className="absolute inset-0 w-full h-full object-cover"
+  />
+
   <div className="absolute inset-0 bg-gradient-to-r from-gray-50/98 via-gray-50/92 to-gray-50/50" />
   {/* Локальное затемнение именно под заголовком — усиливает контраст зелёных слов */}
   <div
@@ -2192,7 +2230,7 @@ const About = () => {
             <SectionHeading text="Обо мне" className="text-4xl md:text-5xl mb-8" />
             <div className="space-y-4 text-gray-500 leading-relaxed text-base md:text-lg mb-10">
   <p>Меня зовут Алина. Я работаю с волосами с 2008 года. За годы работы стилистом-технологом и колористом я получила большой опыт и сформировала собственный подход к созданию образов.</p>
-  <p>Для меня важно не только создать красивый результат, но и сохранить качество волос. Поэтому я внимательно подхожу к выбору профессиональных средств и постоянно развиваю свои знания в области ухода и окрашивания.</p>
+  <p>Для меня важно не только создать красивый результат, но и сохранить качество волос. Поэтому я внимательно подхожу к выбору профессиональных средств и постоянно развиваю свои знания в области ухода, окрашивания стрижек и трихологии.</p>
   <p>Опираясь на этот опыт, я создала собственные средства для ухода за волосами и открыла свою студию — пространство, где профессиональный уход, красота и комфорт объединены в одном месте.</p>
 </div>
 
@@ -2297,7 +2335,7 @@ const ReasonCard = ({ text, index, inView }: { text: string; index: number; inVi
 
 const WhyMe = () => {
   const { ref, inView } = useInView(0.15);
-  const reasons = ['Профессиональный подход к делу', 'Уютная атмосфера в студии', 'Собственная линия косметики', 'Честные рекомендации без навязанных услуг'];
+  const reasons = ['Профессиональный подход к делу', 'Уютная атмосфера в студии', 'Собственная линия косметики и аксессуаров', 'Честные рекомендации без навязанных услуг'];
 
   // Отдельный триггер именно для плашек — стартует, когда они сами доскроллены в вид,
   // а не сразу с началом секции (где сверху ещё счётчики)
@@ -2853,7 +2891,6 @@ ${cartItemName} — ${effectivePrice}
 const Products = () => {
   const [products, setProducts] = useState(fallbackProducts);
   const [loadingProducts, setLoadingProducts] = useState(true);
-
   useEffect(() => {
   const loadProducts = async () => {
     const { data, error } = await supabase
@@ -2861,7 +2898,6 @@ const Products = () => {
       .select('*')
       .eq('visible', true)
       .order('id', { ascending: true });
-
     if (!error && data) {
             const mapped = data.map(p => ({
   id: p.id,
@@ -2884,53 +2920,42 @@ const Products = () => {
     }
     setLoadingProducts(false);
   };
-
   loadProducts();
 }, []);
-
   const [selectedProduct, setSelectedProduct] = useState<typeof fallbackProducts[0] | null>(null);
   const { cart, addToCart, updateQuantity } = useCart();
   const { ref, inView } = useInView(0.1);
-  
   // Состояние для аккордеонов
   const [openGroups, setOpenGroups] = useState({
   mine: false,
   others: false
 });
   const [activeCategory, setActiveCategory] = useState<string | null>(null);
-  
   // Свои товары (аксессуары ручной работы) — теперь по полю groupType из базы
   const myProducts = products.filter(p => p.groupType === 'mine');
-  
   // Другие бренды (профессиональная косметика)
   const otherProducts = products.filter(p => p.groupType === 'others');
-  
   // Подкатегории для "Моя косметика"
   const myCategories = ['Все', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Дополнительно'];
-  
   // Подкатегории для "Другие бренды"
   const otherCategories = ['Все', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Косметички'];
-  
   // Фильтрация
   const getFilteredProducts = (group: 'mine' | 'others', category: string) => {
     const base = group === 'mine' ? myProducts : otherProducts;
     if (category === 'Все') return base;
     return base.filter(p => p.category === category);
   };
-
   const handleGroupToggle = (group: 'mine' | 'others') => {
   setOpenGroups(prev => ({
     ...prev,
     [group]: !prev[group]
   }));
-  
   // Сбрасываем категорию при открытии
   if (!openGroups[group]) {
     if (group === 'mine') setActiveCategory('Все');
     else setActiveCategory('Все');
   }
 };
-
   return (
     <section id="products" className="py-24 md:py-36 bg-gray-50">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -2941,7 +2966,6 @@ const Products = () => {
             noWrap={true}
           />
         </div>
-
         {/* Бегущая строка */}
         <div className="relative mb-12 overflow-hidden">
           <div className="flex whitespace-nowrap">
@@ -2975,12 +2999,10 @@ const Products = () => {
           <div className="absolute inset-y-0 left-0 w-32 bg-gradient-to-r from-gray-50 to-transparent pointer-events-none" />
 <div className="absolute inset-y-0 right-0 w-32 bg-gradient-to-l from-gray-50 to-transparent pointer-events-none" />
         </div>
-
-        {/* Две большие плашки-аккордеоны */}
         {/* Две большие плашки-аккордеоны */}
 <div className="max-w-6xl mx-auto space-y-4 mb-12">
           {/* Моя косметика */}
-                    <div className="bg-white rounded-2xl border-2 overflow-hidden transition-all duration-300"
+          <div className="bg-white rounded-2xl border-2 overflow-hidden transition-all duration-300"
             style={{ borderColor: openGroups.mine ? '#5C6B5E' : '#d4dde6' }}>
             <button
               onClick={() => handleGroupToggle('mine')}
@@ -3000,25 +3022,43 @@ const Products = () => {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>
             </button>
-            
             {openGroups.mine && (
-              <div className="px-6 pb-5 animate-slide-up">
-                {/* Подкатегории */}
-                <div className="flex flex-wrap gap-2 mb-5">
-                  {myCategories.map(cat => (
-                    <button
-                      key={cat}
-                      onClick={() => setActiveCategory(cat)}
-                      className="px-4 py-2 rounded-full text-sm font-medium transition-all duration-300"
-                      style={activeCategory === cat
-                        ? { backgroundColor: '#5C6B5E', color: '#fff', boxShadow: '0 4px 14px rgba(92,107,94,0.3)' }
-                        : { backgroundColor: '#fff', color: '#6b7280', border: '1px solid #e5e7eb' }}
-                    >
-                      {cat}
-                    </button>
-                  ))}
-                </div>
-                
+            <div className="p-6 pt-0">
+              <div className="grid grid-cols-2 gap-3 mb-5 md:flex md:flex-wrap md:gap-2">
+  {myCategories.map(cat => {
+    const isWide =
+      cat === 'Все' ||
+      cat === 'Масла и уход' ||
+      cat === 'Дополнительно';
+
+    return (
+      <button
+        key={cat}
+        onClick={() => setActiveCategory(cat)}
+        className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+          isWide
+            ? 'col-span-2 w-full md:col-span-auto md:w-auto'
+            : 'col-span-1 w-full md:w-auto md:col-span-auto'
+        }`}
+        style={
+          activeCategory === cat
+            ? {
+                backgroundColor: '#5C6B5E',
+                color: '#fff',
+                boxShadow: '0 4px 14px rgba(92,107,94,0.3)',
+              }
+            : {
+                backgroundColor: '#fff',
+                color: '#6b7280',
+                border: '1px solid #e5e7eb',
+              }
+        }
+      >
+        {cat}
+      </button>
+    );
+  })}
+</div>
                 {/* Товары */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
   {getFilteredProducts('mine', activeCategory || 'Все').map((product, i) => (
@@ -3031,12 +3071,11 @@ const Products = () => {
     />
   ))}
 </div>
-              </div>
+            </div>
             )}
           </div>
-
           {/* Другие бренды */}
-                    <div className="bg-white rounded-2xl border-2 overflow-hidden transition-all duration-300"
+          <div className="bg-white rounded-2xl border-2 overflow-hidden transition-all duration-300"
             style={{ borderColor: openGroups.others ? '#5C6B5E' : '#d4dde6' }}>
             <button
               onClick={() => handleGroupToggle('others')}
@@ -3056,25 +3095,32 @@ const Products = () => {
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
               </svg>
             </button>
-            
             {openGroups.others && (
-              <div className="px-6 pb-5 animate-slide-up">
-                {/* Подкатегории */}
-                <div className="flex flex-wrap gap-2 mb-5">
-                  {otherCategories.map(cat => (
-                    <button
-                      key={cat}
-                      onClick={() => setActiveCategory(cat)}
-                      className="px-4 py-2 rounded-full text-sm font-medium transition-all duration-300"
-                      style={activeCategory === cat
-                        ? { backgroundColor: '#5C6B5E', color: '#fff', boxShadow: '0 4px 14px rgba(92,107,94,0.3)' }
-                        : { backgroundColor: '#fff', color: '#6b7280', border: '1px solid #e5e7eb' }}
-                    >
-                      {cat}
-                    </button>
-                  ))}
-                </div>
-                
+            <div className="p-6 pt-0">
+              <div className="grid grid-cols-2 gap-3 mb-5 md:flex md:flex-wrap md:gap-2">
+  {otherCategories.map(cat => {
+        const isWide =
+      cat === 'Все' ||
+      cat === 'Косметички';
+
+    return (
+      <button
+        key={cat}
+        onClick={() => setActiveCategory(cat)}
+        className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+          isWide
+            ? 'col-span-2 md:col-span-1'
+            : 'col-span-1'
+        }`}
+        style={activeCategory === cat
+          ? { backgroundColor: '#5C6B5E', color: '#fff', boxShadow: '0 4px 14px rgba(92,107,94,0.3)' }
+          : { backgroundColor: '#fff', color: '#6b7280', border: '1px solid #e5e7eb' }}
+      >
+        {cat}
+      </button>
+    );
+  })}
+</div>
                 {/* Товары */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
   {getFilteredProducts('others', activeCategory || 'Все').map((product, i) => (
@@ -3087,11 +3133,10 @@ const Products = () => {
     />
   ))}
 </div>
-              </div>
+            </div>
             )}
           </div>
         </div>
-
         <div className="text-center mt-12 md:mt-16">
           <p className="text-gray-500 text-sm md:text-base mb-6">
             Не нашли нужное? Напишите мне — помогу подобрать!
@@ -3111,12 +3156,11 @@ const Products = () => {
 >
   Получить консультацию
 </button>
-          <p className="text-[10px] text-gray-400 text-center mt-3 max-w-xs mx-auto">
+                    <p className="text-[10px] text-gray-400 text-center mt-3 max-w-xs mx-auto">
             Нажимая на кнопку, вы даете согласие на обработку персональных данных
           </p>
         </div>
       </div>
-
       {selectedProduct && (
         <ProductModal 
           product={selectedProduct}
@@ -3489,6 +3533,20 @@ backgroundColor = '#5C6B5E',
 function App() {
   const [privacyOpen, setPrivacyOpen] = useState(false);
   const [loading, setLoading] = useState(true);
+  const [heroReady, setHeroReady] = useState(false);
+
+  // Реально грузим главную фотографию Hero — прелоадер погаснет
+  // только когда она точно готова (см. Preloader.ready ниже)
+  useEffect(() => {
+  const heroImage = window.innerWidth < 768
+    ? '/images/photohero2.jpg'
+    : '/images/herii.jpg';
+
+  const img = new Image();
+  img.onload = () => setHeroReady(true);
+  img.onerror = () => setHeroReady(true); // не блокируем сайт, если фото недоступно
+  img.src = heroImage;
+}, []);
 
   // Если адрес /admin — показываем панель управления вместо обычного сайта
   if (window.location.pathname === '/admin') {
@@ -3498,10 +3556,15 @@ function App() {
   return (
     <CartProvider>
       <style>{globalStyles}</style>
-      {loading && <Preloader onFinish={() => setLoading(false)} />}
-                  <div className="bg-white min-h-screen font-sans">
+
+            {loading && (
+        <Preloader ready={heroReady} onFinish={() => setLoading(false)} />
+      )}
+
+      <div className="bg-white min-h-screen font-sans">
         <Header />
         <PromoBanner ready={!loading} />
+
         <main>
           <Hero ready={!loading} />
           <About />
@@ -3512,8 +3575,13 @@ function App() {
           <Testimonials />
           <Contact />
         </main>
+
         <Footer onOpenPrivacy={() => setPrivacyOpen(true)} />
-        <PrivacyModal isOpen={privacyOpen} onClose={() => setPrivacyOpen(false)} />
+
+        <PrivacyModal
+          isOpen={privacyOpen}
+          onClose={() => setPrivacyOpen(false)}
+        />
       </div>
     </CartProvider>
   );

@@ -466,7 +466,7 @@ const toggleInStock = async (id: number, currentInStock: boolean) => {
     <div style={{ minHeight: '100vh', fontFamily: 'sans-serif', display: 'flex', justifyContent: 'center' }}>
     <div style={{ width: '100%', maxWidth: 1000, padding: 24, boxSizing: 'border-box' }}>
 
-      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 28, flexWrap: 'wrap', gap: 12 }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 28, flexWrap: 'wrap', gap: 12 }}>
         <div>
           <h1 style={{ fontSize: 22, fontWeight: 600, margin: 0 }}>Товары</h1>
           <p style={{ fontSize: 13, color: '#888', margin: '4px 0 0' }}>{session.user.email}</p>
@@ -478,6 +478,8 @@ const toggleInStock = async (id: number, currentInStock: boolean) => {
           Выйти
         </button>
       </div>
+
+      <AdminPromoSection />
 
             {loading && <p>Загрузка...</p>}
       {error && <p style={{ color: 'red' }}>{error}</p>}

@@ -970,15 +970,10 @@ const StackedSection = ({ testimonials, inView }: { testimonials: { text: string
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
   
-    return (
-    <div
-      ref={containerRef}
-      className="relative"
-      style={{ minHeight: `calc(100vh + ${testimonials.length * 160}px)` }}
-    >
+  return (
+    <div ref={containerRef} className="relative min-h-[600px] md:min-h-[500px]">
       {testimonials.map((t, i) => {
-        const step = 0.85 / testimonials.length;
-        const p = Math.max(0, Math.min(1, scrollProgress - i * step));
+        const p = Math.max(0, Math.min(1, scrollProgress - i * 0.15));
         
         // При скролле вниз: карточки наслаиваются сверху (z-index уменьшается)
         // При скролле вверх: карточки наслаиваются снизу (z-index увеличивается)

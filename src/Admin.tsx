@@ -184,8 +184,8 @@ const AdminPromoSection = () => {
         </label>
       </div>
 
-      <div style={{ marginBottom: 16 }}>
-        <label style={labelStyle}>Готовые шаблоны</label>
+            <div style={{ marginBottom: 16 }}>
+        <label style={labelStyle}>Готовые шаблоны (или напишите своё в полях ниже)</label>
         <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
           {PROMO_PRESETS.map(preset => (
             <button
@@ -201,6 +201,17 @@ const AdminPromoSection = () => {
               {preset.title}
             </button>
           ))}
+          <button
+            onClick={() => setBanner((prev: any) => ({ ...prev, preset_id: null, title: '', description: '' }))}
+            style={{
+              padding: '6px 12px', fontSize: 13, borderRadius: 20, cursor: 'pointer',
+              border: !banner.preset_id ? '1px solid #5C6B5E' : '1px dashed #999',
+              background: !banner.preset_id ? 'rgba(92,107,94,0.1)' : '#fff',
+              color: !banner.preset_id ? '#5C6B5E' : '#666',
+            }}
+          >
+            ✏️ Своё уведомление
+          </button>
         </div>
       </div>
 

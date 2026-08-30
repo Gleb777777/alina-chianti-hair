@@ -460,21 +460,19 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
   const a = list[idx];
   const b = list[swapIdx];
 
-  setProducts(prev => prev.map(p => {
-    if (p.id === a.id) return { ...p, sort_order: b.sort_order };
-    if (p.id === b.id) return { ...p, sort_order: a.sort_order };
-    return p;
-  }));
+  const aOrder = a.sort_order ?? a.id;
+  const bOrder = b.sort_order ?? b.id;
 
   const [{ error: e1 }, { error: e2 }] = await Promise.all([
-    supabase.from('products').update({ sort_order: b.sort_order }).eq('id', a.id),
-    supabase.from('products').update({ sort_order: a.sort_order }).eq('id', b.id),
+    supabase.from('products').update({ sort_order: bOrder }).eq('id', a.id),
+    supabase.from('products').update({ sort_order: aOrder }).eq('id', b.id),
   ]);
 
   if (e1 || e2) {
     alert('Не удалось изменить порядок');
-    loadProducts();
   }
+
+  loadProducts();
 };
 
       const toggleVisible = async (id: number, currentVisible: boolean) => {
@@ -890,21 +888,24 @@ const [customBenefit, setCustomBenefit] = useState('');
             </select>
           </div>
           <div style={{ flex: 1 }}>
-            <label style={labelStyle}>Категория</label>
-            <input
-              list="category-options"
-              style={inputStyle}
-              value={form.category}
-              onChange={e => handleChange('category', e.target.value)}
-              placeholder="Выберите или введите новую"
-            />
-            <datalist id="category-options">
-              {Array.from(new Set([...CATEGORY_OPTIONS, ...existingCategories])).map(cat => (
-                <option key={cat} value={cat} />
-              ))}
-            </datalist>
-          </div>
-        </div>
+  <label style={labelStyle}>Категория</label>
+  <select
+    style={{ ...inputStyle, marginBottom: 6 }}
+    value={Array.from(new Set([...CATEGORY_OPTIONS, ...existingCategories])).includes(form.category) ? form.category : ''}
+    onChange={e => { if (e.target.value) handleChange('category', e.target.value); }}
+  >
+    <option value="">— выбрать из списка —</option>
+    {Array.from(new Set([...CATEGORY_OPTIONS, ...existingCategories])).map(cat => (
+      <option key={cat} value={cat}>{cat}</option>
+    ))}
+  </select>
+  <input
+    style={inputStyle}
+    value={form.category}
+    onChange={e => handleChange('category', e.target.value)}
+    placeholder="...или введите свою категорию"
+  />
+</div>
 
         <div style={fieldWrap}>
           <label style={{ display: 'flex', alignItems: 'center', gap: 8, cursor: 'pointer', fontSize: 13, fontWeight: 500, color: '#444' }}>

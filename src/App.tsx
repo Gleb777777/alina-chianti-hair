@@ -789,8 +789,6 @@ const priceWithoutPrefix = priceHasFromPrefix ? product.price.replace('от ', '
 
                                 <div className="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
           <span className="flex items-baseline gap-1">
-  {(hasVolumes || priceHasFromPrefix) && (
-              <span className="flex items-baseline gap-1">
   {(hasVolumeRange || priceHasFromPrefix) && (
     <span className="font-sans text-xs text-gray-400 font-normal">от</span>
   )}

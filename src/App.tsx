@@ -1477,7 +1477,6 @@ const productOverrides: Record<number, { marketing?: string; usage?: string; com
   usage: 'Сертификат передаётся получателю лично или в подарочной упаковке. Для использования необходима предварительная запись.',
   composition: 'Номинал определяется отправителем, минимальная сумма — 2000₽.',
 },
-},
   
 };
 const fallbackProducts = [

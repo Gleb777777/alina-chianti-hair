@@ -3022,7 +3022,6 @@ const Products = () => {
   {myCategories.map(cat => {
     const isWide =
       cat === 'Все' ||
-      cat === 'Масла и уход' ||
       cat === 'Косметички';
 
     return (

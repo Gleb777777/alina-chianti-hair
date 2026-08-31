@@ -2895,10 +2895,11 @@ const Products = () => {
   const [loadingProducts, setLoadingProducts] = useState(true);
   useEffect(() => {
   const loadProducts = async () => {
-    const { data, error } = await supabase
+        const { data, error } = await supabase
       .from('products')
       .select('*')
       .eq('visible', true)
+      .order('sort_order', { ascending: true, nullsFirst: false })
       .order('id', { ascending: true });
     if (!error && data) {
                         const mapped = data.map(p => ({

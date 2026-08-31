@@ -694,7 +694,8 @@ const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
   const { addToCart, cart, updateQuantity } = useCart();
   const [hovered, setHovered] = useState(false);
 
-    const hasVolumes = !!product.volumes && product.volumes.length > 0;
+      const hasVolumes = !!product.volumes && product.volumes.length > 0;
+  const hasVolumeRange = !!product.volumes && product.volumes.length > 1;
   const hasColors = !!product.colors && product.colors.length > 1;
 const priceHasFromPrefix = !hasVolumes && typeof product.price === 'string' && product.price.startsWith('от ');
 const priceWithoutPrefix = priceHasFromPrefix ? product.price.replace('от ', '') : product.price;
@@ -789,6 +790,8 @@ const priceWithoutPrefix = priceHasFromPrefix ? product.price.replace('от ', '
                                 <div className="flex items-center justify-between pt-4 border-t border-gray-100 mt-auto">
           <span className="flex items-baseline gap-1">
   {(hasVolumes || priceHasFromPrefix) && (
+              <span className="flex items-baseline gap-1">
+  {(hasVolumeRange || priceHasFromPrefix) && (
     <span className="font-sans text-xs text-gray-400 font-normal">от</span>
   )}
   <span className="font-mono text-xl md:text-2xl font-bold" style={{ color: '#5C6B5E' }}>

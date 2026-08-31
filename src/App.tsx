@@ -2940,9 +2940,9 @@ const Products = () => {
   // Другие бренды (профессиональная косметика)
   const otherProducts = products.filter(p => p.groupType === 'others');
   // Подкатегории для "Моя косметика"
-  const myCategories = ['Все', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Дополнительно'];
+  const myCategories = ['Все', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Дополнительно', 'Косметички'];
   // Подкатегории для "Другие бренды"
-  const otherCategories = ['Все', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Косметички'];
+  const otherCategories = ['Все', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход',];
   // Фильтрация
   const getFilteredProducts = (group: 'mine' | 'others', category: string) => {
     const base = group === 'mine' ? myProducts : otherProducts;

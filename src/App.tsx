@@ -3104,7 +3104,7 @@ const Products = () => {
               <div className="grid grid-cols-2 gap-3 mb-5 md:flex md:flex-wrap md:gap-2">
   {otherCategories.map(cat => {
         const isWide =
-      cat === 'Все' ||
+      cat === 'Все';
 
     return (
       <button

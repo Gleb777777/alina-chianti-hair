@@ -1083,26 +1083,30 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId, demoIndex 
     className="hscroll-carousel flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory px-4"
     style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
   >
-    {images.map((img, i) => (
+        {images.map((img, i) => (
       <div
         key={img.src}
-        className="flex-shrink-0 w-72 h-96 rounded-2xl overflow-hidden shadow-lg snap-start"
-        style={{
-          opacity: inView ? 1 : 0,
-          transform: inView ? 'translateX(0)' : 'translateX(-50px)',
-          transition: `opacity 0.6s ease ${groupDelay + i * 0.3}s, transform 0.6s ease ${groupDelay + i * 0.3}s`
-        }}
+        className="flex-shrink-0 w-72 h-96 snap-start"
       >
-        <img
-          src={img.src}
-          alt={img.label}
-          loading="eager"
-          fetchPriority={i === 0 ? 'high' : 'auto'}
-          decoding="async"
-          className="w-full h-full object-cover"
-        />
-        <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
-          <p className="text-white font-semibold text-sm">{img.label}</p>
+        <div
+          className="w-full h-full rounded-2xl overflow-hidden shadow-lg relative"
+          style={{
+            opacity: inView ? 1 : 0,
+            transform: inView ? 'translateX(0)' : 'translateX(-50px)',
+            transition: `opacity 0.6s ease ${groupDelay + i * 0.3}s, transform 0.6s ease ${groupDelay + i * 0.3}s`
+          }}
+        >
+          <img
+            src={img.src}
+            alt={img.label}
+            loading="eager"
+            fetchPriority={i === 0 ? 'high' : 'auto'}
+            decoding="async"
+            className="w-full h-full object-cover"
+          />
+          <div className="absolute bottom-0 left-0 right-0 p-3 bg-gradient-to-t from-black/70 to-transparent">
+            <p className="text-white font-semibold text-sm">{img.label}</p>
+          </div>
         </div>
       </div>
     ))}

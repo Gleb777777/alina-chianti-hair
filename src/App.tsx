@@ -2982,14 +2982,14 @@ const [activeCategoryOthers, setActiveCategoryOthers] = useState<string | null>(
     if (category === 'Все') return base;
     return base.filter(p => p.category === category);
   };
-      const handleGroupToggle = (group: 'mine' | 'others') => {
+            const handleGroupToggle = (group: 'mine' | 'others') => {
   setOpenGroups(prev => ({
     ...prev,
     [group]: !prev[group]
   }));
   if (!openGroups[group]) {
-    if (group === 'mine') setActiveCategory('Все');
-    else setActiveCategory('Все');
+    if (group === 'mine') setActiveCategoryMine('Все');
+    else setActiveCategoryOthers('Все');
   }
 };
   return (
@@ -3068,15 +3068,15 @@ const [activeCategoryOthers, setActiveCategoryOthers] = useState<string | null>(
 
     return (
                         <button
-        key={cat}
-        onClick={() => setActiveCategory(cat)}
+                key={cat}
+        onClick={() => setActiveCategoryMine(cat)}
         className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
           isWide
             ? 'col-span-2 w-full md:col-span-auto md:w-auto'
             : 'col-span-1 w-full md:w-auto md:col-span-auto'
         }`}
         style={
-          activeCategory === cat
+          activeCategoryMine === cat
             ? {
                 backgroundColor: '#5C6B5E',
                 color: '#fff',
@@ -3096,7 +3096,7 @@ const [activeCategoryOthers, setActiveCategoryOthers] = useState<string | null>(
 </div>
                 {/* Товары */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      {getFilteredProducts('mine', activeCategory || 'Все').map((product, i) => (
+            {getFilteredProducts('mine', activeCategoryMine || 'Все').map((product, i) => (
     <ProductCard
       key={product.id}
       product={product}
@@ -3139,14 +3139,14 @@ const [activeCategoryOthers, setActiveCategoryOthers] = useState<string | null>(
 
     return (
                   <button
-        key={cat}
-        onClick={() => setActiveCategory(cat)}
+                key={cat}
+        onClick={() => setActiveCategoryOthers(cat)}
         className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
           isWide
             ? 'col-span-2 md:col-span-1'
             : 'col-span-1'
         }`}
-        style={activeCategory === cat
+        style={activeCategoryOthers === cat
           ? { backgroundColor: '#5C6B5E', color: '#fff', boxShadow: '0 4px 14px rgba(92,107,94,0.3)' }
           : { backgroundColor: '#fff', color: '#6b7280', border: '1px solid #e5e7eb' }}
       >
@@ -3157,7 +3157,7 @@ const [activeCategoryOthers, setActiveCategoryOthers] = useState<string | null>(
 </div>
                 {/* Товары */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-  {getFilteredProducts('others', activeCategory || 'Все').map((product, i) => (
+    {getFilteredProducts('others', activeCategoryOthers || 'Все').map((product, i) => (
     <ProductCard
       key={product.id}
       product={product}

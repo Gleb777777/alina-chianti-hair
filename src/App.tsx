@@ -2964,13 +2964,14 @@ const Products = () => {
   mine: false,
   others: false
 });
-  const [activeCategory, setActiveCategory] = useState<string | null>(null);
+    const [activeCategoryMine, setActiveCategoryMine] = useState<string | null>(null);
+  const [activeCategoryOthers, setActiveCategoryOthers] = useState<string | null>(null);
   // Свои товары (аксессуары ручной работы) — теперь по полю groupType из базы
   const myProducts = products.filter(p => p.groupType === 'mine');
   // Другие бренды (профессиональная косметика)
   const otherProducts = products.filter(p => p.groupType === 'others');
   // Подкатегории для "Моя косметика"
-  const myCategories = ['Все', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Косметички', 'Дополнительно'];
+  const myCategories = ['Все', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Аксессуары', 'Дополнительно'];
   // Подкатегории для "Другие бренды"
   const otherCategories = ['Все', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход',];
   // Фильтрация
@@ -2979,15 +2980,14 @@ const Products = () => {
     if (category === 'Все') return base;
     return base.filter(p => p.category === category);
   };
-  const handleGroupToggle = (group: 'mine' | 'others') => {
+    const handleGroupToggle = (group: 'mine' | 'others') => {
   setOpenGroups(prev => ({
     ...prev,
     [group]: !prev[group]
   }));
-  // Сбрасываем категорию при открытии
   if (!openGroups[group]) {
-    if (group === 'mine') setActiveCategory('Все');
-    else setActiveCategory('Все');
+    if (group === 'mine') setActiveCategoryMine('Все');
+    else setActiveCategoryOthers('Все');
   }
 };
   return (
@@ -3094,7 +3094,7 @@ const Products = () => {
 </div>
                 {/* Товары */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-  {getFilteredProducts('mine', activeCategory || 'Все').map((product, i) => (
+    {getFilteredProducts('mine', activeCategoryMine || 'Все').map((product, i) => (
     <ProductCard
       key={product.id}
       product={product}

@@ -1543,7 +1543,6 @@ const fallbackProducts = [
   { id: 9050, name: 'Moroccanoil Ultra-Light Treatment Mist', price: '2500₽', category: 'Масла и уход', groupType: 'others', description: 'Невесомый масло-спрей для блеска и лёгкости', image: '/images/IMG_4304.JPG', volumes: [{ label: '25мл', price: 2500 }, { label: '100мл', price: 4000 }] },
   { id: 9051, name: 'Dr.Sorbie Treatment Anti-Aging Shampoo', price: '3500₽', category: 'Шампуни', groupType: 'others', description: 'Питательный шампунь для химически обработанных волос', image: '/images/IMG_4305.JPG' },
   { id: 9052, name: 'Dr.Sorbie Volume Therapy Shampoo', price: '3500₽', category: 'Шампуни', groupType: 'others', description: 'Терапевтический шампунь для тонких и ослабленных волос', image: '/images/IMG_4306.JPG' },
-  { id: 9053, name: 'Davines Alchemic Conditioner (Tabacco)', price: '3500₽', category: 'Маски и бальзамы', groupType: 'others', description: 'Питает и сохраняет насыщенность оттенка окрашенных волос', image: '/images/IMG_4294.JPG' },
 
 ];
 

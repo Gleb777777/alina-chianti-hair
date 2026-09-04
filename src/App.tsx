@@ -2920,7 +2920,8 @@ ${cartItemName} — ${effectivePrice}
   );
 };
 const Products = () => {
-  const [products, setProducts] = useState(fallbackProducts);
+  const [products, setProducts] = useState<typeof fallbackProducts>([]);
+const [productsLoaded, setProductsLoaded] = useState(false);
   const [loadingProducts, setLoadingProducts] = useState(true);
   useEffect(() => {
   const loadProducts = async () => {
@@ -2950,7 +2951,8 @@ const Products = () => {
       // страховка на случай, если что-то ещё не перенесено
       const dbIds = new Set(mapped.map(p => p.id));
       const codeOnly = fallbackProducts.filter(p => !dbIds.has(p.id));
-      setProducts([...mapped, ...codeOnly]);
+            setProducts([...mapped, ...codeOnly]);
+      setProductsLoaded(true);
     }
     setLoadingProducts(false);
   };
@@ -2964,7 +2966,8 @@ const Products = () => {
   mine: false,
   others: false
 });
-      const [activeCategory, setActiveCategory] = useState<string | null>(null);
+      const [activeCategoryMine, setActiveCategoryMine] = useState<string | null>(null);
+const [activeCategoryOthers, setActiveCategoryOthers] = useState<string | null>(null);
   // Свои товары (аксессуары ручной работы) — теперь по полю groupType из базы
   const myProducts = products.filter(p => p.groupType === 'mine');
   // Другие бренды (профессиональная косметика)

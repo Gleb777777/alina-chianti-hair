@@ -2964,8 +2964,7 @@ const Products = () => {
   mine: false,
   others: false
 });
-    const [activeCategoryMine, setActiveCategoryMine] = useState<string | null>(null);
-  const [activeCategoryOthers, setActiveCategoryOthers] = useState<string | null>(null);
+      const [activeCategory, setActiveCategory] = useState<string | null>(null);
   // Свои товары (аксессуары ручной работы) — теперь по полю groupType из базы
   const myProducts = products.filter(p => p.groupType === 'mine');
   // Другие бренды (профессиональная косметика)
@@ -2980,14 +2979,14 @@ const Products = () => {
     if (category === 'Все') return base;
     return base.filter(p => p.category === category);
   };
-    const handleGroupToggle = (group: 'mine' | 'others') => {
+      const handleGroupToggle = (group: 'mine' | 'others') => {
   setOpenGroups(prev => ({
     ...prev,
     [group]: !prev[group]
   }));
   if (!openGroups[group]) {
-    if (group === 'mine') setActiveCategoryMine('Все');
-    else setActiveCategoryOthers('Все');
+    if (group === 'mine') setActiveCategory('Все');
+    else setActiveCategory('Все');
   }
 };
   return (
@@ -3094,7 +3093,7 @@ const Products = () => {
 </div>
                 {/* Товары */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-    {getFilteredProducts('mine', activeCategoryMine || 'Все').map((product, i) => (
+      {getFilteredProducts('mine', activeCategory || 'Все').map((product, i) => (
     <ProductCard
       key={product.id}
       product={product}
@@ -3155,7 +3154,7 @@ const Products = () => {
 </div>
                 {/* Товары */}
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-  {getFilteredProducts('others', activeCategoryOthers || 'Все').map((product, i) => (
+    {getFilteredProducts('others', activeCategory || 'Все').map((product, i) => (
     <ProductCard
       key={product.id}
       product={product}

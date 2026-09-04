@@ -832,8 +832,13 @@ const priceWithoutPrefix = priceHasFromPrefix ? product.price.replace('от ', '
   <FlaskConical className="w-4 h-4" strokeWidth={2} />
 ) : hasColors ? (
   <span className="flex -space-x-1">
-    <span className="w-3 h-3 rounded-full border border-white" style={{ backgroundColor: getColorHex(product.colors![0].label) }} />
-    <span className="w-3 h-3 rounded-full border border-white" style={{ backgroundColor: getColorHex(product.colors![1].label) }} />
+    {product.colors!.slice(0, 3).map((c) => (
+      <span
+        key={c.label}
+        className="w-3 h-3 rounded-full border border-white"
+        style={{ backgroundColor: getColorHex(c.label) }}
+      />
+    ))}
   </span>
 ) : (
   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">

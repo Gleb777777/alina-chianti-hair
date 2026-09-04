@@ -2810,18 +2810,18 @@ setSelectedColorIndex: (i: number) => void;
     {colors && colors.length > 1 && (
   <div className="mb-6">
     <h4 className="font-semibold text-gray-800 mb-3 text-sm">Цвет:</h4>
-    <div className="flex flex-wrap gap-2">
+    <div className="flex flex-col gap-2">
       {colors.map((c, i) => (
         <button
           key={c.label}
           onClick={() => setSelectedColorIndex(i)}
-          className="flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium border-2 transition-all duration-200"
+          className="w-full flex items-center gap-2 px-4 py-2 rounded-full text-sm font-medium border-2 transition-all duration-200"
           style={selectedColorIndex === i
             ? { backgroundColor: '#5C6B5E', borderColor: '#5C6B5E', color: '#fff' }
             : { backgroundColor: '#fff', borderColor: '#d4dde6', color: '#4b5563' }}
         >
           <span
-            className="w-4 h-4 rounded-full border"
+            className="w-4 h-4 rounded-full border flex-shrink-0"
             style={{
               backgroundColor: getColorHex(c.label),
               borderColor: selectedColorIndex === i ? 'rgba(255,255,255,0.6)' : '#d4dde6',

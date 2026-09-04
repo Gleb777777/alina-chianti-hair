@@ -679,6 +679,9 @@ const COLOR_HEX_MAP: Record<string, string> = {
   'синяя': '#2c3e70',
   'розовая': '#e8b4c0',
   'серая': '#9ca3af',
+  'зелёный чай': '#a8c3a0', 'зеленый чай': '#a8c3a0',
+  'лаванда': '#b39ddb',
+  'серый жемчуг': '#c4c9d1',
 };
 const getColorHex = (label: string) => COLOR_HEX_MAP[label.toLowerCase()] || '#ccc';
 // ─────────────────────────────────────────────

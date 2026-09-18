@@ -1084,6 +1084,27 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId, demoIndex 
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [visibleImages, setVisibleImages] = useState<number[]>([]);
   const demoShownRef = useRef(false);
+  const mobileScrollRef = useRef<HTMLDivElement>(null);
+const [canScrollLeft, setCanScrollLeft] = useState(false);
+const [canScrollRight, setCanScrollRight] = useState(true);
+
+const updateScrollButtons = () => {
+  const el = mobileScrollRef.current;
+  if (!el) return;
+  setCanScrollLeft(el.scrollLeft > 10);
+  setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 10);
+};
+
+useEffect(() => {
+  updateScrollButtons();
+}, [images.length]);
+
+const scrollMobileBy = (direction: 1 | -1) => {
+  const el = mobileScrollRef.current;
+  if (!el) return;
+  const cardWidth = 288 + 12; // ширина карточки (w-72) + отступ (gap-3)
+  el.scrollBy({ left: direction * cardWidth, behavior: 'smooth' });
+};
   
   useEffect(() => {
     if (!inView) return;
@@ -1112,9 +1133,11 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId, demoIndex 
         {title}
       </h3>
       
-      {/* Мобильная версия — горизонтальный скролл, карточки увеличены */}
-<div className="md:hidden">
+      {/* Мобильная версия — горизонтальный скролл со стрелками */}
+<div className="md:hidden relative">
   <div
+    ref={mobileScrollRef}
+    onScroll={updateScrollButtons}
     className="flex gap-3 overflow-x-auto pb-4 snap-x snap-mandatory px-4"
     style={{ scrollbarWidth: 'none', msOverflowStyle: 'none' }}
   >
@@ -1143,6 +1166,31 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId, demoIndex 
       </div>
     ))}
   </div>
+
+  {canScrollLeft && (
+    <button
+      onClick={() => scrollMobileBy(-1)}
+      className="absolute left-1 top-[calc(50%-16px)] -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center z-10 transition-transform active:scale-90"
+      style={{ background: 'rgba(255,255,255,0.92)', boxShadow: '0 4px 14px rgba(0,0,0,0.18)' }}
+      aria-label="Предыдущее фото"
+    >
+      <svg className="w-5 h-5" fill="none" stroke="#5C6B5E" strokeWidth="2.4" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M15 19l-7-7 7-7" />
+      </svg>
+    </button>
+  )}
+  {canScrollRight && (
+    <button
+      onClick={() => scrollMobileBy(1)}
+      className="absolute right-1 top-[calc(50%-16px)] -translate-y-1/2 w-10 h-10 rounded-full flex items-center justify-center z-10 transition-transform active:scale-90"
+      style={{ background: 'rgba(255,255,255,0.92)', boxShadow: '0 4px 14px rgba(0,0,0,0.18)' }}
+      aria-label="Следующее фото"
+    >
+      <svg className="w-5 h-5" fill="none" stroke="#5C6B5E" strokeWidth="2.4" viewBox="0 0 24 24">
+        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+      </svg>
+    </button>
+  )}
 </div>
       
       {/* Десктопная версия — карусель, карточки крупнее и с меньшим нахлёстом */}

@@ -1091,8 +1091,8 @@ const [canScrollRight, setCanScrollRight] = useState(true);
 const updateScrollButtons = () => {
   const el = mobileScrollRef.current;
   if (!el) return;
-  setCanScrollLeft(el.scrollLeft > 10);
-  setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 10);
+  setCanScrollLeft(el.scrollLeft > 20);
+  setCanScrollRight(el.scrollLeft < el.scrollWidth - el.clientWidth - 20);
 };
 
 useEffect(() => {

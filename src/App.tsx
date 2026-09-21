@@ -3001,8 +3001,15 @@ const Products = () => {
         const dbIds = new Set(mapped.map(p => p.id));
         const codeOnly = fallbackProducts.filter(p => !dbIds.has(p.id));
 
-        setProducts([...mapped, ...codeOnly]);
+                setProducts([...mapped, ...codeOnly]);
         setProductsLoaded(true);
+
+        // Если в ссылке указан конкретный товар — открываем его сразу после загрузки каталога
+        const productIdFromUrl = new URLSearchParams(window.location.search).get('product');
+        if (productIdFromUrl) {
+          const found = [...mapped, ...codeOnly].find(p => String(p.id) === productIdFromUrl);
+          if (found) setSelectedProduct(found);
+        }
       }
     } catch (err: any) {
       // Не удалось загрузить из базы (например, блокировка сети у посетителя) —
@@ -3016,7 +3023,22 @@ const Products = () => {
   };
   loadProducts();
 }, []);
-  const [selectedProduct, setSelectedProduct] = useState<typeof fallbackProducts[0] | null>(null);
+    const [selectedProduct, setSelectedProduct] = useState<typeof fallbackProducts[0] | null>(null);
+
+  const openProduct = (product: typeof fallbackProducts[0]) => {
+    setSelectedProduct(product);
+    const params = new URLSearchParams(window.location.search);
+    params.set('product', String(product.id));
+    window.history.pushState(null, '', `?${params.toString()}`);
+  };
+
+  const closeProduct = () => {
+    setSelectedProduct(null);
+    const params = new URLSearchParams(window.location.search);
+    params.delete('product');
+    const query = params.toString();
+    window.history.pushState(null, '', query ? `?${query}` : window.location.pathname);
+  };
   const { cart, addToCart, updateQuantity } = useCart();
   const { ref, inView } = useInView(0.1);
   // Состояние для аккордеонов
@@ -3160,7 +3182,7 @@ const [activeCategoryOthers, setActiveCategoryOthers] = useState<string | null>(
       product={product}
       index={i}
       inView={true}
-      onOpen={() => setSelectedProduct(product)}
+            onOpen={() => openProduct(product)}
     />
   ))}
 </div>
@@ -3221,7 +3243,7 @@ const [activeCategoryOthers, setActiveCategoryOthers] = useState<string | null>(
       product={product}
       index={i}
       inView={true}
-      onOpen={() => setSelectedProduct(product)}
+            onOpen={() => openProduct(product)}
     />
   ))}
 </div>
@@ -3256,7 +3278,7 @@ const [activeCategoryOthers, setActiveCategoryOthers] = useState<string | null>(
       {selectedProduct && (
         <ProductModal 
           product={selectedProduct}
-          onClose={() => setSelectedProduct(null)}
+                    onClose={closeProduct}
           cart={cart}
           addToCart={addToCart}
           updateQuantity={updateQuantity}

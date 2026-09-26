@@ -3441,6 +3441,94 @@ const PrivacyModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
     </div>
   );
 };
+
+
+const BlogSection = () => {
+  const [posts, setPosts] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const { ref, inView } = useInView(0.1);
+
+  useEffect(() => {
+    const loadPosts = async () => {
+      const { data } = await supabase
+        .from('blog_posts')
+        .select('*')
+        .eq('visible', true)
+        .order('sort_order', { ascending: true, nullsFirst: false })
+        .order('id', { ascending: true })
+        .limit(3);
+      setPosts(data || []);
+      setLoading(false);
+    };
+    loadPosts();
+  }, []);
+
+  // Пока постов нет — секцию не показываем вообще, чтобы не было пустого блока с заголовком
+  if (!loading && posts.length === 0) return null;
+  if (loading) return null;
+
+  return (
+    <section id="blog" className="py-24 md:py-32 bg-white">
+      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="text-center mb-14">
+          <SectionHeading text="Блог" className="text-4xl md:text-5xl" />
+        </div>
+
+        <div ref={ref} className="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {posts.map((post, i) => (
+            <div
+              key={post.id}
+              className="group cursor-pointer"
+              onClick={() => { window.location.href = '/blog'; }}
+              style={{
+                opacity: inView ? 1 : 0,
+                transform: inView ? 'translateY(0)' : 'translateY(24px)',
+                transition: `opacity 0.6s ease ${i * 0.15}s, transform 0.6s ease ${i * 0.15}s`,
+              }}
+            >
+              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden mb-4 bg-gray-100">
+                {post.images?.[0] && (
+                  <img
+                    src={post.images[0]}
+                    alt={post.title}
+                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                  />
+                )}
+                {post.category && (
+                  <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-medium bg-white/90 backdrop-blur-sm text-gray-700">
+                    {post.category}
+                  </span>
+                )}
+              </div>
+              <h3 className="font-serif text-lg font-semibold text-gray-800 mb-1.5 leading-snug transition-colors duration-300 group-hover:text-[#5C6B5E]">
+                {post.title}
+              </h3>
+              {post.hook_text && (
+                <p className="text-sm text-gray-500 leading-relaxed line-clamp-2">
+                  {post.hook_text}
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
+
+        <div className="text-center mt-12">
+          <button
+            onClick={() => { window.location.href = '/blog'; }}
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 font-medium transition-all duration-300 hover:shadow-lg active:scale-95"
+            style={{ borderColor: '#5C6B5E', color: '#5C6B5E' }}
+            onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#5C6B5E'; e.currentTarget.style.color = '#fff'; }}
+            onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#5C6B5E'; }}
+          >
+            Смотреть все записи →
+          </button>
+        </div>
+      </div>
+    </section>
+  );
+};
+
+
 // ─────────────────────────────────────────────
 // FOOTER
 // ─────────────────────────────────────────────
@@ -3679,7 +3767,7 @@ function App() {
         <Header />
         <PromoBanner ready={!loading} />
 
-        <main>
+                <main>
           <Hero ready={!loading} />
           <About />
           <Services />
@@ -3687,6 +3775,7 @@ function App() {
           <Portfolio />
           <Products />
           <Testimonials />
+          <BlogSection />
           <Contact />
         </main>
 

@@ -822,15 +822,188 @@ const AdminBlogList = ({ session, onLogout }: { session: any; onLogout: () => vo
         />
       )}
 
-      {formTarget && (
-        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100, padding: 16 }} onClick={() => setFormTarget(null)}>
-          <div style={{ background: '#fff', borderRadius: 8, padding: 24, width: 480 }} onClick={e => e.stopPropagation()}>
-            <p style={{ fontSize: 14, color: '#888' }}>Форма добавления/редактирования поста будет здесь на следующем шаге.</p>
-            <button onClick={() => setFormTarget(null)} style={{ padding: '8px 16px', background: '#eee', border: 'none', borderRadius: 4, cursor: 'pointer' }}>Закрыть</button>
-          </div>
-        </div>
+            {formTarget && (
+        <AdminBlogForm
+          post={formTarget.id ? formTarget : null}
+          onClose={() => setFormTarget(null)}
+          onSaved={() => { setFormTarget(null); loadPosts(); }}
+        />
       )}
     </>
+  );
+};
+
+// ─────────────────────────────────────────────
+// ADMIN — форма добавления/редактирования поста блога
+// ─────────────────────────────────────────────
+
+const CATEGORY_OPTIONS_BLOG = ['Новости', 'Работы', 'Советы', 'Акции'];
+
+const AdminBlogForm = ({ post, onClose, onSaved }: { post: any; onClose: () => void; onSaved: () => void }) => {
+  const [form, setForm] = useState({
+    title: post?.title || '',
+    hook_text: post?.hook_text || '',
+    content: post?.content || '',
+    category: post?.category || CATEGORY_OPTIONS_BLOG[0],
+    visible: post?.visible ?? true,
+  });
+  const [images, setImages] = useState<string[]>(post?.images || []);
+  const [uploading, setUploading] = useState(false);
+  const [saving, setSaving] = useState(false);
+  const [saveError, setSaveError] = useState('');
+
+  const handleChange = (field: string, value: string | boolean) => {
+    setForm(prev => ({ ...prev, [field]: value }));
+  };
+
+  const uploadImage = async (file: File): Promise<string | null> => {
+    const safeName = file.name.replace(/[^a-zA-Z0-9.\-_]/g, '');
+    const path = `${Date.now()}-${Math.random().toString(36).slice(2)}-${safeName}`;
+
+    const { error: uploadError } = await supabase.storage
+      .from('blog-images')
+      .upload(path, file);
+
+    if (uploadError) {
+      setSaveError('Не удалось загрузить фото: ' + uploadError.message);
+      return null;
+    }
+
+    const { data } = supabase.storage.from('blog-images').getPublicUrl(path);
+    return data.publicUrl;
+  };
+
+  const handleAddImage = async (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    if (images.length >= 4) {
+      setSaveError('Максимум 4 фото на пост.');
+      return;
+    }
+    setUploading(true);
+    setSaveError('');
+    const url = await uploadImage(file);
+    if (url) setImages(prev => [...prev, url]);
+    setUploading(false);
+    e.target.value = '';
+  };
+
+  const removeImage = (idx: number) => {
+    setImages(prev => prev.filter((_, i) => i !== idx));
+  };
+
+  const handleSave = async () => {
+    if (!form.title.trim()) {
+      setSaveError('Укажите заголовок поста.');
+      return;
+    }
+    setSaving(true);
+    setSaveError('');
+
+    const payload = {
+      title: form.title,
+      hook_text: form.hook_text,
+      content: form.content,
+      category: form.category,
+      visible: form.visible,
+      images,
+    };
+
+    const { error } = post
+      ? await supabase.from('blog_posts').update(payload).eq('id', post.id)
+      : await supabase.from('blog_posts').insert({ ...payload, sort_order: Date.now() });
+
+    setSaving(false);
+
+    if (error) {
+      setSaveError('Не удалось сохранить: ' + error.message);
+      return;
+    }
+    onSaved();
+  };
+
+  const inputStyle: React.CSSProperties = {
+    width: '100%', padding: 8, border: '1px solid #ccc', borderRadius: 4, boxSizing: 'border-box', fontSize: 14, fontFamily: 'inherit',
+  };
+  const labelStyle: React.CSSProperties = { display: 'block', marginBottom: 4, fontSize: 13, fontWeight: 500, color: '#444' };
+  const fieldWrap: React.CSSProperties = { marginBottom: 14 };
+
+  return (
+    <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100, padding: 16, overflowY: 'auto' }} onClick={onClose}>
+      <div style={{ background: '#fff', borderRadius: 8, padding: 24, width: 560, maxWidth: '100%', maxHeight: '90vh', overflowY: 'auto' }} onClick={e => e.stopPropagation()}>
+        <h2 style={{ fontSize: 18, fontWeight: 600, marginTop: 0, marginBottom: 18 }}>
+          {post ? 'Редактировать пост' : 'Новый пост'}
+        </h2>
+
+        <div style={fieldWrap}>
+          <label style={labelStyle}>Заголовок</label>
+          <input style={inputStyle} value={form.title} onChange={e => handleChange('title', e.target.value)} />
+        </div>
+
+        <div style={fieldWrap}>
+          <label style={labelStyle}>Короткая затравка (для карточки-превью)</label>
+          <textarea style={{ ...inputStyle, minHeight: 50 }} value={form.hook_text} onChange={e => handleChange('hook_text', e.target.value)} />
+        </div>
+
+        <div style={fieldWrap}>
+          <label style={labelStyle}>Полный текст поста</label>
+          <textarea style={{ ...inputStyle, minHeight: 140 }} value={form.content} onChange={e => handleChange('content', e.target.value)} />
+        </div>
+
+        <div style={fieldWrap}>
+          <label style={labelStyle}>Категория</label>
+          <select style={inputStyle} value={form.category} onChange={e => handleChange('category', e.target.value)}>
+            {CATEGORY_OPTIONS_BLOG.map(c => <option key={c} value={c}>{c}</option>)}
+          </select>
+        </div>
+
+        <div style={fieldWrap}>
+          <label style={labelStyle}>Фото (до 4 штук)</label>
+          <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginBottom: 10 }}>
+            {images.map((url, idx) => (
+              <div key={idx} style={{ position: 'relative', width: 70, height: 70 }}>
+                <img src={url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover', borderRadius: 4 }} />
+                <button
+                  onClick={() => removeImage(idx)}
+                  style={{ position: 'absolute', top: -6, right: -6, width: 20, height: 20, borderRadius: '50%', background: '#dc2626', color: '#fff', border: 'none', cursor: 'pointer', fontSize: 12, lineHeight: 1 }}
+                >
+                  ×
+                </button>
+              </div>
+            ))}
+          </div>
+          {images.length < 4 && (
+            <div>
+              <input type="file" accept="image/*" onChange={handleAddImage} disabled={uploading} />
+              {uploading && <span style={{ fontSize: 12, color: '#888', marginLeft: 8 }}>Загрузка...</span>}
+            </div>
+          )}
+        </div>
+
+        <div style={{ ...fieldWrap, display: 'flex', alignItems: 'center', gap: 8 }}>
+          <input
+            type="checkbox"
+            id="blog-visible"
+            checked={form.visible}
+            onChange={e => handleChange('visible', e.target.checked)}
+          />
+          <label htmlFor="blog-visible" style={{ fontSize: 13, cursor: 'pointer' }}>Показывать на сайте</label>
+        </div>
+
+        {saveError && <p style={{ color: 'red', fontSize: 13, marginBottom: 12 }}>{saveError}</p>}
+
+        <div style={{ display: 'flex', gap: 10, justifyContent: 'flex-end', marginTop: 8 }}>
+          <button onClick={onClose} style={{ padding: '8px 16px', background: '#eee', border: 'none', borderRadius: 4, cursor: 'pointer' }}>Отмена</button>
+          <button
+            onClick={handleSave}
+            disabled={saving || uploading}
+            style={{ padding: '8px 16px', background: '#5C6B5E', color: '#fff', border: 'none', borderRadius: 4, cursor: saving ? 'default' : 'pointer', opacity: saving ? 0.6 : 1 }}
+          >
+            {saving ? 'Сохранение...' : 'Сохранить'}
+          </button>
+        </div>
+      </div>
+    </div>
   );
 };
 

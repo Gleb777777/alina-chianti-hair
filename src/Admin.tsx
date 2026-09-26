@@ -109,7 +109,40 @@ const AdminPage = () => {
     );
   }
 
-    return <AdminProductList session={session} onLogout={handleLogout} />;
+        return <AdminDashboard session={session} onLogout={handleLogout} />;
+};
+
+// ─────────────────────────────────────────────
+// ADMIN — переключатель вкладок (Товары / Блог)
+// ─────────────────────────────────────────────
+
+const AdminDashboard = ({ session, onLogout }: { session: any; onLogout: () => void }) => {
+  const [tab, setTab] = useState<'products' | 'blog'>('products');
+
+  const tabStyle = (active: boolean): React.CSSProperties => ({
+    padding: '8px 16px',
+    fontSize: 14,
+    fontWeight: 500,
+    background: active ? '#5C6B5E' : '#eee',
+    color: active ? '#fff' : '#444',
+    border: 'none',
+    borderRadius: 4,
+    cursor: 'pointer',
+  });
+
+  return (
+    <div style={{ minHeight: '100vh', fontFamily: 'sans-serif', display: 'flex', justifyContent: 'center' }}>
+      <div style={{ width: '100%', maxWidth: 1000, padding: 24, boxSizing: 'border-box' }}>
+        <div style={{ display: 'flex', gap: 8, marginBottom: 20 }}>
+          <button onClick={() => setTab('products')} style={tabStyle(tab === 'products')}>Товары</button>
+          <button onClick={() => setTab('blog')} style={tabStyle(tab === 'blog')}>Блог</button>
+        </div>
+        {tab === 'products'
+          ? <AdminProductList session={session} onLogout={onLogout} />
+          : <AdminBlogList session={session} onLogout={onLogout} />}
+      </div>
+    </div>
+  );
 };
 
 // ─────────────────────────────────────────────
@@ -515,10 +548,8 @@ const toggleInStock = async (id: number, currentInStock: boolean) => {
   // чтобы новую категорию можно было завести без правки кода
   const existingCategories = Array.from(new Set(products.map(p => p.category))).sort();
 
-  return (
-    <div style={{ minHeight: '100vh', fontFamily: 'sans-serif', display: 'flex', justifyContent: 'center' }}>
-    <div style={{ width: '100%', maxWidth: 1000, padding: 24, boxSizing: 'border-box' }}>
-
+    return (
+    <>
                   <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 28, flexWrap: 'wrap', gap: 12 }}>
         <div>
           <h1 style={{ fontSize: 22, fontWeight: 600, margin: 0 }}>Товары</h1>
@@ -581,10 +612,225 @@ const toggleInStock = async (id: number, currentInStock: boolean) => {
             loadProducts();
           }}
         />
+            )}
+
+    </>
+  );
+};
+
+
+// ─────────────────────────────────────────────
+// ADMIN — секция постов блога
+// ─────────────────────────────────────────────
+
+const BlogPostSection = ({
+  posts,
+  onToggleVisible,
+  onEdit,
+  onAdd,
+  onDelete,
+  onMove,
+}: {
+  posts: any[];
+  onToggleVisible: (id: number, visible: boolean) => void;
+  onEdit: (p: any) => void;
+  onAdd: () => void;
+  onDelete: (id: number, title: string) => void;
+  onMove: (id: number, direction: 'up' | 'down') => void;
+}) => (
+  <div style={{ marginBottom: 32 }}>
+    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 12, flexWrap: 'wrap', gap: 8 }}>
+      <h2 style={{ fontSize: 17, fontWeight: 600, margin: 0 }}>
+        Посты блога{' '}
+        <span style={{ color: '#999', fontWeight: 400, fontSize: 14 }}>({posts.length})</span>
+      </h2>
+      <button
+        onClick={onAdd}
+        style={{ padding: '6px 14px', fontSize: 13, background: '#5C6B5E', color: '#fff', border: 'none', borderRadius: 4, cursor: 'pointer' }}
+      >
+        + Добавить пост
+      </button>
+    </div>
+
+    {posts.length === 0 ? (
+      <p style={{ color: '#999', fontSize: 13, padding: '12px 0' }}>Пока нет постов</p>
+    ) : (
+      <div style={{ border: '1px solid #e5e5e5', borderRadius: 6, overflow: 'hidden' }}>
+        {posts.map((p, i) => (
+          <div
+            key={p.id}
+            style={{
+              display: 'flex',
+              flexWrap: 'wrap',
+              alignItems: 'center',
+              gap: 10,
+              padding: 12,
+              borderBottom: i < posts.length - 1 ? '1px solid #eee' : 'none',
+              background: p.visible ? '#fff' : '#fafafa',
+              opacity: p.visible ? 1 : 0.55,
+            }}
+          >
+            <div style={{ display: 'flex', flexDirection: 'column', gap: 2, flexShrink: 0 }}>
+              <button
+                onClick={() => onMove(p.id, 'up')}
+                disabled={i === 0}
+                style={{ width: 22, height: 18, fontSize: 11, background: i === 0 ? '#f5f5f5' : '#eee', border: 'none', borderRadius: 3, cursor: i === 0 ? 'default' : 'pointer', color: i === 0 ? '#ccc' : '#555', lineHeight: 1 }}
+              >
+                ▲
+              </button>
+              <button
+                onClick={() => onMove(p.id, 'down')}
+                disabled={i === posts.length - 1}
+                style={{ width: 22, height: 18, fontSize: 11, background: i === posts.length - 1 ? '#f5f5f5' : '#eee', border: 'none', borderRadius: 3, cursor: i === posts.length - 1 ? 'default' : 'pointer', color: i === posts.length - 1 ? '#ccc' : '#555', lineHeight: 1 }}
+              >
+                ▼
+              </button>
+            </div>
+
+            <img
+              src={p.images?.[0] || ''}
+              alt={p.title}
+              style={{ width: 48, height: 48, objectFit: 'cover', borderRadius: 4, flexShrink: 0, background: '#f0f0f0' }}
+            />
+
+            <div style={{ flex: '1 1 180px', minWidth: 140 }}>
+              <div style={{ fontWeight: 500, fontSize: 14 }}>{p.title}</div>
+              <div style={{ fontSize: 12, color: '#888' }}>{p.category}</div>
+            </div>
+
+            <div style={{ display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 10 }}>
+              <label style={{ display: 'flex', alignItems: 'center', gap: 6, fontSize: 13, cursor: 'pointer', whiteSpace: 'nowrap' }}>
+                <input
+                  type="checkbox"
+                  checked={p.visible}
+                  onChange={() => onToggleVisible(p.id, p.visible)}
+                />
+                {p.visible ? 'Показывается' : 'Скрыт'}
+              </label>
+              <button
+                onClick={() => onEdit(p)}
+                style={{ padding: '6px 12px', fontSize: 13, background: '#5C6B5E', color: '#fff', border: 'none', borderRadius: 4, cursor: 'pointer', whiteSpace: 'nowrap' }}
+              >
+                Редактировать
+              </button>
+              <button
+                onClick={() => onDelete(p.id, p.title)}
+                style={{ padding: '6px 12px', fontSize: 13, background: '#fff', color: '#dc2626', border: '1px solid #dc2626', borderRadius: 4, cursor: 'pointer', whiteSpace: 'nowrap' }}
+              >
+                Удалить
+              </button>
+            </div>
+          </div>
+        ))}
+      </div>
+    )}
+  </div>
+);
+
+const AdminBlogList = ({ session, onLogout }: { session: any; onLogout: () => void }) => {
+  const [posts, setPosts] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState('');
+  const [formTarget, setFormTarget] = useState<any>(null);
+
+  const loadPosts = async () => {
+    setLoading(true);
+    const { data, error } = await supabase
+      .from('blog_posts')
+      .select('*')
+      .order('sort_order', { ascending: true, nullsFirst: false })
+      .order('id', { ascending: true });
+
+    if (error) {
+      setError('Не удалось загрузить посты: ' + error.message);
+    } else {
+      setPosts(data || []);
+      setError('');
+    }
+    setLoading(false);
+  };
+
+  useEffect(() => {
+    loadPosts();
+  }, []);
+
+  const deletePost = async (id: number, title: string) => {
+    const confirmed = window.confirm(`Удалить пост «${title}»? Это действие нельзя отменить.`);
+    if (!confirmed) return;
+
+    const prevPosts = posts;
+    setPosts(prev => prev.filter(p => p.id !== id));
+
+    const { error } = await supabase.from('blog_posts').delete().eq('id', id);
+    if (error) {
+      alert('Не удалось удалить пост: ' + error.message);
+      setPosts(prevPosts);
+    }
+  };
+
+  const toggleVisible = async (id: number, currentVisible: boolean) => {
+    setPosts(prev => prev.map(p => p.id === id ? { ...p, visible: !currentVisible } : p));
+    const { error } = await supabase.from('blog_posts').update({ visible: !currentVisible }).eq('id', id);
+    if (error) {
+      alert('Не удалось изменить видимость: ' + error.message);
+      loadPosts();
+    }
+  };
+
+  const movePost = async (id: number, direction: 'up' | 'down') => {
+    const idx = posts.findIndex(p => p.id === id);
+    if (idx === -1) return;
+    const swapIdx = direction === 'up' ? idx - 1 : idx + 1;
+    if (swapIdx < 0 || swapIdx >= posts.length) return;
+
+    const a = posts[idx];
+    const b = posts[swapIdx];
+    const aOrder = a.sort_order ?? a.id;
+    const bOrder = b.sort_order ?? b.id;
+
+    await supabase.from('blog_posts').update({ sort_order: bOrder }).eq('id', a.id);
+    await supabase.from('blog_posts').update({ sort_order: aOrder }).eq('id', b.id);
+    await loadPosts();
+  };
+
+  return (
+    <>
+      <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 28, flexWrap: 'wrap', gap: 12 }}>
+        <div>
+          <h1 style={{ fontSize: 22, fontWeight: 600, margin: 0 }}>Блог</h1>
+          <p style={{ fontSize: 13, color: '#888', margin: '4px 0 0' }}>{session.user.email}</p>
+        </div>
+        <button
+          onClick={onLogout}
+          style={{ padding: '8px 16px', background: '#eee', border: 'none', borderRadius: 4, cursor: 'pointer' }}
+        >
+          Выйти
+        </button>
+      </div>
+
+      {loading && <p>Загрузка...</p>}
+      {error && <p style={{ color: 'red' }}>{error}</p>}
+
+      {!loading && !error && (
+        <BlogPostSection
+          posts={posts}
+          onToggleVisible={toggleVisible}
+          onMove={movePost}
+          onEdit={(p) => setFormTarget(p)}
+          onAdd={() => setFormTarget({})}
+          onDelete={deletePost}
+        />
       )}
 
-    </div>
-    </div>
+      {formTarget && (
+        <div style={{ position: 'fixed', inset: 0, background: 'rgba(0,0,0,0.5)', display: 'flex', alignItems: 'center', justifyContent: 'center', zIndex: 100, padding: 16 }} onClick={() => setFormTarget(null)}>
+          <div style={{ background: '#fff', borderRadius: 8, padding: 24, width: 480 }} onClick={e => e.stopPropagation()}>
+            <p style={{ fontSize: 14, color: '#888' }}>Форма добавления/редактирования поста будет здесь на следующем шаге.</p>
+            <button onClick={() => setFormTarget(null)} style={{ padding: '8px 16px', background: '#eee', border: 'none', borderRadius: 4, cursor: 'pointer' }}>Закрыть</button>
+          </div>
+        </div>
+      )}
+    </>
   );
 };
 

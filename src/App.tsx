@@ -3529,6 +3529,114 @@ const BlogSection = () => {
 };
 
 
+
+
+const BlogPage = () => {
+  const [posts, setPosts] = useState<any[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [activeCategory, setActiveCategory] = useState('Все');
+  const [privacyOpen, setPrivacyOpen] = useState(false);
+  const [selectedPost, setSelectedPost] = useState<any>(null);
+
+  useEffect(() => {
+    const loadPosts = async () => {
+      const { data } = await supabase
+        .from('blog_posts')
+        .select('*')
+        .eq('visible', true)
+        .order('sort_order', { ascending: true, nullsFirst: false })
+        .order('id', { ascending: true });
+      setPosts(data || []);
+      setLoading(false);
+    };
+    loadPosts();
+  }, []);
+
+  const categories = ['Все', ...Array.from(new Set(posts.map(p => p.category).filter(Boolean)))];
+  const filteredPosts = activeCategory === 'Все' ? posts : posts.filter(p => p.category === activeCategory);
+
+  return (
+    <div className="bg-white min-h-screen font-sans">
+      <style>{globalStyles}</style>
+      <Header />
+
+      <main className="py-24 md:py-32">
+        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center mb-10">
+            <SectionHeading text="Блог" className="text-4xl md:text-5xl" />
+          </div>
+
+          {!loading && categories.length > 1 && (
+            <div className="flex flex-wrap justify-center gap-2 mb-12">
+              {categories.map(cat => (
+                <button
+                  key={cat}
+                  onClick={() => setActiveCategory(cat)}
+                  className="px-4 py-2 rounded-full text-sm font-medium transition-all duration-300"
+                  style={activeCategory === cat
+                    ? { backgroundColor: '#5C6B5E', color: '#fff', boxShadow: '0 4px 14px rgba(92,107,94,0.3)' }
+                    : { backgroundColor: '#fff', color: '#6b7280', border: '1px solid #e5e7eb' }}
+                >
+                  {cat}
+                </button>
+              ))}
+            </div>
+          )}
+
+          {loading && <p className="text-center text-gray-400">Загрузка...</p>}
+
+          {!loading && filteredPosts.length === 0 && (
+            <p className="text-center text-gray-400">Пока нет записей в этой категории.</p>
+          )}
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredPosts.map(post => (
+              <div
+                key={post.id}
+                className="group cursor-pointer"
+                onClick={() => setSelectedPost(post)}
+              >
+                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden mb-4 bg-gray-100">
+                  {post.images?.[0] && (
+                    <img
+                      src={post.images[0]}
+                      alt={post.title}
+                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  )}
+                  {post.category && (
+                    <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-medium bg-white/90 backdrop-blur-sm text-gray-700">
+                      {post.category}
+                    </span>
+                  )}
+                </div>
+                <h3 className="font-serif text-lg font-semibold text-gray-800 mb-1.5 leading-snug transition-colors duration-300 group-hover:text-[#5C6B5E]">
+                  {post.title}
+                </h3>
+                {post.hook_text && (
+                  <p className="text-sm text-gray-500 leading-relaxed line-clamp-2">
+                    {post.hook_text}
+                  </p>
+                )}
+              </div>
+            ))}
+          </div>
+        </div>
+      </main>
+
+      <Footer onOpenPrivacy={() => setPrivacyOpen(true)} />
+
+      <PrivacyModal
+        isOpen={privacyOpen}
+        onClose={() => setPrivacyOpen(false)}
+      />
+
+      {/* Модалку конкретного поста (с каруселью фото) подключим на следующем шаге */}
+    </div>
+  );
+};
+
+
 // ─────────────────────────────────────────────
 // FOOTER
 // ─────────────────────────────────────────────
@@ -3750,9 +3858,14 @@ function App() {
   img.src = heroImage;
 }, []);
 
-  // Если адрес /admin — показываем панель управления вместо обычного сайта
+    // Если адрес /admin — показываем панель управления вместо обычного сайта
   if (window.location.pathname === '/admin') {
     return <AdminPage />;
+  }
+
+  // Если адрес /blog — показываем страницу блога вместо обычного сайта
+  if (window.location.pathname === '/blog') {
+    return <BlogPage />;
   }
 
   return (

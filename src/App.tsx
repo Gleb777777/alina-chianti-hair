@@ -3456,7 +3456,7 @@ const renderPostContent = (text: string) => {
   const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
   return parts.map((part, i) => {
     const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-        if (match) {
+            if (match) {
       const [, label, url] = match;
       return (
         

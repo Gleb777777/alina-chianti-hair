@@ -1939,7 +1939,7 @@ const Header = () => {
   }, [cartCount]);
 
   // Подсветка активного раздела при скролле
-  const sectionIds = ['about', 'services', 'portfolio', 'products', 'testimonials', 'contact'];
+    const sectionIds = ['about', 'services', 'portfolio', 'products', 'testimonials', 'blog', 'contact'];
   const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
@@ -1966,12 +1966,13 @@ const Header = () => {
     return () => window.removeEventListener('scroll', fn);
   }, []);
   
-  const items = [
+    const items = [
     { label: 'Обо мне', href: '#about' },
     { label: 'Мои услуги', href: '#services' },
     { label: 'Портфолио', href: '#portfolio' },
     { label: 'Продукция', href: '#products' },
     { label: 'Отзывы', href: '#testimonials' },
+    { label: 'Блог', href: '#blog' },
     { label: 'Как добраться?', href: '#contact' },
   ];
   
@@ -3443,6 +3444,107 @@ const PrivacyModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
     </div>
   );
 };
+
+
+const BlogPostModal = ({ post, onClose }: { post: any; onClose: () => void }) => {
+  const [imgIndex, setImgIndex] = useState(0);
+  const images: string[] = post.images || [];
+  const touchStartX = useRef<number | null>(null);
+
+  useEffect(() => {
+    document.body.style.overflow = 'hidden';
+    return () => { document.body.style.overflow = 'unset'; };
+  }, []);
+
+  const next = () => setImgIndex(i => (i + 1) % images.length);
+  const prev = () => setImgIndex(i => (i - 1 + images.length) % images.length);
+
+  const handleTouchStart = (e: React.TouchEvent) => { touchStartX.current = e.touches[0].clientX; };
+  const handleTouchEnd = (e: React.TouchEvent) => {
+    if (touchStartX.current === null) return;
+    const diff = e.changedTouches[0].clientX - touchStartX.current;
+    if (Math.abs(diff) > 40) { diff > 0 ? prev() : next(); }
+    touchStartX.current = null;
+  };
+
+  const formattedDate = post.created_at
+    ? new Date(post.created_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })
+    : '';
+
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={onClose}>
+      <div
+        className="relative bg-white rounded-3xl overflow-hidden shadow-2xl animate-modal-slide-up w-full max-h-[90vh] overflow-y-auto"
+        style={{ maxWidth: 900 }}
+        onClick={e => e.stopPropagation()}
+      >
+        <div className="md:flex">
+          <div
+            className="md:w-1/2 relative bg-gray-100 aspect-square md:aspect-auto shrink-0 hscroll-carousel"
+            onTouchStart={handleTouchStart}
+            onTouchEnd={handleTouchEnd}
+          >
+            {images.length > 0 && (
+              <img src={images[imgIndex]} alt={post.title} className="w-full h-full object-cover select-none" draggable={false} />
+            )}
+            {images.length > 1 && (
+              <>
+                <button
+                  onClick={prev}
+                  className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 flex items-center justify-center shadow-md hover:bg-white transition-colors"
+                >
+                  <ChevronLeft className="w-5 h-5 text-gray-700" />
+                </button>
+                <button
+                  onClick={next}
+                  className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 flex items-center justify-center shadow-md hover:bg-white transition-colors"
+                >
+                  <ChevronRight className="w-5 h-5 text-gray-700" />
+                </button>
+                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
+                  {images.map((_, i) => (
+                    <span
+                      key={i}
+                      onClick={() => setImgIndex(i)}
+                      className="w-2 h-2 rounded-full cursor-pointer transition-all"
+                      style={{ backgroundColor: i === imgIndex ? '#5C6B5E' : 'rgba(255,255,255,0.7)' }}
+                    />
+                  ))}
+                </div>
+              </>
+            )}
+          </div>
+
+          <div className="relative p-6 md:p-8 md:w-1/2">
+            <button
+              onClick={onClose}
+              className="absolute top-5 right-5 z-20 w-9 h-9 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center transition-all duration-300 hover:rotate-90 shadow-sm border border-gray-100"
+            >
+              <X className="w-4 h-4 text-gray-500" />
+            </button>
+
+            {post.category && (
+              <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700 mb-4">
+                {post.category}
+              </span>
+            )}
+
+            <h3 className="font-serif text-2xl md:text-3xl font-bold text-gray-800 mb-3 leading-tight pr-8">
+              {post.title}
+            </h3>
+
+            {formattedDate && <p className="text-gray-400 text-sm mb-5">{formattedDate}</p>}
+
+            <p className="text-gray-600 leading-relaxed whitespace-pre-line">
+              {post.content}
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+};
+
 
 
 const BlogSection = () => {

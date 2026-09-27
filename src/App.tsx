@@ -3456,18 +3456,19 @@ const renderPostContent = (text: string) => {
   const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
   return parts.map((part, i) => {
     const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
-            if (match) {
+    if (match) {
       const [, label, url] = match;
-      return (
-        
-          key={i}
-          href={url}
-          className="font-semibold underline underline-offset-2 transition-colors duration-200"
-          style={{ color: '#5C6B5E' }}
-          onMouseEnter={e => (e.currentTarget.style.color = '#4A5A4D')}
-          onMouseLeave={e => (e.currentTarget.style.color = '#5C6B5E')}
-        >
-          {label}
+      return React.createElement(
+        'a',
+        {
+          key: i,
+          href: url,
+          className: 'font-semibold underline underline-offset-2 transition-colors duration-200',
+          style: { color: '#5C6B5E' },
+          onMouseEnter: (e: React.MouseEvent<HTMLAnchorElement>) => { e.currentTarget.style.color = '#4A5A4D'; },
+          onMouseLeave: (e: React.MouseEvent<HTMLAnchorElement>) => { e.currentTarget.style.color = '#5C6B5E'; },
+        },
+        label
       );
     }
     return part;

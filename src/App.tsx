@@ -1991,7 +1991,7 @@ const Header = () => {
               <Logo size={36} />
               <SplitHoverText text="Alina Chianti" className="font-serif text-2xl md:text-3xl font-semibold text-gray-800" />
             </a>
-                                                <nav className="hidden lg:flex flex-1 items-center justify-center gap-6 xl:gap-12 mt-1 ml-12 min-w-0">
+            <nav className="hidden lg:flex flex-1 items-center justify-center gap-7 xl:gap-11 mt-1 ml-10 min-w-0">
   {items.map(item => {
     const isActive = activeSection === item.href.slice(1);
     return (

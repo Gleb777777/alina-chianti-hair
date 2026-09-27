@@ -3468,7 +3468,6 @@ const renderPostContent = (text: string) => {
           onMouseLeave={e => (e.currentTarget.style.color = '#5C6B5E')}
         >
           {label}
-        </a>
       );
     }
     return part;

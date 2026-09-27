@@ -1991,12 +1991,12 @@ const Header = () => {
               <Logo size={36} />
               <SplitHoverText text="Alina Chianti" className="font-serif text-2xl md:text-3xl font-semibold text-gray-800" />
             </a>
-            <nav className="hidden lg:flex flex-1 items-center justify-center gap-8 xl:gap-12 mt-1 ml-10">
+                        <nav className="hidden lg:flex flex-1 items-center justify-center gap-4 xl:gap-7 mt-1 ml-4 min-w-0">
   {items.map(item => {
     const isActive = activeSection === item.href.slice(1);
     return (
       <a key={item.label} href={item.href}
-        className="relative text-sm xl:text-base font-medium tracking-wide whitespace-nowrap group transition-colors duration-300"
+        className="relative text-[13px] xl:text-sm font-medium tracking-wide whitespace-nowrap group transition-colors duration-300"
         style={{ color: isActive ? '#5C6B5E' : '#4b5563' }}
         onMouseEnter={e => (e.currentTarget.style.color = '#5C6B5E')}
         onMouseLeave={e => (e.currentTarget.style.color = isActive ? '#5C6B5E' : '#4b5563')}>
@@ -2011,9 +2011,9 @@ const Header = () => {
 </nav>
             
             {/* Иконка корзины */}
-            <button
+                        <button
   onClick={() => setCartOpen(true)}
-  className="relative p-2 ml-2 transition-all duration-300"
+  className="relative p-2 ml-2 shrink-0 transition-all duration-300"
   aria-label="Корзина"
   onMouseEnter={e => {
     e.currentTarget.style.transform = 'scale(1.1) translateY(-3px)';

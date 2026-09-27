@@ -3458,18 +3458,18 @@ const renderPostContent = (text: string) => {
     const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (match) {
       const [, label, url] = match;
-      return (
-        
-          key={i}
-          href={url}
-          className="font-semibold underline underline-offset-2 transition-colors duration-200"
-          style={{ color: '#5C6B5E' }}
-          onMouseEnter={e => (e.currentTarget.style.color = '#4A5A4D')}
-          onMouseLeave={e => (e.currentTarget.style.color = '#5C6B5E')}
-        >
-          {label}
-        </a>
-      );
+              return (
+          
+            key={i}
+            href={url}
+            className="font-semibold underline underline-offset-2 transition-colors duration-200"
+            style={{ color: '#5C6B5E' }}
+            onMouseEnter={e => (e.currentTarget.style.color = '#4A5A4D')}
+            onMouseLeave={e => (e.currentTarget.style.color = '#5C6B5E')}
+          >
+            {label}
+          </a>
+        );
     }
     return part;
   });

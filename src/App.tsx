@@ -13,6 +13,8 @@ import {
   Tag,
   Sparkles,
   ArrowUpRight,
+  ChevronLeft,
+  ChevronRight
 } from 'lucide-react';
 import { supabase } from './lib/supabase';
 import AdminPage from './Admin';
@@ -3446,6 +3448,7 @@ const PrivacyModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
 const BlogSection = () => {
   const [posts, setPosts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
+  const [selectedPost, setSelectedPost] = useState<any>(null);
   const { ref, inView } = useInView(0.1);
 
   useEffect(() => {
@@ -3476,10 +3479,10 @@ const BlogSection = () => {
 
         <div ref={ref} className="grid grid-cols-1 md:grid-cols-3 gap-6">
           {posts.map((post, i) => (
-            <div
+                        <div
               key={post.id}
               className="group cursor-pointer"
-              onClick={() => { window.location.href = '/blog'; }}
+              onClick={() => setSelectedPost(post)}
               style={{
                 opacity: inView ? 1 : 0,
                 transform: inView ? 'translateY(0)' : 'translateY(24px)',
@@ -3512,7 +3515,7 @@ const BlogSection = () => {
           ))}
         </div>
 
-        <div className="text-center mt-12">
+                <div className="text-center mt-12">
           <button
             onClick={() => { window.location.href = '/blog'; }}
             className="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 font-medium transition-all duration-300 hover:shadow-lg active:scale-95"
@@ -3524,6 +3527,10 @@ const BlogSection = () => {
           </button>
         </div>
       </div>
+
+      {selectedPost && (
+        <BlogPostModal post={selectedPost} onClose={() => setSelectedPost(null)} />
+      )}
     </section>
   );
 };
@@ -3626,15 +3633,20 @@ const BlogPage = () => {
 
       <Footer onOpenPrivacy={() => setPrivacyOpen(true)} />
 
-      <PrivacyModal
+            <PrivacyModal
         isOpen={privacyOpen}
         onClose={() => setPrivacyOpen(false)}
       />
 
-      {/* Модалку конкретного поста (с каруселью фото) подключим на следующем шаге */}
+      {selectedPost && (
+        <BlogPostModal post={selectedPost} onClose={() => setSelectedPost(null)} />
+      )}
     </div>
   );
 };
+
+
+
 
 
 // ─────────────────────────────────────────────

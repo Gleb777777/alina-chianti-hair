@@ -4074,9 +4074,13 @@ function App() {
     return <AdminPage />;
   }
 
-  // Если адрес /blog — показываем страницу блога вместо обычного сайта
+    // Если адрес /blog — показываем страницу блога вместо обычного сайта
   if (window.location.pathname === '/blog') {
-    return <BlogPage />;
+    return (
+      <CartProvider>
+        <BlogPage />
+      </CartProvider>
+    );
   }
 
   return (

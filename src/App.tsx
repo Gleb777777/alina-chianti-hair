@@ -3452,6 +3452,30 @@ const PrivacyModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
 };
 
 
+const renderPostContent = (text: string) => {
+  const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
+  return parts.map((part, i) => {
+    const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
+    if (match) {
+      const [, label, url] = match;
+      return (
+        
+          key={i}
+          href={url}
+          className="font-semibold underline underline-offset-2 transition-colors duration-200"
+          style={{ color: '#5C6B5E' }}
+          onMouseEnter={e => (e.currentTarget.style.color = '#4A5A4D')}
+          onMouseLeave={e => (e.currentTarget.style.color = '#5C6B5E')}
+        >
+          {label}
+        </a>
+      );
+    }
+    return part;
+  });
+};
+
+
 const BlogPostModal = ({ post, onClose }: { post: any; onClose: () => void }) => {
   const [imgIndex, setImgIndex] = useState(0);
   const images: string[] = post.images || [];
@@ -3547,8 +3571,8 @@ const BlogPostModal = ({ post, onClose }: { post: any; onClose: () => void }) =>
 
             {formattedDate && <p className="text-gray-400 text-sm mb-5">{formattedDate}</p>}
 
-            <p className="text-gray-600 leading-relaxed whitespace-pre-line">
-              {post.content}
+                        <p className="text-gray-600 leading-relaxed whitespace-pre-line">
+              {renderPostContent(post.content)}
             </p>
           </div>
         </div>

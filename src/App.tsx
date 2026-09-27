@@ -42,7 +42,13 @@ const globalStyles = `
     0% { transform: translateX(0); }
     100% { transform: translateX(-50%); }
   }
-  .animate-marquee { animation: marquee 30s linear infinite; }
+    .animate-marquee { animation: marquee 30s linear infinite; }
+
+  @keyframes photo-crossfade {
+    from { opacity: 0.4; transform: scale(1.04); }
+    to { opacity: 1; transform: scale(1); }
+  }
+  .animate-photo-crossfade { animation: photo-crossfade 0.5s ease; }
 
   /* ── ПРЕЛОАДЕР: кольцо роста ── */
   @keyframes preloader-draw {
@@ -3484,8 +3490,14 @@ const BlogPostModal = ({ post, onClose }: { post: any; onClose: () => void }) =>
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
-            {images.length > 0 && (
-              <img src={images[imgIndex]} alt={post.title} className="w-full h-full object-cover select-none" draggable={false} />
+                        {images.length > 0 && (
+              <img
+                key={imgIndex}
+                src={images[imgIndex]}
+                alt={post.title}
+                className="w-full h-full object-cover select-none animate-photo-crossfade"
+                draggable={false}
+              />
             )}
             {images.length > 1 && (
               <>
@@ -3546,6 +3558,112 @@ const BlogPostModal = ({ post, onClose }: { post: any; onClose: () => void }) =>
 };
 
 
+const BLOG_CATEGORY_STYLE: Record<string, { bg: string; text: string }> = {
+  'Стрижки':      { bg: '#5C6B5E', text: '#fff' },
+  'Работы':       { bg: '#5C6B5E', text: '#fff' },
+  'Окрашивание':  { bg: 'rgba(92,107,94,0.85)', text: '#fff' },
+  'Уход':         { bg: '#8A9B8C', text: '#fff' },
+  'Советы':       { bg: '#8A9B8C', text: '#fff' },
+  'Новости':      { bg: 'rgba(75,85,99,0.9)', text: '#fff' },
+  'Акции':        { bg: 'rgba(75,85,99,0.9)', text: '#fff' },
+};
+const getBlogCategoryStyle = (cat?: string) =>
+  (cat && BLOG_CATEGORY_STYLE[cat]) || { bg: '#5C6B5E', text: '#fff' };
+
+const BlogPostCard = ({ post, index, inView, onOpen, featured = false }: {
+  post: any; index: number; inView: boolean; onOpen: () => void; featured?: boolean;
+}) => {
+  const [hovered, setHovered] = useState(false);
+  const catStyle = getBlogCategoryStyle(post.category);
+
+  return (
+    <div
+      onClick={onOpen}
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      className={`group relative bg-white rounded-2xl overflow-hidden border-2 cursor-pointer ${featured ? 'md:col-span-2 md:row-span-2' : ''}`}
+      style={{
+        borderColor: hovered ? 'transparent' : '#d4dde6',
+        boxShadow: hovered ? '0 20px 50px rgba(92,107,94,0.18)' : '0 4px 15px rgba(0,0,0,0.05)',
+        opacity: inView ? 1 : 0,
+        transform: inView ? (hovered ? 'translateY(-6px)' : 'translateY(0)') : 'translateY(30px)',
+        transition: `opacity 0.6s ease ${index * 0.12}s, transform 0.6s ease ${index * 0.12}s, box-shadow 0.3s ease, border-color 0.3s ease`,
+      }}
+    >
+      {hovered && (
+        <div className="absolute inset-0 rounded-2xl overflow-hidden pointer-events-none z-10">
+          <div
+            className="absolute inset-0"
+            style={{
+              borderRadius: 'inherit',
+              background: `conic-gradient(from var(--beam-angle), transparent 0%, transparent 85%, #5C6B5E 90%, #8A9B8C 95%, transparent 100%)`,
+              WebkitMask: 'linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)',
+              WebkitMaskComposite: 'xor',
+              maskComposite: 'exclude',
+              padding: '1.5px',
+              animation: 'beam-rotate 4s linear infinite',
+            }}
+          />
+        </div>
+      )}
+
+      <div className="relative overflow-hidden bg-gray-100 aspect-[4/3] md:aspect-auto md:h-full">
+        {post.images?.[0] && (
+          <img
+            src={post.images[0]}
+            alt={post.title}
+            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+          />
+        )}
+        <div
+          className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/10 to-transparent transition-opacity duration-500"
+          style={{ opacity: hovered ? 1 : 0.55 }}
+        />
+
+        {post.category && (
+          <span
+            className="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold shadow-md z-10 backdrop-blur-sm"
+            style={{ backgroundColor: catStyle.bg, color: catStyle.text }}
+          >
+            {post.category}
+          </span>
+        )}
+
+        <div
+          className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center z-10 transition-all duration-300"
+          style={{
+            backgroundColor: hovered ? '#fff' : 'rgba(255,255,255,0.25)',
+            transform: hovered ? 'scale(1) rotate(0deg)' : 'scale(0.9) rotate(-20deg)',
+          }}
+        >
+          <ArrowUpRight className="w-4 h-4" style={{ color: '#5C6B5E' }} strokeWidth={2.2} />
+        </div>
+
+        <div className="absolute bottom-0 left-0 right-0 p-5 z-10">
+          <h3
+            className={`font-serif font-semibold text-white leading-snug mb-1.5 ${featured ? 'text-2xl md:text-3xl' : 'text-lg'}`}
+            style={{ textShadow: '0 2px 10px rgba(0,0,0,0.35)' }}
+          >
+            {post.title}
+          </h3>
+          {post.hook_text && (
+            <p
+              className="text-white/85 text-sm leading-relaxed overflow-hidden transition-all duration-500"
+              style={{
+                maxHeight: hovered ? 100 : 0,
+                opacity: hovered ? 1 : 0,
+              }}
+            >
+              {post.hook_text}
+            </p>
+          )}
+        </div>
+      </div>
+    </div>
+  );
+};
+
+
 
 const BlogSection = () => {
   const [posts, setPosts] = useState<any[]>([]);
@@ -3579,41 +3697,16 @@ const BlogSection = () => {
           <SectionHeading text="Блог" className="text-4xl md:text-5xl" />
         </div>
 
-        <div ref={ref} className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div ref={ref} className="grid grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-6 md:auto-rows-[220px]">
           {posts.map((post, i) => (
-                        <div
+            <BlogPostCard
               key={post.id}
-              className="group cursor-pointer"
-              onClick={() => setSelectedPost(post)}
-              style={{
-                opacity: inView ? 1 : 0,
-                transform: inView ? 'translateY(0)' : 'translateY(24px)',
-                transition: `opacity 0.6s ease ${i * 0.15}s, transform 0.6s ease ${i * 0.15}s`,
-              }}
-            >
-              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden mb-4 bg-gray-100">
-                {post.images?.[0] && (
-                  <img
-                    src={post.images[0]}
-                    alt={post.title}
-                    className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
-                )}
-                {post.category && (
-                  <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-medium bg-white/90 backdrop-blur-sm text-gray-700">
-                    {post.category}
-                  </span>
-                )}
-              </div>
-              <h3 className="font-serif text-lg font-semibold text-gray-800 mb-1.5 leading-snug transition-colors duration-300 group-hover:text-[#5C6B5E]">
-                {post.title}
-              </h3>
-              {post.hook_text && (
-                <p className="text-sm text-gray-500 leading-relaxed line-clamp-2">
-                  {post.hook_text}
-                </p>
-              )}
-            </div>
+              post={post}
+              index={i}
+              inView={inView}
+              onOpen={() => setSelectedPost(post)}
+              featured={i === 0}
+            />
           ))}
         </div>
 
@@ -3645,7 +3738,8 @@ const BlogPage = () => {
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState('Все');
   const [privacyOpen, setPrivacyOpen] = useState(false);
-  const [selectedPost, setSelectedPost] = useState<any>(null);
+    const [selectedPost, setSelectedPost] = useState<any>(null);
+  const { ref: gridRef, inView: gridInView } = useInView(0.05);
 
   useEffect(() => {
     const loadPosts = async () => {
@@ -3698,36 +3792,15 @@ const BlogPage = () => {
             <p className="text-center text-gray-400">Пока нет записей в этой категории.</p>
           )}
 
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredPosts.map(post => (
-              <div
+                    <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {filteredPosts.map((post, i) => (
+              <BlogPostCard
                 key={post.id}
-                className="group cursor-pointer"
-                onClick={() => setSelectedPost(post)}
-              >
-                <div className="relative aspect-[4/3] rounded-2xl overflow-hidden mb-4 bg-gray-100">
-                  {post.images?.[0] && (
-                    <img
-                      src={post.images[0]}
-                      alt={post.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                  )}
-                  {post.category && (
-                    <span className="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-medium bg-white/90 backdrop-blur-sm text-gray-700">
-                      {post.category}
-                    </span>
-                  )}
-                </div>
-                <h3 className="font-serif text-lg font-semibold text-gray-800 mb-1.5 leading-snug transition-colors duration-300 group-hover:text-[#5C6B5E]">
-                  {post.title}
-                </h3>
-                {post.hook_text && (
-                  <p className="text-sm text-gray-500 leading-relaxed line-clamp-2">
-                    {post.hook_text}
-                  </p>
-                )}
-              </div>
+                post={post}
+                index={i}
+                inView={gridInView}
+                onOpen={() => setSelectedPost(post)}
+              />
             ))}
           </div>
         </div>

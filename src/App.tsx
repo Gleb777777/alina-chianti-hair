@@ -3729,7 +3729,7 @@ const BlogPostCard = ({ post, index, inView, onOpen, featured = false }: {
         </div>
       )}
 
-      <div className="relative overflow-hidden bg-gray-100 aspect-[4/3] md:aspect-auto md:h-full">
+            <div className="relative overflow-hidden bg-gray-100 aspect-[4/3]">
         {post.images?.[0] && (
           <img
             src={post.images[0]}
@@ -3829,7 +3829,7 @@ const BlogSection = () => {
           <SectionHeading text="Блог" className="text-4xl md:text-5xl" />
         </div>
 
-                <div ref={ref} className="grid grid-cols-1 md:grid-cols-3 md:grid-rows-2 gap-6 md:auto-rows-[220px]">
+                        <div ref={ref} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {posts.map((post, i) => (
             <BlogPostCard
               key={post.id}
@@ -3837,7 +3837,6 @@ const BlogSection = () => {
               index={i}
               inView={inView}
               onOpen={() => setSelectedPost(post)}
-              featured={i === 0}
             />
           ))}
         </div>

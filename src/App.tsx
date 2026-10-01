@@ -3592,90 +3592,92 @@ const BlogPostModal = ({ post, onClose }: { post: any; onClose: () => void }) =>
     ? new Date(post.created_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })
     : '';
 
-  return (
-        <div
+    return (
+    <div
       ref={overlayRef}
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm overscroll-contain"
       onClick={onClose}
     >
       <div
-        ref={panelRef}
-        className="relative bg-white rounded-3xl overflow-hidden shadow-2xl animate-modal-slide-up w-full max-h-[90vh] overflow-y-auto overscroll-contain"
-        style={{ maxWidth: 900 }}
+        className="relative bg-white rounded-3xl overflow-hidden shadow-2xl animate-modal-slide-up w-full flex flex-col md:flex-row"
+        style={{ maxWidth: 900, height: 'min(88vh, 620px)' }}
         onClick={e => e.stopPropagation()}
       >
-        <div className="md:flex">
-          <div
-            className="md:w-1/2 relative bg-gray-100 aspect-square md:aspect-auto md:h-full md:sticky md:top-0 md:self-start shrink-0 hscroll-carousel"
-            onTouchStart={handleTouchStart}
-            onTouchEnd={handleTouchEnd}
-          >
-                        {images.length > 0 && (
-              <img
-                key={imgIndex}
-                src={images[imgIndex]}
-                alt={post.title}
-                className="w-full h-full object-cover select-none animate-photo-crossfade"
-                draggable={false}
-              />
-            )}
-            {images.length > 1 && (
-              <>
-                <button
-                  onClick={prev}
-                  className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 flex items-center justify-center shadow-md hover:bg-white transition-colors"
-                >
-                  <ChevronLeft className="w-5 h-5 text-gray-700" />
-                </button>
-                <button
-                  onClick={next}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 flex items-center justify-center shadow-md hover:bg-white transition-colors"
-                >
-                  <ChevronRight className="w-5 h-5 text-gray-700" />
-                </button>
-                <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
-                  {images.map((_, i) => (
-                    <span
-                      key={i}
-                      onClick={() => setImgIndex(i)}
-                      className="w-2 h-2 rounded-full cursor-pointer transition-all"
-                      style={{ backgroundColor: i === imgIndex ? '#5C6B5E' : 'rgba(255,255,255,0.7)' }}
-                    />
-                  ))}
-                </div>
-              </>
-            )}
-          </div>
+        {/* Кнопка закрытия — на уровне окна, не прокручивается */}
+        <button
+          onClick={onClose}
+          className="absolute top-4 right-4 z-30 w-9 h-9 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center transition-all duration-300 hover:rotate-90 shadow-md border border-gray-100"
+        >
+          <X className="w-4 h-4 text-gray-500" />
+        </button>
 
-                    <div className="relative p-6 md:p-8 md:w-1/2 md:h-full md:overflow-y-auto">
-            <button
-              onClick={onClose}
-              className="absolute top-5 right-5 z-20 w-9 h-9 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center transition-all duration-300 hover:rotate-90 shadow-sm border border-gray-100"
-            >
-              <X className="w-4 h-4 text-gray-500" />
-            </button>
+        {/* ФОТО — фиксированная рамка, не прокручивается */}
+        <div
+          className="relative shrink-0 w-full h-56 sm:h-64 md:h-full md:w-1/2 bg-gray-100 overflow-hidden hscroll-carousel"
+          onTouchStart={handleTouchStart}
+          onTouchEnd={handleTouchEnd}
+        >
+          {images.length > 0 && (
+            <img
+              key={imgIndex}
+              src={images[imgIndex]}
+              alt={post.title}
+              className="absolute inset-0 w-full h-full object-cover select-none animate-photo-crossfade"
+              draggable={false}
+            />
+          )}
+          {images.length > 1 && (
+            <>
+              <button
+                onClick={prev}
+                className="absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 flex items-center justify-center shadow-md hover:bg-white transition-colors"
+              >
+                <ChevronLeft className="w-5 h-5 text-gray-700" />
+              </button>
+              <button
+                onClick={next}
+                className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-white/90 flex items-center justify-center shadow-md hover:bg-white transition-colors"
+              >
+                <ChevronRight className="w-5 h-5 text-gray-700" />
+              </button>
+              <div className="absolute bottom-3 left-1/2 -translate-x-1/2 flex gap-1.5">
+                {images.map((_, i) => (
+                  <span
+                    key={i}
+                    onClick={() => setImgIndex(i)}
+                    className="w-2 h-2 rounded-full cursor-pointer transition-all"
+                    style={{ backgroundColor: i === imgIndex ? '#5C6B5E' : 'rgba(255,255,255,0.7)' }}
+                  />
+                ))}
+              </div>
+            </>
+          )}
+        </div>
 
-            {post.category && (
-              <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700 mb-4">
-                {post.category}
-              </span>
-            )}
+        {/* ТЕКСТ — единственная прокручиваемая часть */}
+        <div
+          ref={panelRef}
+          className="relative flex-1 min-h-0 overflow-y-auto overscroll-contain p-6 md:p-8"
+        >
+          {post.category && (
+            <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700 mb-4">
+              {post.category}
+            </span>
+          )}
 
-            <h3 className="font-serif text-2xl md:text-3xl font-bold text-gray-800 mb-3 leading-tight pr-8">
-              {post.title}
-            </h3>
+          <h3 className="font-serif text-2xl md:text-3xl font-bold text-gray-800 mb-3 leading-tight pr-10">
+            {post.title}
+          </h3>
 
-            {formattedDate && <p className="text-gray-400 text-sm mb-5">{formattedDate}</p>}
+          {formattedDate && <p className="text-gray-400 text-sm mb-5">{formattedDate}</p>}
 
-                        <p className="text-gray-600 leading-relaxed whitespace-pre-line">
-                            {renderPostContent(post.content, onClose)}
-            </p>
-          </div>
+          <p className="text-gray-600 leading-relaxed whitespace-pre-line">
+            {renderPostContent(post.content, onClose)}
+          </p>
         </div>
       </div>
     </div>
   );
-};
 
 
 const BLOG_CATEGORY_STYLE: Record<string, { bg: string; text: string }> = {

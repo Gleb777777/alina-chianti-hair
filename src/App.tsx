@@ -3678,7 +3678,7 @@ const BlogPostModal = ({ post, onClose }: { post: any; onClose: () => void }) =>
       </div>
     </div>
   );
-
+}
 
 const BLOG_CATEGORY_STYLE: Record<string, { bg: string; text: string }> = {
   'Стрижки':      { bg: '#5C6B5E', text: '#fff' },

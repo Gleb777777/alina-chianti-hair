@@ -3504,14 +3504,14 @@ const BlogPostModal = ({ post, onClose }: { post: any; onClose: () => void }) =>
 
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={onClose}>
-      <div
-        className="relative bg-white rounded-3xl overflow-hidden shadow-2xl animate-modal-slide-up w-full max-h-[90vh] overflow-y-auto"
+            <div
+        className="relative bg-white rounded-3xl overflow-hidden shadow-2xl animate-modal-slide-up w-full max-h-[90vh] overflow-y-auto md:overflow-y-visible"
         style={{ maxWidth: 900 }}
         onClick={e => e.stopPropagation()}
       >
-        <div className="md:flex">
+        <div className="md:flex md:h-[85vh]">
           <div
-            className="md:w-1/2 relative bg-gray-100 aspect-square md:aspect-auto shrink-0 hscroll-carousel"
+            className="md:w-1/2 relative bg-gray-100 aspect-square md:aspect-auto md:h-full md:sticky md:top-0 md:self-start shrink-0 hscroll-carousel"
             onTouchStart={handleTouchStart}
             onTouchEnd={handleTouchEnd}
           >
@@ -3552,7 +3552,7 @@ const BlogPostModal = ({ post, onClose }: { post: any; onClose: () => void }) =>
             )}
           </div>
 
-          <div className="relative p-6 md:p-8 md:w-1/2">
+                    <div className="relative p-6 md:p-8 md:w-1/2 md:h-full md:overflow-y-auto">
             <button
               onClick={onClose}
               className="absolute top-5 right-5 z-20 w-9 h-9 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center transition-all duration-300 hover:rotate-90 shadow-sm border border-gray-100"

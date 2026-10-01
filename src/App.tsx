@@ -3663,7 +3663,6 @@ const BlogPostCard = ({ post, index, inView, onOpen, featured = false }: {
             {post.images.length}
           </span>
         )}
-        )}
 
         <div
           className="absolute top-4 right-4 w-9 h-9 rounded-full flex items-center justify-center z-10 transition-all duration-300"

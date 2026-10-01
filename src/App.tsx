@@ -2035,13 +2035,19 @@ const Header = () => {
               <Logo size={36} />
               <SplitHoverText text="Alina Chianti" className="font-serif text-2xl md:text-3xl font-semibold text-gray-800" />
             </a>
-            <nav className="hidden lg:flex flex-1 items-center justify-center gap-7 xl:gap-11 mt-1 ml-10 min-w-0">
+                        <nav
+              className="hidden lg:flex flex-1 items-center justify-center mt-1 min-w-0"
+              style={{
+                gap: 'clamp(0.875rem, 2vw, 2.5rem)',
+                marginLeft: 'clamp(1rem, 2vw, 2.5rem)',
+              }}
+            >
   {items.map(item => {
     const isActive = activeSection === item.href.slice(1);
     return (
       <a key={item.label} href={item.href}
-        className="relative text-sm xl:text-base font-medium tracking-wide whitespace-nowrap group transition-colors duration-300"
-        style={{ color: isActive ? '#5C6B5E' : '#4b5563' }}
+        className="relative font-medium tracking-wide whitespace-nowrap group transition-colors duration-300"
+        style={{ fontSize: 'clamp(13.5px, 1.2vw, 16px)', color: isActive ? '#5C6B5E' : '#4b5563' }}
         onMouseEnter={e => (e.currentTarget.style.color = '#5C6B5E')}
         onMouseLeave={e => (e.currentTarget.style.color = isActive ? '#5C6B5E' : '#4b5563')}>
         {item.label}
@@ -3085,13 +3091,28 @@ const Products = () => {
     window.history.pushState(null, '', `?${params.toString()}`);
   };
 
-  const closeProduct = () => {
+    const closeProduct = () => {
     setSelectedProduct(null);
     const params = new URLSearchParams(window.location.search);
     params.delete('product');
     const query = params.toString();
     window.history.pushState(null, '', query ? `?${query}` : window.location.pathname);
   };
+
+  // Открытие товара по ссылке из поста блога (без перезагрузки страницы)
+  useEffect(() => {
+    const handler = (e: Event) => {
+      const detail = (e as CustomEvent).detail as { id: string; handled: boolean };
+      const found = products.find(p => String(p.id) === String(detail.id));
+      if (found) {
+        detail.handled = true;
+        openProduct(found);
+      }
+    };
+    window.addEventListener('open-product', handler);
+    return () => window.removeEventListener('open-product', handler);
+  }, [products]);
+
   const { cart, addToCart, updateQuantity } = useCart();
   const { ref, inView } = useInView(0.1);
   // Состояние для аккордеонов
@@ -3496,19 +3517,46 @@ const PrivacyModal = ({ isOpen, onClose }: { isOpen: boolean; onClose: () => voi
 };
 
 
-const renderPostContent = (text: string) => {
+const renderPostContent = (text: string, onInternalNavigate?: () => void) => {
   const parts = text.split(/(\[[^\]]+\]\([^)]+\))/g);
   return parts.map((part, i) => {
     const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (match) {
-      const [, label, url] = match;
-            return createElement(
+      const [, label, rawUrl] = match;
+
+      // Определяем, ведёт ли ссылка на наш же сайт
+      let href = rawUrl.trim();
+      let productId: string | null = null;
+      let isInternal = false;
+      try {
+        const u = new URL(href, window.location.origin);
+        const host = u.hostname.replace(/^www\./, '');
+        if (host === 'alina-chianti.ru' || u.origin === window.location.origin) {
+          isInternal = true;
+          href = u.pathname + u.search + u.hash; // относительная ссылка, работает и в предпросмотре, и на боевом домене
+          productId = u.searchParams.get('product');
+        }
+      } catch {}
+
+      return createElement(
         'a',
         {
           key: i,
-          href: url,
+          href,
+          ...(isInternal ? {} : { target: '_blank', rel: 'noopener noreferrer' }),
           className: 'font-semibold underline underline-offset-2 transition-colors duration-200',
           style: { color: '#5C6B5E' },
+          onClick: (e: React.MouseEvent<HTMLAnchorElement>) => {
+            if (!isInternal || !productId) return;
+            // Просим главную страницу открыть товар без перезагрузки
+            const detail = { id: productId, handled: false };
+            window.dispatchEvent(new CustomEvent('open-product', { detail }));
+            if (detail.handled) {
+              e.preventDefault();
+              onInternalNavigate?.(); // закрываем пост
+            }
+            // если не handled (например, мы на /blog) — сработает обычный переход по ссылке
+          },
           onMouseEnter: (e: React.MouseEvent<HTMLAnchorElement>) => { e.currentTarget.style.color = '#4A5A4D'; },
           onMouseLeave: (e: React.MouseEvent<HTMLAnchorElement>) => { e.currentTarget.style.color = '#5C6B5E'; },
         },
@@ -3620,7 +3668,7 @@ const BlogPostModal = ({ post, onClose }: { post: any; onClose: () => void }) =>
             {formattedDate && <p className="text-gray-400 text-sm mb-5">{formattedDate}</p>}
 
                         <p className="text-gray-600 leading-relaxed whitespace-pre-line">
-              {renderPostContent(post.content)}
+                            {renderPostContent(post.content, onClose)}
             </p>
           </div>
         </div>

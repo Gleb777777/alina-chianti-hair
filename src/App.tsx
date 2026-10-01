@@ -206,7 +206,7 @@ const MSG_GENERAL = 'Алина, приветствую! 👋 \nХочу зап�
 // HOOKS
 // ─────────────────────────────────────────────
 
-function useInView(threshold = 0.1) {
+function useInView(threshold = 0.1, deps: any[] = []) {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   
@@ -227,9 +227,52 @@ function useInView(threshold = 0.1) {
     return () => {
       obs.disconnect();
     };
-  }, [threshold]);
+  }, [threshold, ...deps]);
   
   return { ref, inView };
+}
+
+function useModalScrollLock(
+  overlayRef: React.RefObject<HTMLElement>,
+  panelRef: React.RefObject<HTMLElement>
+) {
+  useEffect(() => {
+    const scrollY = window.scrollY;
+    const body = document.body;
+    const prev = {
+      position: body.style.position,
+      top: body.style.top,
+      width: body.style.width,
+      overflow: body.style.overflow,
+    };
+
+    body.style.position = 'fixed';
+    body.style.top = `-${scrollY}px`;
+    body.style.width = '100%';
+    body.style.overflow = 'hidden';
+
+    const overlay = overlayRef.current;
+    const panel = panelRef.current;
+
+    const onWheel = (e: WheelEvent) => {
+      if (panel && panel.contains(e.target as Node)) return;
+      e.preventDefault();
+      if (panel) {
+        const k = e.deltaMode === 1 ? 16 : 1;
+        panel.scrollTop += e.deltaY * k;
+      }
+    };
+    overlay?.addEventListener('wheel', onWheel, { passive: false });
+
+    return () => {
+      overlay?.removeEventListener('wheel', onWheel);
+      body.style.position = prev.position;
+      body.style.top = prev.top;
+      body.style.width = prev.width;
+      body.style.overflow = prev.overflow;
+      window.scrollTo({ top: scrollY, behavior: 'instant' as ScrollBehavior });
+    };
+  }, []);
 }
 
 function useCounter(target: number, duration: number, active: boolean) {
@@ -3481,11 +3524,10 @@ const BlogPostModal = ({ post, onClose }: { post: any; onClose: () => void }) =>
   const [imgIndex, setImgIndex] = useState(0);
   const images: string[] = post.images || [];
   const touchStartX = useRef<number | null>(null);
+  const overlayRef = useRef<HTMLDivElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
 
-  useEffect(() => {
-    document.body.style.overflow = 'hidden';
-    return () => { document.body.style.overflow = 'unset'; };
-  }, []);
+  useModalScrollLock(overlayRef, panelRef);
 
   const next = () => setImgIndex(i => (i + 1) % images.length);
   const prev = () => setImgIndex(i => (i - 1 + images.length) % images.length);
@@ -3503,13 +3545,18 @@ const BlogPostModal = ({ post, onClose }: { post: any; onClose: () => void }) =>
     : '';
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm" onClick={onClose}>
-            <div
-        className="relative bg-white rounded-3xl overflow-hidden shadow-2xl animate-modal-slide-up w-full max-h-[90vh] overflow-y-auto md:overflow-y-visible"
+        <div
+      ref={overlayRef}
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm overscroll-contain"
+      onClick={onClose}
+    >
+      <div
+        ref={panelRef}
+        className="relative bg-white rounded-3xl overflow-hidden shadow-2xl animate-modal-slide-up w-full max-h-[90vh] overflow-y-auto overscroll-contain"
         style={{ maxWidth: 900 }}
         onClick={e => e.stopPropagation()}
       >
-        <div className="md:flex md:h-[85vh]">
+        <div className="md:flex">
           <div
             className="md:w-1/2 relative bg-gray-100 aspect-square md:aspect-auto md:h-full md:sticky md:top-0 md:self-start shrink-0 hscroll-carousel"
             onTouchStart={handleTouchStart}
@@ -3703,8 +3750,8 @@ const BlogPostCard = ({ post, index, inView, onOpen, featured = false }: {
 const BlogSection = () => {
   const [posts, setPosts] = useState<any[]>([]);
   const [loading, setLoading] = useState(true);
-  const [selectedPost, setSelectedPost] = useState<any>(null);
-  const { ref, inView } = useInView(0.1);
+    const [selectedPost, setSelectedPost] = useState<any>(null);
+  const { ref, inView } = useInView(0.1, [loading, posts.length]);
 
   useEffect(() => {
     const loadPosts = async () => {

@@ -90,6 +90,16 @@ const globalStyles = `
     100% { transform: scale(1) rotate(0deg); }
   }
   @keyframes fade-up { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes soft-ring-pulse {
+    0%   { box-shadow: 0 0 0 0 rgba(92,107,94,0.35); }
+    70%  { box-shadow: 0 0 0 12px rgba(92,107,94,0); }
+    100% { box-shadow: 0 0 0 0 rgba(92,107,94,0); }
+  }
+  .btn-soft-pulse { animation: soft-ring-pulse 2.6s ease-out infinite; }
+  .btn-soft-pulse:hover { animation: none; }
+  @media (prefers-reduced-motion: reduce) {
+    .btn-soft-pulse { animation: none; }
+  }
   html, body {
   overflow-x: clip;
   max-width: 100%;
@@ -3844,7 +3854,7 @@ const BlogSection = () => {
                 <div className="text-center mt-12">
           <button
             onClick={() => { window.location.href = '/blog'; }}
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 font-medium transition-all duration-300 hover:shadow-lg active:scale-95"
+                        className="btn-soft-pulse inline-flex items-center gap-2 px-6 py-3 rounded-full border-2 font-medium transition-all duration-300 hover:shadow-lg active:scale-95"
             style={{ borderColor: '#5C6B5E', color: '#5C6B5E' }}
             onMouseEnter={e => { e.currentTarget.style.backgroundColor = '#5C6B5E'; e.currentTarget.style.color = '#fff'; }}
             onMouseLeave={e => { e.currentTarget.style.backgroundColor = 'transparent'; e.currentTarget.style.color = '#5C6B5E'; }}

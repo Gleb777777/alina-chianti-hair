@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback, createContext, useContext } from 'react';
+import { useState, useEffect, useRef, useCallback, createContext, useContext, createElement } from 'react';
 import {
   Menu,
   X,
@@ -14,7 +14,8 @@ import {
   Sparkles,
   ArrowUpRight,
   ChevronLeft,
-  ChevronRight
+  ChevronRight,
+  Images
 } from 'lucide-react';
 import { supabase } from './lib/supabase';
 import AdminPage from './Admin';
@@ -3458,7 +3459,7 @@ const renderPostContent = (text: string) => {
     const match = part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if (match) {
       const [, label, url] = match;
-      return React.createElement(
+            return createElement(
         'a',
         {
           key: i,
@@ -3644,13 +3645,24 @@ const BlogPostCard = ({ post, index, inView, onOpen, featured = false }: {
           style={{ opacity: hovered ? 1 : 0.55 }}
         />
 
-        {post.category && (
+                {post.category && (
           <span
             className="absolute top-4 left-4 px-3 py-1 rounded-full text-xs font-semibold shadow-md z-10 backdrop-blur-sm"
             style={{ backgroundColor: catStyle.bg, color: catStyle.text }}
           >
             {post.category}
           </span>
+        )}
+
+        {post.images && post.images.length > 1 && (
+          <span
+            className="absolute top-14 left-4 flex items-center gap-1.5 px-2.5 py-1 rounded-full text-xs font-medium text-white z-10"
+            style={{ backgroundColor: 'rgba(0,0,0,0.45)', backdropFilter: 'blur(4px)' }}
+          >
+            <Images className="w-3.5 h-3.5" strokeWidth={2} />
+            {post.images.length}
+          </span>
+        )}
         )}
 
         <div

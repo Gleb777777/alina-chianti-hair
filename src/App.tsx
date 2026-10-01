@@ -3729,7 +3729,7 @@ const BlogPostCard = ({ post, index, inView, onOpen, featured = false }: {
         </div>
       )}
 
-            <div className="relative overflow-hidden bg-gray-100 aspect-[4/3]">
+                  <div className="relative overflow-hidden bg-gray-100 aspect-[7/10]">
         {post.images?.[0] && (
           <img
             src={post.images[0]}

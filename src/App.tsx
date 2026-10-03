@@ -3622,19 +3622,31 @@ const BlogPostModal = ({ post, onClose }: { post: any; onClose: () => void }) =>
         </button>
 
         {/* ФОТО — фиксированная рамка, не прокручивается */}
-                <div
-          className="relative shrink-0 w-full h-[32dvh] min-h-[190px] max-h-[300px] md:h-full md:min-h-0 md:max-h-none md:w-1/2 bg-gray-100 overflow-hidden hscroll-carousel"
+                        <div
+          className="relative shrink-0 w-full h-[44dvh] min-h-[260px] max-h-[400px] md:h-full md:min-h-0 md:max-h-none md:w-1/2 bg-gray-100 overflow-hidden hscroll-carousel"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
           {images.length > 0 && (
-            <img
-              key={imgIndex}
-              src={images[imgIndex]}
-              alt={post.title}
-              className="absolute inset-0 w-full h-full object-cover select-none animate-photo-crossfade"
-              draggable={false}
-            />
+            <>
+              {/* Размытый фон из этого же фото — только на телефоне */}
+              <img
+                key={`bg-${imgIndex}`}
+                src={images[imgIndex]}
+                alt=""
+                aria-hidden="true"
+                className="md:hidden absolute inset-0 w-full h-full object-cover scale-125 blur-2xl opacity-70 select-none"
+                draggable={false}
+              />
+              {/* Само фото: на телефоне целиком, на компьютере по рамке */}
+              <img
+                key={imgIndex}
+                src={images[imgIndex]}
+                alt={post.title}
+                className="absolute inset-0 w-full h-full object-contain md:object-cover select-none animate-photo-crossfade"
+                draggable={false}
+              />
+            </>
           )}
           {images.length > 1 && (
             <>

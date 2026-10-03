@@ -3603,14 +3603,14 @@ const BlogPostModal = ({ post, onClose }: { post: any; onClose: () => void }) =>
     : '';
 
     return (
-    <div
+        <div
       ref={overlayRef}
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm overscroll-contain"
+      className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm overscroll-contain"
       onClick={onClose}
     >
       <div
         className="relative bg-white rounded-3xl overflow-hidden shadow-2xl animate-modal-slide-up w-full flex flex-col md:flex-row"
-        style={{ maxWidth: 900, height: 'min(88vh, 620px)' }}
+        style={{ maxWidth: 900, height: 'min(88dvh, 620px)' }}
         onClick={e => e.stopPropagation()}
       >
         {/* Кнопка закрытия — на уровне окна, не прокручивается */}
@@ -3622,8 +3622,8 @@ const BlogPostModal = ({ post, onClose }: { post: any; onClose: () => void }) =>
         </button>
 
         {/* ФОТО — фиксированная рамка, не прокручивается */}
-        <div
-          className="relative shrink-0 w-full h-56 sm:h-64 md:h-full md:w-1/2 bg-gray-100 overflow-hidden hscroll-carousel"
+                <div
+          className="relative shrink-0 w-full h-[32dvh] min-h-[190px] max-h-[300px] md:h-full md:min-h-0 md:max-h-none md:w-1/2 bg-gray-100 overflow-hidden hscroll-carousel"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
@@ -3667,7 +3667,7 @@ const BlogPostModal = ({ post, onClose }: { post: any; onClose: () => void }) =>
         {/* ТЕКСТ — единственная прокручиваемая часть */}
         <div
           ref={panelRef}
-          className="relative flex-1 min-h-0 overflow-y-auto overscroll-contain p-6 md:p-8"
+                    className="relative flex-1 min-h-0 overflow-y-auto overscroll-contain p-5 md:p-8"
         >
           {post.category && (
             <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700 mb-4">

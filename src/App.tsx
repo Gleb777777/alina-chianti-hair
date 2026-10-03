@@ -265,11 +265,22 @@ function useModalScrollLock(
     const panel = panelRef.current;
 
     const onWheel = (e: WheelEvent) => {
-      if (panel && panel.contains(e.target as Node)) return;
+      const inner = panel;                 // колонка с текстом (компьютер)
+      const outer = panel?.parentElement;  // всё окно поста (телефон)
+      const target = e.target as Node;
+
+      // Колесо над текстом — обычная прокрутка
+      if (inner && inner.contains(target)) return;
+      // Телефон: окно прокручивается целиком, пусть браузер делает это сам
+      if (outer && outer.contains(target) && outer.scrollHeight > outer.clientHeight + 1) return;
+
+      // Колесо над затемнением или над фото на компьютере — крутим пост
       e.preventDefault();
-      if (panel) {
+      const scroller =
+        inner && inner.scrollHeight > inner.clientHeight + 1 ? inner : outer;
+      if (scroller) {
         const k = e.deltaMode === 1 ? 16 : 1;
-        panel.scrollTop += e.deltaY * k;
+        scroller.scrollTop += e.deltaY * k;
       }
     };
     overlay?.addEventListener('wheel', onWheel, { passive: false });
@@ -3602,32 +3613,34 @@ const BlogPostModal = ({ post, onClose }: { post: any; onClose: () => void }) =>
     ? new Date(post.created_at).toLocaleDateString('ru-RU', { day: 'numeric', month: 'long', year: 'numeric' })
     : '';
 
-    return (
-        <div
+  return (
+    <div
       ref={overlayRef}
       className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/60 backdrop-blur-sm overscroll-contain"
       onClick={onClose}
     >
       <div
-        className="relative bg-white rounded-3xl overflow-hidden shadow-2xl animate-modal-slide-up w-full flex flex-col md:flex-row"
+        className="relative bg-white rounded-3xl shadow-2xl animate-modal-slide-up w-full flex flex-col md:flex-row overflow-y-auto md:overflow-hidden overscroll-contain"
         style={{ maxWidth: 900, height: 'min(88dvh, 620px)' }}
         onClick={e => e.stopPropagation()}
       >
-        {/* Кнопка закрытия — на уровне окна, не прокручивается */}
-        <button
-          onClick={onClose}
-          className="absolute top-4 right-4 z-30 w-9 h-9 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center transition-all duration-300 hover:rotate-90 shadow-md border border-gray-100"
-        >
-          <X className="w-4 h-4 text-gray-500" />
-        </button>
+        {/* Кнопка закрытия: на телефоне «липнет» к верху окна, на компьютере стоит в углу */}
+        <div className="sticky top-0 z-30 h-0 shrink-0 md:contents">
+          <button
+            onClick={onClose}
+            className="absolute top-4 right-4 z-30 w-9 h-9 rounded-full bg-white hover:bg-gray-100 flex items-center justify-center transition-all duration-300 hover:rotate-90 shadow-md border border-gray-100"
+          >
+            <X className="w-4 h-4 text-gray-500" />
+          </button>
+        </div>
 
-        {/* ФОТО — фиксированная рамка, не прокручивается */}
-                        <div
-          className="relative shrink-0 w-full h-[44dvh] min-h-[260px] max-h-[400px] md:h-full md:min-h-0 md:max-h-none md:w-1/2 bg-gray-100 overflow-hidden hscroll-carousel"
+        {/* ФОТО: на телефоне высокое и прокручивается вместе с текстом, на компьютере закреплено */}
+        <div
+          className="relative shrink-0 w-full h-[60dvh] min-h-[340px] max-h-[560px] md:h-full md:min-h-0 md:max-h-none md:w-1/2 bg-gray-100 overflow-hidden hscroll-carousel"
           onTouchStart={handleTouchStart}
           onTouchEnd={handleTouchEnd}
         >
-                    {images.length > 0 && (
+          {images.length > 0 && (
             <img
               key={imgIndex}
               src={images[imgIndex]}
@@ -3664,10 +3677,10 @@ const BlogPostModal = ({ post, onClose }: { post: any; onClose: () => void }) =>
           )}
         </div>
 
-        {/* ТЕКСТ — единственная прокручиваемая часть */}
+        {/* ТЕКСТ: на компьютере сам прокручивается, на телефоне едет вместе со всем окном */}
         <div
           ref={panelRef}
-                    className="relative flex-1 min-h-0 overflow-y-auto overscroll-contain p-5 md:p-8"
+          className="relative shrink-0 md:shrink md:flex-1 md:min-h-0 md:overflow-y-auto overscroll-contain p-5 md:p-8"
         >
           {post.category && (
             <span className="inline-block px-3 py-1 rounded-full text-xs font-medium bg-gray-100 text-gray-700 mb-4">
@@ -3688,7 +3701,7 @@ const BlogPostModal = ({ post, onClose }: { post: any; onClose: () => void }) =>
       </div>
     </div>
   );
-}
+};
 
 const BLOG_CATEGORY_STYLE: Record<string, { bg: string; text: string }> = {
   'Стрижки':      { bg: '#5C6B5E', text: '#fff' },

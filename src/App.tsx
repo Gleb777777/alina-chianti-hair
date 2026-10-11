@@ -3148,7 +3148,10 @@ const [activeCategoryOthers, setActiveCategoryOthers] = useState<string | null>(
   // Другие бренды (профессиональная косметика)
   const otherProducts = products.filter(p => p.groupType === 'others');
   // Подкатегории для "Моя косметика"
-  const myCategories = ['Все', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Аксессуары', 'Дополнительно'];
+  const baseMyCategories = ['Все', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Аксессуары', 'Браслетики', 'Дополнительно'];
+const extraMyCategories = Array.from(new Set(myProducts.map(p => p.category)))
+  .filter(c => c && !baseMyCategories.includes(c));
+const myCategories = [...baseMyCategories, ...extraMyCategories];
   // Подкатегории для "Другие бренды"
   const otherCategories = ['Все', 'Шампуни', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход',];
   // Фильтрация
@@ -3237,9 +3240,7 @@ const [activeCategoryOthers, setActiveCategoryOthers] = useState<string | null>(
             <div className="p-6 pt-0">
               <div className="grid grid-cols-2 gap-3 mb-5 md:flex md:flex-wrap md:gap-2">
   {myCategories.map(cat => {
-    const isWide =
-      cat === 'Все' ||
-      cat === 'Дополнительно';
+    const isWide = cat === 'Все';
 
     return (
                         <button
@@ -3721,11 +3722,41 @@ const BlogPostCard = ({ post, index, inView, onOpen, featured = false }: {
   const [hovered, setHovered] = useState(false);
   const catStyle = getBlogCategoryStyle(post.category);
 
+  const cardRef = useRef<HTMLDivElement>(null);
+const lastTouchAt = useRef(0);
+const wasRevealedBeforeTouch = useRef(false);
+
+const isRecentTouch = () => Date.now() - lastTouchAt.current < 800;
+
+const handleTouchStart = () => {
+  lastTouchAt.current = Date.now();
+  wasRevealedBeforeTouch.current = hovered;
+  setHovered(true);
+};
+
+const handleClick = () => {
+  if (isRecentTouch() && !wasRevealedBeforeTouch.current) return;
+  onOpen();
+};
+
+useEffect(() => {
+  if (!hovered) return;
+  const onOutsideTouch = (e: TouchEvent) => {
+    if (cardRef.current && !cardRef.current.contains(e.target as Node)) {
+      setHovered(false);
+    }
+  };
+  document.addEventListener('touchstart', onOutsideTouch, { passive: true });
+  return () => document.removeEventListener('touchstart', onOutsideTouch);
+}, [hovered]);
+
   return (
     <div
-      onClick={onOpen}
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
+  ref={cardRef}
+  onClick={handleClick}
+  onTouchStart={handleTouchStart}
+  onMouseEnter={() => { if (!isRecentTouch()) setHovered(true); }}
+  onMouseLeave={() => { if (!isRecentTouch()) setHovered(false); }}
       className={`group relative bg-white rounded-2xl overflow-hidden border-2 cursor-pointer ${featured ? 'md:col-span-2 md:row-span-2' : ''}`}
       style={{
         borderColor: hovered ? 'transparent' : '#d4dde6',
@@ -3757,7 +3788,8 @@ const BlogPostCard = ({ post, index, inView, onOpen, featured = false }: {
           <img
             src={post.images[0]}
             alt={post.title}
-            className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110"
+            className="w-full h-full object-cover transition-transform duration-700"
+style={{ transform: hovered ? 'scale(1.1)' : 'scale(1)' }}
           />
         )}
         <div
@@ -3805,7 +3837,7 @@ const BlogPostCard = ({ post, index, inView, onOpen, featured = false }: {
             <p
               className="text-white/85 text-sm leading-relaxed overflow-hidden transition-all duration-500"
               style={{
-                maxHeight: hovered ? 100 : 0,
+                maxHeight: hovered ? 180 : 0,
                 opacity: hovered ? 1 : 0,
               }}
             >

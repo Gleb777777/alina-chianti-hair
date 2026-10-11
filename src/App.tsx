@@ -3226,7 +3226,7 @@ const myCategories = [...baseMyCategories, ...extraMyCategories];
                 <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: 'rgba(92,107,94,0.1)' }}>
   <FlaskConical className="w-5 h-5" style={{ color: '#5C6B5E' }} strokeWidth={1.7} />
 </div>
-<span className="font-serif text-xl font-semibold text-gray-800">Косметика и аксессуары Alina Chianti</span>
+<span className="font-serif text-lg md:text-xl font-semibold text-gray-800 text-left leading-snug">Косметика и аксессуары Alina Chianti</span>
               </div>
               <svg 
                 className="w-6 h-6 text-gray-400 transition-transform duration-300"
@@ -3241,16 +3241,15 @@ const myCategories = [...baseMyCategories, ...extraMyCategories];
               <div className="grid grid-cols-2 gap-3 mb-5 md:flex md:flex-wrap md:gap-2">
   {myCategories.map(cat => {
     const isWide = cat === 'Все';
-
-    return (
-                        <button
-                key={cat}
-        onClick={() => setActiveCategoryMine(cat)}
-        className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
-          isWide
-            ? 'col-span-2 w-full md:col-span-auto md:w-auto'
-            : 'col-span-1 w-full md:w-auto md:col-span-auto'
-        }`}
+return (
+  <button
+    key={cat}
+    onClick={() => setActiveCategoryMine(cat)}
+    className={`px-4 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+      isWide
+        ? 'col-span-2 md:col-span-1'
+        : 'col-span-1'
+    }`}
         style={
           activeCategoryMine === cat
             ? {

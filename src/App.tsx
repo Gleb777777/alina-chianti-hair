@@ -4197,7 +4197,7 @@ const PromoBanner = ({ ready }: { ready: boolean }) => {
               boxShadow: 'inset 0 0 0 1px rgba(92,107,94,0.12)',
             }}
           >
-            <Sparkles className="w-5 h-5" style={{ color: '#5C6B5E' }} strokeWidth={1.7} />
+            <Gem className="w-5 h-5" style={{ color: '#5C6B5E' }} strokeWidth={1.7} />
           </div>
 
           <h4 className="font-serif text-base sm:text-lg font-semibold text-gray-800 leading-snug mb-1.5 md:mb-2">

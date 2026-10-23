@@ -3301,7 +3301,7 @@ return (
             >
               <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: 'rgba(92,107,94,0.1)' }}>
-                  <Sparkles className="w-5 h-5" style={{ color: '#5C6B5E' }} strokeWidth={1.7} />
+                  <Gem className="w-5 h-5" style={{ color: '#5C6B5E' }} strokeWidth={1.7} />
                 </div>
                 <span className="font-serif text-xl font-semibold text-gray-800">Браслетики</span>
               </div>

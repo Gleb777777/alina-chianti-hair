@@ -3139,6 +3139,7 @@ const Products = () => {
   // Состояние для аккордеонов
   const [openGroups, setOpenGroups] = useState({
   mine: false,
+  bracelets: false,
   others: false
 });
       const [activeCategoryMine, setActiveCategoryMine] = useState<string | null>(null);
@@ -3147,8 +3148,10 @@ const [activeCategoryOthers, setActiveCategoryOthers] = useState<string | null>(
   const myProducts = products.filter(p => p.groupType === 'mine');
   // Другие бренды (профессиональная косметика)
   const otherProducts = products.filter(p => p.groupType === 'others');
+
+const braceletProducts = products.filter(p => p.groupType === 'bracelets');
   // Подкатегории для "Моя косметика"
-  const baseMyCategories = ['Все', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Аксессуары', 'Браслетики', 'Дополнительно'];
+  const baseMyCategories = ['Все', 'Маски и бальзамы', 'Спреи и стайлинг', 'Масла и уход', 'Аксессуары', 'Дополнительно'];
 const extraMyCategories = Array.from(new Set(myProducts.map(p => p.category)))
   .filter(c => c && !baseMyCategories.includes(c));
 const myCategories = [...baseMyCategories, ...extraMyCategories];
@@ -3160,14 +3163,15 @@ const myCategories = [...baseMyCategories, ...extraMyCategories];
     if (category === 'Все') return base;
     return base.filter(p => p.category === category);
   };
-            const handleGroupToggle = (group: 'mine' | 'others') => {
+            const handleGroupToggle = (group: 'mine' | 'bracelets' | 'others') => {
   setOpenGroups(prev => ({
     ...prev,
     [group]: !prev[group]
   }));
+
   if (!openGroups[group]) {
     if (group === 'mine') setActiveCategoryMine('Все');
-    else setActiveCategoryOthers('Все');
+    else if (group === 'others') setActiveCategoryOthers('Все');
   }
 };
   return (
@@ -3284,6 +3288,45 @@ return (
             </div>
             )}
           </div>
+                    {/* Браслетики */}
+          <div className="bg-white rounded-2xl border-2 overflow-hidden transition-all duration-300"
+            style={{ borderColor: openGroups.bracelets ? '#5C6B5E' : '#d4dde6' }}>
+            <button
+              onClick={() => handleGroupToggle('bracelets')}
+              className="w-full px-6 py-5 flex items-center justify-between hover:bg-gray-50 transition-colors"
+            >
+              <div className="flex items-center gap-3">
+                <div className="w-10 h-10 rounded-full flex items-center justify-center" style={{ backgroundColor: 'rgba(92,107,94,0.1)' }}>
+                  <Sparkles className="w-5 h-5" style={{ color: '#5C6B5E' }} strokeWidth={1.7} />
+                </div>
+                <span className="font-serif text-xl font-semibold text-gray-800">Браслетики</span>
+              </div>
+              <svg
+                className="w-6 h-6 text-gray-400 transition-transform duration-300"
+                style={{ transform: openGroups.bracelets ? 'rotate(180deg)' : 'rotate(0deg)' }}
+                fill="none" stroke="currentColor" viewBox="0 0 24 24"
+              >
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+              </svg>
+            </button>
+
+            {openGroups.bracelets && (
+              <div className="p-6 pt-0">
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+                  {braceletProducts.map((product, i) => (
+                    <ProductCard
+                      key={product.id}
+                      product={product}
+                      index={i}
+                      inView={true}
+                      onOpen={() => openProduct(product)}
+                    />
+                  ))}
+                </div>
+              </div>
+            )}
+          </div>
+
           {/* Другие бренды */}
           <div className="bg-white rounded-2xl border-2 overflow-hidden transition-all duration-300"
             style={{ borderColor: openGroups.others ? '#5C6B5E' : '#d4dde6' }}>

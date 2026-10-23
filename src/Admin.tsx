@@ -332,12 +332,12 @@ const ProductGroupSection = ({
   onMove,
 }: {
   title: string;
-  groupType: 'mine' | 'others';
+    groupType: 'mine' | 'bracelets' | 'others';
   products: any[];
   onToggleVisible: (id: number, visible: boolean) => void;
   onToggleInStock: (id: number, inStock: boolean) => void;
   onEdit: (p: any) => void;
-  onAdd: (groupType: 'mine' | 'others') => void;
+    onAdd: (groupType: 'mine' | 'bracelets' | 'others') => void;
   onDelete: (id: number, name: string) => void;
   onMove: (id: number, direction: 'up' | 'down') => void;
 }) => (
@@ -541,7 +541,8 @@ const toggleInStock = async (id: number, currentInStock: boolean) => {
       const searchedProducts = products.filter(p =>
     p.name.toLowerCase().includes(search.toLowerCase())
   );
-  const myProducts = searchedProducts.filter(p => p.group_type === 'mine');
+    const myProducts = searchedProducts.filter(p => p.group_type === 'mine');
+  const braceletProducts = searchedProducts.filter(p => p.group_type === 'bracelets');
   const otherProducts = searchedProducts.filter(p => p.group_type === 'others');
 
   // Все категории, реально встречающиеся в товарах — используются как подсказки в форме,
@@ -577,28 +578,39 @@ const toggleInStock = async (id: number, currentInStock: boolean) => {
             onChange={e => setSearch(e.target.value)}
             style={{ width: '100%', padding: 10, border: '1px solid #ccc', borderRadius: 4, marginBottom: 24, fontSize: 14, boxSizing: 'border-box' }}
           />
-                    <ProductGroupSection
-  title="Моя косметика"
-  groupType="mine"
-  products={myProducts}
-  onToggleVisible={toggleVisible}
-  onToggleInStock={toggleInStock}
-  onMove={(id, dir) => moveProduct(myProducts, id, dir)}
-  onEdit={(p) => setFormTarget(p)}
-  onAdd={(groupType) => setFormTarget({ group_type: groupType })}
-  onDelete={deleteProduct}
-/>
-<ProductGroupSection
-  title="Другие бренды"
-  groupType="others"
-  products={otherProducts}
-  onToggleVisible={toggleVisible}
-  onMove={(id, dir) => moveProduct(myProducts, id, dir)}
-  onToggleInStock={toggleInStock}
-  onEdit={(p) => setFormTarget(p)}
-  onAdd={(groupType) => setFormTarget({ group_type: groupType })}
-  onDelete={deleteProduct}
-/>
+                              <ProductGroupSection
+            title="Моя косметика"
+            groupType="mine"
+            products={myProducts}
+            onToggleVisible={toggleVisible}
+            onToggleInStock={toggleInStock}
+            onMove={(id, dir) => moveProduct(myProducts, id, dir)}
+            onEdit={(p) => setFormTarget(p)}
+            onAdd={(groupType) => setFormTarget({ group_type: groupType })}
+            onDelete={deleteProduct}
+          />
+          <ProductGroupSection
+            title="Браслетики"
+            groupType="bracelets"
+            products={braceletProducts}
+            onToggleVisible={toggleVisible}
+            onToggleInStock={toggleInStock}
+            onMove={(id, dir) => moveProduct(braceletProducts, id, dir)}
+            onEdit={(p) => setFormTarget(p)}
+            onAdd={(groupType) => setFormTarget({ group_type: groupType })}
+            onDelete={deleteProduct}
+          />
+          <ProductGroupSection
+            title="Другие бренды"
+            groupType="others"
+            products={otherProducts}
+            onToggleVisible={toggleVisible}
+            onToggleInStock={toggleInStock}
+            onMove={(id, dir) => moveProduct(otherProducts, id, dir)}
+            onEdit={(p) => setFormTarget(p)}
+            onAdd={(groupType) => setFormTarget({ group_type: groupType })}
+            onDelete={deleteProduct}
+          />
         </>
       )}
 
@@ -1114,7 +1126,7 @@ const AdminEditForm = ({ product, existingCategories, onClose, onSaved }: { prod
   name: product?.name || '',
   price: product?.price || 0,
   old_price: product?.old_price ?? '',
-  category: product?.category || CATEGORY_OPTIONS[0],
+    category: product?.category || (product?.group_type === 'bracelets' ? 'Браслетики' : CATEGORY_OPTIONS[0]),
   group_type: product?.group_type || 'mine',
   description: product?.description || '',
   marketing: product?.marketing || '',
@@ -1302,7 +1314,8 @@ const [customBenefit, setCustomBenefit] = useState('');
           <div style={{ flex: 1 }}>
             <label style={labelStyle}>Группа</label>
             <select style={inputStyle} value={form.group_type} onChange={e => handleChange('group_type', e.target.value)}>
-              <option value="mine">Своя косметика</option>
+                            <option value="mine">Своя косметика</option>
+              <option value="bracelets">Браслетики</option>
               <option value="others">Другие бренды</option>
             </select>
           </div>

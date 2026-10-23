@@ -10,8 +10,12 @@ import {
   Check,
   Droplet,
   FlaskConical,
-  Tag,
+    Tag,
+
   Sparkles,
+
+  Gem,
+
   ArrowUpRight,
   ChevronLeft,
   ChevronRight,

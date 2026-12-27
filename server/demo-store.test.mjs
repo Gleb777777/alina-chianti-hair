@@ -86,7 +86,7 @@ test('orders survive reopening the test database', () => {
 
 test('frozen demo catalogue matches existing fallback products', () => {
   const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8');
-  const source = app.match(/const fallbackProducts = (\[[\s\S]*?\n\]);/)[1];
+  const source = app.match(/const fallbackProducts: CatalogProduct\[\] = (\[[\s\S]*?\n\]);/)[1];
   const catalog = JSON.parse(readFileSync(new URL('./demo-catalog.json', import.meta.url), 'utf8'));
   assert.equal(JSON.stringify(vm.runInNewContext(source)), JSON.stringify(catalog));
 });

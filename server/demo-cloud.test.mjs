@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import { randomUUID } from 'node:crypto';
 import { createCloudDemoHandler } from './demo-cloud-handler.mjs';
 import { createCloudDemoStore } from './demo-cloud-store.mjs';
+import { createDemoProxy } from './demo-proxy.mjs';
 
 function memoryBlobs() {
   const entries = new Map(); let version = 0;
@@ -86,4 +87,32 @@ test('demo sessions expire and fresh orders can be placed after expiry', async (
   await assert.rejects(store.get(order.id), { status: 404 });
   await store.create(payload());
   assert.equal((await store.list()).length, 1);
+});
+
+test('public preview proxy forwards only demo credentials to a fixed upstream', async () => {
+  const token = randomUUID(); const input = payload();
+  const proxy = createDemoProxy(true, async (url, options) => {
+    assert.equal(url, 'https://deploy-preview-1--alina-chianti.netlify.app/api/demo/orders');
+    assert.deepEqual(options.headers, { 'X-Demo-Session': token, 'Content-Type': 'application/json' });
+    assert.deepEqual(JSON.parse(new TextDecoder().decode(options.body)), input);
+    return Response.json({ id: 'test' }, { status: 201 });
+  });
+  const req = request('/orders', token, input);
+  req.headers.set('cookie', 'private=never-forward');
+  req.headers.set('authorization', 'never-forward');
+  const response = await proxy(req);
+  assert.equal(response.status, 201);
+  assert.equal(response.headers.get('cache-control'), 'private, no-store');
+});
+
+test('preview proxy rejects production, other origins and oversized requests before forwarding', async () => {
+  const send = () => { throw new Error('Must not forward'); };
+  const token = randomUUID();
+  assert.equal((await createDemoProxy(false, send)(request('/orders', token))).status, 404);
+  const proxy = createDemoProxy(true, send);
+  const foreign = request('/orders', token); foreign.headers.set('origin', 'https://foreign.example');
+  assert.equal((await proxy(foreign)).status, 403);
+  assert.equal((await proxy(request('/orders', null))).status, 401);
+  const huge = request('/orders', token, { text: 'x'.repeat(33000) });
+  assert.equal((await proxy(huge)).status, 413);
 });

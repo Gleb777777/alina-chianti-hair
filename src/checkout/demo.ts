@@ -1,4 +1,5 @@
 export const demoCheckoutEnabled = import.meta.env.VITE_CHECKOUT_DEMO === 'true';
+export const sharedDemoEnabled = import.meta.env.VITE_SHARED_DEMO === 'true';
 export type DeliveryMethod = 'pickup' | 'pvz' | 'courier';
 export type OrderStatus = 'awaiting_payment' | 'payment_failed' | 'paid' | 'packed' | 'shipped' | 'delivered' | 'cancelled';
 export interface DemoCartItem { id: number; name: string; price: string; quantity: number; image?: string }
@@ -17,9 +18,16 @@ export const money = (value: number) => new Intl.NumberFormat('ru-RU', { style: 
 export const deliveryLabels: Record<DeliveryMethod, string> = { pickup: 'Самовывоз из студии', pvz: 'Доставка в ПВЗ', courier: 'Курьер до адреса' };
 export const statusLabels: Record<OrderStatus, string> = { awaiting_payment: 'Ожидает тестовой оплаты', payment_failed: 'Тестовая оплата не прошла', paid: 'Тестовая оплата прошла', packed: 'Собран', shipped: 'Передан в доставку', delivered: 'Получен', cancelled: 'Отменён' };
 export async function demoApi<T>(path: string, data?: unknown): Promise<T> {
+  const headers: Record<string, string> = {};
+  if (data !== undefined) headers['Content-Type'] = 'application/json';
+  if (sharedDemoEnabled) {
+    let token = localStorage.getItem('demoSession');
+    if (!token) { token = crypto.randomUUID(); localStorage.setItem('demoSession', token); }
+    headers['X-Demo-Session'] = token;
+  }
   const response = await fetch(`/api/demo${path}`, {
     method: data === undefined ? 'GET' : 'POST',
-    headers: data === undefined ? undefined : { 'Content-Type': 'application/json' },
+    headers,
     body: data === undefined ? undefined : JSON.stringify(data),
     signal: AbortSignal.timeout(10000),
   });

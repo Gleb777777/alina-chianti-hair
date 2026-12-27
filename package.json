@@ -10,9 +10,10 @@
     "preview": "vite preview",
     "typecheck": "tsc --noEmit -p tsconfig.app.json",
     "dev:demo": "node server/demo.mjs",
-    "test:demo": "node --test server/demo-store.test.mjs"
+    "test:demo": "node --test server/demo-store.test.mjs server/demo-cloud.test.mjs"
   },
   "dependencies": {
+    "@netlify/blobs": "^11.1.15",
     "@supabase/supabase-js": "^2.112.3",
     "lucide-react": "^0.344.0",
     "react": "^18.3.1",

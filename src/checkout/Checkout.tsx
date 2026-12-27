@@ -132,6 +132,7 @@ export default function Checkout({ items, onClose, onPaid }: { items: DemoCartIt
       </div> : <form onSubmit={submit} className="co-layout">
         <div className="co-form">
           <section><h3><span>01</span> Получатель</h3><div className="co-fields">
+            <button type="button" className="co-link" onClick={() => setCustomer({ name: 'Тестовый покупатель', phone: '+7 900 000-00-00', email: 'test@example.com' })}>Заполнить тестовыми данными</button>
             <label>Имя получателя<input autoComplete="off" required minLength={2} maxLength={100} value={customer.name} onChange={e => setCustomer({ ...customer, name: e.target.value })} placeholder="Например, Тестовый покупатель" /></label>
             <label>Телефон<input type="tel" autoComplete="off" required maxLength={30} value={customer.phone} onChange={e => setCustomer({ ...customer, phone: e.target.value })} placeholder="+7 900 000-00-00" /></label>
             <label>Email <small>необязательно</small><input type="email" autoComplete="off" maxLength={150} value={customer.email} onChange={e => setCustomer({ ...customer, email: e.target.value })} placeholder="test@example.com" /></label>

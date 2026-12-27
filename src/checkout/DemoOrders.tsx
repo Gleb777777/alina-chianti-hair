@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowLeft, Package, RefreshCw } from 'lucide-react';
 import { DemoPayment, OrderDetails } from './Checkout';
-import { demoApi, deliveryLabels, errorMessage, money, statusLabels } from './demo';
+import { demoApi, deliveryLabels, errorMessage, money, statusLabels, sharedDemoEnabled } from './demo';
 import type { DemoOrder, OrderStatus } from './demo';
 import './checkout.css';
 
@@ -50,7 +50,7 @@ export default function DemoOrders({ embedded = false }: { embedded?: boolean })
   return <main className={embedded ? 'co-embedded' : 'co-page'}><div className="co-page-inner">
     {!embedded && <a href="/" className="co-link"><ArrowLeft size={16} /> В магазин</a>}
     <header className="co-orders-header"><div><span className="co-eyebrow">Alina Chianti · экран Алины</span><h1>Тестовые заказы</h1></div><button className="co-secondary" onClick={() => setReload(value => value + 1)}><RefreshCw size={17} /> Обновить</button></header>
-    <p className="co-notice">Локальная демонстрация без входа. Заказы сохраняются на тестовом сервере, отдельно от рабочего магазина. Используйте вымышленные данные. Кнопки ниже имитируют обработку и доставку.</p>
+    <p className="co-notice">{sharedDemoEnabled ? 'Версия для проверки по ссылке. Здесь видны только тестовые заказы, созданные в этом браузере; они доступны до 7 дней. ' : 'Локальная демонстрация без входа. Заказы сохраняются на тестовом сервере, отдельно от рабочего магазина. '}Используйте вымышленные данные. Кнопки ниже имитируют обработку и доставку.</p>
     <div className="co-stats"><div><span>Всего заказов</span><strong>{orders.length}</strong></div><div><span>В работе</span><strong>{orders.filter(order => ['paid', 'packed', 'shipped'].includes(order.status)).length}</strong></div><div><span>Тестовых оплат</span><strong>{money(paid.reduce((sum, order) => sum + order.total, 0))}</strong></div></div>
     <div className="co-filters" role="group" aria-label="Фильтр заказов">{[['all', 'Все'], ['active', 'В работе'], ['awaiting_payment', 'Ждут оплаты'], ['delivered', 'Получены'], ['cancelled', 'Отменены']].map(([value, label]) => <button key={value} aria-pressed={filter === value} onClick={() => setFilter(value)}>{label}</button>)}</div>
     {error && <p className="co-error" role="alert">{error}</p>}

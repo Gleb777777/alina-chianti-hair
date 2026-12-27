@@ -27,8 +27,9 @@ export function createDemoProxy(enabled, send = fetch) {
     }
     try {
       const response = await send(`https://deploy-preview-1--alina-chianti.netlify.app${url.pathname}`, {
-        method: request.method, headers, body, redirect: 'error', signal: AbortSignal.timeout(9000),
+        method: request.method, headers, body, redirect: 'manual', signal: AbortSignal.timeout(9000),
       });
+      if (response.status >= 300 && response.status < 400) return reject('Тестовый сервис временно недоступен. Повторите попытку.', 503);
       return new Response(response.body, { status: response.status, headers: {
         'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'private, no-store', 'X-Robots-Tag': 'noindex, nofollow',
       } });

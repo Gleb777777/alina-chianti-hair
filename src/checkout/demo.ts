@@ -1,0 +1,31 @@
+export const demoCheckoutEnabled = import.meta.env.VITE_CHECKOUT_DEMO === 'true';
+export type DeliveryMethod = 'pickup' | 'pvz' | 'courier';
+export type OrderStatus = 'awaiting_payment' | 'payment_failed' | 'paid' | 'packed' | 'shipped' | 'delivered' | 'cancelled';
+export interface DemoCartItem { id: number; name: string; price: string; quantity: number; image?: string }
+export interface Delivery { method: DeliveryMethod; city: string; address: string; point: string }
+export interface Quote {
+  items: { id: number; name: string; image?: string; quantity: number; unitPrice: number; lineTotal: number }[];
+  subtotal: number; shipping: number; total: number;
+}
+export interface DemoOrder extends Quote {
+  id: string; number: string; createdAt: string;
+  customer: { name: string; phone: string; email: string };
+  delivery: Delivery; status: OrderStatus; paymentStatus: 'pending' | 'paid' | 'failed' | 'cancelled';
+  history: { status: OrderStatus; at: string }[];
+}
+export const money = (value: number) => new Intl.NumberFormat('ru-RU', { style: 'currency', currency: 'RUB', maximumFractionDigits: 0 }).format(value);
+export const deliveryLabels: Record<DeliveryMethod, string> = { pickup: 'Самовывоз из студии', pvz: 'Доставка в ПВЗ', courier: 'Курьер до адреса' };
+export const statusLabels: Record<OrderStatus, string> = { awaiting_payment: 'Ожидает тестовой оплаты', payment_failed: 'Тестовая оплата не прошла', paid: 'Тестовая оплата прошла', packed: 'Собран', shipped: 'Передан в доставку', delivered: 'Получен', cancelled: 'Отменён' };
+export async function demoApi<T>(path: string, data?: unknown): Promise<T> {
+  const response = await fetch(`/api/demo${path}`, {
+    method: data === undefined ? 'GET' : 'POST',
+    headers: data === undefined ? undefined : { 'Content-Type': 'application/json' },
+    body: data === undefined ? undefined : JSON.stringify(data),
+    signal: AbortSignal.timeout(10000),
+  });
+  let result;
+  try { result = await response.json(); } catch { throw new Error('Тестовый сервер недоступен. Повторите попытку.'); }
+  if (!response.ok) throw new Error(result.error || 'Не удалось обработать запрос.');
+  return result;
+}
+export const errorMessage = (error: unknown) => error instanceof Error ? error.message : 'Не удалось выполнить действие. Повторите попытку.';

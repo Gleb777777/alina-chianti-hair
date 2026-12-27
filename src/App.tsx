@@ -23,6 +23,9 @@ import {
 } from 'lucide-react';
 import { supabase } from './lib/supabase';
 import AdminPage from './Admin';
+import Checkout from './checkout/Checkout';
+import DemoOrders, { CustomerDemoOrder, DemoBanner } from './checkout/DemoOrders';
+import { demoCheckoutEnabled } from './checkout/demo';
 
 const globalStyles = `
   @keyframes slide-up {
@@ -159,7 +162,7 @@ const useCart = () => {
 const CartProvider = ({ children }: { children: React.ReactNode }) => {
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
-      const saved = localStorage.getItem('cart');
+      const saved = localStorage.getItem(demoCheckoutEnabled ? 'cart:demo' : 'cart');
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
@@ -167,7 +170,7 @@ const CartProvider = ({ children }: { children: React.ReactNode }) => {
   });
 
   useEffect(() => {
-    localStorage.setItem('cart', JSON.stringify(cart));
+    localStorage.setItem(demoCheckoutEnabled ? 'cart:demo' : 'cart', JSON.stringify(cart));
   }, [cart]);
 
   const addToCart = (product: { id: number; name: string; price: string; image?: string }) => {
@@ -1877,13 +1880,20 @@ const BezierTimeline = ({ inView }: { inView: boolean }) => {
 };
 const CartModal = ({ onClose }: { onClose: () => void }) => {
   const { cart, removeFromCart, updateQuantity, clearCart, cartTotal } = useCart();
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
   
   const handleOrder = () => {
     if (cart.length === 0) return;
+    if (demoCheckoutEnabled) { setCheckoutOpen(true); return; }
     const itemsList = cart.map(item => `• ${item.name} × ${item.quantity} = ${item.price}`).join('\n');
     const message = `Здравствуйте! 👋\nХочу заказать:\n\n${itemsList}\n\nИтого: ${cartTotal}₽\nПодскажите, пожалуйста, как можно получить?`;
     openTelegram(message);
   };
+
+  if (checkoutOpen) return <Checkout items={cart} onPaid={clearCart} onClose={() => {
+    setCheckoutOpen(false);
+    if (cart.length === 0) onClose();
+  }} />;
   
   return (
     <div 
@@ -2695,7 +2705,7 @@ const priceHasFromPrefix = !volumes && typeof product.price === 'string' && prod
 
 const effectivePrice = selectedVolume ? `${selectedVolume.price}₽` : (priceHasFromPrefix ? product.price.replace('от ', '') : product.price);
 
-const cartItemId = product.id * 100 + (selectedVolume ? selectedVolumeIndex + 1 : 0) * 10 + (selectedColor ? selectedColorIndex + 1 : 0);
+const cartItemId = selectedVolume || selectedColor ? product.id * 100 + (selectedVolume ? selectedVolumeIndex + 1 : 0) * 10 + (selectedColor ? selectedColorIndex + 1 : 0) : product.id;
 
 const cartItemName = [product.name, selectedVolume?.label, selectedColor?.label].filter(Boolean).join(', ');
   
@@ -3053,6 +3063,12 @@ const Products = () => {
   const [productsError, setProductsError] = useState<string | null>(null);
   useEffect(() => {
   const loadProducts = async () => {
+    if (demoCheckoutEnabled) {
+      setProducts(fallbackProducts);
+      setProductsLoaded(true);
+      setLoadingProducts(false);
+      return;
+    }
     try {
       const { data, error } = await supabase
         .from('products')
@@ -4277,6 +4293,9 @@ function App() {
   img.src = heroImage;
 }, []);
 
+  if (demoCheckoutEnabled && window.location.pathname === '/test-orders') return <DemoOrders />;
+  if (demoCheckoutEnabled && window.location.pathname === '/test-order') return <CustomerDemoOrder />;
+
     // Если адрес /admin — показываем панель управления вместо обычного сайта
   if (window.location.pathname === '/admin') {
     return <AdminPage />;
@@ -4294,6 +4313,7 @@ function App() {
   return (
     <CartProvider>
       <style>{globalStyles}</style>
+      {demoCheckoutEnabled && <DemoBanner />}
 
             {loading && (
         <Preloader ready={heroReady} onFinish={() => setLoading(false)} />

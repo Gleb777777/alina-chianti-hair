@@ -1,5 +1,7 @@
 import { useState, useEffect } from 'react';
 import { supabase } from './lib/supabase';
+import type { Session } from '@supabase/supabase-js';
+import type { ProductRecord, BlogPostRecord, PromoBannerRecord } from './lib/content-types';
 
 // ─────────────────────────────────────────────
 // ПРОМО-БАННЕР — константы
@@ -25,7 +27,7 @@ const PROMO_LINK_OPTIONS = [
 // ADMIN — вход
 // ─────────────────────────────────────────────
 const AdminPage = () => {
-  const [session, setSession] = useState<any>(null);
+  const [session, setSession] = useState<Session | null>(null);
   const [checkingSession, setCheckingSession] = useState(true);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -116,7 +118,7 @@ const AdminPage = () => {
 // ADMIN — переключатель вкладок (Товары / Блог)
 // ─────────────────────────────────────────────
 
-const AdminDashboard = ({ session, onLogout }: { session: any; onLogout: () => void }) => {
+const AdminDashboard = ({ session, onLogout }: { session: Session; onLogout: () => void }) => {
   const [tab, setTab] = useState<'products' | 'blog'>('products');
 
   const tabStyle = (active: boolean): React.CSSProperties => ({
@@ -150,7 +152,7 @@ const AdminDashboard = ({ session, onLogout }: { session: any; onLogout: () => v
 // ─────────────────────────────────────────────
 
 const AdminPromoSection = () => {
-  const [banner, setBanner] = useState<any>(null);
+  const [banner, setBanner] = useState<PromoBannerRecord | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
   const [customLink, setCustomLink] = useState(false);
@@ -168,16 +170,16 @@ const AdminPromoSection = () => {
   }, []);
 
   const handleChange = (field: string, value: string | boolean) => {
-    setBanner((prev: any) => ({ ...prev, [field]: value }));
+    setBanner((prev) => prev ? ({ ...prev, [field]: value }) : null);
   };
 
   const applyPreset = (preset: typeof PROMO_PRESETS[0]) => {
-    setBanner((prev: any) => ({
+    setBanner((prev) => prev ? ({
       ...prev,
       preset_id: preset.id,
       title: preset.title,
       description: preset.description,
-    }));
+    }) : null);
   };
 
   const handleSave = async (enabledOverride?: boolean) => {
@@ -192,7 +194,7 @@ const AdminPromoSection = () => {
       preset_id: banner.preset_id,
     };
     const { error } = await supabase.from('promo_banner').update(payload).eq('id', 1);
-    if (!error) setBanner((prev: any) => ({ ...prev, ...payload }));
+    if (!error) setBanner((prev) => prev ? ({ ...prev, ...payload }) : null);
     setSaving(false);
   };
 
@@ -235,7 +237,7 @@ const AdminPromoSection = () => {
             </button>
           ))}
           <button
-            onClick={() => setBanner((prev: any) => ({ ...prev, preset_id: null, title: '', description: '' }))}
+            onClick={() => setBanner((prev) => prev ? ({ ...prev, preset_id: null, title: '', description: '' }) : null)}
             style={{
               padding: '6px 12px', fontSize: 13, borderRadius: 20, cursor: 'pointer',
               border: !banner.preset_id ? '1px solid #5C6B5E' : '1px dashed #999',
@@ -333,10 +335,10 @@ const ProductGroupSection = ({
 }: {
   title: string;
     groupType: 'mine' | 'bracelets' | 'others';
-  products: any[];
+  products: ProductRecord[];
   onToggleVisible: (id: number, visible: boolean) => void;
   onToggleInStock: (id: number, inStock: boolean) => void;
-  onEdit: (p: any) => void;
+  onEdit: (p: ProductRecord) => void;
     onAdd: (groupType: 'mine' | 'bracelets' | 'others') => void;
   onDelete: (id: number, name: string) => void;
   onMove: (id: number, direction: 'up' | 'down') => void;
@@ -445,11 +447,11 @@ const ProductGroupSection = ({
 // ADMIN — список товаров
 // ─────────────────────────────────────────────
 
-const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () => void }) => {
-  const [products, setProducts] = useState<any[]>([]);
+const AdminProductList = ({ session, onLogout }: { session: Session; onLogout: () => void }) => {
+  const [products, setProducts] = useState<ProductRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [formTarget, setFormTarget] = useState<any>(null);
+  const [formTarget, setFormTarget] = useState<Partial<ProductRecord> | null>(null);
     const [search, setSearch] = useState('');
 
   const deleteProduct = async (id: number, name: string) => {
@@ -490,7 +492,7 @@ const AdminProductList = ({ session, onLogout }: { session: any; onLogout: () =>
     loadProducts();
   }, []);
 
-  const moveProduct = async (list: any[], id: number, direction: 'up' | 'down') => {
+  const moveProduct = async (list: ProductRecord[], id: number, direction: 'up' | 'down') => {
   const idx = list.findIndex(p => p.id === id);
   if (idx === -1) return;
   const swapIdx = direction === 'up' ? idx - 1 : idx + 1;
@@ -643,9 +645,9 @@ const BlogPostSection = ({
   onDelete,
   onMove,
 }: {
-  posts: any[];
+  posts: BlogPostRecord[];
   onToggleVisible: (id: number, visible: boolean) => void;
-  onEdit: (p: any) => void;
+  onEdit: (p: BlogPostRecord) => void;
   onAdd: () => void;
   onDelete: (id: number, title: string) => void;
   onMove: (id: number, direction: 'up' | 'down') => void;
@@ -739,11 +741,11 @@ const BlogPostSection = ({
   </div>
 );
 
-const AdminBlogList = ({ session, onLogout }: { session: any; onLogout: () => void }) => {
-  const [posts, setPosts] = useState<any[]>([]);
+const AdminBlogList = ({ session, onLogout }: { session: Session; onLogout: () => void }) => {
+  const [posts, setPosts] = useState<BlogPostRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
-  const [formTarget, setFormTarget] = useState<any>(null);
+  const [formTarget, setFormTarget] = useState<Partial<BlogPostRecord> | null>(null);
 
   const loadPosts = async () => {
     setLoading(true);
@@ -851,7 +853,7 @@ const AdminBlogList = ({ session, onLogout }: { session: any; onLogout: () => vo
 
 const CATEGORY_OPTIONS_BLOG = ['Новости', 'Работы', 'Советы', 'Акции'];
 
-const AdminBlogForm = ({ post, onClose, onSaved }: { post: any; onClose: () => void; onSaved: () => void }) => {
+const AdminBlogForm = ({ post, onClose, onSaved }: { post: Partial<BlogPostRecord> | null; onClose: () => void; onSaved: () => void }) => {
   const [form, setForm] = useState({
     title: post?.title || '',
     hook_text: post?.hook_text || '',
@@ -922,7 +924,7 @@ const AdminBlogForm = ({ post, onClose, onSaved }: { post: any; onClose: () => v
     };
 
     const { error } = post
-      ? await supabase.from('blog_posts').update(payload).eq('id', post.id)
+      ? await supabase.from('blog_posts').update(payload).eq('id', post!.id!)
       : await supabase.from('blog_posts').insert({ ...payload, sort_order: Date.now() });
 
     setSaving(false);
@@ -1119,7 +1121,7 @@ const BENEFIT_OPTIONS = [
 type VolumeRow = { label: string; price: number | string };
 type ColorRow = { label: string; image: string; composition?: string };
 
-const AdminEditForm = ({ product, existingCategories, onClose, onSaved }: { product: any | null; existingCategories: string[]; onClose: () => void; onSaved: () => void }) => {
+const AdminEditForm = ({ product, existingCategories, onClose, onSaved }: { product: Partial<ProductRecord> | null; existingCategories: string[]; onClose: () => void; onSaved: () => void }) => {
   const isCreating = !product?.id;
 
     const [form, setForm] = useState({
@@ -1133,7 +1135,7 @@ const AdminEditForm = ({ product, existingCategories, onClose, onSaved }: { prod
   usage_text: product?.usage_text || '',
   composition: product?.composition || '',
   image_url: product?.image_url || '',
-  benefits: product?.benefits || [] as string[],
+  benefits: (product?.benefits || []) as string[],
   in_stock: product?.in_stock ?? true,
 });
 const [volumes, setVolumes] = useState<VolumeRow[]>(product?.volumes || []);
@@ -1249,7 +1251,7 @@ const [customBenefit, setCustomBenefit] = useState('');
 
     const { error } = isCreating
       ? await supabase.from('products').insert({ ...payload, visible: true, sort_order: Date.now() })
-      : await supabase.from('products').update(payload).eq('id', product.id);
+      : await supabase.from('products').update(payload).eq('id', product!.id!);
 
     setSaving(false);
 

@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef, useCallback, createContext, useContext, createElement } from 'react';
+import { useState, useEffect, useRef, createContext, useContext, createElement } from 'react';
 import {
   Menu,
   X,
@@ -12,7 +12,7 @@ import {
   FlaskConical,
     Tag,
 
-  Sparkles,
+
 
   Gem,
 
@@ -23,6 +23,10 @@ import {
 } from 'lucide-react';
 import { supabase } from './lib/supabase';
 import AdminPage from './Admin';
+import type { BlogPostRecord } from './lib/content-types';
+import Checkout from './checkout/Checkout';
+import DemoOrders, { CustomerDemoOrder, DemoBanner, DemoShipment } from './checkout/DemoOrders';
+import { demoCheckoutEnabled } from './checkout/demo';
 
 const globalStyles = `
   @keyframes slide-up {
@@ -159,7 +163,7 @@ const useCart = () => {
 const CartProvider = ({ children }: { children: React.ReactNode }) => {
   const [cart, setCart] = useState<CartItem[]>(() => {
     try {
-      const saved = localStorage.getItem('cart');
+      const saved = localStorage.getItem(demoCheckoutEnabled ? 'cart:demo' : 'cart');
       return saved ? JSON.parse(saved) : [];
     } catch {
       return [];
@@ -167,7 +171,7 @@ const CartProvider = ({ children }: { children: React.ReactNode }) => {
   });
 
   useEffect(() => {
-    localStorage.setItem('cart', JSON.stringify(cart));
+    localStorage.setItem(demoCheckoutEnabled ? 'cart:demo' : 'cart', JSON.stringify(cart));
   }, [cart]);
 
   const addToCart = (product: { id: number; name: string; price: string; image?: string }) => {
@@ -220,7 +224,7 @@ const MSG_GENERAL = 'Алина, приветствую! 👋 \nХочу зап�
 // HOOKS
 // ─────────────────────────────────────────────
 
-function useInView(threshold = 0.1, deps: any[] = []) {
+function useInView(threshold = 0.1, refreshKey: string | number = 0) {
   const ref = useRef<HTMLDivElement>(null);
   const [inView, setInView] = useState(false);
   
@@ -241,7 +245,7 @@ function useInView(threshold = 0.1, deps: any[] = []) {
     return () => {
       obs.disconnect();
     };
-  }, [threshold, ...deps]);
+  }, [threshold, refreshKey]);
   
   return { ref, inView };
 }
@@ -297,38 +301,10 @@ function useModalScrollLock(
       body.style.overflow = prev.overflow;
       window.scrollTo({ top: scrollY, behavior: 'instant' as ScrollBehavior });
     };
-  }, []);
+  }, [overlayRef, panelRef]);
 }
 
-function useCounter(target: number, duration: number, active: boolean) {
-  const [count, setCount] = useState(0);
-  const [hasAnimated, setHasAnimated] = useState(false);
-  
-  useEffect(() => {
-    if (!active || hasAnimated) return;
-    setHasAnimated(true);
-    
-    let startTime: number | null = null;
-    
-    const animate = (currentTime: number) => {
-      if (!startTime) startTime = currentTime;
-      const elapsed = currentTime - startTime;
-      const progress = Math.min(elapsed / duration, 1);
-      const currentCount = Math.floor(progress * target);
-      setCount(currentCount);
-      
-      if (progress < 1) {
-        requestAnimationFrame(animate);
-      } else {
-        setCount(target);
-      }
-    };
-    
-    requestAnimationFrame(animate);
-  }, [active, target, duration, hasAnimated]);
-  
-  return count;
-}
+
 
 // ─────────────────────────────────────────────
 // SVG ICONS  (outline, strokeWidth 1.6, all identical weight)
@@ -384,28 +360,9 @@ const ScissorsIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
-const CombIcon = ({ className }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="currentColor" stroke="none">
-    {/* Ручка — вытянутая капсула снизу */}
-    <rect x="9" y="15" width="6" height="8" rx="3" />
-    {/* Спинка — широкая плашка, соединяет ручку и зубцы */}
-    <rect x="4" y="10.5" width="16" height="4" rx="2" />
-    {/* Зубцы — отдельные капсулы с закруглёнными кончиками */}
-    <rect x="4.5"  y="2" width="2.2" height="9.5" rx="1.1" />
-    <rect x="7.9"  y="2" width="2.2" height="9.5" rx="1.1" />
-    <rect x="11.3" y="2" width="2.2" height="9.5" rx="1.1" />
-    <rect x="14.7" y="2" width="2.2" height="9.5" rx="1.1" />
-    <rect x="18.1" y="2" width="2.2" height="9.5" rx="1.1" />
-  </svg>
-);
 
-const RazorIcon = ({ className }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-    <path d="M7 3h10v4h-10z" />
-    <path d="M12 7v4" />
-    <path d="M12 11a2 2 0 0 1 2 2v6a2 2 0 1 1 -4 0v-6a2 2 0 0 1 2 -2z" />
-  </svg>
-);
+
+
 
 const HeartIcon = ({ className }: { className?: string }) => (
   <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
@@ -413,49 +370,13 @@ const HeartIcon = ({ className }: { className?: string }) => (
   </svg>
 );
 
-const PaletteIcon = ({ className }: { className?: string }) => (
-  <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
-    <circle cx="13.5" cy="6.5" r="2.5" /><circle cx="17.5" cy="10.5" r="2.5" />
-    <circle cx="8.5" cy="7.5" r="2.5" /><circle cx="6.5" cy="12.5" r="2.5" />
-    <path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.644-.946 1.338-1.823-.897-2.565.718-5.323 3.404-5.852.872-.17 1.458-1.018 1.258-1.888C16.605 7.5 14.5 5 12 2z" />
-  </svg>
-);
+
 const DropletIcon = ({ className }: { className?: string }) => (
   <Droplet className={className} strokeWidth={1.6} />
 );
 
 // Ножницы с анимированными лезвиями — только для прелоадера
-const AnimatedScissorsIcon = ({ color = '#5C6B5E', size = 22 }: { color?: string; size?: number }) => (
-  <svg
-    width={size}
-    height={size}
-    viewBox="0 0 24 24"
-    fill="none"
-    stroke={color}
-    strokeWidth="1.7"
-    strokeLinecap="round"
-    strokeLinejoin="round"
-    style={{ animation: 'scissors-bob 0.9s ease-in-out infinite', transformOrigin: '12px 12px' }}
-  >
-    {/* Держатели (кольца) — статичные */}
-    <circle cx="6" cy="6" r="2.5" />
-    <circle cx="6" cy="18" r="2.5" />
 
-    {/* Руки от держателей к оси — статичные */}
-    <line x1="7.8" y1="7.8" x2="12" y2="12" />
-    <line x1="7.8" y1="16.2" x2="12" y2="12" />
-
-    {/* Лезвие 1 — вращается вокруг оси (12,12) */}
-    <g style={{ transformOrigin: '12px 12px', animation: 'blade-open-top 0.9s ease-in-out infinite' }}>
-      <line x1="12" y1="12" x2="20" y2="12" />
-    </g>
-
-    {/* Лезвие 2 — вращается вокруг оси (12,12), зеркально */}
-    <g style={{ transformOrigin: '12px 12px', animation: 'blade-open-bottom 0.9s ease-in-out infinite' }}>
-      <line x1="12" y1="12" x2="20" y2="12" />
-    </g>
-  </svg>
-);
 
 // ─────────────────────────────────────────────
 // SPLIT HOVER TEXT  (letter-by-letter bounce)
@@ -541,51 +462,16 @@ const SectionHeading = ({ text, className = '', noWrap = false }: { text: string
 // BORDER BEAM  (rotating glow around card border)
 // ─────────────────────────────────────────────
 
-const BorderBeam = ({ size = 80, duration = 3, colorFrom = '#5C6B5E', colorTo = '#8A9B8C' }: {
-  size?: number; duration?: number; colorFrom?: string; colorTo?: string;
-}) => (
-  <div
-    className="pointer-events-none absolute inset-0 rounded-2xl overflow-hidden"
-    aria-hidden="true"
-  >
-    <div
-      className="absolute inset-0"
-      style={{
-        borderRadius: 'inherit',
-        padding: '1.5px',
-        background: 'transparent',
-      }}
-    >
-      <div
-        className="absolute rounded-full blur-sm"
-        style={{
-          width: size,
-          height: size,
-          background: `conic-gradient(${colorFrom}, ${colorTo}, transparent)`,
-          animation: `border-beam-spin ${duration}s linear infinite`,
-          transformOrigin: 'center',
-          top: '50%',
-          left: '50%',
-          translate: '-50% -50%',
-          zIndex: 0,
-        }}
-      />
-    </div>
-    <div
-      className="absolute inset-[1.5px] rounded-2xl bg-white"
-      style={{ zIndex: 1 }}
-    />
-  </div>
-);
+
 
 // ─────────────────────────────────────────────
 // SERVICE CARD  (Border Beam on hover)
 // ─────────────────────────────────────────────
 
 const ServiceCard = ({
-  service, index, inView, onOpen,
+  service, onOpen,
 }: {
-  service: { title: string; icon: React.ComponentType<{ className?: string }> };
+  service: { title: string; icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }> };
   index: number;
   inView: boolean;
   onOpen: () => void;
@@ -653,7 +539,7 @@ const ServiceCard = ({
 };
 
 const ServiceModal = ({ service, onClose }: {
-  service: { title: string; icon: React.ComponentType<{ className?: string }>; image: string; tagline: string; description: string; portfolioId: string };
+  service: { title: string; icon: React.ComponentType<{ className?: string; style?: React.CSSProperties }>; image: string; tagline: string; description: string; portfolioId: string };
   onClose: () => void;
 }) => {
   const [imgFailed, setImgFailed] = useState(false);
@@ -792,7 +678,7 @@ const getColorHex = (label: string) => COLOR_HEX_MAP[label.toLowerCase()] || '#c
 // ─────────────────────────────────────────────
 // 3D TILT CARD
 // ─────────────────────────────────────────────
-const ProductCard = ({ product, index, inView, animKey = 0, onOpen }: {
+const ProductCard = ({ product, onOpen }: {
   product: { id: number; name: string; description: string; price: string; category: string; image?: string; volumes?: { label: string; price: number }[]; colors?: { label: string; image: string }[] };
   index: number;
   inView: boolean;
@@ -1033,6 +919,7 @@ const AnimatedCounter = ({ target, label, inView, special, duration = 2000 }: {
 // ─────────────────────────────────────────────
 
 const StackedSection = ({ testimonials, inView }: { testimonials: { text: string}[]; inView: boolean }) => {
+  const testimonialCount = testimonials.length;
   const [scrollProgress, setScrollProgress] = useState(0);
   const [scrollDirection, setScrollDirection] = useState<'down' | 'up'>('down');
   const lastScrollRef = useRef(0);
@@ -1045,21 +932,21 @@ const StackedSection = ({ testimonials, inView }: { testimonials: { text: string
   useEffect(() => {
     if (inView) {
       setVisibleTestimonials([]); // Сброс
-      const timeouts: NodeJS.Timeout[] = [];
+      const timeouts: ReturnType<typeof setTimeout>[] = [];
       
-      testimonials.forEach((_, index) => {
+      for (let index = 0; index < testimonialCount; index++) {
         const timeout = setTimeout(() => {
           setVisibleTestimonials(prev => [...prev, index]);
         }, index * 500); // Задержка 300ms между отзывами
         
         timeouts.push(timeout);
-      });
+      }
       
       return () => {
         timeouts.forEach(clearTimeout);
       };
     }
-  }, [inView, testimonials.length]);
+  }, [inView, testimonialCount]);
   
   useEffect(() => {
     const el = containerRef.current;
@@ -1160,6 +1047,7 @@ const ImageRow = ({ images, title, inView, groupDelay = 0, sectionId, demoIndex 
 }) => {
   const [hoveredIndex, setHoveredIndex] = useState<number | null>(null);
   const [visibleImages, setVisibleImages] = useState<number[]>([]);
+  const imageCount = images.length;
   const demoShownRef = useRef(false);
   const mobileScrollRef = useRef<HTMLDivElement>(null);
 const [canScrollLeft, setCanScrollLeft] = useState(false);
@@ -1188,21 +1076,23 @@ const scrollMobileBy = (direction: 1 | -1) => {
 
     setVisibleImages([]);
     const startOffset = groupDelay * 1000;
+    const timeouts: ReturnType<typeof setTimeout>[] = [];
 
-    images.forEach((_, index) => {
-      setTimeout(() => {
+    for (let index = 0; index < imageCount; index++) {
+      timeouts.push(setTimeout(() => {
         setVisibleImages(prev => [...prev, index]);
-      }, startOffset + index * 300);
-    });
+      }, startOffset + index * 300));
+    }
 
     if (!demoShownRef.current) {
       demoShownRef.current = true;
-      const demoStart = startOffset + images.length * 300 + 500;
+      const demoStart = startOffset + imageCount * 300 + 500;
       const demoOn = setTimeout(() => setHoveredIndex(demoIndex), demoStart);
       const demoOff = setTimeout(() => setHoveredIndex(null), demoStart + 750);
-      return () => { clearTimeout(demoOn); clearTimeout(demoOff); };
+      timeouts.push(demoOn, demoOff);
     }
-  }, [inView, images.length, groupDelay]);
+    return () => timeouts.forEach(clearTimeout);
+  }, [inView, imageCount, groupDelay, demoIndex]);
 
   return (
     <div className="mb-10" id={sectionId}>
@@ -1325,23 +1215,7 @@ const scrollMobileBy = (direction: 1 | -1) => {
 // RIPPLE BUTTON
 // ─────────────────────────────────────────────
 
-const RippleButton = ({ children, href, className = '', ...props }: { children: React.ReactNode; href: string; className?: string; [key: string]: unknown }) => {
-  const ref = useRef<HTMLAnchorElement>(null);
-  const [ripples, setRipples] = useState<{ x: number; y: number; id: number }[]>([]);
-  const handleClick = useCallback((e: React.MouseEvent<HTMLAnchorElement>) => {
-    if (!ref.current) return;
-    const rect = ref.current.getBoundingClientRect();
-    const id = Date.now();
-    setRipples(p => [...p, { x: e.clientX - rect.left, y: e.clientY - rect.top, id }]);
-    setTimeout(() => setRipples(p => p.filter(r => r.id !== id)), 600);
-  }, []);
-  return (
-    <a ref={ref} href={href} onClick={handleClick} className={`relative overflow-hidden ${className}`} {...props}>
-      {ripples.map(r => <span key={r.id} className="absolute rounded-full bg-white/40 pointer-events-none" style={{ left: r.x - 50, top: r.y - 50, width: 100, height: 100, transform: 'scale(0)', animation: 'ripple 0.6s ease-out forwards' }} />)}
-      {children}
-    </a>
-  );
-};
+
 
 // ─────────────────────────────────────────────
 // PRELOADER — кольцо роста
@@ -1640,7 +1514,14 @@ const productOverrides: Record<number, { marketing?: string; usage?: string; com
 },
   
 };
-const fallbackProducts = [
+interface CatalogProduct {
+  id: number; name: string; price: string; category: string; groupType: string;
+  description: string; image: string;
+  volumes?: { label: string; price: number }[];
+  colors?: { label: string; image: string; composition?: string }[];
+  marketing?: string; usage?: string; composition?: string; benefits?: string[];
+}
+const fallbackProducts: CatalogProduct[] = [
   // АКСЕССУАРЫ (моя косметика)
 
   // ДОПОЛНИТЕЛЬНО (моя косметика)
@@ -1676,7 +1557,7 @@ const fallbackProducts = [
 
 interface TLStep {
   year: string; title: string; description: string;
-  Icon: React.ComponentType<{ color?: string; size?: number }>;
+  Icon: React.ComponentType<{ color?: string; size?: number; className?: string }>;
 }
 
 const STEPS: TLStep[] = [
@@ -1877,13 +1758,20 @@ const BezierTimeline = ({ inView }: { inView: boolean }) => {
 };
 const CartModal = ({ onClose }: { onClose: () => void }) => {
   const { cart, removeFromCart, updateQuantity, clearCart, cartTotal } = useCart();
+  const [checkoutOpen, setCheckoutOpen] = useState(false);
   
   const handleOrder = () => {
     if (cart.length === 0) return;
+    if (demoCheckoutEnabled) { setCheckoutOpen(true); return; }
     const itemsList = cart.map(item => `• ${item.name} × ${item.quantity} = ${item.price}`).join('\n');
     const message = `Здравствуйте! 👋\nХочу заказать:\n\n${itemsList}\n\nИтого: ${cartTotal}₽\nПодскажите, пожалуйста, как можно получить?`;
     openTelegram(message);
   };
+
+  if (checkoutOpen) return <Checkout items={cart} onPaid={clearCart} onClose={() => {
+    setCheckoutOpen(false);
+    if (cart.length === 0) onClose();
+  }} />;
   
   return (
     <div 
@@ -1974,7 +1862,7 @@ const CartModal = ({ onClose }: { onClose: () => void }) => {
                 className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-white font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
                 style={{ backgroundColor: '#5C6B5E' }}
               >
-                Оформить заказ
+                {demoCheckoutEnabled ? 'Заказать' : 'Оформить заказ'}
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
                 </svg>
@@ -1998,6 +1886,11 @@ const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const { cartCount } = useCart();
+  useEffect(() => {
+    const open = () => setCartOpen(true);
+    window.addEventListener('open-demo-cart', open);
+    return () => window.removeEventListener('open-demo-cart', open);
+  }, []);
 
   // Пружинистая анимация корзины при добавлении товара
   const [cartBounce, setCartBounce] = useState(false);
@@ -2014,10 +1907,10 @@ const Header = () => {
   }, [cartCount]);
 
   // Подсветка активного раздела при скролле
-    const sectionIds = ['about', 'services', 'portfolio', 'products', 'testimonials', 'blog', 'contact'];
   const [activeSection, setActiveSection] = useState('');
 
   useEffect(() => {
+    const sectionIds = ['about', 'services', 'portfolio', 'products', 'testimonials', 'blog', 'contact'];
     const onScroll = () => {
       const offset = 150;
       let current = '';
@@ -2088,8 +1981,8 @@ const Header = () => {
             {/* Иконка корзины */}
                         <button
   onClick={() => setCartOpen(true)}
-  className="relative p-2 ml-2 shrink-0 transition-all duration-300"
-  aria-label="Корзина"
+  className={`relative p-2 ml-2 shrink-0 transition-all duration-300 ${demoCheckoutEnabled ? 'co-shop-order' : ''}`}
+  aria-label={demoCheckoutEnabled ? 'Заказать · открыть корзину' : 'Корзина'}
   onMouseEnter={e => {
     e.currentTarget.style.transform = 'scale(1.1) translateY(-3px)';
   }}
@@ -2107,6 +2000,7 @@ const Header = () => {
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
   </svg>
 
+  {demoCheckoutEnabled && <span>Заказать</span>}
   {cartCount > 0 && (
     <span
       className="absolute -top-1 -right-1 w-5 h-5 rounded-full text-white text-xs font-bold flex items-center justify-center transition-transform duration-300 hover:scale-125"
@@ -2197,7 +2091,7 @@ const Hero = ({ ready }: { ready: boolean }) => {
   <img
     src={backgroundImage}
     alt=""
-    fetchPriority="high"
+    {...{ fetchpriority: 'high' }}
     loading="eager"
     decoding="async"
     className="absolute inset-0 w-full h-full object-cover"
@@ -2689,13 +2583,13 @@ const selectedVolume = volumes ? volumes[selectedVolumeIndex] : null;
 const selectedColor = colors ? colors[selectedColorIndex] : null;
 
 const displayImage = selectedColor ? selectedColor.image : product.image;
-const effectiveCompositionText = (selectedColor as any)?.composition || compositionText;
+const effectiveCompositionText = selectedColor?.composition || compositionText;
 
 const priceHasFromPrefix = !volumes && typeof product.price === 'string' && product.price.startsWith('от ');
 
 const effectivePrice = selectedVolume ? `${selectedVolume.price}₽` : (priceHasFromPrefix ? product.price.replace('от ', '') : product.price);
 
-const cartItemId = product.id * 100 + (selectedVolume ? selectedVolumeIndex + 1 : 0) * 10 + (selectedColor ? selectedColorIndex + 1 : 0);
+const cartItemId = selectedVolume || selectedColor ? product.id * 100 + (selectedVolume ? selectedVolumeIndex + 1 : 0) * 10 + (selectedColor ? selectedColorIndex + 1 : 0) : product.id;
 
 const cartItemName = [product.name, selectedVolume?.label, selectedColor?.label].filter(Boolean).join(', ');
   
@@ -2819,6 +2713,10 @@ const ProductModalContent = ({
   colors?: { label: string; image: string }[];
 selectedColorIndex: number;
 setSelectedColorIndex: (i: number) => void;
+  volumes?: { label: string; price: number }[];
+  selectedVolumeIndex: number;
+  setSelectedVolumeIndex: (index: number) => void;
+  priceHasFromPrefix: boolean;
   effectivePrice: string;
   cartItemId: number;
   cartItemName: string;
@@ -3019,7 +2917,7 @@ setSelectedColorIndex: (i: number) => void;
               </span>
               <span>Добавить в корзину</span>
             </button>
-            <button
+            {!demoCheckoutEnabled && <button
               onClick={() => {
                 openTelegram(`Здравствуйте! 👋 
 Хочу заказать товар:
@@ -3035,9 +2933,10 @@ ${cartItemName} — ${effectivePrice}
                 </svg>
               </span>
               <span>Заказать через Telegram</span>
-            </button>
+            </button>}
           </div>
         )}
+        {demoCheckoutEnabled && isInCart && <button className="co-primary" onClick={() => { onClose(); window.dispatchEvent(new Event('open-demo-cart')); }}>Заказать</button>}
       </div>
       <p className="text-[10px] text-gray-400 text-center mt-4">
         Нажимая на кнопку, вы даете своё согласие на обработку персональных данных
@@ -3048,11 +2947,17 @@ ${cartItemName} — ${effectivePrice}
 };
 const Products = () => {
   const [products, setProducts] = useState<typeof fallbackProducts>([]);
-  const [productsLoaded, setProductsLoaded] = useState(false);
-  const [loadingProducts, setLoadingProducts] = useState(true);
-  const [productsError, setProductsError] = useState<string | null>(null);
+  const [, setProductsLoaded] = useState(false);
+  const [, setLoadingProducts] = useState(true);
+  const [, setProductsError] = useState<string | null>(null);
   useEffect(() => {
   const loadProducts = async () => {
+    if (demoCheckoutEnabled) {
+      setProducts(fallbackProducts);
+      setProductsLoaded(true);
+      setLoadingProducts(false);
+      return;
+    }
     try {
       const { data, error } = await supabase
         .from('products')
@@ -3095,7 +3000,7 @@ const Products = () => {
           if (found) setSelectedProduct(found);
         }
       }
-    } catch (err: any) {
+    } catch {
       // Не удалось загрузить из базы (например, блокировка сети у посетителя) —
       // показываем хотя бы резервный список вместо тихой пустоты
       setProducts(fallbackProducts);
@@ -3138,8 +3043,8 @@ const Products = () => {
     return () => window.removeEventListener('open-product', handler);
   }, [products]);
 
+
   const { cart, addToCart, updateQuantity } = useCart();
-  const { ref, inView } = useInView(0.1);
   // Состояние для аккордеонов
   const [openGroups, setOpenGroups] = useState({
   mine: false,
@@ -3604,7 +3509,7 @@ const renderPostContent = (text: string, onInternalNavigate?: () => void) => {
           href = u.pathname + u.search + u.hash; // относительная ссылка, работает и в предпросмотре, и на боевом домене
           productId = u.searchParams.get('product');
         }
-      } catch {}
+      } catch { /* Keep malformed links as written. */ }
 
       return createElement(
         'a',
@@ -3636,7 +3541,7 @@ const renderPostContent = (text: string, onInternalNavigate?: () => void) => {
 };
 
 
-const BlogPostModal = ({ post, onClose }: { post: any; onClose: () => void }) => {
+const BlogPostModal = ({ post, onClose }: { post: BlogPostRecord; onClose: () => void }) => {
   const [imgIndex, setImgIndex] = useState(0);
   const images: string[] = post.images || [];
   const touchStartX = useRef<number | null>(null);
@@ -3652,7 +3557,7 @@ const BlogPostModal = ({ post, onClose }: { post: any; onClose: () => void }) =>
   const handleTouchEnd = (e: React.TouchEvent) => {
     if (touchStartX.current === null) return;
     const diff = e.changedTouches[0].clientX - touchStartX.current;
-    if (Math.abs(diff) > 40) { diff > 0 ? prev() : next(); }
+    if (Math.abs(diff) > 40) { if (diff > 0) prev(); else next(); }
     touchStartX.current = null;
   };
 
@@ -3763,7 +3668,7 @@ const getBlogCategoryStyle = (cat?: string) =>
   (cat && BLOG_CATEGORY_STYLE[cat]) || { bg: '#5C6B5E', text: '#fff' };
 
 const BlogPostCard = ({ post, index, inView, onOpen, featured = false }: {
-  post: any; index: number; inView: boolean; onOpen: () => void; featured?: boolean;
+  post: BlogPostRecord; index: number; inView: boolean; onOpen: () => void; featured?: boolean;
 }) => {
   const [hovered, setHovered] = useState(false);
   const catStyle = getBlogCategoryStyle(post.category);
@@ -3899,10 +3804,10 @@ style={{ transform: hovered ? 'scale(1.1)' : 'scale(1)' }}
 
 
 const BlogSection = () => {
-  const [posts, setPosts] = useState<any[]>([]);
+  const [posts, setPosts] = useState<BlogPostRecord[]>([]);
   const [loading, setLoading] = useState(true);
-    const [selectedPost, setSelectedPost] = useState<any>(null);
-  const { ref, inView } = useInView(0.1, [loading, posts.length]);
+    const [selectedPost, setSelectedPost] = useState<BlogPostRecord | null>(null);
+  const { ref, inView } = useInView(0.1, loading ? 'loading' : posts.length);
 
   useEffect(() => {
     const loadPosts = async () => {
@@ -3966,11 +3871,11 @@ const BlogSection = () => {
 
 
 const BlogPage = () => {
-  const [posts, setPosts] = useState<any[]>([]);
+  const [posts, setPosts] = useState<BlogPostRecord[]>([]);
   const [loading, setLoading] = useState(true);
   const [activeCategory, setActiveCategory] = useState('Все');
   const [privacyOpen, setPrivacyOpen] = useState(false);
-    const [selectedPost, setSelectedPost] = useState<any>(null);
+    const [selectedPost, setSelectedPost] = useState<BlogPostRecord | null>(null);
   const { ref: gridRef, inView: gridInView } = useInView(0.05);
 
   useEffect(() => {
@@ -4229,35 +4134,7 @@ const PromoBanner = ({ ready }: { ready: boolean }) => {
 // ─────────────────────────────────────────────
 // APP
 // ─────────────────────────────────────────────
-const PulsatingButton = ({
-  text, 
-  href, 
-  pulseColor = '#5C6B5E',
-backgroundColor = '#5C6B5E',
-  children 
-}: {
-  text?: string;
-  href: string;
-  pulseColor?: string;
-  backgroundColor?: string;
-  children?: React.ReactNode;
-}) => {
-  return (
-    <a
-      href={href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="relative flex items-center justify-center gap-3 px-8 py-4 text-white font-bold rounded-full cursor-pointer transition-all duration-200 hover:scale-105 active:scale-95"
-      style={{ 
-        backgroundColor,
-        boxShadow: `0 0 0 0 ${pulseColor}`,
-        animation: 'pulse-ring 2s cubic-bezier(0.455, 0.03, 0.51, 0.955) infinite'
-      }}
-    >
-      {children || text}
-    </a>
-  );
-};
+
 
 function App() {
   const [privacyOpen, setPrivacyOpen] = useState(false);
@@ -4277,6 +4154,10 @@ function App() {
   img.src = heroImage;
 }, []);
 
+  if (demoCheckoutEnabled && window.location.pathname === '/test-orders') return <DemoOrders />;
+  if (demoCheckoutEnabled && window.location.pathname === '/test-order') return <CustomerDemoOrder />;
+  if (demoCheckoutEnabled && window.location.pathname === '/test-shipment') return <DemoShipment />;
+
     // Если адрес /admin — показываем панель управления вместо обычного сайта
   if (window.location.pathname === '/admin') {
     return <AdminPage />;
@@ -4294,6 +4175,7 @@ function App() {
   return (
     <CartProvider>
       <style>{globalStyles}</style>
+      {demoCheckoutEnabled && <DemoBanner />}
 
             {loading && (
         <Preloader ready={heroReady} onFinish={() => setLoading(false)} />

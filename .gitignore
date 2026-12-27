@@ -21,3 +21,9 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+.demo/
+.generated/
+.netlify/
+.env.*
+!.env.example

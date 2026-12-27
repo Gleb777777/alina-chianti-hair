@@ -25,7 +25,7 @@ import { supabase } from './lib/supabase';
 import AdminPage from './Admin';
 import type { BlogPostRecord } from './lib/content-types';
 import Checkout from './checkout/Checkout';
-import DemoOrders, { CustomerDemoOrder, DemoBanner } from './checkout/DemoOrders';
+import DemoOrders, { CustomerDemoOrder, DemoBanner, DemoShipment } from './checkout/DemoOrders';
 import { demoCheckoutEnabled } from './checkout/demo';
 
 const globalStyles = `
@@ -1862,7 +1862,7 @@ const CartModal = ({ onClose }: { onClose: () => void }) => {
                 className="flex-1 inline-flex items-center justify-center gap-2 px-6 py-3 rounded-full text-white font-medium transition-all duration-200 hover:shadow-lg active:scale-95"
                 style={{ backgroundColor: '#5C6B5E' }}
               >
-                Оформить заказ
+                {demoCheckoutEnabled ? 'Заказать' : 'Оформить заказ'}
                 <svg className="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z" />
                 </svg>
@@ -1886,6 +1886,11 @@ const Header = () => {
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
   const { cartCount } = useCart();
+  useEffect(() => {
+    const open = () => setCartOpen(true);
+    window.addEventListener('open-demo-cart', open);
+    return () => window.removeEventListener('open-demo-cart', open);
+  }, []);
 
   // Пружинистая анимация корзины при добавлении товара
   const [cartBounce, setCartBounce] = useState(false);
@@ -1976,8 +1981,8 @@ const Header = () => {
             {/* Иконка корзины */}
                         <button
   onClick={() => setCartOpen(true)}
-  className="relative p-2 ml-2 shrink-0 transition-all duration-300"
-  aria-label="Корзина"
+  className={`relative p-2 ml-2 shrink-0 transition-all duration-300 ${demoCheckoutEnabled ? 'co-shop-order' : ''}`}
+  aria-label={demoCheckoutEnabled ? 'Заказать · открыть корзину' : 'Корзина'}
   onMouseEnter={e => {
     e.currentTarget.style.transform = 'scale(1.1) translateY(-3px)';
   }}
@@ -1995,6 +2000,7 @@ const Header = () => {
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.6} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
   </svg>
 
+  {demoCheckoutEnabled && <span>Заказать</span>}
   {cartCount > 0 && (
     <span
       className="absolute -top-1 -right-1 w-5 h-5 rounded-full text-white text-xs font-bold flex items-center justify-center transition-transform duration-300 hover:scale-125"
@@ -2911,7 +2917,7 @@ setSelectedColorIndex: (i: number) => void;
               </span>
               <span>Добавить в корзину</span>
             </button>
-            <button
+            {!demoCheckoutEnabled && <button
               onClick={() => {
                 openTelegram(`Здравствуйте! 👋 
 Хочу заказать товар:
@@ -2927,9 +2933,10 @@ ${cartItemName} — ${effectivePrice}
                 </svg>
               </span>
               <span>Заказать через Telegram</span>
-            </button>
+            </button>}
           </div>
         )}
+        {demoCheckoutEnabled && isInCart && <button className="co-primary" onClick={() => { onClose(); window.dispatchEvent(new Event('open-demo-cart')); }}>Заказать</button>}
       </div>
       <p className="text-[10px] text-gray-400 text-center mt-4">
         Нажимая на кнопку, вы даете своё согласие на обработку персональных данных
@@ -4149,6 +4156,7 @@ function App() {
 
   if (demoCheckoutEnabled && window.location.pathname === '/test-orders') return <DemoOrders />;
   if (demoCheckoutEnabled && window.location.pathname === '/test-order') return <CustomerDemoOrder />;
+  if (demoCheckoutEnabled && window.location.pathname === '/test-shipment') return <DemoShipment />;
 
     // Если адрес /admin — показываем панель управления вместо обычного сайта
   if (window.location.pathname === '/admin') {

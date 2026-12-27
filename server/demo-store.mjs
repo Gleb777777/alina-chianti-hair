@@ -1,7 +1,7 @@
 import { DatabaseSync } from 'node:sqlite';
 import { mkdirSync } from 'node:fs';
 import { dirname } from 'node:path';
-import { createOrder, applyPayment, advanceOrder, DemoError } from './demo-domain.mjs';
+import { createOrder, applyPayment, advanceOrder, prepareShipment, extendDeadline, collectPayment, DemoError } from './demo-domain.mjs';
 export { calculateQuote, deliveryPrices, DemoError } from './demo-domain.mjs';
 
 export function createDemoStore(filename) {
@@ -30,5 +30,8 @@ export function createDemoStore(filename) {
     },
     pay: (id, outcome) => save(applyPayment(find(id), outcome)),
     advance: (id, status) => save(advanceOrder(find(id), status)),
+    shipment: id => save(prepareShipment(find(id))),
+    deadline: (id, days, requestId) => save(extendDeadline(find(id), days, requestId)),
+    collection: (id, method) => save(collectPayment(find(id), method)),
   };
 }

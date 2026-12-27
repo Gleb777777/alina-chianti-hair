@@ -6,7 +6,7 @@ export function createDemoProxy(enabled, send = fetch) {
     if (!enabled) return reject('Тестовая версия здесь отключена.', 404);
     const url = new URL(request.url);
     if (request.headers.get('origin') && request.headers.get('origin') !== url.origin) return reject('Недопустимый источник запроса.', 403);
-    if (!['GET', 'POST'].includes(request.method) || !/^\/api\/demo\/(quote|orders(?:\/[a-f0-9-]{36}(?:\/(payment|status))?)?)$/.test(url.pathname)) return reject('Страница не найдена.', 404);
+    if (!['GET', 'POST'].includes(request.method) || !/^\/api\/demo\/(quote|orders(?:\/[a-f0-9-]{36}(?:\/(payment|status|shipment|deadline|collection))?)?)$/.test(url.pathname)) return reject('Страница не найдена.', 404);
     const token = request.headers.get('X-Demo-Session') || '';
     if (!/^[a-f0-9]{8}-[a-f0-9]{4}-4[a-f0-9]{3}-[89ab][a-f0-9]{3}-[a-f0-9]{12}$/i.test(token)) return reject('Обновите страницу для начала теста.', 401);
     const headers = { 'X-Demo-Session': token };

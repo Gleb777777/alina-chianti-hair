@@ -31,6 +31,7 @@ test('hosted order workflow uses server totals, persists, and retries payment', 
   await handler(request(`/orders/${order.id}/payment`, token, { outcome: 'failure' }));
   const paid = await (await handler(request(`/orders/${order.id}/payment`, token, { outcome: 'success' }))).json();
   assert.equal(paid.paymentStatus, 'paid');
+  await handler(request(`/orders/${order.id}/shipment`, token, {}));
   for (const status of ['packed', 'shipped', 'delivered']) assert.equal((await handler(request(`/orders/${order.id}/status`, token, { status }))).status, 200);
   const secondInvocation = createCloudDemoHandler({ enabled: true, getBlobs: () => blobs });
   assert.equal((await (await secondInvocation(request(`/orders/${order.id}`, token))).json()).status, 'delivered');
@@ -115,4 +116,49 @@ test('preview proxy rejects production, other origins and oversized requests bef
   assert.equal((await proxy(request('/orders', null))).status, 401);
   const huge = request('/orders', token, { text: 'x'.repeat(33000) });
   assert.equal((await proxy(huge)).status, 413);
+});
+
+test('pay-on-pickup order enters work immediately and cash or transfer is confirmed only at handover', async () => {
+  for (const method of ['cash', 'transfer']) {
+    const store = createCloudDemoStore(memoryBlobs(), randomUUID());
+    const order = await store.create({ ...payload(), paymentMethod: 'on_receipt' });
+    assert.equal(order.status, 'confirmed');
+    assert.equal(order.paymentStatus, 'pending');
+    assert.equal(order.notifications.length, 1);
+    await assert.rejects(store.pay(order.id, 'success'));
+    await assert.rejects(store.collection(order.id, method));
+    await store.advance(order.id, 'packed');
+    await assert.rejects(store.advance(order.id, 'delivered'));
+    await assert.rejects(store.shipment(order.id));
+    const collected = await store.collection(order.id, method);
+    assert.equal(collected.status, 'delivered');
+    assert.equal(collected.paymentStatus, 'paid');
+    assert.equal(collected.settlement, method);
+    assert.equal((await store.collection(order.id, method)).history.length, collected.history.length);
+  }
+});
+
+test('deadline extensions persist, are bounded, idempotent and stop after handover', async () => {
+  const store = createCloudDemoStore(memoryBlobs(), randomUUID());
+  const order = await store.create({ ...payload(), paymentMethod: 'on_receipt' });
+  const requestId = randomUUID();
+  const extended = await store.deadline(order.id, 3, requestId);
+  assert.equal(Date.parse(extended.dispatchBy) - Date.parse(order.dispatchBy), 3 * 86400000);
+  assert.equal(extended.notifications.length, 2);
+  assert.equal((await store.deadline(order.id, 3, requestId)).deadlineExtensions, 1);
+  for (const days of [0, -1, 15, 1.5, '3']) await assert.rejects(store.deadline(order.id, days, randomUUID()));
+  await store.advance(order.id, 'packed'); await store.collection(order.id, 'cash');
+  await assert.rejects(store.deadline(order.id, 1, randomUUID()));
+});
+
+test('shipment and deadline endpoints enforce visitor isolation and payment requirements', async () => {
+  const blobs = memoryBlobs(); const token = randomUUID(); const stranger = randomUUID();
+  const handler = createCloudDemoHandler({ enabled: true, getBlobs: () => blobs });
+  const order = await (await handler(request('/orders', token, payload('pvz')))).json();
+  assert.equal((await handler(request(`/orders/${order.id}/shipment`, token, {}))).status, 400);
+  await handler(request(`/orders/${order.id}/payment`, token, { outcome: 'success' }));
+  for (const endpoint of ['shipment', 'deadline', 'collection']) assert.equal((await handler(request(`/orders/${order.id}/${endpoint}`, stranger, { days: 3, requestId: randomUUID(), method: 'cash' }))).status, 404);
+  assert.equal((await handler(request(`/orders/${order.id}/shipment`, token, {}))).status, 200);
+  assert.equal((await handler(request(`/orders/${order.id}/deadline`, token, { days: 3, requestId: randomUUID() }))).status, 200);
+  assert.equal((await handler(request(`/orders/${order.id}/collection`, token, { method: 'cash' }))).status, 400);
 });

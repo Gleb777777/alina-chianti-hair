@@ -27,7 +27,7 @@ const server = await createServer({
           if (req.headers.origin && !allowed.includes(req.headers.origin)) throw new DemoError('Недопустимый источник запроса.', 403);
           if (!allowed.some(origin => new URL(origin).host === req.headers.host)) throw new DemoError('Локальный тестовый сервер.', 403);
           const path = new URL(req.url, 'http://localhost').pathname;
-          const match = path.match(/^\/orders\/([a-f0-9-]{36})(?:\/(payment|status))?$/);
+          const match = path.match(/^\/orders\/([a-f0-9-]{36})(?:\/(payment|status|shipment|deadline|collection))?$/);
           let result;
           if (path === '/quote' && req.method === 'POST') { const data = await body(req); result = calculateQuote(data.items, data.delivery); }
           else if (path === '/orders' && req.method === 'POST') result = store.create(await body(req));
@@ -35,6 +35,9 @@ const server = await createServer({
           else if (match && !match[2] && req.method === 'GET') result = store.get(match[1]);
           else if (match?.[2] === 'payment' && req.method === 'POST') result = store.pay(match[1], (await body(req)).outcome);
           else if (match?.[2] === 'status' && req.method === 'POST') result = store.advance(match[1], (await body(req)).status);
+          else if (match?.[2] === 'shipment' && req.method === 'POST') result = store.shipment(match[1]);
+          else if (match?.[2] === 'deadline' && req.method === 'POST') { const data = await body(req); result = store.deadline(match[1], data.days, data.requestId); }
+          else if (match?.[2] === 'collection' && req.method === 'POST') result = store.collection(match[1], (await body(req)).method);
           else throw new DemoError('Страница не найдена.', 404);
           res.statusCode = 200;
           res.end(JSON.stringify(result));

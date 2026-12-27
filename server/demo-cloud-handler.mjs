@@ -35,10 +35,13 @@ export function createCloudDemoHandler({ enabled, getBlobs }) {
       const store = createCloudDemoStore(getBlobs(), token);
       if (path === '/orders' && request.method === 'GET') return json(await store.list());
       if (path === '/orders' && request.method === 'POST') return json(await store.create(await readBody(request)));
-      const match = path.match(/^\/orders\/([a-f0-9-]{36})(?:\/(payment|status))?$/);
+      const match = path.match(/^\/orders\/([a-f0-9-]{36})(?:\/(payment|status|shipment|deadline|collection))?$/);
       if (match && !match[2] && request.method === 'GET') return json(await store.get(match[1]));
       if (match?.[2] === 'payment' && request.method === 'POST') return json(await store.pay(match[1], (await readBody(request)).outcome));
       if (match?.[2] === 'status' && request.method === 'POST') return json(await store.advance(match[1], (await readBody(request)).status));
+      if (match?.[2] === 'shipment' && request.method === 'POST') { await readBody(request); return json(await store.shipment(match[1])); }
+      if (match?.[2] === 'deadline' && request.method === 'POST') { const data = await readBody(request); return json(await store.deadline(match[1], data.days, data.requestId)); }
+      if (match?.[2] === 'collection' && request.method === 'POST') return json(await store.collection(match[1], (await readBody(request)).method));
       throw new DemoError('Страница не найдена.', 404);
     } catch (error) {
       if (!(error instanceof DemoError)) console.error('Demo storage request failed:', error.name);

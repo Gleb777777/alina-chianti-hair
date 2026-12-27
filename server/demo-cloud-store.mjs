@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { createOrder, applyPayment, advanceOrder, DemoError } from './demo-domain.mjs';
+import { createOrder, applyPayment, advanceOrder, prepareShipment, extendDeadline, collectPayment, DemoError } from './demo-domain.mjs';
 
 const lifetime = 7 * 24 * 60 * 60 * 1000;
 export function sessionKey(token) {
@@ -45,5 +45,8 @@ export function createCloudDemoStore(blobs, token, clock = Date.now) {
     },
     pay: (id, outcome) => mutate(state => ({ value: applyPayment(find(state, id), outcome) })),
     advance: (id, status) => mutate(state => ({ value: advanceOrder(find(state, id), status) })),
+    shipment: id => mutate(state => ({ value: prepareShipment(find(state, id)) })),
+    deadline: (id, days, requestId) => mutate(state => ({ value: extendDeadline(find(state, id), days, requestId) })),
+    collection: (id, method) => mutate(state => ({ value: collectPayment(find(state, id), method) })),
   };
 }
